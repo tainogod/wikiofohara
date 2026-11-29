@@ -1,6 +1,6 @@
 # Wiki of Ohara publication plan
 
-**Requested cadence, recorded 2026-11-28.** Publish ten articles each hour for ten days, followed by ten each day through 2026-12-31. A complete ten-day block contains 240 hourly batches and 2,400 articles. The remaining calendar interval contains approximately 23 daily batches and 230 articles, depending on the exact start time and time zone.
+**Requested cadence, updated 2026-11-28.** Publish five articles each hour for ten days. Include at least 15 articles each day on agents, agentic AI, personal agents, MCP, AI training, context engineering, prompt engineering, AI threats and vulnerabilities, and documented real-world attacks. A complete ten-day block contains 240 hourly batches and 1,200 articles. The earlier request specified ten articles per day after that block. The newer requirement of 15 articles per day takes precedence through 2026-12-31. The number of later daily batches depends on the activation date.
 
 **Current execution state.** This file records the request and article requirements. It does not schedule a task or attest that future articles have been written, checked, or published.
 
@@ -26,7 +26,7 @@ Tool entries also require cost and licensing, supported platforms, installation,
 
 Before an article is published as reviewed, verify its source-to-claim mapping, originality, commands and calculations, figure rights, links, and APA references. Record the reviewer and date. If an item is pending, label the article as a researched draft. Never fill a quota by presenting an unchecked draft as validated.
 
-The requested volume is more than 2,600 deep articles by year end. Each needs research, original writing, citations, illustrations where useful, and technical review. The cadence therefore depends on sustained editorial and reviewer capacity. When capacity is lower than the requested batch, publish the completed reviewed articles and report the shortfall. Keep a separate draft queue for research in progress.
+The ten-day hourly phase alone requests 1,200 articles. Each needs research, original writing, citations, illustrations where useful, and technical review. Record missed batches and publish complete articles as soon as they pass the gate.
 
 ## Initial article queue
 
@@ -34,5 +34,6 @@ The first volume can expand the existing overview pages into full reference arti
 
 ## Schedule specification for a future scheduler
 
-Use the user's America/Los_Angeles time zone. Record the activation timestamp when the automation is actually created. Run an hourly batch of ten articles until exactly ten days after activation. Run a daily batch of ten at a fixed local hour after that through December 31, 2026. Stop automatically on January 1, 2027. Log each batch with its due time, titles, source and review status, published commit, and any shortfall. Avoid duplicate titles and recheck security bulletins at publication time.
+Use the user's America/Los_Angeles time zone. Record the activation timestamp when the automation is actually created. Run an hourly batch of five articles until exactly ten days after activation. Ensure at least 15 of each day's articles cover the named AI subjects. Then run a daily batch of 15 through December 31, 2026. Stop automatically on January 1, 2027. Log each batch with its due time, titles, source and review status, published commit, and any shortfall. Avoid duplicate titles and recheck security bulletins at publication time.
 
+Use [the after action report template](templates/after-action-report.md) for real incidents. Distinguish confirmed exploitation from a disclosed proof of concept, and distinguish documented impact from plausible impact.

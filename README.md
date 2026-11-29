@@ -10,6 +10,8 @@ An open reference for **IT, cybersecurity, artificial intelligence, and AI secur
 
 Browse the [software tools catalog](tools/README.md) for installation, step-by-step workflows, command options, troubleshooting, licensing, release history, and security bulletins.
 
+The [publication plan](PUBLICATION_PLAN.md) records the requested article cadence and the [after action report template](templates/after-action-report.md) defines the structure for documented attacks.
+
 | Subject | Type | Status |
 | --- | --- | --- |
 | [Prompt injection](articles/prompt-injection.md) | Reference article | Researched draft; independent review pending |
