@@ -39,6 +39,12 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Job roles](../careers/roles.md) — overview
 - [Learning projects](../careers/learning-projects.md) — guide
 
+## Software tools
+
+- [Software tools catalog](../tools/README.md)
+- [Git](../tools/git.md) — source control and change review
+- [Python (CPython)](../tools/python.md) — automation, isolated environments, and tests
+
 ## Building with AI
 
 - [Vibe coding](../docs/what-is-vibe-coding.md) — guide

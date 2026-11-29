@@ -8,6 +8,8 @@ An open reference for **IT, cybersecurity, artificial intelligence, and AI secur
 
 ## Article index
 
+Browse the [software tools catalog](tools/README.md) for installation, step-by-step workflows, command options, troubleshooting, licensing, release history, and security bulletins.
+
 | Subject | Type | Status |
 | --- | --- | --- |
 | [Prompt injection](articles/prompt-injection.md) | Reference article | Researched draft; independent review pending |
