@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-11-29 11:08 UTC
+> **Last updated:** 2026-11-29 13:35 UTC
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -8,11 +8,13 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 - [AI agents](../articles/ai-agents.md) — article
 - [MCP](../articles/model-context-protocol.md) — article
+- [MCP authorization](../articles/mcp-authorization.md) — researched article
 - [Tool calling](../articles/tool-calling.md) — article
 - [Context engineering](../articles/context-engineering.md) — article
 - [Context windows](../articles/context-windows.md) — article
 - [Prompt engineering](../articles/prompt-engineering.md) — article
 - [Training a language model](../articles/ai-training-pipeline.md) — article
+- [Training data poisoning](../articles/training-data-poisoning.md) — researched article
 - [Model evaluation](../articles/model-evaluation-practice.md) — article
 - [Inference performance](../articles/inference-performance.md) — article
 - [Embeddings](../articles/embeddings.md) — article
@@ -59,6 +61,10 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 ## Security engineering
 
+- [Password hashing](../articles/password-hashing.md) — researched article
+- [Software bill of materials](../articles/software-bill-of-materials.md) — researched article
+- [Incident evidence preservation](../articles/incident-evidence-preservation.md) — researched article
+- [Cryptographic key rotation](../articles/key-rotation.md) — researched article
 - [Security foundations](../security/foundations.md) — subject article
 - [Defensive operations](../security/defensive-operations.md) — subject article
 - [Threat modeling](../security/threat-modeling.md) — subject article
