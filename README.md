@@ -1,5 +1,7 @@
 # Wiki of Ohara
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 An open reference for **IT, cybersecurity, artificial intelligence, and AI security**. Browse an article, follow links between related subjects, or use a topic hub to map a field.
 
 ## Featured article
@@ -7,6 +9,18 @@ An open reference for **IT, cybersecurity, artificial intelligence, and AI secur
 **[Prompt injection](articles/prompt-injection.md)** examines how untrusted material can influence an LLM application, especially one that retrieves documents or calls tools. It includes an original trust-boundary diagram, a worked example, defensive architecture, limitations, and APA references. Its independent technical review is pending.
 
 ## Article index
+
+### AI models and local infrastructure
+
+[gpt-oss](articles/gpt-oss-model-family.md) · [Qwen3](articles/qwen3-model-family.md) · [Gemma 3](articles/gemma-3-model-family.md) · [Self-hosted AI](articles/self-hosted-ai.md) · [Ollama](articles/ollama.md) · [LM Studio](articles/lm-studio.md) · [llmster](articles/llmster.md)
+
+### Agents and application design
+
+[AI agents](articles/ai-agents.md) · [MCP](articles/model-context-protocol.md) · [Tool calling](articles/tool-calling.md) · [Context engineering](articles/context-engineering.md) · [Context windows](articles/context-windows.md) · [Prompt engineering](articles/prompt-engineering.md) · [Training pipeline](articles/ai-training-pipeline.md) · [Model evaluation](articles/model-evaluation-practice.md) · [Inference performance](articles/inference-performance.md)
+
+### Retrieval and security
+
+[Embeddings](articles/embeddings.md) · [Vector search](articles/vector-search.md) · [RAG security](articles/rag-security.md) · [AI threat modeling](articles/ai-threat-modeling.md) · [Prompt injection](articles/prompt-injection.md)
 
 Browse the [software tools catalog](tools/README.md) for installation, step-by-step workflows, command options, troubleshooting, licensing, release history, and security bulletins.
 

@@ -1,5 +1,7 @@
 # [Article title]
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 > **Article status:** Overview / Researched draft / Technically reviewed / Needs update · **Scope:** [scope] · **Sources checked:** [date] · **Technical review:** [reviewer and date, or pending]
 
 **[Term]** is [precise definition]. State what is included and what is outside scope. Link to neighboring concepts.

@@ -1,5 +1,7 @@
 # Learning projects and skills
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 Build a portfolio around **observable work**, not tool lists. For each project, record the problem, architecture, decisions, tests, failure cases, and what you would improve.
 
 ## Beginner projects

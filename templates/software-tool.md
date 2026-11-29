@@ -1,5 +1,7 @@
 # [Tool name and edition]
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 > **Checked:** [date] · **Tested:** [exact build, OS, shell] · **Review:** [reviewer/date or pending]
 
 ## What it does

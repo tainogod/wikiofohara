@@ -1,5 +1,7 @@
 # Editorial standard
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 Wiki of Ohara is an encyclopedia. An article explains one subject in enough detail to support understanding and further investigation. A topic hub maps a field; an overview is a short entry awaiting expansion. Label each honestly.
 
 ## Article requirements

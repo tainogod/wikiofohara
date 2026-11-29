@@ -1,5 +1,7 @@
 # Advanced AI concepts
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 ## Optimization and adaptation
 
 **Fine-tuning** changes model weights using additional training. **Prompting** changes instructions or examples at inference. **RAG** supplies external context. Choose based on the problem: behavior, knowledge freshness, privacy, and maintenance cost differ.

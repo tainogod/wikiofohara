@@ -1,5 +1,7 @@
 # Math and statistics for AI and security
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 You do not need every theorem before building, but a few ideas make claims easier to test.
 
 - **Linear algebra:** vectors represent features or embeddings; matrices transform them. A dot product measures one kind of alignment.

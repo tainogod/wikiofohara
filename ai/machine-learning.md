@@ -1,5 +1,7 @@
 # Machine learning
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 Machine learning fits a function to examples. The central challenge is **generalization**: performing well on new cases rather than memorizing training data.
 
 ## Workflow

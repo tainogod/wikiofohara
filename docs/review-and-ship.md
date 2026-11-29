@@ -1,5 +1,7 @@
 # Review and ship
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 ## Functional check
 
 - Run the app from a fresh start and try the main user path.

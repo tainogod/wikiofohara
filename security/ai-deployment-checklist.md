@@ -1,5 +1,7 @@
 # AI deployment checklist
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 Use this as a review aid, tailored to the system's risk. Record evidence and an owner for each item.
 
 ## Before launch

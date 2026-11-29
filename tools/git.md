@@ -1,5 +1,7 @@
 # Git
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 > **Sources checked:** 2026-11-28 · **Workflow tested:** Git 2.56.1.windows.1, Windows PowerShell · **Independent review:** Pending
 
 Git is a distributed version control system. Use it to preserve checkpoints, isolate a change on a branch, compare changes, and share commits for review. Git runs locally. Repository hosts such as GitHub provide remote storage, pull requests, and other collaboration services with separate terms.

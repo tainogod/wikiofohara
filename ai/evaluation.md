@@ -1,5 +1,7 @@
 # Evaluating AI systems
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 An evaluation is a repeatable test of whether a system meets a defined need. Start with the real task and the cost of failure.
 
 - Include common, difficult, ambiguous, and out-of-scope inputs.

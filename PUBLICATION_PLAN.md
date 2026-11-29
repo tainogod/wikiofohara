@@ -1,5 +1,7 @@
 # Wiki of Ohara publication plan
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 **Requested cadence, updated 2026-11-28.** Publish five articles each hour for ten days. Include at least 15 articles each day on agents, agentic AI, personal agents, MCP, AI training, context engineering, prompt engineering, AI threats and vulnerabilities, and documented real-world attacks. A complete ten-day block contains 240 hourly batches and 1,200 articles. The earlier request specified ten articles per day after that block. The newer requirement of 15 articles per day takes precedence through 2026-12-31. The number of later daily batches depends on the activation date.
 
 **Current execution state.** This file records the request and article requirements. It does not schedule a task or attest that future articles have been written, checked, or published.

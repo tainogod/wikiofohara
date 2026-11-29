@@ -1,5 +1,7 @@
 # AI security
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 > **Topic hub.** This page is a map of the field. For a researched article with mechanisms, a diagram, a worked example, and APA references, read [Prompt injection](../articles/prompt-injection.md).
 
 AI security covers both **using AI to support security work** and **protecting AI systems**. The latter includes ordinary application security plus risks introduced by models, training data, retrieval, and tools.

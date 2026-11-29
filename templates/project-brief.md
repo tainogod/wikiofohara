@@ -1,5 +1,7 @@
 # Project brief: [name]
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 ## User and goal
 
 - **User:** [Who is this for?]

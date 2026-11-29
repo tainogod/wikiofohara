@@ -1,5 +1,7 @@
 # Retrieval, RAG, and agents
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 **Retrieval-augmented generation (RAG)** supplies selected documents to a model at inference time. It can improve access to current or private knowledge, but retrieved text can be irrelevant, stale, misleading, or malicious.
 
 ## RAG pipeline

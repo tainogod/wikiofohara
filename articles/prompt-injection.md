@@ -1,5 +1,7 @@
 # Prompt injection
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 > **Article status:** Researched draft · **Scope:** LLM applications, retrieval, and tool use · **Sources checked:** 2026-11-28 · **Technical review:** Pending independent subject review
 
 **Prompt injection** is an attempt to make an AI application treat lower-trust content as instructions that change its behavior. The content may come from a user, a retrieved document, a webpage, an email, a tool response, or other material incorporated into a model call. NIST describes the attack in terms of untrusted input combined with a prompt from a higher-trust party (National Institute of Standards and Technology [NIST], n.d.). In an application, the security problem is not merely that the model says something unexpected. It is that the application may accept the model's response as authority to reveal data, change state, or invoke a tool (OWASP GenAI Security Project, 2026).

@@ -1,8 +1,25 @@
 # Topic index
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 This index groups subjects for discovery. A topic can appear in more than one category. **Article** means a researched standalone entry; **overview** means an introductory page awaiting expansion.
 
 ## Artificial intelligence
+
+- [AI agents](../articles/ai-agents.md) — article
+- [MCP](../articles/model-context-protocol.md) — article
+- [Tool calling](../articles/tool-calling.md) — article
+- [Context engineering](../articles/context-engineering.md) — article
+- [Context windows](../articles/context-windows.md) — article
+- [Prompt engineering](../articles/prompt-engineering.md) — article
+- [Training a language model](../articles/ai-training-pipeline.md) — article
+- [Model evaluation](../articles/model-evaluation-practice.md) — article
+- [Inference performance](../articles/inference-performance.md) — article
+- [Embeddings](../articles/embeddings.md) — article
+- [Vector search](../articles/vector-search.md) — article
+- [gpt-oss](../articles/gpt-oss-model-family.md) — model profile
+- [Qwen3](../articles/qwen3-model-family.md) — model profile
+- [Gemma 3](../articles/gemma-3-model-family.md) — model profile
 
 - [AI foundations](../ai/foundations.md) — overview
 - [Machine learning](../ai/machine-learning.md) — overview
@@ -13,12 +30,20 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 ## AI security
 
+- [AI threat modeling](../articles/ai-threat-modeling.md) — article
+- [RAG security](../articles/rag-security.md) — article
+
 - [AI security](../security/ai-security.md) — topic hub
 - [Prompt injection](../articles/prompt-injection.md) — researched article
 - [AI deployment checklist](../security/ai-deployment-checklist.md) — checklist
 - [Threat modeling](../security/threat-modeling.md) — overview
 
 ## Information technology and infrastructure
+
+- [Self-hosted AI](../articles/self-hosted-ai.md) — article
+- [Ollama](../articles/ollama.md) — tool article
+- [LM Studio](../articles/lm-studio.md) — tool article
+- [llmster](../articles/llmster.md) — tool article
 
 - [IT foundations](../it/foundations.md) — overview
 - [Networking](../it/networking.md) — overview

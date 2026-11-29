@@ -1,0 +1,44 @@
+"""Check local wiki links, article dates, references, and article lengths."""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+ARTICLE_PATHS = set((ROOT / "articles").glob("*.md"))
+ARTICLE_PATHS.update({ROOT / "careers/roles.md", ROOT / "docs/first-project.md", ROOT / "tools/git.md", ROOT / "tools/python.md"})
+LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+
+
+def main() -> int:
+    errors: list[str] = []
+    for file in sorted(ROOT.rglob("*.md")):
+        if ".git" in file.parts:
+            continue
+        body = file.read_text(encoding="utf-8")
+        relative = file.relative_to(ROOT)
+        for target in LINK.findall(body):
+            target = target.split("#", 1)[0]
+            if not target or target.startswith(("http://", "https://", "mailto:")):
+                continue
+            destination = (file.parent / unquote(target)).resolve()
+            if not destination.exists():
+                errors.append(f"{relative}: broken link {target}")
+        if file in ARTICLE_PATHS:
+            if not re.search(r"\*\*Last updated:\*\* \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC", body):
+                errors.append(f"{relative}: missing UTC update timestamp")
+            if "## References" not in body and "## Support and APA references" not in body:
+                errors.append(f"{relative}: missing references section")
+            words = len(body.split())
+            print(f"{relative}: {words} words")
+    for error in errors:
+        print(error, file=sys.stderr)
+    print(f"Checked {len(ARTICLE_PATHS)} article and tool pages; {len(errors)} structural errors")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

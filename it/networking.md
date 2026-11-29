@@ -1,5 +1,7 @@
 # Networking
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 A network moves data between endpoints. Troubleshooting begins by locating where a request stops.
 
 | Term | Meaning |

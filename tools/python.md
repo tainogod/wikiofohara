@@ -1,5 +1,7 @@
 # Python (CPython)
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 > **Sources checked:** 2026-11-28 · **Workflow tested:** CPython 3.15.2, Windows PowerShell · **Independent review:** Pending
 
 CPython is the reference implementation of the Python language. Use it for operations scripts, data processing, tests, and AI application code. This entry covers the interpreter and standard library. Packages, hosted notebooks, and enterprise distributions have separate release and support policies.

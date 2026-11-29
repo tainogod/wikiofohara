@@ -1,5 +1,7 @@
 # Prompt patterns
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 Replace bracketed text with details from your project.
 
 ## Start a project

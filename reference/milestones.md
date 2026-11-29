@@ -1,5 +1,7 @@
 # Notable milestones and ideas
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 This is a selective map of ideas, not a complete history or ranking.
 
 - **Packet-switched networking and the Internet:** made resilient communication between heterogeneous systems practical. See the [Internet Society history](https://www.internetsociety.org/internet/history-internet/brief-history-internet/).

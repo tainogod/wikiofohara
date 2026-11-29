@@ -1,5 +1,7 @@
 # Operating systems and software
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 An operating system coordinates programs and controls access to hardware and data. A **process** is a running program with its own memory, permissions, and open resources.
 
 - A **file system** names and organizes persistent data.

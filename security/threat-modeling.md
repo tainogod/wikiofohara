@@ -1,5 +1,7 @@
 # Threat modeling
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 Threat modeling is a structured way to ask how a system can fail or be abused before an incident occurs.
 
 ## A compact method

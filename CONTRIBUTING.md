@@ -1,5 +1,7 @@
 # Contributing
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 Wiki of Ohara welcomes clear, practical contributions about IT, security, AI, AI security, infrastructure, science, careers, and building software with AI assistance.
 
 Open an issue for an idea or correction, or submit a focused pull request. Explain who the change helps and how you checked technical claims.

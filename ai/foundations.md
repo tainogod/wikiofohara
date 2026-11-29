@@ -1,5 +1,7 @@
 # AI foundations
 
+> **Last updated:** 2026-11-29 08:23 UTC
+
 Artificial intelligence is a broad field of systems that perform tasks involving perception, language, prediction, planning, or decisions. Machine learning is one approach: learn patterns from data instead of writing every rule by hand.
 
 - **Training** adjusts model parameters using data and an objective.
