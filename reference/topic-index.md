@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-11-29 13:35 UTC
+> **Last updated:** 2026-11-29 20:09 UTC
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -11,6 +11,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [MCP authorization](../articles/mcp-authorization.md) — researched article
 - [Tool calling](../articles/tool-calling.md) — article
 - [Context engineering](../articles/context-engineering.md) — article
+- [Context compaction](../articles/context-compaction.md) — researched article
 - [Context windows](../articles/context-windows.md) — article
 - [Prompt engineering](../articles/prompt-engineering.md) — article
 - [Training a language model](../articles/ai-training-pipeline.md) — article
@@ -38,6 +39,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 ## AI security
 
 - [AI threat modeling](../articles/ai-threat-modeling.md) — article
+- [Agent permission boundaries](../articles/agent-permission-boundaries.md) — researched article
 - [RAG security](../articles/rag-security.md) — article
 
 - [AI security](../security/ai-security.md) — topic hub
@@ -53,6 +55,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [llmster](../articles/llmster.md) — tool article
 
 - [DNSSEC validation](../articles/dnssec-validation.md) — article
+- [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) — researched article
 - [IT foundations](../it/foundations.md) — subject article
 - [Networking](../it/networking.md) — subject article
 - [Operating systems and software](../it/systems.md) — subject article
@@ -65,6 +68,10 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Software bill of materials](../articles/software-bill-of-materials.md) — researched article
 - [Incident evidence preservation](../articles/incident-evidence-preservation.md) — researched article
 - [Cryptographic key rotation](../articles/key-rotation.md) — researched article
+- [Data classification](../articles/data-classification.md) — researched article
+- [Patch management](../articles/patch-management.md) — researched article
+- [CVE and CVSS](../articles/cve-and-cvss.md) — researched article
+- [Dynamic application security testing](../articles/dynamic-application-security-testing.md) — researched article
 - [Security foundations](../security/foundations.md) — subject article
 - [Defensive operations](../security/defensive-operations.md) — subject article
 - [Threat modeling](../security/threat-modeling.md) — subject article
