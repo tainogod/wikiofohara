@@ -1,0 +1,9 @@
+# Media library
+
+Each image or chart needs an editable source when possible, descriptive alt text, a caption in its article, and an entry below recording provenance and rights. Prefer SVG diagrams and charts generated from committed data and scripts. Do not present illustrative values as measured data.
+
+| File | Article | Creator/source | Rights | Verification |
+| --- | --- | --- | --- | --- |
+| `diagrams/prompt-injection-boundaries.svg` | [Prompt injection](../articles/prompt-injection.md) | Original Wiki of Ohara diagram, 2026-11-28 | Repository-authored; no third-party image incorporated | SVG XML parsed locally; visual review pending |
+
+For external images, record author, title, source URL, license, modifications, and attribution text before use. A citation does not by itself grant permission to reuse an image.

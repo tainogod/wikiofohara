@@ -37,4 +37,3 @@ The earlier short pages remain available as **overviews and topic hubs**. They a
 - **Practice:** [Vibe coding](docs/what-is-vibe-coding.md), [project brief](templates/project-brief.md), [contributing](CONTRIBUTING.md)
 
 Security examples are defensive; test only systems you own or are authorized to assess. AI products, standards, and threats evolve, so use the [source library](reference/sources.md) and each article's references to verify current details.
-
