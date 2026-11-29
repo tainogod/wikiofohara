@@ -1,0 +1,40 @@
+# Wiki of Ohara
+
+An open reference for **IT, cybersecurity, artificial intelligence, and AI security**. Browse an article, follow links between related subjects, or use a topic hub to map a field.
+
+## Featured article
+
+**[Prompt injection](articles/prompt-injection.md)** examines how untrusted material can influence an LLM application, especially one that retrieves documents or calls tools. It includes an original trust-boundary diagram, a worked example, defensive architecture, limitations, and APA references. Its independent technical review is pending.
+
+## Article index
+
+| Subject | Type | Status |
+| --- | --- | --- |
+| [Prompt injection](articles/prompt-injection.md) | Reference article | Researched draft; independent review pending |
+| [AI security](security/ai-security.md) | Topic hub | Introductory map |
+| [RAG and agents](ai/rag-and-agents.md) | Overview | Expansion needed |
+| [Threat modeling](security/threat-modeling.md) | Overview | Expansion needed |
+| [AI model families](ai/models.md) | Overview | Expansion needed |
+
+The earlier short pages remain available as **overviews and topic hubs**. They are not presented as fully researched articles. See the [complete topic index](reference/topic-index.md), [glossary](reference/glossary.md), and [editorial standard](EDITORIAL.md).
+
+## Optional reading paths
+
+| Path | Read in order |
+| --- | --- |
+| New to technology | [How computers work](it/foundations.md) → [Networking](it/networking.md) → [Operating systems](it/systems.md) → [Security foundations](security/foundations.md) |
+| New to AI | [AI foundations](ai/foundations.md) → [Machine learning](ai/machine-learning.md) → [Model families](ai/models.md) → [Evaluation](ai/evaluation.md) |
+| Building AI systems | [AI infrastructure](infrastructure/ai-systems.md) → [RAG and agents](ai/rag-and-agents.md) → [AI security](security/ai-security.md) → [Deployment checklist](security/ai-deployment-checklist.md) |
+| Exploring careers | [Job roles](careers/roles.md) → [Projects and skills](careers/learning-projects.md) |
+
+## Browse by topic
+
+- **IT:** [Foundations](it/foundations.md), [networking](it/networking.md), [systems](it/systems.md), [cloud and operations](infrastructure/cloud-and-operations.md)
+- **Security:** [Foundations](security/foundations.md), [defensive operations](security/defensive-operations.md), [AI security](security/ai-security.md), [threat modeling](security/threat-modeling.md)
+- **AI:** [Foundations](ai/foundations.md), [machine learning](ai/machine-learning.md), [model families](ai/models.md), [RAG and agents](ai/rag-and-agents.md), [evaluation](ai/evaluation.md), [advanced concepts](ai/advanced-concepts.md)
+- **Science:** [Math and statistics](science/math-and-statistics.md), [research methods](science/research-methods.md)
+- **Reference:** [Glossary](reference/glossary.md), [notable milestones](reference/milestones.md), [source library](reference/sources.md)
+- **Practice:** [Vibe coding](docs/what-is-vibe-coding.md), [project brief](templates/project-brief.md), [contributing](CONTRIBUTING.md)
+
+Security examples are defensive; test only systems you own or are authorized to assess. AI products, standards, and threats evolve, so use the [source library](reference/sources.md) and each article's references to verify current details.
+
