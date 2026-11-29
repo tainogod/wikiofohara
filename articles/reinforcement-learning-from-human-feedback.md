@@ -1,6 +1,6 @@
 # Reinforcement learning from human feedback
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Status:** Researched draft; independent review pending. **Source check:** 2026-11-28. **Scope:** Preference-based post-training of language models.
 
@@ -38,6 +38,14 @@ RLHF also affects security analysis. A model may learn to refuse known attack pa
 Consider two answers to a user: one is concise but omits a necessary caveat; the other is longer and factually complete. A preference label can encode the annotator's judgment, but the reasons may be hidden unless the rubric is explicit. When a reward model is trained from such comparisons, it can learn superficial correlates of preference, such as length or tone, alongside actual usefulness. A policy optimized against that reward can exploit the reward model's errors. This is why post-training evaluation must include independent factual and task measures, not just a higher preference score.
 
 For an application team consuming an RLHF-trained model, the practical consequence is modest: do not infer that a pleasant or confident response is correct. Create tests for the decisions the system actually makes, including abstention, citation support, and tool-call permissions. Compare model revisions on the same held-out cases. The provider's training method is relevant background, but the operator's release gate is evidence from the deployed configuration.
+
+### Audit the preference task
+
+A preference dataset should record the question shown to raters, candidate answers, rubric, and how disagreements were handled. If raters prefer polished but unsupported answers, a reward model may encode that preference. Independent factual checks can detect the mismatch. When a provider reports a win rate, inspect the comparison model, prompt distribution, rater population, and confidence interval. The result can be meaningful for those conditions while leaving a specialized deployment unmeasured.
+
+### Limits of a reward model
+
+A reward model compresses many human judgments into a learned scoring function. It can miss minority preferences, domain-specific requirements, or rare but severe errors. Optimization can then increase the score without improving the real task. Inspect the candidate responses behind a win-rate statistic, especially refusals, unsupported factual claims, and unusually verbose answers. For a regulated or high-impact deployment, pair preference evaluation with independent factual, security, and human review. The model provider's post-training process informs risk analysis but does not certify the application built on top of it.
 
 ## References
 

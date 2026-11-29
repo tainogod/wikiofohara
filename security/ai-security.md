@@ -1,6 +1,6 @@
 # AI security
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Topic hub.** This page is a map of the field. For a researched article with mechanisms, a diagram, a worked example, and APA references, read [Prompt injection](../articles/prompt-injection.md).
 

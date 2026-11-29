@@ -1,6 +1,6 @@
 # Model Context Protocol
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Researched article · **Subject:** Agent integration protocol
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Agent integration protocol
 
 **Model Context Protocol (MCP)** is a protocol for connecting an AI host application to external capabilities and information. An MCP server can expose **tools** that perform actions, **resources** that provide readable context, and **prompts** that provide reusable interactions. The host runs an MCP client and mediates what the model can see or request. MCP standardizes discovery and invocation, but it does not decide whether a particular user should have access to a tool or resource (Model Context Protocol, n.d.).
 
@@ -23,6 +23,16 @@ The host and server negotiate supported capabilities, then the host can list and
 Transport also matters. A local process may use standard input and output; a remote server uses network transport. In either case, credentials and permissions belong to the host and server environment, not the model's natural-language instructions. Operators should document connection scope, credential storage, token expiration, and revocation. If a tool is unnecessary for a workflow, do not expose it merely because the server offers it.
 
 ## A practical integration review
+
+### Tool, resource, and prompt selection
+
+Suppose a user asks for the latest internal deployment procedure. A read-only resource or search tool can provide the current document and its revision. The model can cite that source. If the user then asks the assistant to start a deployment, the host needs a separate action tool and a stronger authorization check. A reusable MCP prompt may help structure the conversation, but it should not be mistaken for a permission grant. The server's advertised capability describes what it can do technically; the host must decide whether this user may do it now.
+
+Record the server's version and exact configuration. A local MCP server launched as a process may inherit environment variables and filesystem rights from the host. A remote server may receive credentials in headers and may have its own logging and retention policy. Before adding either, review the trust relationship and create a test account with narrow scope. A server update can change tool descriptions or behavior even if its tool names remain the same, so rerun integration tests after upgrading it.
+
+### Failure and recovery
+
+An MCP connection can fail during capability negotiation, listing, invocation, or result delivery. The host should report which operation failed and whether any side effect may have occurred. For a state-changing tool, a timeout cannot be interpreted as proof that the action did not happen. Query the target system or use an idempotency key before retrying. Preserve a request ID in logs. This is a conventional distributed-systems problem made more visible when a model can decide to retry.
 
 For a GitHub-reading MCP server, start with a read-only credential scoped to the necessary repositories. List the resources and tools exposed to the model. Ask a known question and inspect the returned source path and revision. Then introduce a malicious instruction in a test issue or repository file and verify that the host does not treat it as authority to call a write tool. If write access is later needed, add it as a separate capability with a review point for the exact repository, branch, and change.
 

@@ -1,6 +1,6 @@
 # Model quantization
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Status:** Researched draft; independent review pending. **Source check:** 2026-11-28. **Scope:** Numerical precision reduction for model storage and inference.
 
@@ -37,6 +37,14 @@ Prepare a held-out set with the application's normal questions and difficult cas
 Some tasks and layers are more sensitive to precision reduction than aggregate benchmark scores reveal. Evaluate rare tokens, long contexts, numerical reasoning, code, multilingual inputs, and safety behaviors when those matter to the product. Record the base checkpoint, quantizer version, calibration set, bit width, group size, kernel, hardware, and exact benchmark. Compare against an unquantized baseline with the same prompts and decoding configuration.
 
 Quantization can make a model fit on a device while leaving no room for the context cache or concurrent requests. Conversely, low precision is not automatically faster if the device lacks efficient kernels or repeatedly dequantizes values. Test peak memory under the maximum intended context and concurrency, not only on a short single-request example. Related subjects include [transformer architecture](transformer-architecture.md), [low-rank adaptation](low-rank-adaptation.md), and [AI infrastructure](../infrastructure/ai-systems.md).
+
+### Numerical sensitivity
+
+Quantization error is not distributed uniformly across a network. A small error in a layer that influences a decisive token can matter more than a larger average error elsewhere. Calibration examples should resemble the intended workload, including long contexts and specialized vocabulary. Compare the same base model under multiple bit widths before declaring a format acceptable. A file-size reduction is a storage result; a quality result requires task evaluation, and a speed result requires a runtime measurement on the target device.
+
+### Conversion and artifact integrity
+
+A quantized artifact should have a traceable origin. Record the source checkpoint revision, converter and version, quantization method, calibration data category, output format, and hash. Validate that the converted model still uses the intended tokenizer and chat template. A filename such as `model-q4` is insufficient: several four-bit methods can use different group sizes, outlier handling, and kernels. When sharing an artifact, publish its license and conversion recipe where permitted. A later benchmark should name that artifact exactly, because the original full-precision model's score does not establish the converted model's score.
 
 ## References
 

@@ -1,6 +1,6 @@
 # Glossary
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 Short definitions; follow linked pages for context.
 

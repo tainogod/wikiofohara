@@ -1,6 +1,6 @@
 # Source library
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 Prefer primary sources for technical definitions and verify edition dates when applying guidance. These links were checked on **2026-11-28**; linked material may change.
 

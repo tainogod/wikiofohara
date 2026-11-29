@@ -1,6 +1,6 @@
 # AI system infrastructure
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 An AI application is more than a model endpoint. It often includes an input interface, identity layer, orchestration code, model service, retrieval store, tools, logs, and human review.
 

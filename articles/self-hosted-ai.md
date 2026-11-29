@@ -1,6 +1,6 @@
 # Self-hosted AI
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Researched article · **Subject:** AI infrastructure
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** AI infrastructure
 
 **Self-hosted AI** means the organization operates an inference service on hardware it controls or rents, instead of sending every inference request to a model provider's hosted endpoint. The phrase covers a laptop running one model, a workstation shared by a team, and a GPU cluster behind an internal API. Those arrangements have different failure modes. The technical boundary is where prompts, model weights, intermediate data, logs, and tool executions actually run. A local desktop interface that calls a remote model is not local inference.
 
@@ -35,6 +35,16 @@ Map each data path. Prompts may enter through a web UI, command-line client, IDE
 Downloaded models are supply-chain artifacts. Record repository, revision, publisher, license, hash, runtime, and quantization. Review model cards for training limitations and prohibited uses. A model's willingness to follow instructions is not a security control. An application that lets a model read arbitrary retrieved text and then send mail remains exposed to [prompt injection](prompt-injection.md), even when inference is fully offline.
 
 ## Evaluation and operations
+
+### Build-versus-host decision
+
+An organization should compare self-hosting with a hosted endpoint using the same workload. Include hardware purchase or rental, idle capacity, power, storage, operations time, model updates, security review, and the cost of failed or retried tasks. A local system may be cheaper for sustained high-volume use and more expensive for sporadic requests. The privacy decision also depends on contract terms and data routing, not only on whether the model runs in the same building. Document the required data boundary before selecting a vendor or runtime.
+
+### A pilot acceptance test
+
+Run one known-good checkpoint on one target host. Confirm the downloaded artifact and license, then test an ordinary prompt, a long prompt, and simultaneous requests. Measure accuracy on a held-out task set, time to first token, throughput, peak memory, and service recovery after restart. Inspect network connections during an offline test if isolation is a requirement. Next, connect one client through an authenticated gateway and verify that an unauthorized user cannot call the endpoint or retrieve another user's logs. Only then expand the corpus or attach tools.
+
+Keep a configuration record with model hash, runtime version, listener address, logging settings, context limit, and update procedure. This record turns a local demonstration into an operable service. Without it, an operator cannot explain why a later answer differs or whether an incident involved the same model build.
 
 Prepare a held-out test set before selecting a model. Include the organization's actual languages, document formats, codebase tasks, and failure cases. Compare candidates with identical prompts and a documented scoring rubric. Record answer quality, citations, refusal behavior, latency, memory, and cost per completed task. Pin revisions and rerun the test after any change to weights, runtime, template, retrieval pipeline, or tool permissions. Add logs that let an operator reconstruct which model and configuration handled a request without recording unnecessary secrets.
 

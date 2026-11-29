@@ -1,6 +1,6 @@
 # Qwen3 model family
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Researched article · **Subject:** Open-weight language models
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Open-weight language models
 
 **Qwen3** is a family of language models published by the Qwen team. Its release included dense models at several sizes and mixture-of-experts (MoE) models. Qwen describes “thinking” and “non-thinking” operating modes. The distinction is operational: the same user task can incur different latency and token cost depending on whether extended reasoning is enabled. A model name alone is insufficient to reproduce a result; record the revision, serving template, mode, quantization, and sampling settings (Qwen Team, 2025).
 
@@ -37,6 +37,16 @@ Qwen's release article plots comparisons across knowledge, mathematics, coding, 
 For a defensible comparison, create a test set with examples drawn from the actual application. Separate exact-answer questions, long-context retrieval, code edits, multilingual requests, tool decisions, and refusal cases. Use the same input and scoring rubric for every candidate. Record answer accuracy alongside token count, time to first token, throughput, and peak memory. Review errors by type; aggregate accuracy can hide a severe failure in a small but consequential subgroup.
 
 ## Local deployment workflow
+
+### Mode-sensitive testing
+
+To compare thinking and non-thinking modes, define a fixed set of questions and run both modes with the same checkpoint, template, and maximum output budget. Record the total generated tokens, time to first token, total latency, answer correctness, and whether the model exhausted the budget before producing a final answer. A mode that improves a hard mathematics test may add cost without improving a short extraction task. If a serving runtime handles the mode marker incorrectly, the comparison is invalid; inspect the serialized prompt or a known vendor test to verify the selected mode.
+
+For multilingual use, include native-speaker review of representative questions in the languages that matter to the product. Qwen's release claims support for many languages and dialects, but coverage and quality are not uniform. A translated benchmark can also miss errors in local terminology. The organization should test the exact model size it plans to deploy, not extrapolate from the flagship MoE model.
+
+### Supply chain and licensing
+
+The original Qwen3 release states Apache 2.0 licensing for its released checkpoints. Verify the license on the exact repository and revision selected because later derivatives and third-party quantizations can carry different terms. Record checksum, publisher, conversion history, and model card. A model file is an executable input to a runtime in the broad sense that parsers and loaders process it; use maintained loaders and avoid untrusted serialization formats in sensitive environments. Keep local model access separate from application tool credentials.
 
 With **Ollama**, choose an exact Qwen3 tag from its model library, inspect the tag's description and size, and run `ollama run <exact-tag>`. The placeholder must be replaced with a tag that exists at the time of installation. With **LM Studio**, search the in-app model catalogue for the exact Qwen3 checkpoint and quantization, download it, load it, and run a local evaluation prompt. These are separate runtimes with different packaging and default templates. Verify their current model pages before using a command in production (Ollama, n.d.; LM Studio, n.d.).
 

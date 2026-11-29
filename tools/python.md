@@ -1,6 +1,6 @@
 # Python (CPython)
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Sources checked:** 2026-11-28 · **Workflow tested:** CPython 3.15.2, Windows PowerShell · **Independent review:** Pending
 

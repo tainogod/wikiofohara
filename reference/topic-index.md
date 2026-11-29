@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 This index groups subjects for discovery. A topic can appear in more than one category. **Article** means a researched standalone entry; **overview** means an introductory page awaiting expansion.
 
@@ -40,7 +40,6 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 ## Information technology and infrastructure
 
-- [DNSSEC validation](../articles/dnssec-validation.md) — researched article
 - [Self-hosted AI](../articles/self-hosted-ai.md) — article
 - [Ollama](../articles/ollama.md) — tool article
 - [LM Studio](../articles/lm-studio.md) — tool article

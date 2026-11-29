@@ -1,6 +1,6 @@
 # Software tools
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 Use this catalog to choose a tool, verify its installation, complete a practical workflow, and find the right source for updates or security fixes.
 

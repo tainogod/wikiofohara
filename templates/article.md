@@ -1,6 +1,6 @@
 # [Article title]
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Article status:** Overview / Researched draft / Technically reviewed / Needs update · **Scope:** [scope] · **Sources checked:** [date] · **Technical review:** [reviewer and date, or pending]
 

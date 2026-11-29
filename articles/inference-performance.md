@@ -1,6 +1,6 @@
 # Inference performance for language models
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Researched article · **Subject:** AI infrastructure
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** AI infrastructure
 
 **Inference** is the computation that turns a model input into output. For an autoregressive language model, output is generated token by token after the input has been processed. Two timings matter to users: **time to first token**, which includes queueing and prefill, and **generation rate**, often measured in output tokens per second. A service can have fast generation yet feel slow on long documents because prefill dominates. Median latency also hides overload during peak concurrency.
 
@@ -23,6 +23,16 @@ Define three request classes: short interactive, typical application, and worst 
 Compare quality under the same configurations. A faster quantized variant may be acceptable for drafting but fail a factual extraction task. Cost per million tokens can also mislead if one model requires more retries or human correction. Measure cost per **successful task** and include infrastructure idle time where a dedicated host is used.
 
 ## Operating an inference service
+
+### Queueing and tail latency
+
+An inference server with one accelerator may look fast until arrivals exceed service capacity. Requests then wait, and the 95th or 99th percentile latency rises sharply even if tokens per second during active generation stays constant. Measure queue time separately from prefill and decoding. If a model swap occurs between requests, include load time. If the service uses continuous batching, compare throughput and individual latency under different concurrency settings; more batching can improve aggregate tokens per second while making one interactive user wait longer.
+
+Performance reports should state the sequence length distribution. A fixed average can hide a few very long inputs that dominate compute and memory. Apply per-request input and output limits that match the product's needs. For a document assistant, retrieval may reduce input length while preserving relevant evidence. Validate answer quality after the reduction, because an optimization that discards a necessary exception is a functional regression.
+
+### Model and runtime comparison
+
+When comparing **Ollama**, **LM Studio**, and **llmster**, use the same model weights or record the difference in packaging. A nominally identical model may be quantized differently or served with a different context setting. Record host hardware, runtime version, model digest, prompt template, batch policy, and sampling configuration. Run multiple warm trials and one cold-start trial. Then compare the result with a hosted API only after including network latency and the hosted service's concurrency and rate limits. These measurements support a deployment choice more directly than a generic vendor speed claim.
 
 Set request and output limits to prevent one call from exhausting memory or occupying the server indefinitely. Add health checks that perform a small real inference, since a process can be alive while the model cannot load. Monitor queue depth, error rate, memory, disk, GPU utilization, and model load events. Preserve a known-good version and rollback procedure. A local endpoint still needs authentication and encrypted transport when accessed remotely; the inference runtime's speed features do not replace security controls.
 

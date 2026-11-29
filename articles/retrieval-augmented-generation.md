@@ -1,6 +1,6 @@
 # Retrieval-augmented generation
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Status:** Researched draft; independent review pending. **Source check:** 2026-11-28. **Scope:** Text retrieval used to condition language-model answers.
 
@@ -47,6 +47,10 @@ A high retrieval score does not prove answer quality. A fluent answer does not p
 An employee asks for the current expense approval limit. The corpus contains an old policy, a current policy, and a discussion of a proposed change. Dense similarity may rank the discussion highest because it repeats the question's wording. If the system passes only the top chunk to the model, the model may give the proposed limit as if it were in force. A sound ingestion process stores effective dates and document status; retrieval filters to the current approved policy; the answer cites that source. A test should deliberately ask about both current and historical limits so that date handling is observable.
 
 This example separates retrieval recall from generation accuracy. If the correct passage never reaches the model, changing the answer prompt may not fix the failure. If the correct passage is present but the model ignores its date, context presentation or generation needs attention. Log the candidate document IDs and ranking scores during evaluation, then score the final answer and citation separately. See [RAG security](rag-security.md) for access control and poisoned-source concerns.
+
+### Version and citation contract
+
+A citation should identify a stable document revision and passage, not merely a current webpage address. Store the retrieval time and source ID with the answer when accountability matters. If the source changes, the old answer remains interpretable. Test a source update end to end: ingest the new revision, remove stale chunks, ask the old question, and confirm that the answer and citation change together. A search index that still returns the old policy after a documented update is a functional failure even if its response is fluent.
 
 ## References
 

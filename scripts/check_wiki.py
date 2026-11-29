@@ -33,6 +33,11 @@ def main() -> int:
             if "## References" not in body and "## Support and APA references" not in body:
                 errors.append(f"{relative}: missing references section")
             words = len(body.split())
+            minimum = 900 if file.parent == ROOT / "articles" else 700
+            if words < minimum:
+                errors.append(f"{relative}: {words} words; minimum {minimum}")
+            if len(re.findall(r"^## ", body, re.MULTILINE)) < 3:
+                errors.append(f"{relative}: needs at least three sections")
             print(f"{relative}: {words} words")
     for error in errors:
         print(error, file=sys.stderr)

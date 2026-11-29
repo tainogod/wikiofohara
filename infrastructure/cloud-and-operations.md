@@ -1,6 +1,6 @@
 # Cloud and operations
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 Cloud services provide computing, storage, networking, and managed applications through provider APIs. The provider operates part of the stack; customers still make decisions about identity, access, data, application configuration, and monitoring.
 

@@ -1,6 +1,6 @@
 # Transformer architecture
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Status:** Researched draft; independent review pending. **Source check:** 2026-11-28. **Scope:** Sequence models and the original encoder–decoder Transformer.
 
@@ -46,6 +46,10 @@ Consider a decoder model serving two simultaneous requests. Each request has its
 Architecture also affects how a model is adapted or served. A low-rank adapter targets particular matrices, so the mapping of attention and feed-forward layers matters. A quantization format needs compatible kernels. A mixture-of-experts model has total and active parameter counts that describe different constraints. These engineering distinctions are more useful than treating parameter count as a universal measure of intelligence. The original transformer paper introduced attention-based sequence modeling; later model families make different design choices and require their own model cards for precise specifications.
 
 Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). *BERT: Pre-training of deep bidirectional transformers for language understanding*. Proceedings of NAACL-HLT 2019. https://doi.org/10.48550/arXiv.1810.04805
+
+### Reading an architecture claim
+
+A model card may state parameter count, attention style, context length, and active expert count. Each answers a different question. Parameter count approximates storage for a given precision; context length bounds a sequence; attention design affects computation; active expert count describes part of the work per token. None alone predicts answer quality. Compare architectures only after specifying training data, post-training, evaluation protocol, and serving configuration. A smaller model with better data or task adaptation can outperform a larger one on a narrow test.
 
 ## References
 

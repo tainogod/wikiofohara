@@ -1,6 +1,6 @@
 # [Incident name] — After action report
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Event date:** [date and time zone] · **Last source check:** [date] · **Evidence status:** [confirmed incident, vendor disclosure, or researcher demonstration] · **Review:** [reviewer or pending]
 

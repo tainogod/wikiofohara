@@ -1,6 +1,6 @@
 # Research methods
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 A useful technical claim needs a clear question, evidence, and a way for someone else to check it.
 

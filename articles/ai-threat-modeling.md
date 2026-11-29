@@ -1,6 +1,6 @@
 # Threat modeling an AI application
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Researched article · **Subject:** AI security
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** AI security
 
 **Threat modeling** identifies assets, trust boundaries, attacker capabilities, and failure paths before a system is deployed. For an AI application, the model is one component among interfaces, data stores, retrieval pipelines, tools, credentials, logs, and people. A useful threat model describes how an attacker-controlled input could reach a model and what the application would do with the result. A list of “AI risks” without an actual data flow does not tell an engineer where to add a control.
 
@@ -36,6 +36,16 @@ Suppose an agent can read issues and pull requests, edit a branch, and open a pu
 The same threat model must consider ordinary software failures. If the agent has a Git credential that can push to the default branch, a mistaken path or tool argument could create an unauthorized change without any adversary. Restrict the credential to a working branch, require review of the actual diff, and test that a direct push is rejected. The threat model should record which layer enforces each limit and who can change it.
 
 Score scenarios using likelihood, reachable privilege, data sensitivity, detectability, and reversibility. Prioritize actions that expose private data, alter production state, or spend money. Build attack tests with benign and hostile documents, stale permissions, malformed tool outputs, and conflicting user instructions. Check logs for enough evidence to reconstruct the attempted action without storing unnecessary sensitive content. Revisit the model after adding tools, changing retrieval, or upgrading a model checkpoint.
+
+### Asset and control register
+
+The threat model should leave behind a small register a reviewer can maintain. For each asset, record its owner, sensitivity, where it is stored, who can read or change it, and which tool can reach it. For each trust boundary, record the input source, validation step, authorization check, logging, and failure response. Link each high-priority attack path to an executable test. A diagram alone is quickly outdated if it is not tied to deployed identities, endpoints, and code paths.
+
+Do not score every model error as a security incident. An unsupported answer is a quality failure until it causes a harmful decision or crosses a protected boundary. Conversely, a perfectly grammatical answer can accompany an unauthorized tool call. Distinguish answer integrity, confidentiality, availability, and side effects in the risk record. This makes mitigation specific: retrieval quality fixes an evidence problem, while a policy gate limits actions regardless of model text.
+
+### Change triggers
+
+Revisit the threat model when adding an MCP server, allowing a model to send mail, broadening repository access, changing a hosted model to a local runtime, or ingesting a new external corpus. Each change alters either an attacker-controlled surface or an available privilege. Update the test cases and record who accepted any remaining risk. A model version change alone can alter how often a known injection succeeds, so the previous result should not be assumed to transfer.
 
 ## References
 

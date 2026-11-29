@@ -1,6 +1,6 @@
 # Security foundations
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 Security protects systems and information against unwanted disclosure, alteration, and loss of availability. These are often called **confidentiality, integrity, and availability**.
 

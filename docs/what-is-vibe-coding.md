@@ -1,6 +1,6 @@
 # What is vibe coding?
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 Vibe coding is an informal way to describe making software by explaining desired behavior to an AI coding assistant, trying what it produces, and steering the next change through conversation.
 

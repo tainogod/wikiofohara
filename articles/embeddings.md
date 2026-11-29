@@ -1,6 +1,6 @@
 # Embeddings
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Researched article · **Subject:** Information retrieval
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Information retrieval
 
 An **embedding** is a numerical vector produced by a model to represent an input such as text, code, or an image. In a retrieval system, the application compares a query vector with document vectors and ranks candidates by a similarity measure. Similarity is a property of the model and task; two passages with close vectors are not necessarily factually equivalent, equally authoritative, or safe for the same user to read.
 
@@ -26,11 +26,25 @@ Build queries with known relevant documents. Measure recall at a fixed candidate
 
 ## Security
 
+### Model selection and migration
+
+Choose an embedding model with tests drawn from the target corpus. A model that retrieves general prose may perform poorly on source code, medical abbreviations, or short asset IDs. Score queries against known relevant passages and inspect misses. Compare a lexical baseline; exact words are often valuable for identifiers. If an embedding model changes, build a separate index for the new vectors and compare both pipelines on the same queries before switching traffic. The vector dimensions and score distributions may differ, so a blended old/new index is not a valid shortcut.
+
+Query and document inputs may need different instructions or prefixes for some embedding models. Follow the selected model card and record preprocessing. Normalize or preserve case and punctuation according to measured retrieval results, not habit. For code search, deleting punctuation can erase syntax that distinguishes two functions. For multilingual search, test cross-language queries and relevant documents directly. A promise of multilingual support in a model card does not establish quality for the organization's specialized terms.
+
+### Storage and deletion
+
+Treat vector records as derived data with a lifecycle. When a source document is deleted, remove its text chunks, vectors, and cached search results. If the source changes, invalidate old revision IDs. Backups and replicated indexes need the same retention policy. An access change should affect search immediately enough for the application's requirements; otherwise a user may continue to retrieve a passage after losing permission. Record a deletion test as part of the acceptance suite.
+
 Embeddings can encode sensitive information; do not assume that replacing text with vectors anonymizes it. OWASP documents risks including unauthorized access, cross-tenant leakage, poisoning, and inversion attacks (OWASP, 2025). Protect vector stores with the same identity and retention controls as source documents. A poisoned chunk can both rank well and carry a prompt injection for the answer model. Keep retrieved content at a lower trust level than application policy.
+
+### Failure interpretation
+
+When a query retrieves an irrelevant passage, inspect the source text before changing the model. The chunk may have lost its heading, been indexed from an obsolete revision, or been filtered incorrectly. If the passage is relevant but the answer is wrong, the failure lies later in the pipeline. Record candidate IDs and scores during evaluation so the two cases can be separated. A claim that an embedding model is accurate has little meaning without the query set, relevance labels, metric, and access-filter conditions.
 
 ## References
 
-Lewis, P., et al. (2020). *Retrieval-augmented generation for knowledge-intensive NLP tasks*. arXiv. https://arxiv.org/abs/2005.11401
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). *Retrieval-augmented generation for knowledge-intensive NLP tasks*. Advances in Neural Information Processing Systems, 33. https://arxiv.org/abs/2005.11401
 
 OWASP GenAI Security Project. (2025). *LLM08: Vector and embedding weaknesses*. https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/
 

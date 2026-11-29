@@ -1,6 +1,6 @@
 # Git
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Sources checked:** 2026-11-28 · **Workflow tested:** Git 2.56.1.windows.1, Windows PowerShell · **Independent review:** Pending
 

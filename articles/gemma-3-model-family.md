@@ -1,6 +1,6 @@
 # Gemma 3 model family
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Researched article · **Subject:** Open-weight language and vision models
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Open-weight language and vision models
 
 **Gemma 3** is a family of open-weight models released by Google. The family spans small on-device models and larger instruction-tuned models. Google documents 1B, 4B, 12B, and 27B sizes; the 1B model is text-only, while larger members support image input in addition to text. “Open-weight” means the model parameters can be obtained under the applicable Gemma terms. It does not mean that all training data or development decisions are published (Google, 2025a, 2025b).
 
@@ -35,6 +35,16 @@ For **LM Studio**, download a Gemma 3 model from the in-app catalogue, selecting
 For **Ollama**, select an exact Gemma 3 tag from the Ollama library and run `ollama run <exact-tag>`. This command names the Ollama runtime, not Google AI Studio or the Gemini API. Pulling a model through a runtime adds another supply-chain dependency: pin the tag or digest where practical and record the runtime version. With any host, test a representative long prompt because default context settings may be lower than the model's published maximum.
 
 ## Security and governance
+
+### Selecting a variant
+
+For a text-only classification task on limited hardware, the 1B model is a candidate worth testing. It has lower memory demand but much lower publisher-reported GPQA and MMLU-Pro scores than the larger instruction-tuned variants. For document or image questions, the 4B, 12B, and 27B multimodal checkpoints need separate evaluation. The model-card table shows that the 12B model slightly exceeds the 27B on DocVQA in Google's reported setup, while the 27B is higher on several other tests. Size is therefore not a universal ranking across tasks.
+
+Test the image pipeline as a complete system. Resize rules, number of crops, document page selection, and OCR preprocessing can change what the model sees. If a workflow extracts figures from a PDF, compare the answer to the original page and preserve a page reference. A model that performs well on a public image benchmark can still fail on a scanned internal form or a chart with small labels. The appropriate acceptance test includes the actual document quality and language distribution.
+
+### License and model identity
+
+Google's Gemma models use Gemma-specific terms. The precise rights and obligations should be checked on the selected checkpoint before redistribution or commercial deployment. A file offered through Ollama or LM Studio is a packaging choice; it does not change the model's publisher or license. Record whether the checkpoint is pretrained or instruction-tuned and whether an adapter or quantization has been applied. Those distinctions are necessary to interpret a benchmark or investigate a failure.
 
 Self-hosting can keep inference traffic on premises if every surrounding component is local. Confirm whether model search, download, update checks, logs, or analytics contact external services. The model's output should be treated as untrusted input to downstream code. Parse structured output, validate it against a schema, and authorize side effects outside the model. In a vision workflow, image metadata and embedded text can carry private information or instructions that the model may repeat or follow. Apply the same [prompt-injection](prompt-injection.md) controls to image-derived text as to retrieved webpages.
 

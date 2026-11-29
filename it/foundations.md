@@ -1,6 +1,6 @@
 # IT foundations
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 Information technology is the design, operation, and support of systems that store, process, and move information.
 

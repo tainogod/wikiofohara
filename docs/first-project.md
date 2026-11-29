@@ -1,6 +1,6 @@
 # Your first project
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Practical article · **Subject:** AI-assisted software development
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Practical article · **Subject:** AI-assisted software development
 
 This project uses **Python 3**, its built-in **sqlite3** module, and **Git**. A coding assistant can be **Codex**, **Claude Code**, or **Gemini CLI**; install and sign in through that product's current documentation. The commands in this article run in a terminal and are not ChatGPT, Claude, or Gemini chat commands. The goal is a local command-line task tracker whose behavior you can verify yourself. It has visible state, persistence, input validation, and enough failure cases to teach a disciplined working loop.
 
@@ -21,6 +21,32 @@ Give the brief to your coding assistant. Ask it to inspect the current folder, p
 Open the selected assistant in the project directory using **its own** documentation. Give it a specific instruction: “Using Python 3 standard-library modules, implement add and list in this repository. Use SQLite through `sqlite3` with parameterized queries. Name each file you create, show the exact run command, and add a test for persistence.” This names the language, storage interface, scope, and evidence. Review the proposed files and commands before accepting the implementation. A response that says “done” is a claim, not a test result.
 
 ## 3. Build one slice
+
+### Database contract
+
+Before implementing commands, define the record shape. A minimal SQLite schema is:
+
+```sql
+CREATE TABLE IF NOT EXISTS tasks (
+    id INTEGER PRIMARY KEY,
+    text TEXT NOT NULL CHECK (length(trim(text)) > 0),
+    completed INTEGER NOT NULL DEFAULT 0 CHECK (completed IN (0, 1)),
+    created_at TEXT NOT NULL
+);
+```
+
+The application should supply `created_at` in a consistent UTC format and document that choice. SQLite does not have a dedicated Boolean storage class here, so the `completed` column uses 0 and 1 with a check constraint. The application should also validate input before opening a transaction; database constraints are a second line of defense. A proposed `DELETE` command must target a specific `id`, and the program should report when no row matched.
+
+For example, the Python `sqlite3` call to add a task should use placeholders:
+
+```python
+connection.execute(
+    "INSERT INTO tasks (text, created_at) VALUES (?, ?)",
+    (task_text, created_at_utc),
+)
+```
+
+The tuple supplies values separately from SQL syntax. Ask the coding assistant to show where the transaction commits and what happens when an insertion fails. If it claims to implement persistence by writing a Python list to a source file, that does not satisfy the SQLite requirement.
 
 First add and display a task. Run the app yourself. Add persistence, completion, and deletion in separate steps. Small working slices are easier to debug.
 

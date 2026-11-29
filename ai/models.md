@@ -1,6 +1,6 @@
 # AI model families
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 Different model families solve different problems. A model name does not describe the full application or prove suitability.
 

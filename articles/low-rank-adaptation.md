@@ -1,6 +1,6 @@
 # Low-rank adaptation
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 > **Status:** Researched draft; independent review pending. **Source check:** 2026-11-28. **Scope:** Parameter-efficient adaptation of pretrained neural networks.
 
@@ -43,6 +43,10 @@ Suppose a support team adapts a model to follow a house response format. Keep th
 Compare adapted and base models on held-out task data, general capabilities that must remain intact, and security cases relevant to deployment. Report dataset construction, leakage checks, number of runs, parameter budget, rank, target modules, optimizer, compute, and evaluation criteria. A lower training loss alone is insufficient evidence of a useful adapter. For sensitive data, treat the adapter as a model artifact that may encode information about training examples; access control and distribution policy should be explicit.
 
 The low-rank assumption is an empirical design choice. If the task requires a weight change poorly captured by the selected rank or modules, a LoRA configuration may underperform. Conversely, full fine-tuning can be unnecessarily expensive when a compact update suffices. The choice requires a measured comparison for the intended workload.
+
+### Adapter compatibility
+
+An adapter depends on the exact module names and tensor shapes of its base checkpoint. A loader may reject an incompatible base, but a technically loadable adapter can still perform badly if the base weights or tokenizer differ from training. Before deployment, run a known prompt against the base, adapter, and merged form, then compare outputs under the same decoding settings. Record whether the adapter can be disabled per request and how the service isolates multiple tenants using different adapters. The base model's license still applies to a derivative deployment.
 
 ## References
 

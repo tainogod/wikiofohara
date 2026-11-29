@@ -1,6 +1,6 @@
 # The working loop
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 1. **Describe the outcome.** Say who uses the feature and what they need to do.
 2. **Set boundaries.** Name relevant files, constraints, and what is outside scope.

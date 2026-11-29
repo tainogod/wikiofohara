@@ -1,6 +1,6 @@
 # Defensive security operations
 
-> **Last updated:** 2026-11-29 08:23 UTC
+> **Last updated:** 2026-11-29 08:34 UTC
 
 Security operations detect, investigate, contain, and recover from suspicious activity. Good operations depend on knowing normal behavior and having a tested response process.
 

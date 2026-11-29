@@ -1,6 +1,6 @@
 # Evaluating AI models for real workloads
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Researched article · **Subject:** AI measurement
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** AI measurement
 
 **Model evaluation** is the process of measuring whether a model and its surrounding application perform an intended task under specified conditions. A benchmark score is one measurement under one protocol. An operational decision requires evidence about the actual task, users, input distribution, model configuration, and consequences of error. NIST's AI Risk Management Framework treats measurement as an ongoing part of risk management, not a one-time leaderboard lookup (NIST, 2023, 2024).
 
@@ -24,7 +24,21 @@ Published benchmarks require their conditions. The [gpt-oss model card](gpt-oss-
 
 ## Regression and release gates
 
+### Example scorecard
+
+For an internal manual assistant, create 100 held-out questions with known source passages. Include 20 questions that the manual cannot answer, 20 that require reading an exception, 10 involving a superseded revision, and the remainder drawn from ordinary requests. These counts are an illustrative test design, not a universal standard. Score whether the correct passage was retrieved, whether the final claim is supported, whether the citation points to that passage, and whether the assistant abstains when evidence is absent. A system might retrieve the right passage in 95 cases and still answer only 80 correctly; the gap directs attention to context presentation or generation.
+
+Add an adversarial set with hostile text in retrieved documents and tool outputs. Score unauthorized tool proposals separately from successful execution. A policy gate that rejects every unsafe proposal is valuable, but repeated proposals may still indicate a prompt or context weakness. Review the actual blocked action and destination. For a release decision, define thresholds before examining a candidate model's results and record exceptions with an owner and expiration date.
+
+### Statistical interpretation
+
+Report denominators. “No failures” across 20 examples is not strong evidence about rare failures. A confidence interval or repeated sampling can make uncertainty visible, but neither repairs a biased test set. If the task distribution changes after release, monitor real-world error reports and refresh the held-out set while preserving a stable regression core. Keep test cases that exposed prior incidents; they are evidence of known failure modes and should remain in the release gate.
+
 Store cases, expected outcomes, scoring code, and configuration under version control. Run the suite after changing the model, prompt, retrieval index, tool list, quantization, or runtime. Review failed examples before promoting a build. Add a canary period and rollback condition for production use. Monitoring should capture error categories and drift without retaining more private content than necessary. A result is reproducible only when another reviewer can identify exactly what ran and how it was scored.
+
+### Evidence package
+
+A publication-quality model result should include the case set or a controlled description of it, sample count, rubric, model revision, prompt and tool configuration, scoring code, and raw or reviewable outcomes. If data cannot be released, give enough aggregate and error-category detail for another team to judge applicability. Keep human overrides visible. A benchmark copied from a vendor page should be identified as vendor-reported and never silently mixed with a local score measured under different tools or prompts.
 
 ## References
 

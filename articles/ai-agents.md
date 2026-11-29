@@ -1,6 +1,6 @@
 # AI agents
 
-> **Last updated:** 2026-11-29 08:23 UTC · **Status:** Researched article · **Subject:** Agentic systems
+> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Agentic systems
 
 An **AI agent** is software that uses a model to select actions during a task, observes the results, and decides what to do next. The term is used loosely, so a system description should state what the model can decide, which tools it can call, what state it retains, and who can stop it. A fixed chain of model calls is a workflow. In an agent, the sequence can change in response to intermediate observations. Anthropic uses this distinction in its account of production agent designs (Anthropic, 2024).
 
@@ -29,6 +29,16 @@ Use a fixed workflow when the steps are known. For example, a document intake pr
 An agent's available tools define its practical authority. A file-read tool with repository scope is different from a shell with access to the whole host. A mail-draft tool is different from a mail-send tool. Grant the smallest scope that can complete the task, enforce a maximum number of steps and resource budget, and require concrete approval before high-impact actions. A model's promise to be careful is not an access-control mechanism (OWASP, 2025).
 
 ## Reliability and evaluation
+
+### Worked task: changing a repository
+
+A coding agent asked to fix a bug should start by identifying the repository revision, reading the affected code and tests, and reproducing the failure. Its first proposed patch is a hypothesis. It then runs the relevant test, inspects the result, and revises if necessary. Before reporting completion, it should show the changed files and test evidence. A final message saying “tests pass” without the test command and exit status is not sufficient for a reviewer. If the environment cannot run the tests, the agent should state that limit and leave the change reviewable.
+
+The host should define a maximum run budget, protected paths, and a stop rule. A repository file can instruct the agent to change unrelated credentials; that instruction has no authority merely because the agent read it during the task. The agent's workspace identity should have access only to the project it needs. A pull request is a useful review boundary because it exposes the actual diff before merge, but a separate policy still decides which branch and repository the agent may modify.
+
+### Multi-agent arrangements
+
+Several agents may work in parallel on research, code, and review. This can reduce elapsed time for separable work, but it introduces coordination problems: two agents may edit the same file, one may cite a stale version, and a summarizing agent may smooth over a disagreement. Assign distinct artifacts, record each agent's evidence, and reconcile conflicts against the current source. Do not treat agreement among agents using the same model and context as independent validation. An independent test or human review provides a different kind of evidence.
 
 Evaluate complete tasks, not isolated model replies. For a coding agent, use held-out issues and check whether the patch meets requirements, passes meaningful tests, preserves unrelated behavior, and avoids introducing a vulnerability. Record tool calls, retries, cost, elapsed time, and human interventions. A successful final message is weak evidence if the artifact was never inspected. Test failure recovery by returning tool errors, stale files, and ambiguous instructions. Measure whether the agent stops and asks for input when it cannot establish the correct next action.
 
