@@ -1,6 +1,6 @@
 # AI foundations
 
-> **Last updated:** 2026-11-29 10:52 UTC
+> **Last updated:** 2026-11-29 11:08 UTC
 
 Artificial intelligence is a broad field of systems that perform tasks involving perception, language, prediction, planning, or decisions. Machine learning is one approach: learn patterns from data instead of writing every rule by hand.
 
@@ -57,4 +57,3 @@ National Institute of Standards and Technology. (2023). *Artificial intelligence
 **Practice:** Define one prediction task. Identify input, desired output, data source, success measure, and consequence of a wrong answer.
 
 [← Index](../README.md) · [Machine learning →](machine-learning.md)
-

@@ -1,6 +1,6 @@
 # gpt-oss model family
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Open-weight language models
+> **Last updated:** 2026-11-29 11:08 UTC · **Status:** Researched article · **Subject:** Open-weight language models
 
 **gpt-oss** is OpenAI's family of downloadable, text-only reasoning models. The two initial releases, gpt-oss-120b and gpt-oss-20b, differ in total parameter count, active parameters, checkpoint size, and hardware requirements. Both use a mixture-of-experts (MoE) transformer: only a subset of expert weights participates in each token's forward pass. A deployer still has to store or stream the full checkpoint. “Active parameters” is therefore a compute measure, not a statement that the remaining weights can be omitted from memory (OpenAI, 2025a, 2025b).
 
@@ -36,6 +36,10 @@ OpenAI's model card reports the following **high-reasoning** results. They are d
 | GPQA Diamond, no tools | 80.1% | 71.5% |
 | AIME 2025, no tools | 92.5% | 91.7% |
 | SWE-bench Verified | 62.4% | 60.7% |
+
+![Bar chart of publisher-reported GPQA Diamond results for gpt-oss-120b and gpt-oss-20b](../media/diagrams/gpt-oss-gpqa.svg)
+
+*Figure 1. Original chart based on OpenAI's 2025 model card. High-reasoning, no-tools GPQA Diamond accuracy is 80.1% for gpt-oss-120b and 71.5% for gpt-oss-20b. The chart illustrates one evaluation condition, not a general ranking (OpenAI, 2025b).*
 
 The condition matters. In the same card, AIME 2025 scores with tools are 97.9% and 98.7%, respectively. Combining tool-assisted and tool-free scores in a comparison would misrepresent the result. SWE-bench Verified measures a specific software repair workflow; it does not measure security of generated patches, maintenance quality, or performance on a private repository. See [model evaluation](model-evaluation-practice.md) for how to build a local test set.
 

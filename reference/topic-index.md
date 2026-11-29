@@ -1,8 +1,8 @@
 # Topic index
 
-> **Last updated:** 2026-11-29 08:34 UTC
+> **Last updated:** 2026-11-29 11:08 UTC
 
-This index groups subjects for discovery. A topic can appear in more than one category. **Article** means a researched standalone entry; **overview** means an introductory page awaiting expansion.
+This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
 ## Artificial intelligence
 
@@ -20,13 +20,18 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [gpt-oss](../articles/gpt-oss-model-family.md) — model profile
 - [Qwen3](../articles/qwen3-model-family.md) — model profile
 - [Gemma 3](../articles/gemma-3-model-family.md) — model profile
+- [Transformer architecture](../articles/transformer-architecture.md) — article
+- [Low-rank adaptation](../articles/low-rank-adaptation.md) — article
+- [Model quantization](../articles/model-quantization.md) — article
+- [Reinforcement learning from human feedback](../articles/reinforcement-learning-from-human-feedback.md) — article
+- [Retrieval-augmented generation](../articles/retrieval-augmented-generation.md) — article
 
-- [AI foundations](../ai/foundations.md) — overview
-- [Machine learning](../ai/machine-learning.md) — overview
-- [Model families](../ai/models.md) — overview
-- [Evaluation](../ai/evaluation.md) — overview
-- [RAG and agents](../ai/rag-and-agents.md) — overview
-- [Advanced concepts](../ai/advanced-concepts.md) — overview
+- [AI foundations](../ai/foundations.md) — subject article
+- [Machine learning](../ai/machine-learning.md) — subject article
+- [Model families](../ai/models.md) — subject article
+- [Evaluation](../ai/evaluation.md) — subject article
+- [RAG and agents](../ai/rag-and-agents.md) — subject article
+- [Advanced concepts](../ai/advanced-concepts.md) — subject article
 
 ## AI security
 
@@ -36,7 +41,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [AI security](../security/ai-security.md) — topic hub
 - [Prompt injection](../articles/prompt-injection.md) — researched article
 - [AI deployment checklist](../security/ai-deployment-checklist.md) — checklist
-- [Threat modeling](../security/threat-modeling.md) — overview
+- [Threat modeling](../security/threat-modeling.md) — subject article
 
 ## Information technology and infrastructure
 
@@ -45,23 +50,24 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [LM Studio](../articles/lm-studio.md) — tool article
 - [llmster](../articles/llmster.md) — tool article
 
-- [IT foundations](../it/foundations.md) — overview
-- [Networking](../it/networking.md) — overview
-- [Operating systems and software](../it/systems.md) — overview
-- [Cloud and operations](../infrastructure/cloud-and-operations.md) — overview
-- [AI system infrastructure](../infrastructure/ai-systems.md) — overview
+- [DNSSEC validation](../articles/dnssec-validation.md) — article
+- [IT foundations](../it/foundations.md) — subject article
+- [Networking](../it/networking.md) — subject article
+- [Operating systems and software](../it/systems.md) — subject article
+- [Cloud and operations](../infrastructure/cloud-and-operations.md) — subject article
+- [AI system infrastructure](../infrastructure/ai-systems.md) — subject article
 
 ## Security engineering
 
-- [Security foundations](../security/foundations.md) — overview
-- [Defensive operations](../security/defensive-operations.md) — overview
-- [Threat modeling](../security/threat-modeling.md) — overview
+- [Security foundations](../security/foundations.md) — subject article
+- [Defensive operations](../security/defensive-operations.md) — subject article
+- [Threat modeling](../security/threat-modeling.md) — subject article
 
 ## Science and people
 
-- [Math and statistics](../science/math-and-statistics.md) — overview
-- [Research methods](../science/research-methods.md) — overview
-- [Job roles](../careers/roles.md) — overview
+- [Math and statistics](../science/math-and-statistics.md) — subject article
+- [Research methods](../science/research-methods.md) — subject article
+- [Job roles](../careers/roles.md) — article
 - [Learning projects](../careers/learning-projects.md) — guide
 
 ## Software tools

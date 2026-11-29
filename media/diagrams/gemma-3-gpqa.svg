@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" role="img" aria-labelledby="title desc">
+  <title id="title">Gemma 3 GPQA Diamond results by model size</title>
+  <desc id="desc">Google model-card zero-shot GPQA Diamond scores for instruction-tuned Gemma 3: 1B 19.2, 4B 30.8, 12B 40.9, and 27B 42.4.</desc>
+  <rect width="760" height="390" fill="#f7fafc"/>
+  <text x="36" y="42" fill="#14253d" font-family="Arial, sans-serif" font-size="22" font-weight="700">Gemma 3 · GPQA Diamond</text>
+  <text x="36" y="66" fill="#3e5067" font-family="Arial, sans-serif" font-size="14">Instruction-tuned · zero-shot · Google model card</text>
+  <line x1="152" y1="90" x2="152" y2="324" stroke="#9caabc" stroke-width="1"/>
+  <line x1="152" y1="324" x2="690" y2="324" stroke="#9caabc" stroke-width="1"/>
+  <text x="36" y="125" fill="#14253d" font-family="Arial, sans-serif" font-size="16">1B</text>
+  <text x="36" y="185" fill="#14253d" font-family="Arial, sans-serif" font-size="16">4B</text>
+  <text x="36" y="245" fill="#14253d" font-family="Arial, sans-serif" font-size="16">12B</text>
+  <text x="36" y="305" fill="#14253d" font-family="Arial, sans-serif" font-size="16">27B</text>
+  <rect x="152" y="101" width="103" height="38" fill="#547ca1"/>
+  <rect x="152" y="161" width="166" height="38" fill="#547ca1"/>
+  <rect x="152" y="221" width="220" height="38" fill="#547ca1"/>
+  <rect x="152" y="281" width="228" height="38" fill="#547ca1"/>
+  <text x="265" y="126" fill="#14253d" font-family="Arial, sans-serif" font-size="16">19.2</text>
+  <text x="328" y="186" fill="#14253d" font-family="Arial, sans-serif" font-size="16">30.8</text>
+  <text x="382" y="246" fill="#14253d" font-family="Arial, sans-serif" font-size="16">40.9</text>
+  <text x="390" y="306" fill="#14253d" font-family="Arial, sans-serif" font-size="16">42.4</text>
+  <text x="148" y="345" fill="#3e5067" font-family="Arial, sans-serif" font-size="12">0</text>
+  <text x="412" y="345" fill="#3e5067" font-family="Arial, sans-serif" font-size="12">50</text>
+  <text x="670" y="345" fill="#3e5067" font-family="Arial, sans-serif" font-size="12">100</text>
+  <text x="36" y="377" fill="#3e5067" font-family="Arial, sans-serif" font-size="12">Publisher-reported results. Different tasks and local builds require their own tests.</text>
+</svg>

@@ -1,6 +1,6 @@
 # Job roles
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** IT, security, and AI careers
+> **Last updated:** 2026-11-29 11:08 UTC · **Status:** Researched article · **Subject:** IT, security, and AI careers
 
 Titles vary by organization. These descriptions show typical responsibilities and collaboration points.
 

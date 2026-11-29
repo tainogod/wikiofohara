@@ -1,6 +1,6 @@
 # Wiki of Ohara
 
-> **Last updated:** 2026-11-29 08:34 UTC
+> **Last updated:** 2026-11-29 11:08 UTC
 
 An open reference for **IT, cybersecurity, artificial intelligence, and AI security**. Browse an article, follow links between related subjects, or use a topic hub to map a field.
 
@@ -29,12 +29,12 @@ The [publication plan](PUBLICATION_PLAN.md) records the requested article cadenc
 | Subject | Type | Status |
 | --- | --- | --- |
 | [Prompt injection](articles/prompt-injection.md) | Reference article | Researched draft; independent review pending |
-| [AI security](security/ai-security.md) | Topic hub | Introductory map |
-| [RAG and agents](ai/rag-and-agents.md) | Overview | Expansion needed |
-| [Threat modeling](security/threat-modeling.md) | Overview | Expansion needed |
-| [AI model families](ai/models.md) | Overview | Expansion needed |
+| [AI security](security/ai-security.md) | Subject article | Expanded with system diagram and sources |
+| [RAG and agents](ai/rag-and-agents.md) | Subject article | Expanded with pipeline and control loop |
+| [Threat modeling](security/threat-modeling.md) | Subject article | Expanded with worked scenarios |
+| [AI model families](ai/models.md) | Subject article | Expanded with model profiles and benchmark interpretation |
 
-The earlier short pages remain available as **overviews and topic hubs**. They are not presented as fully researched articles. See the [complete topic index](reference/topic-index.md), [glossary](reference/glossary.md), and [editorial standard](EDITORIAL.md).
+See the [complete topic index](reference/topic-index.md), [glossary](reference/glossary.md), and [editorial standard](EDITORIAL.md). Technical review status appears on individual articles; a timestamp records the most recent edit, not a promise that every fact will remain current.
 
 ## Optional reading paths
 

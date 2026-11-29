@@ -1,8 +1,8 @@
 # Model Context Protocol
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Agent integration protocol
+> **Last updated:** 2026-11-29 11:08 UTC · **Status:** Researched article · **Subject:** Agent integration protocol
 
-**Model Context Protocol (MCP)** is a protocol for connecting an AI host application to external capabilities and information. An MCP server can expose **tools** that perform actions, **resources** that provide readable context, and **prompts** that provide reusable interactions. The host runs an MCP client and mediates what the model can see or request. MCP standardizes discovery and invocation, but it does not decide whether a particular user should have access to a tool or resource (Model Context Protocol, n.d.).
+**Model Context Protocol (MCP)** is a protocol for connecting an AI host application to external capabilities and information. An MCP server can expose **tools** that perform actions, **resources** that provide readable context, and **prompts** that provide reusable interactions. The host runs an MCP client and mediates what the model can see or request. MCP standardizes discovery and invocation, but it does not decide whether a particular user should have access to a tool or resource (Model Context Protocol, 2026).
 
 An MCP integration is a software supply-chain and authorization boundary. A server process may be installed locally or reached remotely. It may read files, query a SaaS account, or change external state. The server's name in a configuration file does not establish trust. Before connecting one, identify its publisher, code or service endpoint, requested credentials, and reachable data. See [AI agents](ai-agents.md) and [tool calling](tool-calling.md).
 
@@ -46,7 +46,7 @@ Protocol implementations and extensions change. Pin a known server version, insp
 
 ## References
 
-Model Context Protocol. (n.d.). *Specification*. Retrieved November 29, 2026, from https://modelcontextprotocol.io/specification
+Model Context Protocol. (2026, July 28). *Specification*. https://modelcontextprotocol.io/specification/2026-07-28
 
 LM Studio. (n.d.). *Use MCP servers*. Retrieved November 29, 2026, from https://lmstudio.ai/docs/app/mcp
 

@@ -1,6 +1,6 @@
 # Gemma 3 model family
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Open-weight language and vision models
+> **Last updated:** 2026-11-29 11:08 UTC · **Status:** Researched article · **Subject:** Open-weight language and vision models
 
 **Gemma 3** is a family of open-weight models released by Google. The family spans small on-device models and larger instruction-tuned models. Google documents 1B, 4B, 12B, and 27B sizes; the 1B model is text-only, while larger members support image input in addition to text. “Open-weight” means the model parameters can be obtained under the applicable Gemma terms. It does not mean that all training data or development decisions are published (Google, 2025a, 2025b).
 
@@ -21,6 +21,10 @@ Google's Gemma 3 model card reports the following results for **instruction-tune
 | GPQA Diamond | 19.2 | 30.8 | 40.9 | 42.4 |
 | MMLU-Pro | 14.7 | 43.6 | 60.6 | 67.5 |
 | HumanEval | 41.5 | 71.3 | 85.4 | 87.8 |
+
+![Bar chart of Google's zero-shot GPQA Diamond scores for Gemma 3 instruction-tuned models from 1B to 27B](../media/diagrams/gemma-3-gpqa.svg)
+
+*Figure 1. Original chart based on the Gemma 3 model card. The four values are publisher-reported zero-shot GPQA Diamond results for instruction-tuned checkpoints (Google, n.d.).*
 
 For multimodal evaluation, the card reports MMMU validation scores of 48.8, 59.6, and 64.9 for the 4B, 12B, and 27B instruction-tuned models. The 1B text-only model does not have a directly comparable image score. These scores use different datasets and cannot be averaged into a single “quality” number.
 

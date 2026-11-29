@@ -1,6 +1,6 @@
 # Your first project
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Practical article · **Subject:** AI-assisted software development
+> **Last updated:** 2026-11-29 11:08 UTC · **Status:** Practical article · **Subject:** AI-assisted software development
 
 This project uses **Python 3**, its built-in **sqlite3** module, and **Git**. A coding assistant can be **Codex**, **Claude Code**, or **Gemini CLI**; install and sign in through that product's current documentation. The commands in this article run in a terminal and are not ChatGPT, Claude, or Gemini chat commands. The goal is a local command-line task tracker whose behavior you can verify yourself. It has visible state, persistence, input validation, and enough failure cases to teach a disciplined working loop.
 

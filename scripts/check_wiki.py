@@ -10,7 +10,10 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLE_PATHS = set((ROOT / "articles").glob("*.md"))
 ARTICLE_PATHS.update({ROOT / "careers/roles.md", ROOT / "docs/first-project.md", ROOT / "tools/git.md", ROOT / "tools/python.md"})
-LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+CONTENT_DIRS = {"ai", "it", "security", "infrastructure", "science", "careers", "docs"}
+CONTENT_PATHS = {file for folder in CONTENT_DIRS for file in (ROOT / folder).glob("*.md")}
+ARTICLE_PATHS.update(CONTENT_PATHS)
+LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
 
 def main() -> int:
@@ -33,7 +36,7 @@ def main() -> int:
             if "## References" not in body and "## Support and APA references" not in body:
                 errors.append(f"{relative}: missing references section")
             words = len(body.split())
-            minimum = 900 if file.parent == ROOT / "articles" else 700
+            minimum = 900 if file.parent == ROOT / "articles" else (700 if file.parent == ROOT / "tools" else 800)
             if words < minimum:
                 errors.append(f"{relative}: {words} words; minimum {minimum}")
             if len(re.findall(r"^## ", body, re.MULTILINE)) < 3:
