@@ -40,6 +40,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 ## Information technology and infrastructure
 
+- [DNSSEC validation](../articles/dnssec-validation.md) — researched article
 - [Self-hosted AI](../articles/self-hosted-ai.md) — article
 - [Ollama](../articles/ollama.md) — tool article
 - [LM Studio](../articles/lm-studio.md) — tool article
