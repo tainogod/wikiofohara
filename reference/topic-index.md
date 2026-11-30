@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-11-29 20:09 UTC
+> **Last updated:** 2026-11-30 08:11 UTC
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -14,6 +14,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Context compaction](../articles/context-compaction.md) — researched article
 - [Context windows](../articles/context-windows.md) — article
 - [Prompt engineering](../articles/prompt-engineering.md) — article
+- [Prompt template versioning](../articles/prompt-template-versioning.md) — researched article
+- [Personal agent data boundaries](../articles/personal-agent-data-boundaries.md) — researched article
 - [Training a language model](../articles/ai-training-pipeline.md) — article
 - [Training data poisoning](../articles/training-data-poisoning.md) — researched article
 - [Model evaluation](../articles/model-evaluation-practice.md) — article
@@ -56,6 +58,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 - [DNSSEC validation](../articles/dnssec-validation.md) — article
 - [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) — researched article
+- [Infrastructure as code review](../articles/infrastructure-as-code-review.md) — researched article
 - [IT foundations](../it/foundations.md) — subject article
 - [Networking](../it/networking.md) — subject article
 - [Operating systems and software](../it/systems.md) — subject article
@@ -72,6 +75,10 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Patch management](../articles/patch-management.md) — researched article
 - [CVE and CVSS](../articles/cve-and-cvss.md) — researched article
 - [Dynamic application security testing](../articles/dynamic-application-security-testing.md) — researched article
+- [Email authentication with SPF, DKIM, and DMARC](../articles/email-authentication-spf-dkim-dmarc.md) — researched article
+- [OpenID Connect ID tokens](../articles/openid-connect-id-tokens.md) — researched article
+- [Encryption at rest](../articles/encryption-at-rest.md) — researched article
+- [Memory forensics](../articles/memory-forensics.md) — researched article
 - [Security foundations](../security/foundations.md) — subject article
 - [Defensive operations](../security/defensive-operations.md) — subject article
 - [Threat modeling](../security/threat-modeling.md) — subject article
