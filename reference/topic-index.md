@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-11-30 08:11 UTC
+> **Last updated:** 2026-11-30 20:03 UTC
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -19,6 +19,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Training a language model](../articles/ai-training-pipeline.md) — article
 - [Training data poisoning](../articles/training-data-poisoning.md) — researched article
 - [Model evaluation](../articles/model-evaluation-practice.md) — article
+- [Model evaluation data leakage](../articles/model-evaluation-data-leakage.md) — researched article
+- [Model artifact integrity](../articles/model-artifact-integrity.md) — researched article
 - [Inference performance](../articles/inference-performance.md) — article
 - [Embeddings](../articles/embeddings.md) — article
 - [Vector search](../articles/vector-search.md) — article
@@ -59,6 +61,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [DNSSEC validation](../articles/dnssec-validation.md) — article
 - [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) — researched article
 - [Infrastructure as code review](../articles/infrastructure-as-code-review.md) — researched article
+- [Dependency pinning](../articles/dependency-pinning.md) — researched article
 - [IT foundations](../it/foundations.md) — subject article
 - [Networking](../it/networking.md) — subject article
 - [Operating systems and software](../it/systems.md) — subject article
@@ -79,6 +82,10 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [OpenID Connect ID tokens](../articles/openid-connect-id-tokens.md) — researched article
 - [Encryption at rest](../articles/encryption-at-rest.md) — researched article
 - [Memory forensics](../articles/memory-forensics.md) — researched article
+- [Secrets management](../articles/secrets-management.md) — researched article
+- [CISA Known Exploited Vulnerabilities Catalog](../articles/cisa-known-exploited-vulnerabilities-catalog.md) — researched article
+- [Federated identity](../articles/federated-identity.md) — researched article
+- [Endpoint detection and response](../articles/endpoint-detection-and-response.md) — researched article
 - [Security foundations](../security/foundations.md) — subject article
 - [Defensive operations](../security/defensive-operations.md) — subject article
 - [Threat modeling](../security/threat-modeling.md) — subject article
