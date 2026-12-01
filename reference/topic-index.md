@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-11-30 20:03 UTC
+> **Last updated:** 2026-12-01 08:07 UTC
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -9,6 +9,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [AI agents](../articles/ai-agents.md) — article
 - [MCP](../articles/model-context-protocol.md) — article
 - [MCP authorization](../articles/mcp-authorization.md) — researched article
+- [MCP server trust model](../articles/mcp-server-trust-model.md) — researched article
+- [Agent approval gates](../articles/agent-approval-gates.md) — researched article
 - [Tool calling](../articles/tool-calling.md) — article
 - [Context engineering](../articles/context-engineering.md) — article
 - [Context compaction](../articles/context-compaction.md) — researched article
@@ -60,7 +62,9 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 - [DNSSEC validation](../articles/dnssec-validation.md) — article
 - [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) — researched article
+- [Public key infrastructure](../articles/public-key-infrastructure.md) — researched article
 - [Infrastructure as code review](../articles/infrastructure-as-code-review.md) — researched article
+- [Zero trust architecture](../articles/zero-trust-architecture.md) — researched article
 - [Dependency pinning](../articles/dependency-pinning.md) — researched article
 - [IT foundations](../it/foundations.md) — subject article
 - [Networking](../it/networking.md) — subject article
@@ -82,6 +86,9 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [OpenID Connect ID tokens](../articles/openid-connect-id-tokens.md) — researched article
 - [Encryption at rest](../articles/encryption-at-rest.md) — researched article
 - [Memory forensics](../articles/memory-forensics.md) — researched article
+- [Disk forensics](../articles/disk-forensics.md) — researched article
+- [Security log normalization](../articles/security-log-normalization.md) — researched article
+- [Least privilege](../articles/least-privilege.md) — researched article
 - [Secrets management](../articles/secrets-management.md) — researched article
 - [CISA Known Exploited Vulnerabilities Catalog](../articles/cisa-known-exploited-vulnerabilities-catalog.md) — researched article
 - [Federated identity](../articles/federated-identity.md) — researched article
