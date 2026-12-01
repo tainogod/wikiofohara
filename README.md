@@ -4,10 +4,6 @@
 
 An open reference for **IT, cybersecurity, artificial intelligence, and AI security**. Browse an article, follow links between related subjects, or use a topic hub to map a field.
 
-## Featured article
-
-**[Prompt injection](articles/prompt-injection.md)** examines how untrusted material can influence an LLM application, especially one that retrieves documents or calls tools. It includes an original trust-boundary diagram, a worked example, defensive architecture, limitations, and APA references. Its independent technical review is pending.
-
 ## Article index
 
 ### AI models and local infrastructure
@@ -34,8 +30,7 @@ The [publication plan](PUBLICATION_PLAN.md) records the requested article cadenc
 | [Threat modeling](security/threat-modeling.md) | Subject article | Expanded with worked scenarios |
 | [AI model families](ai/models.md) | Subject article | Expanded with model profiles and benchmark interpretation |
 
-See the [complete topic index](reference/topic-index.md), [glossary](reference/glossary.md), and [editorial standard](EDITORIAL.md). Technical review status appears on individual articles; a timestamp records the most recent edit, not a promise that every fact will remain current.
-
+See the [complete topic index](reference/topic-index.md), [glossary](reference/glossary.md), and [editorial standard](EDITORIAL.md). 
 ## Optional reading paths
 
 | Path | Read in order |
