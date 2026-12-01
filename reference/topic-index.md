@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-12-01 08:07 UTC
+> **Last updated:** 2026-12-01 20:06 UTC
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -13,6 +13,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Agent approval gates](../articles/agent-approval-gates.md) — researched article
 - [Tool calling](../articles/tool-calling.md) — article
 - [Context engineering](../articles/context-engineering.md) — article
+- [Context provenance in AI systems](../articles/context-provenance.md) — researched article
 - [Context compaction](../articles/context-compaction.md) — researched article
 - [Context windows](../articles/context-windows.md) — article
 - [Prompt engineering](../articles/prompt-engineering.md) — article
@@ -50,6 +51,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 - [AI security](../security/ai-security.md) — topic hub
 - [Prompt injection](../articles/prompt-injection.md) — researched article
+- [Indirect prompt injection defenses](../articles/indirect-prompt-injection-defenses.md) — researched article
 - [AI deployment checklist](../security/ai-deployment-checklist.md) — checklist
 - [Threat modeling](../security/threat-modeling.md) — subject article
 
@@ -62,8 +64,10 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 - [DNSSEC validation](../articles/dnssec-validation.md) — article
 - [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) — researched article
+- [NTP and secure time](../articles/ntp-and-secure-time.md) — researched article
 - [Public key infrastructure](../articles/public-key-infrastructure.md) — researched article
 - [Infrastructure as code review](../articles/infrastructure-as-code-review.md) — researched article
+- [Backup restoration testing](../articles/backup-restoration-testing.md) — researched article
 - [Zero trust architecture](../articles/zero-trust-architecture.md) — researched article
 - [Dependency pinning](../articles/dependency-pinning.md) — researched article
 - [IT foundations](../it/foundations.md) — subject article
@@ -86,6 +90,9 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [OpenID Connect ID tokens](../articles/openid-connect-id-tokens.md) — researched article
 - [Encryption at rest](../articles/encryption-at-rest.md) — researched article
 - [Memory forensics](../articles/memory-forensics.md) — researched article
+- [Attack surface inventory](../articles/attack-surface-inventory.md) — researched article
+- [Windows service security](../articles/windows-service-security.md) — researched article
+- [GitHub branch protection](../articles/github-branch-protection.md) — researched article
 - [Disk forensics](../articles/disk-forensics.md) — researched article
 - [Security log normalization](../articles/security-log-normalization.md) — researched article
 - [Least privilege](../articles/least-privilege.md) — researched article
