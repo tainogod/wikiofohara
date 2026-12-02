@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-12-02 08:05 UTC
+> **Last updated:** 2026-12-02 20:05 UTC
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -15,6 +15,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Context engineering](../articles/context-engineering.md) — article
 - [Context provenance in AI systems](../articles/context-provenance.md) — researched article
 - [MCP tool schema validation](../articles/mcp-tool-schema-validation.md) — researched article
+- [Agent tool output injection](../articles/agent-tool-output-injection.md) — researched article
 - [Context compaction](../articles/context-compaction.md) — researched article
 - [Context windows](../articles/context-windows.md) — article
 - [Prompt engineering](../articles/prompt-engineering.md) — article
@@ -50,6 +51,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Agent permission boundaries](../articles/agent-permission-boundaries.md) — researched article
 - [RAG security](../articles/rag-security.md) — article
 - [Retrieval access control](../articles/retrieval-access-control.md) — researched article
+- [AI incident taxonomy](../articles/ai-incident-taxonomy.md) — researched article
 
 - [AI security](../security/ai-security.md) — topic hub
 - [Prompt injection](../articles/prompt-injection.md) — researched article
@@ -68,6 +70,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) — researched article
 - [NTP and secure time](../articles/ntp-and-secure-time.md) — researched article
 - [TLS 1.3 handshake](../articles/tls-1-3-handshake.md) — researched article
+- [Container image provenance](../articles/container-image-provenance.md) — researched article
 - [Public key infrastructure](../articles/public-key-infrastructure.md) — researched article
 - [Infrastructure as code review](../articles/infrastructure-as-code-review.md) — researched article
 - [Backup restoration testing](../articles/backup-restoration-testing.md) — researched article
@@ -96,6 +99,10 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Attack surface inventory](../articles/attack-surface-inventory.md) — researched article
 - [Windows service security](../articles/windows-service-security.md) — researched article
 - [Linux file permissions](../articles/linux-file-permissions.md) — researched article
+- [Certificate revocation](../articles/certificate-revocation.md) — researched article
+- [Kubernetes RBAC](../articles/kubernetes-rbac.md) — researched article
+- [Content Security Policy](../articles/content-security-policy.md) — researched article
+- [Authorization models](../articles/authorization-models.md) — researched article
 - [Secure configuration baselines](../articles/secure-configuration-baselines.md) — researched article
 - [Static application security testing](../articles/static-application-security-testing.md) — researched article
 - [Threat modeling with STRIDE](../articles/threat-modeling-with-stride.md) — researched article
