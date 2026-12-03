@@ -1,4 +1,6 @@
-# [Tool name and edition]
+# [Eight to sixteen word headline naming tool and practitioner use]
+
+Use the full visible structure in [article.md](article.md): 15–30 word subheadline, truthful byline and publication date, featured visual, three introductory paragraphs, five subject-specific sections, visuals after sections two and four, `What's Next?`, three `Related Articles`, `Sources and References`, and `About the Author`. Put SEO and verification data in a separate metadata record. The following subject matter belongs in those five sections; do not publish the outline below as the visible article.
 
 > **Last updated:** 2026-11-29 08:34 UTC
 

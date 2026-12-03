@@ -1,4 +1,6 @@
-# [Incident name] — After action report
+# [Eight to sixteen word incident headline with its evidentiary status]
+
+Use the full visible structure in [article.md](article.md): 15–30 word subheadline, truthful byline and publication date, featured visual, three introductory paragraphs, five subject-specific sections, visuals after sections two and four, `What's Next?`, three `Related Articles`, `Sources and References`, and `About the Author`. Put SEO and verification data in a separate metadata record. Keep a sourced timeline table inside a prose section. The fields below are the required incident evidence, not a competing visible article outline.
 
 > **Last updated:** 2026-11-29 08:34 UTC
 

@@ -1,0 +1,62 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Agent Tool Output Injection: Trust Boundaries and Controls",
+  "meta_description": "Understand how untrusted tool results can redirect AI agents, how to distinguish attempts from observed compromise, and which controls constrain actions.",
+  "slug": "agent-tool-output-injection",
+  "primary_keyword": "agent tool output injection",
+  "secondary_keywords": [
+    "indirect prompt injection",
+    "AI agent security",
+    "tool result trust boundary",
+    "agent permission boundaries",
+    "prompt injection evaluation"
+  ],
+  "category": "AI security",
+  "tags": [
+    "agents",
+    "prompt injection",
+    "tool calling",
+    "security",
+    "trust boundaries",
+    "evaluation"
+  ],
+  "excerpt": "An authorized agent may receive a result written partly by an adversary. This article explains the boundary between task data and instructions, traces a hypothetical repository example, and describes permission limits, source provenance, action approval, and trace review. It distinguishes an attempted injection from an observed unauthorized action.",
+  "social_copy": "An authorized tool result can still carry attacker-controlled instructions. Trace the source, agent action, and side effect before calling it a compromise.",
+  "publication_iso": "2026-12-02T12:06:30-08:00",
+  "publication_evidence": "Git commit 5e6f9c6f7a88475bfc4e725d3cdcf28d23a547e7 author date; December publication log to be reconciled on revision",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1855,
+  "reading_time_minutes": 9,
+  "visuals": [
+    {
+      "file": "media/diagrams/agent-tool-output-feature.svg",
+      "type": "featured 1600x900",
+      "alt": "User request, agent, and lower-trust tool result separated by an authority boundary",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "Original conceptual SVG based on checked OpenAI and OWASP primary descriptions; XML parsed; independent visual review pending"
+    },
+    {
+      "file": "media/diagrams/agent-tool-output-path.svg",
+      "type": "supporting",
+      "alt": "User request and tool result with safe and unsafe interpretation",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "Original conceptual SVG based on checked OpenAI and OWASP primary descriptions; XML parsed; independent visual review pending"
+    },
+    {
+      "file": "media/diagrams/agent-tool-output-controls.svg",
+      "type": "supporting",
+      "alt": "Source label, narrow permissions, and action review layered across tool use",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "Original conceptual SVG based on checked OpenAI and OWASP primary descriptions; XML parsed; independent visual review pending"
+    }
+  ],
+  "sources_checked": "2026-12-03",
+  "technical_check": "SVG XML parsed locally; relative links checked by scripts/check_wiki.py; hypothetical agent scenario not executed",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent subject-matter review",
+    "No live agent test or measured control efficacy",
+    "Author bio is institutional, with no personal credentials claimed"
+  ]
+}

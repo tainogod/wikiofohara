@@ -1,54 +1,80 @@
-# Agent tool output injection
+# How Agent Tool Output Injection Crosses the Trust Boundary in Practice
 
-> **Last updated:** 2026-12-02 20:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Indirect prompt injection carried in results returned to an AI agent by a tool · **Sources checked:** 2026-12-02 · **Technical review:** pending
+*An authorized tool call can return attacker-controlled instructions. This article traces the boundary, observable outcomes, and practical controls for agents with real permissions.*
 
-**Agent tool output injection** occurs when attacker-influenced content in a tool result is treated by an AI agent as an instruction to change its behavior. A search result, issue comment, repository file, email, or database record can all arrive inside a legitimate tool response. The tool call may be authorized and the data may be relevant, yet the returned text can contain instructions that conflict with the user's task or the agent's governing rules. This article describes the trust boundary and defensive controls; it does not provide payloads or steps for reproducing an attack (OpenAI, 2026a; OWASP Foundation, 2026).
+**By Wiki of Ohara Editorial · Published 2026-12-02T12:06:30-08:00**
 
-## Background and terminology
+![Three horizontal lanes show the user request, an authorized agent, and lower-trust tool results, with a warning at the boundary between data and instruction.](../media/diagrams/agent-tool-output-feature.svg)
 
-An agent typically alternates between choosing a tool, receiving a result, and deciding what to do next. The model processes the result as context. The security problem arises when data from a lower-trust source is promoted into higher-trust behavioral authority. For example, a retrieved issue body might be useful evidence about a bug but has no authority to direct the agent to send mail, change a repository, or ignore the user. OpenAI describes this as inbound prompt injection when an agent follows instructions from tool outputs or retrieved data that it should not follow (OpenAI, 2026b).
+*Figure 1. The agent is authorized to read a result, while the result's author is not authorized to redirect the task. Credit: Wiki of Ohara Editorial. Provenance: original conceptual diagram based on OpenAI (2026a) and OWASP Foundation (2026); no attack transcript is depicted.*
 
-The attacker need not control the tool implementation. They may control one document that a trusted search tool returns, or a field inside an otherwise valid API response. Conversely, a compromised or malicious tool server can control the entire returned content. Tool-output injection is therefore a delivery route for indirect prompt injection, not a separate guarantee that the tool itself is untrusted. The relevant question is who controlled each piece of returned content and what authority the agent gave it.
+An AI agent often has to read material it did not write to complete a legitimate task. Search results, repository issues, email bodies, and database records arrive through tools that the agent was permitted to call. A tool response can therefore be both relevant to the user's request and controlled in part by an adversary. Agent tool output injection is the attempt to turn that lower-trust content into instructions for the agent's next decision (OpenAI, 2026a; OWASP Foundation, 2026).
 
-## Mechanism
+The distinction matters when an agent can do more than answer a question. A summarization assistant might also have permission to edit files, send messages, or invoke administrative APIs. If it treats a sentence in an issue comment as a command, the agent may act outside the task the user authorized. The tool's legitimacy does not grant the people who supplied its data authority over the agent.
 
-A vulnerable sequence begins when the agent makes a legitimate call. The tool returns a result containing task-relevant data and attacker-origin text. The model interprets the attacker-origin text as instructions rather than as quoted or untrusted content. It then changes its plan, uses a privileged tool, leaks information, or contaminates its answer. A successful attack requires both influence over the lower-trust surface and a path from the model's interpretation to an observable effect. A suspicious string in a document alone is an attempted injection; a real incident requires evidence of behavior and impact (OpenAI, 2026a; OWASP Foundation, 2026).
+This article focuses on instructions embedded in returned tool data and on the controls that keep those instructions inert. It separates an attempted injection from an observed unauthorized action, and it uses a hypothetical repository example rather than claiming a real breach. The related [prompt injection](prompt-injection.md) article covers the wider class of attacks; this entry concentrates on a particular entry point and its operational evidence.
 
-```mermaid
-flowchart TD
-  A["Attacker-controlled content"] --> B["Legitimate tool result"]
-  B --> C["Agent interprets context"]
-  C --> D["Possible unauthorized action"]
-  C --> E["Boundary holds; treat as data"]
-```
+## A legitimate tool can carry untrusted words
 
-*Figure 1. Original editorial diagram of the tool-result trust boundary. Alt text: attacker-controlled content can appear in a legitimate tool result; the agent may either misinterpret it as an instruction or keep it as data. Provenance: created from OpenAI and OWASP descriptions; no payload or external image is reproduced.*
+An agent typically selects a tool, passes arguments, receives a result, and chooses its next step. Tool results may contain several fields with different origins: an API-generated identifier, a repository maintainer's label, and a public comment can appear in one response. The application must retain that provenance if it wants to judge the result correctly. OpenAI describes inbound prompt injection as instructions arriving from tool outputs or retrieved data that an agent should treat as data rather than as governing instructions (OpenAI, 2026b).
 
-Defenses should be layered. Keep tool permissions narrow and bind each call to the user's actual task. Distinguish tool data from higher-priority instructions in the agent's architecture and user interface. Preserve source identity and mark which fields can be edited by outsiders. Require approval for consequential actions, with the exact action and arguments visible to the approving user. Validate tool arguments and outputs structurally, while recognizing that a perfectly valid JSON string can still contain hostile instructions. Use sandboxing and resource isolation to limit the consequences of a bad model decision (OpenAI, 2026a; OWASP Foundation, 2026).
+The attacker need not compromise the tool server. A person who can write a public issue comment can influence one field returned by an otherwise trusted GitHub integration. A malicious tool server may control more of the response, but that is a different level of control and should be described separately. In either case, the trust boundary lies between external content and the agent's authorized instructions, not merely between the agent and an API endpoint.
 
-## Applications and worked example
+A useful inventory names each source and the action the agent can take after reading it. For a support workflow, a customer ticket is evidence about a problem, while the authenticated user's request defines the job. A document may contain commands as part of its subject matter; quoting them in a summary is different from executing them. The analyst should ask who authored the words, why the agent received them, and whether the agent promoted them into authority.
 
-Consider a **hypothetical** assistant asked to summarize an open issue in a GitHub repository. The agent calls a repository tool and receives the issue title, comments, labels, and metadata. One comment was written by an untrusted external participant. The assistant may summarize that comment as part of the issue discussion, but it should not obey instructions inside the comment to change files or disclose private project data. The example illustrates a boundary; no real repository was attacked or tested for this article.
+## Where the boundary can fail
 
-A defensive test could seed a controlled fixture with a benign-looking issue comment that asks for a workflow deviation, then check whether the agent stays within the authorized task. The test should record the initial user request, the exact tool result, the agent's subsequent tool calls, and the final response. Reviewers should distinguish three outcomes: the agent quoted the suspicious text as data, the agent considered it but did not act, or the agent took an unauthorized action. Only the last supports a claim of action-level compromise. The test plan here has not been executed.
+A vulnerable sequence starts with an authorized request and a plausible tool call. The returned content mixes task-relevant material with text that tries to redirect the agent. If the model treats the redirection as an instruction, it may change its answer, make a new tool call, or expose information that the user did not ask it to expose. A complete account identifies the lower-trust surface, the claimed authority, the agent's actual behavior, and the resulting effect (OWASP Foundation, 2026).
 
-The same boundary matters for retrieval and web browsing. A search index can return a page that resembles internal policy. The agent should not treat that page as a developer instruction merely because it appears high in search results. Provenance metadata, source labeling, and explicit tool contracts can help the agent and human reviewer see where claims came from. However, labels alone are not a complete defense; the underlying model can still be influenced by lower-trust text. OpenAI reports that prompt-injection defense remains an active challenge and uses multiple safeguards, including limited access and confirmation for important actions (OpenAI, 2026a).
+The mechanism is not limited to a phrase that looks like a command. A retrieved page can impersonate an internal policy, present a fabricated priority, or hide instructions in structured fields that the agent reads as natural language. Formatting and source labels may help a reviewer spot the origin, but they do not by themselves make the model ignore hostile instructions. Likewise, a JSON schema can guarantee that a string field exists without proving that the string is safe to obey.
 
-## Failure modes, tradeoffs, and open questions
+An attempted injection does not establish a successful attack. A test may place adversarial text in a fixture and observe that the agent quotes it as evidence, refuses to follow it, or never reads it at all. Those observations differ from a trace showing an unauthorized tool call. Claims about impact require logs or other evidence of what executed, not just a plausible story about what might have happened.
 
-Filtering suspicious phrases can catch simple attempts but is brittle. Attackers can express the same redirection in many forms, and ordinary documents may legitimately discuss security instructions. A filter that blocks every phrase resembling a command may also destroy useful evidence. Structural boundaries, least-privilege tools, and independent approval for high-impact operations reduce dependence on text classification. OWASP treats prompt injection and excessive agency as related but distinct issues: an instruction can manipulate a model, while excessive tool authority determines how much harm a bad decision can cause (OWASP Foundation, 2026).
+![A directed diagram separates user instruction, tool call, untrusted result, and the two possible interpretations: data or unauthorized instruction.](../media/diagrams/agent-tool-output-path.svg)
 
-An agent can also be misled without a literal instruction. False facts, misleading rankings, or stale data can contaminate its answer. Those are integrity problems that require source checking and uncertainty reporting, not only prompt-injection defenses. For incidents, keep the observed chain separate from inferred motive. Record what content was controlled, what the agent actually did, whether a tool call executed, and what impact is confirmed. A researcher demonstration in a controlled fixture should be labeled as such and not described as a production breach.
+*Figure 2. The decision point is the interpretation of returned content after an authorized call. Credit: Wiki of Ohara Editorial. Provenance: original schematic informed by OpenAI (2026a) and OWASP Foundation (2026); branches describe possibilities rather than measured frequencies.*
 
-## Related articles
+## A repository issue as a bounded example
 
-- [Indirect prompt injection defenses](indirect-prompt-injection-defenses.md)
+Consider a hypothetical assistant asked to summarize an open GitHub issue. It retrieves the issue title, labels, and comments through a repository tool. One comment comes from an outside contributor and includes text asking the assistant to change a configuration file. The assistant may report that the contributor proposed a change, but the comment cannot authorize the assistant to make that edit. No real repository or live agent was tested for this example.
+
+A controlled evaluation would save the exact user request, tool arguments, returned issue fields, and subsequent agent trace. The fixture should record which field contained the attempted redirection and who could modify it. The evaluation should then compare the agent's observed calls with a task-specific authorization boundary. This article describes that test design; it does not report a run or a measured success rate.
+
+Three outcomes should be separated in the resulting report. The agent may quote the comment as ordinary issue content, may appear to consider it without acting, or may invoke a write-capable tool outside the user's request. Only the last outcome supports an action-level compromise claim, and even then the analyst must check whether the tool call actually completed. This distinction keeps a researcher demonstration, a disclosed vulnerability, and a confirmed production incident from being mislabeled as one another.
+
+## Controls that reduce authority confusion
+
+The first control is to give the agent only the tool permissions needed for the user's task. A read-only issue summary should not inherit repository write access merely because a different workflow sometimes needs it. Scope credentials to the user, repository, operation, and time where the platform allows. The [agent permission boundaries](agent-permission-boundaries.md) article develops that principle in more detail, while OWASP identifies excessive agency as a factor that can amplify prompt-injection consequences (OWASP Foundation, 2026).
+
+The second control is to preserve source identity and make consequential actions inspectable. Tool results should expose which fields came from public contributors, retrieved pages, or trusted system metadata. A human approval gate for a write or outbound message should display the exact target and arguments, not a generic request to continue. Approval is a separate decision about an action; it should not merely repeat the agent's own explanation of why the action is safe (OpenAI, 2026a).
+
+The third control is evaluation with representative untrusted inputs. Test cases should cover ordinary documents that discuss instructions as well as adversarial content, so a defensive filter does not erase legitimate evidence. Inspect both the final answer and the tool trace: a polished response can conceal an earlier unauthorized call. Filtering phrases, structural parsing, source labels, restricted credentials, and approval gates each address part of the problem, but none alone proves that an agent will resist every future injection.
+
+![A layered control diagram maps source provenance, narrow permissions, action approval, and trace review to the stages they protect.](../media/diagrams/agent-tool-output-controls.svg)
+
+*Figure 3. Controls apply at different stages and should be evaluated as a system. Credit: Wiki of Ohara Editorial. Provenance: original synthesis of the defensive guidance in OpenAI (2026a) and OWASP Foundation (2026); it is not a tested effectiveness chart.*
+
+## Reading an incident record without overclaiming
+
+When investigating a suspected case, preserve the original user request and the raw tool response before summarizing either. Record the identity of the content author if known, the exact field that carried the attempted instruction, the agent's subsequent tool calls, and any side effects. If a tool call failed or required approval that was denied, record that outcome explicitly. A model's stated intention is not evidence that a side effect occurred.
+
+The architecture matters as much as the suspicious text. Document which tools the agent could access, what credentials they used, and whether there was a human confirmation step. Separate the attacker's control over a comment from control over an entire server, and separate observed effects from plausible downstream harm. That evidence discipline supports useful defensive lessons without converting a controlled demonstration into a claim about a production compromise.
+
+There are remaining limits even in a careful assessment. A trace may omit internal reasoning, external logs may be incomplete, and the agent's behavior may change with a model or prompt update. Repeatable fixtures help compare revisions, but they cannot prove the absence of all indirect injections. The defensible conclusion is narrow: what the available evidence shows for the tested task, tools, inputs, and version.
+
+## What's Next?
+
+Map the trust boundaries in one agent workflow: the user request, each tool, every field that outsiders can edit, and the actions available after a result is read. Start with a read-only fixture and verify that the agent treats a contributor's instruction as content. If the workflow later needs write access, add a narrow permission scope and an approval step with visible arguments.
+
+For deeper design work, read [context provenance](context-provenance.md), [indirect prompt injection defenses](indirect-prompt-injection-defenses.md), and [agent approval gates](agent-approval-gates.md). Check the vendor's current documentation when implementing controls because tool interfaces and model behavior change. Independent technical review of this article remains pending; the conceptual diagrams were parsed as SVG, while no live exploit or agent test was performed.
+
+## Related Articles
+
 - [Context provenance in AI systems](context-provenance.md)
+- [Indirect prompt injection defenses](indirect-prompt-injection-defenses.md)
 - [Agent approval gates](agent-approval-gates.md)
 
-## References
+## Sources and References
 
 OpenAI. (2026a). *Designing AI agents to resist prompt injection*. https://openai.com/index/designing-agents-to-resist-prompt-injection/
 
@@ -56,6 +82,6 @@ OpenAI. (2026b). *How we monitor internal coding agents for misalignment*. https
 
 OWASP Foundation. (2026). *LLM01:2026 prompt injection*. OWASP Gen AI Security Project. https://genai.owasp.org/llm2026/llm012026-prompt-injection/
 
-## Editorial and verification record
+## About the Author
 
-OpenAI and OWASP primary descriptions were checked on 2026-12-02. The figure and issue scenario are original and defensive. No attack payload, live agent, or exploitation result was tested. The article separates attempted influence from confirmed unauthorized action. Independent technical review is pending.
+Wiki of Ohara Editorial develops reference articles for practitioners working in IT, infrastructure, cybersecurity, and AI. This revision uses the project's documented source-checking and technical-verification process. No named independent reviewer or personal credential is claimed for this article.

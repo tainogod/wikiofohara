@@ -1,41 +1,61 @@
-# [Article title]
+# [Eight to sixteen word, subject-specific headline]
 
-> **Last updated:** 2026-11-29 08:34 UTC
+*[Fifteen to thirty word subheadline explaining scope and practical importance.]*
 
-> **Article status:** Overview / Researched draft / Technically reviewed / Needs update · **Scope:** [scope] · **Sources checked:** [date] · **Technical review:** [reviewer and date, or pending]
+**By [actual author or Wiki of Ohara Editorial] · Published [verified ISO date/time and zone]**
 
-**[Term]** is [precise definition]. State what is included and what is outside scope. Link to neighboring concepts.
+![Descriptive featured-image alt text](../media/[original-featured-image].svg)
 
-## Background and terminology
+*Figure 1. [Caption]. Credit: [creator or license]. Provenance: [method and source basis].*
 
-[Explain prerequisites, alternate names, and historical context relevant to the mechanism.]
+[Introduction paragraph one, three to five sentences. Define the subject and its scope.]
 
-## Mechanism
+[Introduction paragraph two, three to five sentences. Establish the practitioner problem.]
 
-[Trace the system step by step. Include formulas, protocols, data flow, or architecture where useful.]
+[Introduction paragraph three, three to five sentences. Explain the route through the article.]
 
-## Figure or chart
+## [Subject-specific section one]
 
-<!-- Insert a link to a real figure in media/ after creating and recording it. -->
+[Three to five cohesive paragraphs of three to five sentences each. Explain terminology and evidence; cite material claims in APA 7 author–date style.]
 
-*Figure 1. State what the original figure shows and what it does not show.*
+## [Subject-specific section two]
 
-## Applications and worked example
+[Three to five paragraphs explaining the mechanism and a concrete example.]
 
-[Use a reproducible example. Label hypothetical scenarios clearly. Record inputs, steps, observed results, and limits.]
+![Descriptive alt text for mechanism visual](../media/[original-mechanism-visual].svg)
 
-## Failure modes, tradeoffs, and open questions
+*Figure 2. [Caption]. Credit: [creator or license]. Provenance: [method and source basis].*
 
-[Include counterexamples, competing approaches, uncertainty, and unresolved research.]
+## [Subject-specific section three]
 
-## Related articles
+[Three to five paragraphs, with worked example and honest verification status. Put any code or table between prose paragraphs.]
 
-- [Related topic](../reference/topic-index.md)
+## [Subject-specific section four]
 
-## References
+[Three to five paragraphs addressing limits, failure modes, and uncertainty.]
 
-[APA 7 entries, matched to in-text author–date citations. Check each against the original.]
+![Descriptive alt text for decision or comparison visual](../media/[original-comparison-visual].svg)
 
-## Editorial and verification record
+*Figure 3. [Caption]. Credit: [creator or license]. Provenance: [method and source basis].*
 
-[Source check date, test environment and commands, results, figure provenance, reviewer, and remaining gaps.]
+## [Subject-specific section five]
+
+[Three to five paragraphs connecting the subject to operational practice and neighboring concepts.]
+
+## What's Next?
+
+[Two or three paragraphs with a grounded conclusion and clear next step for the reader.]
+
+## Related Articles
+
+- [Three verified internal links, with distinct scope]
+
+## Sources and References
+
+[Complete APA 7 references matched to checked in-text citations.]
+
+## About the Author
+
+[Accurate, approved bio without invented qualifications. If approval is unavailable, retain researched draft status and flag the gap in metadata.]
+
+<!-- Separate metadata record: metadata/articles/<slug>.json. Record SEO fields, keywords, excerpt, visual descriptions, publication evidence, sources checked, tested commands/results, review status, word count, and reading time. -->

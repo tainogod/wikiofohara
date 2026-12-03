@@ -23,6 +23,8 @@ def main() -> int:
             continue
         body = file.read_text(encoding="utf-8")
         relative = file.relative_to(ROOT)
+        if relative.parts[0] == "templates":
+            continue  # template image paths are placeholders, not published links
         for target in LINK.findall(body):
             target = target.split("#", 1)[0]
             if not target or target.startswith(("http://", "https://", "mailto:")):
@@ -31,10 +33,13 @@ def main() -> int:
             if not destination.exists():
                 errors.append(f"{relative}: broken link {target}")
         if file in ARTICLE_PATHS:
-            if not re.search(r"\*\*Last updated:\*\* \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC", body):
+            new_layout = "## Sources and References" in body
+            if not new_layout and not re.search(r"\*\*Last updated:\*\* \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC", body):
                 errors.append(f"{relative}: missing UTC update timestamp")
-            if "## References" not in body and "## Support and APA references" not in body:
+            if not new_layout and "## References" not in body and "## Support and APA references" not in body:
                 errors.append(f"{relative}: missing references section")
+            if new_layout and not re.search(r"\*\*By .+ · Published .+\*\*", body):
+                errors.append(f"{relative}: missing byline and publication timestamp")
             words = len(body.split())
             minimum = 900 if file.parent == ROOT / "articles" else (700 if file.parent == ROOT / "tools" else 800)
             if words < minimum:
