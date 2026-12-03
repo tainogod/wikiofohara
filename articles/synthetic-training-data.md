@@ -2,7 +2,7 @@
 
 *Generated examples can expand scarce task data, but their source, filtering, mixture, and evaluation must be controlled before model training.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-03T12:13:01-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-03T12:14:59-08:00**
 
 ![Diagram of a synthetic data pipeline from licensed seed tasks through generation, filtering, mixing, and held-out evaluation](../media/diagrams/synthetic-training-data-feature.svg)
 

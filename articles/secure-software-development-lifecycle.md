@@ -2,7 +2,7 @@
 
 *Security work belongs in planning, implementation, build, release, and vulnerability response, with evidence tied to each version actually delivered.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-03T12:13:01-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-03T12:14:59-08:00**
 
 ![Software delivery stages connected to security decisions and evidence from preparation through response](../media/diagrams/secure-software-development-lifecycle-feature.svg)
 

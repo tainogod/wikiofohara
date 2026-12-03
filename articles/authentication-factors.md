@@ -2,7 +2,7 @@
 
 *Knowledge, possession, and biometric factors establish different kinds of control; their combination is useful only when enrollment and recovery are protected.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-03T12:13:01-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-03T12:14:59-08:00**
 
 ![Three authentication factor categories feeding a verifier decision with enrollment and recovery controls](../media/diagrams/authentication-factors-feature.svg)
 

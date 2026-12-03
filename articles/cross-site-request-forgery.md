@@ -2,7 +2,7 @@
 
 *A forged request can ride a user's existing session; effective defense binds state changing actions to the intended origin and user intent.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-03T12:13:01-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-03T12:14:59-08:00**
 
 ![Browser sends an authenticated request to a service after visiting an unrelated page, with a server side origin and token gate](../media/diagrams/cross-site-request-forgery-feature.svg)
 

@@ -2,7 +2,7 @@
 
 *Segmentation limits which systems can communicate, but effective policy depends on known dependencies, controlled change, monitoring, and identity aware access.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-03T12:13:01-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-03T12:14:59-08:00**
 
 ![Application services grouped into zones with explicit permitted flows and a denied lateral path](../media/diagrams/network-segmentation-feature.svg)
 

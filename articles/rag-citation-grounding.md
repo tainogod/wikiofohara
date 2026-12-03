@@ -2,7 +2,7 @@
 
 *Citation grounding links each consequential answer claim to a source span that actually supports it, while exposing missing and conflicting evidence.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-03T12:13:01-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-03T12:14:59-08:00**
 
 ![Retrieved documents becoming source spans, answer claims, citation links, and a verifier decision](../media/diagrams/rag-citation-grounding-feature.svg)
 

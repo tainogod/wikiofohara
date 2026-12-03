@@ -2,7 +2,7 @@
 
 *Admission policies can mutate or reject API changes after authorization; safe rollout requires clear scope, failure behavior, version checks, and audit evidence.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-03T12:13:01-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-03T12:14:59-08:00**
 
 ![Kubernetes API request passes authentication, authorization, mutation, validation, and persistence stages](../media/diagrams/kubernetes-admission-control-feature.svg)
 
