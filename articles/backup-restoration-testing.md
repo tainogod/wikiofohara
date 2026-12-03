@@ -22,13 +22,11 @@ Recovery point objective (RPO) describes the maximum acceptable age of restored 
 
 Specify the scenario that could make the primary environment unavailable. Accidental deletion, regional outage, ransomware, and lost administrator credentials impose different constraints on copy selection and access. During a cyber event, the latest copy may contain malicious changes; during physical failure, an older copy may be unnecessary. NIST SP 800-184 recommends realistic scenarios grounded in prioritized resources and recovery playbooks (Bartock et al., 2016).
 
-State the test level precisely. A file restore tests retrieval and perhaps integrity; a database restore adds consistency and schema questions; a whole-service restore includes configuration and user-visible behavior. These levels provide different evidence and cannot silently stand in for one another. Record exclusions so a reader can see whether DNS, identity, or a partner API was simulated rather than exercised.
-
 ## Build an isolated path with known dependencies
 
 Choose a backup set and record its creation time, chain of base and incremental copies, retention location, encryption key, and required software version. Confirm that an authorized operator can retrieve it under the assumed outage conditions. If access depends on the primary identity system, exercise a documented emergency path. CISA emphasizes offline, encrypted copies and regular availability and integrity tests (CISA, 2025).
 
-Restore into an isolated account or network with separate credentials and controls on outbound messages. Production data can contain personal information, live tokens, and automation triggers; a recovered copy must not send stale mail or call real payment endpoints. The environment should still represent the original service closely enough to expose schema, version, and capacity problems. Record each deliberate substitution because a mock dependency narrows what the result proves.
+Restore into an isolated account or network with separate credentials and controls on outbound messages. Production data can contain personal information, live tokens, and automation triggers; a recovered copy must not send stale mail or call real payment endpoints. Record each deliberate substitution because a mock dependency narrows what the result proves.
 
 Treat keys, certificates, configuration, and infrastructure definitions as recovery inputs. A database file without its decryption key or compatible application schema is an incomplete recovery. A system image without source code, license material, or deployment templates may be hard to rebuild on different hardware. CISA identifies golden images, infrastructure-as-code templates, and separate access to software as recovery considerations (CISA, 2025).
 
@@ -64,13 +62,11 @@ Routine tests can create false confidence when they reuse the same operators and
 
 ## Turn findings into a repeatable recovery capability
 
-Before a test, assign a service owner, recovery operator, and validator with distinct responsibilities. Define approval to access protected backups and conditions for stopping a test that risks production. Record the current runbook version and dependency inventory. These details make later exercises comparable and reveal whether the plan depends on one person's memory.
-
 Classify findings by consequence: missing copy, inaccessible key, failed consistency check, unavailable dependency, missed RPO, missed RTO, or unclear procedure. Assign an owner and due date for each correction, then retest the failed step. A rewritten runbook without execution is a documentation improvement, not evidence that recovery works. NIST recovery guidance emphasizes using lessons learned to improve playbooks (Bartock et al., 2016).
 
 Set a cadence based on service criticality and change rate, and revisit it after migrations, key rotation, schema changes, or new integrations. Alternate component checks with occasional whole-service exercises so frequent small tests complement broader readiness evidence. Record when each dependency was last exercised. Do not infer protection for a new architecture from an old test.
 
-Report what was restored, from which copy, by whom, under which constraints, and which criteria passed or failed. Include confirmation that production remained untouched and identify untested dependencies. This record supports an informed recovery decision during an outage. It also gives the next team a reproducible starting point rather than a dashboard badge.
+Report what was restored, from which copy, by whom, under which constraints, and which criteria passed or failed. Include confirmation that production remained untouched and identify untested dependencies. This record supports an informed recovery decision during an outage.
 
 ## What's Next?
 

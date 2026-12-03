@@ -10,7 +10,7 @@
 
 Certificate revocation is the issuer's declaration that a certificate should no longer be trusted before its scheduled expiration. A certificate may have been properly issued and later become unsafe because its private key was exposed, its subject changed, or issuance was mistaken. Revocation status helps a relying party detect that change. It neither erases the certificate nor compels every application to reject it (Cooper et al., 2008).
 
-The important question is what a particular client actually checks when it accepts a connection. A signed status object may be unavailable, stale, or ignored under local policy; a certificate can also pass a status check while failing hostname or path validation. The revocation process therefore spans issuer operations, distribution, client validation, and replacement of affected credentials. A status URL alone is not evidence that the complete path works.
+The important question is what a particular client actually checks when it accepts a connection. A signed status object may be unavailable, stale, or ignored under local policy; a certificate can also pass a status check while failing hostname or path validation. The revocation process therefore spans issuer operations, distribution, client validation, and replacement of affected credentials.
 
 This article covers X.509 certificate revocation through certificate revocation lists (CRLs) and the Online Certificate Status Protocol (OCSP), with TLS as a practical setting. It explains what the protocols prove, where their freshness limits arise, and how to test an incident response. The exposed-key example is hypothetical, and no certificate authority or client was operated for this article. RFC 5280 and RFC 6960 are the primary protocol sources (Cooper et al., 2008; Santesson et al., 2013).
 
@@ -21,8 +21,6 @@ An X.509 certificate binds a public key to a subject under an issuer's signature
 A certificate serial number is unique within the issuer's scope, so status must be tied to both issuer and serial number. The same serial value under another issuer identifies a different certificate. A client that confuses these scopes could apply an unrelated response. Status objects must also be authenticated and evaluated at an appropriate time; network retrieval by itself proves nothing.
 
 Revocation differs from expiration and renewal. Expiration is fixed in the certificate's validity period, while revocation is an issuer action taken during that period. Renewal issues a new certificate, usually with a new serial number, and does not automatically withdraw the old one. After a private-key exposure, operators generally need to replace the key and certificate and withdraw the compromised certificate, then check affected clients.
-
-Shorter certificate lifetimes reduce the interval during which revocation may matter, but they increase issuance and deployment work. Long lifetimes make reliable status distribution more consequential. Neither choice fixes a client that neglects identity checks or accepts stale status. The certificate lifecycle and the relying party's validation policy must be evaluated together.
 
 ## Compare signed CRLs with OCSP responses
 
@@ -64,13 +62,11 @@ Certificate transparency addresses discovery of issuance, not withdrawal of a ce
 
 ## Verify deployment behavior and preserve the evidence
 
-For a private PKI, inventory status endpoints, certificate templates, issuing CAs, delegated responders, and application clients. Confirm that a test certificate can be revoked and that its signed status is reachable through the paths clients use. Protect the test from production disruption and record how a client handles a known revoked certificate. The CA database's state alone is insufficient evidence about relying parties.
-
 For public-facing services, evaluate the major supported client paths and document what the server supplies during a handshake. Validate the replacement certificate's identity, chain, and intended use as well as revocation of the old one. If stapling is used, inspect the freshness and authorization of the stapled response. Do not assume a browser, API library, and embedded client apply identical policies.
 
-Monitor status publication failures, responder availability, certificate expiration, and continued presentation of retired certificates. Retain response artifacts with issuer, serial, timestamps, test environment, and observed outcome. Sensitive private keys should never be placed in this evidence package. Independent review can then distinguish a protocol-correct response from an untested client assumption.
+Monitor status publication failures, responder availability, certificate expiration, and continued presentation of retired certificates. Retain response artifacts with issuer, serial, timestamps, test environment, and observed outcome. Independent review can then distinguish a protocol-correct response from an untested client assumption.
 
-Revisit the plan when CA infrastructure, client libraries, trust stores, or deployment automation change. A configuration that rejected a test certificate last year may not describe a new platform. Re-run bounded checks and update the inventory. The goal is a defensible answer to which clients rejected which certificate, when, and under what conditions.
+Revisit the plan when CA infrastructure, client libraries, trust stores, or deployment automation change. Re-run bounded checks and update the inventory. The goal is a defensible answer to which clients rejected which certificate, when, and under what conditions.
 
 ## What's Next?
 
