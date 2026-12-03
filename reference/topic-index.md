@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-12-02 20:05 UTC
+> **Last updated:** 2026-12-03 08:05 UTC
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -71,6 +71,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [NTP and secure time](../articles/ntp-and-secure-time.md) — researched article
 - [TLS 1.3 handshake](../articles/tls-1-3-handshake.md) — researched article
 - [Container image provenance](../articles/container-image-provenance.md) — researched article
+- [SLSA provenance](../articles/slsa-provenance.md) — researched article
 - [Public key infrastructure](../articles/public-key-infrastructure.md) — researched article
 - [Infrastructure as code review](../articles/infrastructure-as-code-review.md) — researched article
 - [Backup restoration testing](../articles/backup-restoration-testing.md) — researched article
@@ -103,6 +104,10 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Kubernetes RBAC](../articles/kubernetes-rbac.md) — researched article
 - [Content Security Policy](../articles/content-security-policy.md) — researched article
 - [Authorization models](../articles/authorization-models.md) — researched article
+- [Incident timeline reconstruction](../articles/incident-timeline-reconstruction.md) — researched article
+- [HTTP security headers](../articles/http-security-headers.md) — researched article
+- [Recovery point objective](../articles/recovery-point-objective.md) — researched article
+- [Windows access control lists](../articles/windows-access-control-lists.md) — researched article
 - [Secure configuration baselines](../articles/secure-configuration-baselines.md) — researched article
 - [Static application security testing](../articles/static-application-security-testing.md) — researched article
 - [Threat modeling with STRIDE](../articles/threat-modeling-with-stride.md) — researched article
