@@ -1,0 +1,22 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Agent Approval Gates That Bind to Real Actions",
+  "meta_description": "Learn how agent approval gates bind a human decision to an exact operation, resist replay and payload changes, and support defensible verification.",
+  "slug": "agent-approval-gates",
+  "primary_keyword": "agent approval gates",
+  "secondary_keywords": ["human in the loop", "AI agent security", "action approval", "tool authorization", "approval binding"],
+  "category": "AI security",
+  "tags": ["agents", "approvals", "authorization", "tool calling", "security", "audit"],
+  "excerpt": "Agent approval gates protect consequential workflows when the displayed proposal and executed operation stay connected. This article explains immutable proposals, payload comparison, expiration, replay prevention, approval fatigue, trusted review surfaces, and verification at the side-effect boundary. It distinguishes human approval from underlying resource authorization.",
+  "social_copy": "An approval button is useful only when it binds a person’s decision to the exact action that executes. Here is how to design and verify that boundary.",
+  "publication_iso": "2026-12-01T00:07:49-08:00",
+  "publication_evidence": "Git commit a6a4474bd6c625796fcbd6d714075a8ed2f18868 author date",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1503,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "SVG XML and repository links checked locally; proposed approval tests were not executed",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": ["No independent technical review", "No deployed approval service tested", "No measured control effectiveness"]
+}
