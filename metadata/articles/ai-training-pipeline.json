@@ -1,0 +1,22 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Language Model Training From Data to Release",
+  "meta_description": "Follow language-model data governance, preprocessing, optimization, post-training, evaluation, artifact lineage, release checks, monitoring, and rollback.",
+  "slug": "ai-training-pipeline",
+  "primary_keyword": "language model training pipeline",
+  "secondary_keywords": ["AI training data", "model post-training", "model checkpoints", "model evaluation", "training data provenance"],
+  "category": "Artificial intelligence",
+  "tags": ["model training", "data provenance", "fine-tuning", "evaluation", "checkpoints", "model release"],
+  "excerpt": "A defensible language-model training pipeline connects governed data to reproducible transformations, optimization, post-training, evaluation, serving artifacts, monitoring, and rollback. This article explains experiment lineage, checkpoint evidence, adaptation-versus-retrieval decisions, leakage-resistant evaluation, poisoning risks, removal requests, and why training loss alone cannot support a release decision.",
+  "social_copy": "A model file is only one output of training. Defensible releases connect data rights, transformations, code, configuration, checkpoints, evaluation, serving behavior, and rollback.",
+  "publication_iso": "2026-11-29T00:35:54-08:00",
+  "publication_evidence": "Git commit 54cf6c5e3f0371480de2e935e3c228497d09010d author date",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1593,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Repository structure, relative links, metadata, and SVG XML checked locally; no model trained or evaluated",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": ["No independent technical review", "No training or evaluation run executed", "Vendor-undisclosed training details remain unknown"]
+}
