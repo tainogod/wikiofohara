@@ -1,63 +1,87 @@
-# AI incident taxonomy
+# Classifying AI Incidents Without Confusing Risk, Attempts, and Confirmed Harm
 
-> **Last updated:** 2026-12-02 20:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Classifying evidence for attacks, vulnerabilities, demonstrations, hazards, and confirmed AI incidents · **Sources checked:** 2026-12-02 · **Technical review:** pending
+*An evidence-centered taxonomy separates hazards, vulnerabilities, demonstrations, attack attempts, system behavior, and documented impact while preserving uncertainty and preventing duplicate incident reports.*
 
-An **AI incident taxonomy** is a consistent way to describe what happened in or around an AI system and how much of that account is supported by evidence. A disclosed vulnerability, a controlled researcher demonstration, an attempted attack, and a confirmed production incident are different claims. Mixing them can inflate impact, obscure operational lessons, or cause defenders to ignore a real weakness because earlier reports were overstated. This article provides a practical evidence-oriented classification for wiki entries; it is not a new incident registry or a claim that all organizations use identical labels (OECD, n.d.; MITRE, n.d.).
+**By Wiki of Ohara Editorial · Published 2026-12-02T12:06:30-08:00**
 
-## Background and terminology
+![An evidence ladder separates a possible hazard, disclosed vulnerability, controlled demonstration, attempted attack, observed system behavior, and confirmed impact.](../media/diagrams/ai-incident-taxonomy-feature.svg)
 
-The OECD distinguishes an **AI incident**, in which development or use of an AI system results in actual harm, from an **AI hazard**, in which harm is possible. That distinction helps reporting beyond cybersecurity, including safety and social effects (OECD, n.d.). For security analysis, a **vulnerability** is a weakness that could permit an unwanted outcome under stated conditions. A **demonstration** is a test, proof of concept, or red-team exercise showing a mechanism in a controlled setting. An **attack attempt** is adversarial activity against a target, whether or not it succeeds. A **confirmed attack** needs evidence that the adversary-induced behavior occurred. These labels answer different questions and may coexist in one case.
+*Figure 1. AI security labels require progressively different evidence and should not be treated as interchangeable severity levels. Credit: Wiki of Ohara Editorial. Provenance: original diagram based on OECD (n.d.), NIST (2025), and MITRE (n.d.); no real incident record is depicted.*
 
-MITRE ATLAS includes both observations of real-world attacks and realistic demonstrations from red teams and security groups. Its techniques and case studies are useful for describing mechanisms, but the presence of a technique in a framework does not establish that it was used in a particular incident (MITRE, n.d.). NIST's adversarial machine-learning taxonomy organizes attack types and mitigation concepts across an AI system's lifecycle. A report should use such frameworks to clarify the mechanism while keeping its factual claims anchored to the specific source record (National Institute of Standards and Technology [NIST], 2025).
+An AI incident taxonomy is a consistent method for describing what happened in or around an AI system and how much of that account the evidence supports. A possible hazard, disclosed vulnerability, researcher demonstration, attempted attack, and confirmed production incident answer different questions. Combining them into one category can inflate impact, hide uncertainty, and make defensive priorities harder to compare. A clear label should narrow a claim rather than make it sound more dramatic.
 
-## Mechanism
+The classification problem extends beyond cybersecurity. The OECD defines an AI incident as an event in which development, use, or malfunction leads to actual harm, while an AI hazard could plausibly lead to such harm (OECD, n.d.). Security reporting also needs terms for weaknesses, adversarial activity, observed system behavior, and effects. One case may contain several labels, but each label requires its own evidence.
 
-Begin with the observed event and its source. Identify the system, organization, dates, version, and any stable advisory or incident identifier. Then separate four layers: **exposure** (what weakness or lower-trust surface existed), **activity** (what an actor tried), **behavior** (what the system actually did), and **impact** (what harm or unauthorized outcome is confirmed). If the source only proves a laboratory demonstration, do not infer production exploitation. If an advisory reports a vulnerability without observed abuse, do not call it a breach. If a vendor confirms an incident but withholds some technical details, record those details as unknown rather than filling gaps with a plausible narrative.
+This article provides an evidence-oriented taxonomy for Wiki of Ohara entries and after-action reports. It explains classification, claim construction, a hypothetical assistant case, record reconciliation, and common reporting failures. The taxonomy is an editorial method rather than a universal standard or new incident registry. No real incident was investigated for this revision, and independent technical review remains pending.
 
-```mermaid
-flowchart TD
-  A["Source evidence"] --> B["Weakness or hazard"]
-  A --> C["Observed activity"]
-  C --> D["System behavior"]
-  D --> E["Confirmed impact"]
-```
+## Distinguish possibility, activity, behavior, and harm
 
-*Figure 1. Original editorial evidence chain for AI security reporting. Alt text: source evidence supports claims about a weakness, observed activity, system behavior, and confirmed impact; each step needs its own proof. Provenance: created from OECD, NIST, and MITRE reporting distinctions; no external image is reused.*
+A hazard describes a plausible path to harm, while a vulnerability describes a weakness that may allow an unwanted outcome under stated conditions. A controlled demonstration shows that a mechanism worked in a defined test environment. An attack attempt establishes adversarial activity against a target, whether or not the activity changed system behavior. A confirmed attack requires evidence that adversary-induced behavior occurred, and a confirmed incident requires documented consequences under the definition being used.
 
-Use a confidence or evidence note for each material claim. A vendor statement may directly establish that a service was taken offline, while the attacker's motive remains inferred. A researcher video may show a tool call in a test environment but not prove that real user data was exposed. A media report may identify victims but omit technical artifacts. The wiki should cite the primary statement for each claim, preserve uncertainty, and update the record if later evidence changes the conclusion. A correction history matters because early incident accounts are often incomplete.
+These terms do not form a simple severity ladder. A high-impact vulnerability can remain unexploited, while a low-complexity attack can produce a limited but confirmed effect. A researcher demonstration can expose an urgent design flaw without proving that production users were harmed. The report should state the evidence status and the potential or observed impact separately.
 
-## Applications and worked example
+Terminology also varies across registries and organizations. OECD’s public monitor distinguishes incidents with actual harm from hazards with plausible harm, while MITRE ATLAS organizes adversarial techniques and case studies. NIST provides common terminology for adversarial machine-learning concepts across the AI lifecycle (NIST, 2025). A framework can name a mechanism, but its catalog does not prove that the mechanism occurred in a particular case.
 
-Consider three **hypothetical** reports about an AI assistant that reads documents and can send messages. In the first, researchers show in a local fixture that a malicious document can redirect the assistant. That is a demonstration of a possible weakness; no production impact has been established. In the second, a vendor issues an advisory saying that an affected version could be redirected but reports no known exploitation. That is a disclosed vulnerability, with exploitation status unknown or explicitly “none known” according to the vendor's wording. In the third, the vendor's incident report confirms that an attacker placed a document and the assistant sent an unauthorized message containing restricted data. That is a confirmed attack and incident, with scope limited to what the report establishes.
+## Build every claim from a traceable evidence chain
 
-For each case, an after-action report should record a sourced timeline, affected architecture, entry surface, trust boundary crossed, controls that failed, response, recovery, and lessons. It should also state whether the event was a production attack, researcher demonstration, or vulnerability disclosure. A report may say that the attack pattern resembles indirect prompt injection, but that mechanism label is not a substitute for evidence about the actual sequence. If the number of affected users is unknown, mark it unknown. If the organization does not publish the exact tool permissions, do not invent them.
+Begin with the source record and the observed event. Identify the organization or system, event date, affected version, environment, and stable advisory or incident identifier when available. Separate exposure, adversarial activity, system behavior, and impact. Record unknown when a source does not establish a field rather than completing the story with a plausible inference.
 
-An audit can use a small classification table: evidence of attempted redirection, evidence of agent action, evidence of data access or external effect, and evidence of harm. A case can move between categories as facts arrive. A disclosed weakness later exploited in production should retain its original disclosure record and add the incident evidence, avoiding duplicate wiki pages about the same event. Stable identifiers, event dates, affected systems, and source links help prevent a renamed incident from being counted twice.
+Each material statement should identify its evidence type. A vendor advisory may establish affected versions and a remediation date, while a researcher paper may establish a controlled mechanism. Service logs may prove that a tool call executed, and an incident report may confirm data exposure. A media article can identify public allegations but should not silently replace a primary technical source.
 
-## Failure modes, tradeoffs, and open questions
+Confidence notes should remain attached to individual claims rather than applied to an entire case. A service outage may be confirmed while its cause remains under investigation, or an attack path may be documented while the number of affected users remains unknown. Update classifications when new evidence arrives and preserve a correction history. Early reports often change, so the record should show what was known at each stage.
 
-Terminology is contested. Some registries use “incident” for a broader set of unexpected events, while others require documented harm. State the definition used and avoid implying universal agreement. For security publishing, the practical rule is to tie the label to evidence rather than rhetorical severity. A researcher demonstration can be important even without confirmed harm, and a confirmed harmful event can matter even when its technical cause remains unknown (OECD, n.d.).
+![A four-layer evidence model links exposure, observed activity, system behavior, and confirmed impact to separate supporting sources.](../media/diagrams/ai-incident-evidence-chain.svg)
 
-Another failure is over-attribution. An AI model may produce an unsafe answer without an attacker; a system may have a vulnerability without any observed exploitation; and a production incident may involve ordinary software faults as well as model behavior. Report the architecture and control path instead of making “the AI” a single causal actor. Distinguish what was observed automatically from what an independent human reviewer verified. If the only source is a secondary retelling, seek the vendor advisory, research paper, or incident report before making precise claims.
+*Figure 2. A source may support one layer without proving the next. Credit: Wiki of Ohara Editorial. Provenance: original evidence-chain diagram synthesized from OECD (n.d.), NIST (2025), and the project’s incident-reporting requirements.*
 
-Finally, impact should be measured in the terms supported by evidence: data disclosed, action executed, service unavailable, financial or physical harm, or another documented effect. A proof of concept that could have exposed a secret is not the same as confirmed exfiltration. Conversely, an observed exfiltration should not be softened as a mere theoretical weakness. Clear classifications help practitioners prioritize defensive work and compare cases without erasing their differences.
+## Classify three reports about the same assistant weakness
 
-## Related articles
+Consider a hypothetical assistant that reads documents and can send messages. Researchers place a malicious instruction in a local test document and show that the assistant prepares an unauthorized message. This is a controlled demonstration of a mechanism in the tested environment. It does not prove production exploitation, real data disclosure, or harm to actual users.
+
+Next, the vendor publishes an advisory stating that a released version could follow instructions from retrieved documents and provides a fix. If the vendor reports no known exploitation, classify the record as a disclosed vulnerability with the vendor’s exploitation status. Do not convert could send data into did send data. Preserve the advisory identifier, affected versions, fixed versions, and source-check date.
+
+Finally, suppose the vendor publishes an incident report showing that an attacker placed a document and the production assistant sent restricted data to an unauthorized recipient. That record supports a confirmed attack and incident, limited to the scope the report establishes. The after-action report should include the sourced timeline, affected architecture, control failures, impact, response, and recovery. The first demonstration and later incident belong to one reconciled history when they concern the same underlying event or identifier, not duplicate articles with renamed titles.
+
+## Reconcile identifiers, dates, and changing classifications
+
+Duplicate prevention starts with more than a normalized title. Record the organization, system, event date, affected version, advisory identifier, vulnerability identifier, campaign name, and stable incident ID when known. Compare the proposed scope and questions answered as well as aliases. Two reports about the same event remain duplicates even when a vendor changes the incident name.
+
+A case can legitimately change category as evidence develops. A hazard may become a disclosed vulnerability after testing, and a vulnerability may later appear in a confirmed production incident. Preserve the earlier disclosure date and evidence while adding the later event. Do not rewrite history as if the final facts were known at the beginning.
+
+The publication log and coverage inventory should use stable IDs and wiki paths to reconcile records. Source dates, event dates, disclosure dates, and publication dates must remain distinct. When the affected population, technical path, or recovery status is unavailable, record unknown. That discipline makes later corrections possible without inventing precision.
+
+![A reconciliation diagram groups aliases, event dates, affected systems, and stable identifiers into one incident record while preserving evidence updates.](../media/diagrams/ai-incident-reconciliation.svg)
+
+*Figure 3. Reconciliation prevents renamed disclosures and later updates from becoming duplicate incidents. Credit: Wiki of Ohara Editorial. Provenance: original editorial workflow diagram; the identifiers are generic examples rather than real cases.*
+
+## Avoid over-attribution and unsupported impact claims
+
+An unsafe model output does not automatically prove an attack. A system can fail without an adversary, a vulnerability can exist without exploitation, and a production incident can combine ordinary software faults with model behavior. Describe the architecture, actor-controlled surface, observed sequence, and control path. Avoid treating the phrase the AI did it as a sufficient causal account.
+
+Impact should use the terms supported by evidence: data disclosed, unauthorized action executed, service unavailable, money transferred, physical harm, or another documented effect. A proof of concept that could expose a secret is not confirmed exfiltration. Conversely, observed exfiltration should not be softened into a theoretical concern. Separate potential consequence from measured outcome in every summary.
+
+Independent review and automated checks provide different assurance. Link validation can confirm that a citation resolves, while a reviewer must determine whether the source supports the attached claim. A timeline generator can sort timestamps but cannot establish that an inferred cause occurred. This revision checked primary definitions, structure, metadata, links, and original diagrams; it did not conduct an incident investigation or validate a live registry entry.
+
+## What's Next?
+
+For every proposed AI incident entry, create a claim table before writing prose. Record the source, system, date, identifier, exposure, activity, behavior, impact, evidence status, and remaining unknowns. Assign labels only after the evidence fields are populated, and keep mechanism frameworks separate from proof about the case.
+
+Then reconcile the candidate against existing pages and publication logs using identifiers, aliases, dates, affected systems, and scope. Continue with [AI threat modeling](ai-threat-modeling.md), [agent tool-output injection](agent-tool-output-injection.md), and [incident evidence preservation](incident-evidence-preservation.md) for the preventive, mechanism, and evidence-handling perspectives. Update the classification when new primary evidence changes what can be claimed.
+
+## Related Articles
 
 - [AI threat modeling](ai-threat-modeling.md)
-- [Agent tool output injection](agent-tool-output-injection.md)
+- [Agent tool-output injection](agent-tool-output-injection.md)
 - [Incident evidence preservation](incident-evidence-preservation.md)
 
-## References
+## Sources and References
 
 MITRE. (n.d.). *MITRE ATLAS*. https://atlas.mitre.org/
 
-National Institute of Standards and Technology. (2025). *Adversarial machine learning: A taxonomy and terminology of attacks and mitigations* (NIST AI 100-2 E2025). https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+National Institute of Standards and Technology. (2025). *Adversarial machine learning: A taxonomy and terminology of attacks and mitigations* (NIST AI 100-2 E2025). https://doi.org/10.6028/NIST.AI.100-2e2025
 
-OECD. (n.d.). *Overview and methodology of the AI incidents and hazards monitor*. OECD.AI. https://oecd.ai/en/incidents-methodology
+Organisation for Economic Co-operation and Development. (n.d.). *Overview and methodology of the AI incidents and hazards monitor*. OECD.AI. https://oecd.ai/en/incidents-methodology
 
-## Editorial and verification record
+## About the Author
 
-OECD, NIST, and MITRE primary sources were checked on 2026-12-02. The three scenarios and figure are original illustrations, not real incidents. No incident investigation or independent case review was performed. The article proposes an evidence rubric for wiki reporting; independent technical review is pending.
+Wiki of Ohara Editorial develops practitioner references covering IT, infrastructure, cybersecurity, and AI. This revision follows the project’s documented source-checking and verification process. It claims no named independent reviewer, real-world incident investigation, or universal agreement on taxonomy labels.
