@@ -1,0 +1,22 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "How AI Agents Choose Tools and Complete Work",
+  "meta_description": "Understand AI agent control loops, tools, state, stopping rules, adaptive task paths, operational evidence, evaluation, and security boundaries.",
+  "slug": "ai-agents",
+  "primary_keyword": "AI agents",
+  "secondary_keywords": ["agentic AI", "AI agent tools", "agent control loop", "agent evaluation", "agent state management"],
+  "category": "Artificial intelligence",
+  "tags": ["agents", "agentic AI", "tool calling", "evaluation", "state", "security"],
+  "excerpt": "AI agents combine models with instructions, tools, state, policy, observations, and stopping rules. This article explains when an adaptive agent is justified, how its control loop differs from a fixed workflow, what evidence supports a completed task, and how permissions, budgets, evaluation, and interruption constrain real effects.",
+  "social_copy": "An AI agent is more than a model call. Its tools, state, policy, evidence, and stopping rules determine what the system can actually do.",
+  "publication_iso": "2026-11-29T00:35:54-08:00",
+  "publication_evidence": "Git commit 54cf6c5e3f0371480de2e935e3c228497d09010d author date",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1619,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Repository structure, relative links, and SVG XML checked locally; no agent or benchmark executed",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": ["No independent technical review", "No agent run or benchmark executed", "Qualitative design comparison is not measured performance"]
+}
