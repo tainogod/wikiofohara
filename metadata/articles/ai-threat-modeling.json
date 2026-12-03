@@ -1,0 +1,22 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Threat Modeling AI Applications End to End",
+  "meta_description": "Map AI data flows, attacker-controlled inputs, identities, retrieval, tools, policy enforcement, side effects, controls, and executable security tests.",
+  "slug": "ai-threat-modeling",
+  "primary_keyword": "AI threat modeling",
+  "secondary_keywords": ["generative AI security", "AI attack paths", "AI trust boundaries", "agent threat model", "AI security testing"],
+  "category": "AI security",
+  "tags": ["threat modeling", "AI security", "prompt injection", "agents", "RAG", "risk management"],
+  "excerpt": "AI threat modeling must follow attacker-controlled content through retrieval, model decisions, credentials, tools, and observable effects. This article explains system scoping, asset and identity mapping, attack-path construction, a repository-agent scenario, risk prioritization, executable tests, change triggers, and the evidence needed to distinguish designed controls from verified behavior.",
+  "social_copy": "Threat model the full AI application: data sources, identities, retrieval, model decisions, tools, policy, people, and side effects. Then connect every major path to a test.",
+  "publication_iso": "2026-11-29T00:35:54-08:00",
+  "publication_evidence": "Git commit 54cf6c5e3f0371480de2e935e3c228497d09010d author date",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1660,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Repository structure, relative links, metadata, and SVG XML checked locally; no attack simulation executed",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": ["No independent technical review", "No live attack simulation", "No production architecture assessed"]
+}
