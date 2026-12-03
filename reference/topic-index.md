@@ -22,6 +22,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Prompt template versioning](../articles/prompt-template-versioning.md) — researched article
 - [Personal agent data boundaries](../articles/personal-agent-data-boundaries.md) — researched article
 - [Training a language model](../articles/ai-training-pipeline.md) — article
+- [Synthetic data for model training](../articles/synthetic-training-data.md) — researched article
 - [Training data poisoning](../articles/training-data-poisoning.md) — researched article
 - [Model evaluation](../articles/model-evaluation-practice.md) — article
 - [Model evaluation data leakage](../articles/model-evaluation-data-leakage.md) — researched article
@@ -37,6 +38,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Model quantization](../articles/model-quantization.md) — article
 - [Reinforcement learning from human feedback](../articles/reinforcement-learning-from-human-feedback.md) — article
 - [Retrieval-augmented generation](../articles/retrieval-augmented-generation.md) — article
+- [RAG citation grounding](../articles/rag-citation-grounding.md) — researched article
 
 - [AI foundations](../ai/foundations.md) — subject article
 - [Machine learning](../ai/machine-learning.md) — subject article
@@ -76,6 +78,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Infrastructure as code review](../articles/infrastructure-as-code-review.md) — researched article
 - [Backup restoration testing](../articles/backup-restoration-testing.md) — researched article
 - [Zero trust architecture](../articles/zero-trust-architecture.md) — researched article
+- [Network segmentation](../articles/network-segmentation.md) — researched article
 - [Dependency pinning](../articles/dependency-pinning.md) — researched article
 - [IT foundations](../it/foundations.md) — subject article
 - [Networking](../it/networking.md) — subject article
@@ -102,14 +105,18 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Linux file permissions](../articles/linux-file-permissions.md) — researched article
 - [Certificate revocation](../articles/certificate-revocation.md) — researched article
 - [Kubernetes RBAC](../articles/kubernetes-rbac.md) — researched article
+- [Kubernetes admission control](../articles/kubernetes-admission-control.md) — researched article
 - [Content Security Policy](../articles/content-security-policy.md) — researched article
+- [Cross site request forgery](../articles/cross-site-request-forgery.md) — researched article
 - [Authorization models](../articles/authorization-models.md) — researched article
+- [Authentication factors](../articles/authentication-factors.md) — researched article
 - [Incident timeline reconstruction](../articles/incident-timeline-reconstruction.md) — researched article
 - [HTTP security headers](../articles/http-security-headers.md) — researched article
 - [Recovery point objective](../articles/recovery-point-objective.md) — researched article
 - [Windows access control lists](../articles/windows-access-control-lists.md) — researched article
 - [Secure configuration baselines](../articles/secure-configuration-baselines.md) — researched article
 - [Static application security testing](../articles/static-application-security-testing.md) — researched article
+- [Secure software development lifecycle](../articles/secure-software-development-lifecycle.md) — researched article
 - [Threat modeling with STRIDE](../articles/threat-modeling-with-stride.md) — researched article
 - [GitHub branch protection](../articles/github-branch-protection.md) — researched article
 - [Disk forensics](../articles/disk-forensics.md) — researched article
