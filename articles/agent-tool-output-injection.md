@@ -4,7 +4,7 @@
 
 **By Wiki of Ohara Editorial · Published 2026-12-02T12:06:30-08:00**
 
-![Three horizontal lanes show the user request, an authorized agent, and lower-trust tool results, with a warning at the boundary between data and instruction.](../media/diagrams/agent-tool-output-feature.svg)
+![Three horizontal lanes show the user request, an authorized agent, and lower-trust tool results, with a note that returned data does not have instructional authority.](../media/diagrams/agent-tool-output-feature.svg)
 
 *Figure 1. The agent is authorized to read a result, while the result's author is not authorized to redirect the task. Credit: Wiki of Ohara Editorial. Provenance: original conceptual diagram based on OpenAI (2026a) and OWASP Foundation (2026); no attack transcript is depicted.*
 
@@ -16,7 +16,7 @@ This article focuses on instructions embedded in returned tool data and on the c
 
 ## A legitimate tool can carry untrusted words
 
-An agent typically selects a tool, passes arguments, receives a result, and chooses its next step. Tool results may contain several fields with different origins: an API-generated identifier, a repository maintainer's label, and a public comment can appear in one response. The application must retain that provenance if it wants to judge the result correctly. OpenAI describes inbound prompt injection as instructions arriving from tool outputs or retrieved data that an agent should treat as data rather than as governing instructions (OpenAI, 2026b).
+An agent typically selects a tool, passes arguments, receives a result, and chooses its next step. Tool results may contain several fields with different origins: an API-generated identifier, a repository maintainer's label, and a public comment can appear in one response. The application must retain that provenance if it wants to judge the result correctly. OpenAI describes prompt injection as instructions placed in external content in an attempt to make an agent do something the user did not ask for (OpenAI, 2026a).
 
 The attacker need not compromise the tool server. A person who can write a public issue comment can influence one field returned by an otherwise trusted GitHub integration. A malicious tool server may control more of the response, but that is a different level of control and should be described separately. In either case, the trust boundary lies between external content and the agent's authorized instructions, not merely between the agent and an API endpoint.
 
@@ -77,8 +77,6 @@ For deeper design work, read [context provenance](context-provenance.md), [indir
 ## Sources and References
 
 OpenAI. (2026a). *Designing AI agents to resist prompt injection*. https://openai.com/index/designing-agents-to-resist-prompt-injection/
-
-OpenAI. (2026b). *How we monitor internal coding agents for misalignment*. https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/
 
 OWASP Foundation. (2026). *LLM01:2026 prompt injection*. OWASP Gen AI Security Project. https://genai.owasp.org/llm2026/llm012026-prompt-injection/
 
