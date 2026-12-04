@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Least Privilege for People, Workloads, and Agents",
+  "meta_description": "Design least-privilege access by task, action, resource, condition, and duration, then test effective grants, denials, inheritance, and expiration.",
+  "slug": "least-privilege",
+  "primary_keyword": "least privilege",
+  "secondary_keywords": [
+    "minimum permissions",
+    "effective access review",
+    "time-bounded grants",
+    "GitHub Actions token permissions",
+    "agent tool authority"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "authorization",
+    "least privilege",
+    "identity",
+    "access control",
+    "GitHub Actions",
+    "agents"
+  ],
+  "excerpt": "Least privilege limits each identity to the authority needed for its assigned task. This article explains grant scope, duration, inheritance, a fictional responder example, workflow tokens, and allowed and denied tests. No live policy or token was exercised.",
+  "social_copy": "A role label does not prove narrow access. Check the effective grant across action, resource, condition, duration, and inherited paths.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/least-privilege-feature.svg",
+      "description": "dimensions of a grant"
+    },
+    {
+      "filename": "media/diagrams/least-privilege-example.svg",
+      "description": "separate responder actions"
+    },
+    {
+      "filename": "media/diagrams/least-privilege-review.svg",
+      "description": "effective access verification loop"
+    }
+  ],
+  "publication_iso": "2026-12-01T00:07:49-08:00",
+  "publication_evidence": "Original publication Git commit a6a4474bd6c625796fcbd6d714075a8ed2f18868 author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1553,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "NIST SP 800-53 Rev. 5 AC-6, NIST SP 800-207, and GitHub Actions permissions documentation checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No policy or token tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent authorization review",
+    "No live grant, token, or revocation test",
+    "Visual content not independently reviewed"
+  ]
+}

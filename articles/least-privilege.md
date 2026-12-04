@@ -1,62 +1,87 @@
-# Least privilege
+# Least Privilege Limits Each Identity to Necessary Actions and Resources
 
-> **Last updated:** 2026-12-01 08:06 UTC
+*Define permissions by task, resource, environment, and duration, then test both intended work and nearby actions that must remain unavailable.*
 
-> **Article status:** Researched draft · **Scope:** assigning and maintaining minimum permissions for people and workloads · **Sources checked:** 2026-12-01 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-12-01T00:07:49-08:00**
 
-**Least privilege** is the practice of giving a person, process, or service only the access needed for assigned work. It reduces the harm possible from mistakes, misuse, or compromise of that identity. The principle applies to operations, resources, data, and duration: permission to read one repository for an hour is narrower than permission to administer every repository indefinitely. NIST control AC-6 addresses limiting user and process privileges to what assigned tasks require (National Institute of Standards and Technology [NIST], 2020).
+![A task maps to bounded actions, resources, conditions, and expiry before an identity receives access](../media/diagrams/least-privilege-feature.svg)
 
-## Background and terminology
+*Figure 1. A useful grant is bounded in several dimensions, not just named read-only. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST AC-6 and GitHub Actions permission guidance, checked 2026-12-03; no live grant was tested.*
 
-Authentication establishes who or what is making a request. Authorization decides what that identity may do. A role is one way to bundle permissions, while an access-control list, policy document, or capability can express more specific grants. Least privilege is a design criterion for those grants, not a particular access-control product. A service account with no human login can still be overprivileged if it can read secrets or modify systems outside its workload's purpose.
+Least privilege is the practice of giving a person, process, or service only the authority needed for assigned work. It limits what a mistake, compromised credential, or misused tool can do. NIST control AC-6 applies the principle to users and processes and connects privileged access to defined duties (National Institute of Standards and Technology [NIST], 2020). The principle is a design and verification goal, not one product setting.
 
-Permission scope has several dimensions. The action may be read, write, delete, administer, or delegate. The object may be a file, bucket, API, project, or tenant. Conditions may restrict branch, environment, network path, approval, or time. A policy that limits actions but covers every object can still be broad; a policy that limits objects but allows all actions can be equally dangerous. The reviewer should examine the effective permission after group membership, inherited roles, and implicit service defaults are applied.
+A permission has more than an action. It also has a target resource, an environment, conditions, and a lifetime. Read access to one repository for an hour is narrower than administrative access to an organization indefinitely. A role label such as “viewer” does not establish the effective permissions after inherited groups, policy defaults, and delegation are considered.
 
-## Mechanism
+This article explains how to translate work into bounded grants, how to test them, and where the model becomes complicated for incident response and AI agents. Its log responder and CI workflow examples are fictional. No cloud policy, GitHub workflow token, agent connector, or live identity was tested for this revision. Independent authorization review is pending.
 
-Start by documenting the task and the resources it actually needs. Create a role or grant that permits those operations and denies unrelated access. Prefer separate identities for distinct workloads or environments so one leaked credential does not cross boundaries. For privileged human work, use a normal account for daily tasks and a controlled elevation path for administration. Record who approved the grant, why, when it expires, and which system enforces it.
+## Map the Task to an Effective Grant
 
-Test the permission from the principal's point of view. Confirm that required operations succeed and nearby prohibited operations fail. For a CI workflow that publishes a site, a token may need to update one deployment target but should not automatically administer billing, read every repository secret, or change organization policies. A GitHub Actions job can also have token permissions scoped for that job rather than relying on broad defaults. The actual permission model differs among platforms, so the test must run against the deployed configuration.
+Start with the task the identity must perform and the resources it must touch. List required operations separately: reading logs, updating a deployment, deleting an object, changing access policy, or approving a transfer are not interchangeable. Include the target project, tenant, branch, environment, or namespace. A grant that limits verbs but covers every resource can still be broad; a grant that limits objects but allows administration can be equally broad.
 
-```mermaid
-flowchart TD
-  A[Document task] --> B[Select required actions and resources]
-  B --> C[Grant bounded permission]
-  C --> D[Test allowed and denied paths]
-  D --> E[Monitor use and expire grant]
-```
+Authentication establishes the caller's identity, while authorization decides whether that identity may perform an operation. Roles, access-control lists, attribute policies, and capabilities are different ways to express grants. Least privilege asks whether the result matches the task after all applicable policies are combined. A workload identity can be overprivileged even when no human can log into it directly.
 
-*Figure 1. Least-privilege grant lifecycle. Alt text: a task is mapped to required actions and resources, a bounded grant is tested, then monitored and expired. Provenance: original diagram based on NIST AC-6 principles; platform-specific policy syntax is omitted.*
+Record the grant's owner, purpose, approval, start, and expiration or review date. Separate routine work from administrative elevation where possible. NIST's AC-6 control and related enhancements address privileged accounts, functions, and reviews; an implementation still has to fit the system's actual permission model (NIST, 2020). Avoid claiming that one universal role design works across every platform.
 
-## Applications and worked example
+## Limit Scope and Duration in the Enforcement Layer
 
-Suppose a hypothetical incident responder needs to inspect logs for one application. A broad cloud administrator role would work, but it also permits unrelated changes and access to other data. A read-only role limited to the relevant log workspace meets the immediate task. If the responder must isolate an affected host, a separate time-limited response permission can be approved for that action. The two grants make the emergency action visible and keep routine investigation narrower. This is an illustrative design, not a tested cloud policy.
+Use separate identities for distinct workloads and environments so one credential cannot casually cross from staging to production. Restrict a token to the actions and resources needed by its job. If a platform supports conditions such as resource tags, branch, network origin, or approved time window, use them only after checking that they are actually enforced for the relevant API. A policy description is not proof of its effective behavior.
 
-An AI agent using connected tools needs the same discipline. Granting read access to a project does not imply permission to delete issues or send project data to another service. The model may propose an action, but the tool layer should enforce identity and resource scope independently. Human approval for a sensitive action adds a decision point; it does not repair a token with excessive permissions if the approval path can be bypassed. This focused permission analysis complements the separate article on agent approval gates.
+GitHub Actions gives a concrete example. Its workflow syntax allows `GITHUB_TOKEN` permissions to be set for a workflow or a specific job, with named access levels such as `read`, `write`, and `none` (GitHub, n.d.). A site publishing job may need repository content access but not organization administration. Review the workflow event and any third-party action because a token available to a job can be used by its steps.
 
-## Failure modes, tradeoffs, and open questions
+Time-bounded elevation is useful for privileged work, but expiry has operational details. Removing a role may not immediately end an already issued session or bearer token; verify the platform's revocation behavior. Keep a documented emergency access path with strong authentication, logging, and later review. A break-glass account that is always active and unmonitored can become a permanent bypass rather than a recovery control.
 
-Permission creep occurs when temporary grants remain after a project, incident, or employee role ends. Periodic review should compare actual use and current ownership with the original reason for access. Lack of observed use is a signal to investigate, not proof the permission is never needed; rare recovery tasks may be legitimate. Conversely, a role marked “read-only” may include indirect writes through configuration, export, or delegated APIs. Test effective behavior, not just the role name.
+![Task-specific grant compared with broad administrator access for a fictional incident responder](../media/diagrams/least-privilege-example.svg)
 
-Dependencies complicate narrow grants. An application may need a hidden permission to enumerate resources before it can read one resource, or a platform may bundle unrelated actions in a coarse role. Document the unavoidable excess, seek a custom role or architectural change, and monitor its use. An overly restrictive emergency design can delay recovery, so create a break-glass path with separate credentials, strong authentication, logging, and post-use review.
+*Figure 2. Separate investigation and host-isolation actions to make emergency authority visible. Credit: Wiki of Ohara Editorial, original diagram. Provenance: fictional responder example informed by NIST least-privilege principles, checked 2026-12-03; no cloud role was created.*
 
-Privilege should also be time-bounded where practical. Short-lived grants reduce exposure after a credential leak, but repeated renewal can create operational friction. Automate issuance under policy and record the purpose. Revocation must reach running sessions and cached tokens according to the platform's behavior. A removed group membership does not necessarily terminate an already issued bearer token immediately.
+## Work Through an Incident Responder Example
 
-## Operational verification
+Suppose a fictional responder must inspect logs for one application. A cloud administrator role could let the responder see them, but it could also modify unrelated resources and access other data. A read-only grant to the relevant log workspace better matches the initial task. If host isolation becomes necessary, a separate, time-limited permission can be approved for that action.
 
-For a live identity, enumerate direct and inherited permissions, simulate or test each required operation, and attempt a representative prohibited operation in a safe environment. Review audit logs for unused grants and unexpected resource access. Revoke a temporary grant and verify that subsequent requests fail, noting any session delay. No production authorization policy was inspected for this article; these are proposed checks.
+The team should test both grants from the responder's real identity. The required log query must work, while a query against another application and an unauthorized write must fail. When isolation is approved, record the target host and duration, then verify that unrelated hosts remain outside scope. These are proposed checks, not observations from this article.
 
-## Related articles
+An AI agent with connected tools presents the same structure. Reading project issues does not authorize deleting them or sending project data to a different service. The host application should enforce tool identity and resource scope independently of a model's explanation. A human approval gate can add a decision, but it does not fix a token whose wider authority is reachable through another path. See [agent permission boundaries](agent-permission-boundaries.md) for that application-specific design.
 
-- [Zero trust architecture](zero-trust-architecture.md)
+## Detect Permission Creep and Hidden Authority
+
+Temporary grants often survive the work that justified them. Periodic review should compare current duties, owners, and observed use with the original purpose. Lack of observed use is evidence to investigate, not proof that access is unnecessary; rare restoration tasks may be legitimate. Confirm what the permission actually permits before removing it, and rehearse recovery paths where availability depends on it.
+
+Inheritance and delegation can hide authority. A user may receive access through a group after a direct grant is revoked. A “read-only” role may still export sensitive data, and an apparently narrow create permission may allow a resource that invokes a more powerful service identity. Review effective permissions and reachable side effects rather than relying on labels. When a platform bundles unrelated operations in a coarse role, document the excess and monitor it while seeking a narrower design.
+
+NIST's zero trust architecture describes resource-focused, per-request access decisions rather than implicit trust from network location alone (Rose et al., 2020). That approach complements least privilege but does not make a long-lived broad credential safe by itself. Conditions, device posture, and session context only help if the enforcement point evaluates them reliably. Test denied cases when changing a policy or identity provider.
+
+![Verification loop: inspect effective grants, test allowed and denied actions, observe use, then expire or revise](../media/diagrams/least-privilege-review.svg)
+
+*Figure 3. Access review is a repeatable verification loop. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST AC-6 and zero trust access principles, checked 2026-12-03; no live access review is represented.*
+
+## Verify and Maintain the Boundary
+
+Enumerate direct, inherited, temporary, and delegated grants for a real principal. Test the required operation and a representative adjacent prohibited operation in a safe environment. Include the actual resource and condition values, not only a policy simulator's generic answer. Record the identity, policy version, test time, and outcome so a later reviewer can reproduce the decision.
+
+Monitor use and failures without recording secrets. Unexpected denials can reveal missing permissions, while unexpected successes can reveal a broader path. Revoke a temporary grant and verify that subsequent requests fail, including sessions that may persist. Review the logs for access outside the stated task and update the role when ownership or workload changes.
+
+This revision checked NIST SP 800-53 Revision 5 AC-6, NIST SP 800-207, and GitHub Actions workflow permission documentation. Article structure, internal links, JSON metadata, and original SVG XML were checked locally. The examples are hypothetical, and no grant, token, or authorization test was executed. An independent reviewer should assess platform-specific enforcement before this page is labeled technically reviewed.
+
+## What's Next?
+
+Choose one identity with a clear purpose and write down the operations and resources it truly needs. Compare that list with its effective grants, then test one necessary action and one action that must be denied. Document any excess permission that the platform cannot yet avoid and put a review date on it.
+
+Repeat the review after role changes, new integrations, incidents, and platform upgrades. A narrow grant can become broad through inheritance or a new API. Least privilege remains credible when the permission boundary is observed and maintained, not merely described in a policy document.
+
+## Related Articles
+
+- [Authorization models](authorization-models.md)
 - [Agent permission boundaries](agent-permission-boundaries.md)
-- [Secrets management](secrets-management.md)
-- [Topic index](../reference/topic-index.md)
+- [Zero trust architecture](zero-trust-architecture.md)
 
-## References
+## Sources and References
+
+GitHub. (n.d.). *Workflow syntax for GitHub Actions*. GitHub Docs. Retrieved December 3, 2026, from https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
 
 National Institute of Standards and Technology. (2020). *Security and privacy controls for information systems and organizations* (Special Publication 800-53, Revision 5), control AC-6. https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
 
-## Editorial and verification record
+Rose, S., Borchert, O., Mitchell, S., & Connelly, S. (2020). *Zero trust architecture* (NIST SP 800-207). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-207
 
-NIST SP 800-53 Revision 5, control AC-6, was checked on 2026-12-01. Figure 1 and both scenarios are original and hypothetical. No live grant, role, or token was tested. Repository checks cover structure and links; independent authorization review is pending.
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
