@@ -1,0 +1,52 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Incident Evidence Preservation and Custody",
+  "meta_description": "Preserve incident evidence through documented collection, integrity checks, custody, controlled copies, and honest limits on findings and timelines.",
+  "slug": "incident-evidence-preservation",
+  "primary_keyword": "incident evidence preservation",
+  "secondary_keywords": [
+    "digital evidence",
+    "chain of custody",
+    "forensic acquisition",
+    "evidence integrity",
+    "incident response"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "incident response",
+    "digital forensics",
+    "evidence",
+    "chain of custody",
+    "integrity"
+  ],
+  "excerpt": "Incident evidence preservation keeps findings traceable to source artifacts and collection decisions. This article covers volatility, acquisition context, integrity checks, custody, response tradeoffs, and review. Its GitHub example is hypothetical; no live artifact or evidence package was handled.",
+  "social_copy": "A matching hash says compared bytes stayed the same; it does not prove a capture was complete. Preserve source context, custody, and gaps.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/incident-evidence-feature.svg",
+      "description": "investigative question through capture and traceable interpretation"
+    },
+    {
+      "filename": "media/diagrams/incident-evidence-copies.svg",
+      "description": "source, protected copy, and working-copy distinctions"
+    },
+    {
+      "filename": "media/diagrams/incident-evidence-decisions.svg",
+      "description": "containment versus volatile capture tradeoff"
+    }
+  ],
+  "publication_iso": "2026-11-29T05:36:16-08:00",
+  "publication_evidence": "Original publication Git commit e6ab9711e58ab460459f00d5feaf7ade4f59b23a author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1592,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "NIST SP 800-86 and SWGDE 18-F-002-2.0 version 2.0 checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No incident artifact acquired or digest compared.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent forensic review",
+    "No live acquisition, digest comparison, custody transfer, or cloud export test",
+    "Visual content not independently reviewed"
+  ]
+}

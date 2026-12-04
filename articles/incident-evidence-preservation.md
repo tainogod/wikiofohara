@@ -1,58 +1,85 @@
-# Incident evidence preservation
+# Incident Evidence Preservation Keeps Security Findings Traceable to Their Sources
 
-> **Last updated:** 2026-11-29 13:33 UTC
+*Record collection context, integrity checks, custody, and investigative limits before an urgent response turns observations into unsupported conclusions.*
 
-> **Article status:** Researched draft · **Scope:** preserving digital evidence during security incident response · **Sources checked:** 2026-11-29 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-29T05:36:16-08:00**
 
-**Incident evidence preservation** is the controlled collection, recording, and storage of information that may explain a security event. It keeps investigators able to distinguish an observed fact from a later interpretation and to assess whether evidence changed after collection. Preservation is part of incident response, not a guarantee that every artifact will be legally admissible or that a complete attack story can be reconstructed (Kent et al., 2006).
+![An investigative question leads to source identification, documented collection, protected storage, copy-based analysis, and a traceable finding](../media/diagrams/incident-evidence-feature.svg)
 
-## Background and terminology
+*Figure 1. A finding should lead back to its source and collection record. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST SP 800-86 and SWGDE 18-F-002-2.0, checked 2026-12-03; no real evidence was handled.*
 
-Evidence may be volatile, such as memory and active network connections, or more persistent, such as disk files and central logs. A **chain of custody** records who controlled an item, when, where, and why it changed hands. A cryptographic digest can detect changes to a captured image, but the digest alone does not establish that the source system was trustworthy or that the capture was complete. NIST SP 800-86 emphasizes documented procedures, tool integrity, secure storage, and records of major investigative actions (Kent et al., 2006).
+Incident evidence preservation is the controlled capture, recording, and protection of information that may explain a security event. The purpose is to let investigators distinguish an original observation from a later interpretation and assess whether material changed during handling. Evidence may include memory, disk content, cloud audit exports, network records, or system configuration. Preservation improves traceability, but cannot guarantee a complete event history or legal admissibility (Kent et al., 2006).
 
-The response team must also respect legal authority, privacy, and organizational retention rules. A technically feasible capture can still be inappropriate if it includes unrelated personal data or exceeds an investigator's authority. Those constraints should be identified before emergency access is needed, while an incident-specific decision still records the actual basis for collection.
+The response team often faces time pressure while systems are still changing. A shutdown can erase memory, a cloud log may age out, and containment may sever a live connection. Waiting for a perfect acquisition can permit further harm; acting without a record can destroy context. A defensible response documents the decision, its authority, and the evidence that remained available.
 
-## Mechanism
+This article focuses on preservation as a technical incident-response practice. It explains source identification, acquisition context, integrity checks, custody, interpretation, and verification. A fictional GitHub workflow-change investigation shows how the process applies to provider exports; it is not a report of a real compromise. No host image, cloud export, or evidence package was acquired for this revision.
 
-First, identify the question the evidence must answer: which account acted, what process ran, what data moved, or when a configuration changed. Record the system identifier, time source and offset, operator, collection method, tool and version, and the observed state before changing it. Capture volatile material when necessary and feasible; isolation, shutdown, and acquisition can each alter it. Preserve originals or authoritative exports, calculate integrity digests where applicable, and perform analysis on controlled copies. Record every transfer and transformation so a later reader can trace a conclusion back to its source (Kent et al., 2006).
+## Identify the Question, Source, and Volatility
 
-```mermaid
-flowchart TD
-  A["Define investigative question"] --> B["Record source and time context"]
-  B --> C["Capture with documented method"]
-  C --> D["Protect original and record digest"]
-  D --> E["Analyze a controlled copy"]
-  E --> F["Link finding to source artifact"]
-```
+Begin with the question the evidence must answer: who changed a workflow, which process made a connection, what data moved, or when a policy changed. That question helps prioritize sources and avoid indiscriminate collection. Record the system identifier, owner, location, time source, time-zone offset, and state before changing it. NIST's forensic guidance emphasizes documented procedures and preserving enough context to interpret later analysis (Kent et al., 2006).
 
-*Figure 1. Original evidence-handling workflow. Alt text: the investigative question leads to source recording, acquisition, integrity protection, copy-based analysis, and a traceable finding. Provenance: original diagram based on NIST SP 800-86.*
+Sources vary in volatility. Memory and active network state may disappear quickly, while disk files and centrally retained logs may persist longer but still be overwritten or rotated. A cloud provider may offer only an API export within a retention window. Record known limits at the time of collection instead of assuming that one artifact contains the whole event. The chosen order should reflect operational risk as well as evidence value.
 
-## Applications and worked example
+Authority and privacy also shape collection. A responder may have technical access to a system but lack authority to gather unrelated personal records or export a whole tenant. Define roles, escalation paths, and retention rules before an incident where possible, then record the incident-specific basis for each sensitive capture. This is operational guidance, not a claim about legal admissibility in any jurisdiction.
 
-Suppose a GitHub organization reports an unexpected workflow change. The investigator exports the relevant audit-log interval, records the export request and time zone, preserves the raw response, and notes any provider pagination or retention limit. They then compare repository commits, workflow runs, and credential events on working copies. If the audit log says an actor updated a workflow, that is an observed provider event; the actor's intent and the full causal sequence remain hypotheses until corroborated. This is an illustrative workflow, not a report of a real compromise.
+## Capture With a Reproducible Method
 
-For a disk image, calculate a digest immediately after acquisition and again before analysis. Matching values show that the compared bytes have not changed between those checks, assuming the digest computation and recorded value are reliable. They do not prove that omitted partitions, encrypted volumes, or remote data were captured. For cloud services, the provider export and its metadata may be the practical original; record the API request and response context rather than pretending a physical disk image exists.
+Before acquisition, note the operator, date and time, tool and version, commands or API request, source state, and destination. Preserve a raw export or image when possible, and record any transformation such as decompression or format conversion. The SWGDE digital evidence collection guidance calls for practices that maintain integrity and document custody during collection of computers and storage media (Scientific Working Group on Digital Evidence [SWGDE], 2025). Cloud exports need analogous context, but that SWGDE document does not itself prescribe every provider API procedure.
 
-## Failure modes, tradeoffs, and open questions
+For a disk image, calculate a cryptographic digest at acquisition and again when the preserved copy is accessed for analysis. Matching values support the conclusion that the compared bytes did not change between those checks, assuming the process and recorded digest are reliable. They do not prove that every partition, encrypted volume, remote dependency, or hidden state was captured. Keep the acquisition log and any error messages with the image rather than presenting only a hash value.
 
-Collecting only a screenshot may discard timestamps, field names, identifiers, and pagination context. Converting logs to a local time zone without keeping original timestamps can obscure ordering. Investigators can also overwrite access times or rotate logs while collecting. A good record explains these effects, including failed commands and gaps, rather than silently presenting a clean timeline (Kent et al., 2006).
+For provider logs, preserve the raw response, query parameters, account used, pagination state, and stated retention window. An exported CSV may omit fields present in the API response or reorder timestamps. Keep an authoritative copy and perform analysis on working copies. Document failed queries and missing pages; a gap in the export is a limit, not a license to fill a timeline by inference.
 
-Perfect preservation may conflict with containment. Disconnecting a host can stop ongoing harm but lose a live connection list; leaving it online can allow further damage. The response lead should document the choice, its urgency, and what evidence survived. Independent review of the evidence and interpretation is especially valuable when decisions affect public attribution or legal action.
+![A source image or export remains protected while analysts work from documented copies and compare integrity records](../media/diagrams/incident-evidence-copies.svg)
 
-## Operational verification
+*Figure 2. Preservation separates authoritative material from working copies. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial interpretation of NIST SP 800-86 and SWGDE 18-F-002-2.0, checked 2026-12-03; no digest was computed for an incident artifact.*
 
-An evidence package can be reviewed for reproducibility without repeating the incident. Select a finding and trace it backward to its source artifact, collection record, storage location, and any transformation used in analysis. Verify that the recorded digest matches the preserved file, that timestamps retain their original offset, and that the chain-of-custody record covers transfers. Where a cloud provider supplies an export, check the query, pagination, retention window, and account used to request it. Record missing pages or expired records as gaps rather than filling them with inference. A second analyst should be able to separate the raw observation from the first analyst's interpretation. These are review criteria, not a claim that a real evidence package was inspected for this article. A complete record may still contain incomplete evidence when a system never logged the event in question.
+## Maintain Custody and Explain Each Transformation
 
-## Related articles
+A chain-of-custody record identifies the item, who controlled it, when it changed hands, and why. SWGDE's collection guidance calls for contemporaneous documentation with an identifier and transfer history (SWGDE, 2025). Restrict access to preserved originals, record storage location and permissions, and log each transfer to another analyst or system. A missing transfer entry weakens traceability even if a later digest still matches.
 
+Analysis frequently creates new artifacts: extracted files, parsed logs, screenshots, timelines, and redacted reports. Each should point back to the source item and the tool or method that produced it. A screenshot alone may omit event IDs, field names, or surrounding records. A local-time conversion can help readers but should retain original timestamps and offsets so ordering can be checked.
+
+Suppose a fictional GitHub organization reports an unexpected workflow change. An investigator exports the relevant audit-log interval, records the query and pagination, and preserves the raw result. On working copies, they compare workflow commits, run records, and credential events. A provider event stating that an actor changed a file is an observation from that provider; motive and full causal sequence remain hypotheses until corroborated. No real organization or audit log was inspected for this example.
+
+## Balance Preservation Against Containment
+
+Isolation, shutdown, and credential revocation can stop ongoing harm but alter the state under investigation. Disconnecting a host may lose live connections, while leaving it online may allow continued data loss. Document the choice, urgency, authority, and likely evidence effect. If a volatile capture is safe and feasible before containment, record its method and time; if not, record why it was deferred.
+
+Tool use can change evidence as well. Opening a file, running a scanner, or installing an agent may alter access times, logs, or system state. Keep a chronology of major investigative actions and failed commands so a reviewer can separate original activity from response activity. NIST SP 800-86 discusses integration of forensic techniques with incident handling rather than pretending response is a passive observation (Kent et al., 2006).
+
+The resulting record may still be incomplete. A sensor may never have collected a relevant event; a provider may have expired the log; a disk image may exclude cloud data. State those limits in findings and avoid turning absence of evidence into evidence of absence. Independent review is valuable when a conclusion supports public attribution, disciplinary action, or a major recovery decision.
+
+![A response decision weighs volatile evidence against continuing harm and records what was lost or preserved](../media/diagrams/incident-evidence-decisions.svg)
+
+*Figure 3. Containment and capture can affect one another. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original defensive decision map informed by NIST SP 800-86, checked 2026-12-03; no incident outcome is implied.*
+
+## Verify a Finding Back to the Preserved Item
+
+Select one conclusion and trace it backward through the report, analysis output, working copy, preserved source, collection record, and custody log. Recalculate a digest for the preserved file and compare it with the recorded value when that method applies. Confirm that timestamps retain their original offset and that transformations are documented. A second analyst should be able to identify what was observed and what was inferred.
+
+For a cloud export, check the API request, account, pagination, time range, and provider retention statement. For an endpoint image, check acquisition errors, covered volumes, tool version, and comparison digests. Review access to originals and backups of evidence as well as the working directory. These are proposed review steps, not tests completed for a real evidence package in this revision.
+
+NIST SP 800-86 and SWGDE 18-F-002-2.0 version 2.0 were checked as primary sources. Article structure, relative links, metadata, and SVG XML were checked locally. No live collection, digest comparison, custody transfer, or independent forensic review was performed. The article therefore describes reproducible methods while marking its example as hypothetical.
+
+## What's Next?
+
+Before the next incident, identify likely evidence sources, their retention windows, and who has authority to collect them. Prepare a capture record that includes source state, time context, tool version, destination, integrity check, and custody fields. Test that the team can retrieve and protect one benign sample without exposing unrelated data.
+
+During an incident, keep the question and operational risk visible. Record containment effects and every gap rather than presenting a seamless story that the sources do not support. A useful evidence package lets another investigator reach the same artifact and understand exactly where observation ends and interpretation begins.
+
+## Related Articles
+
+- [Disk forensics](disk-forensics.md)
+- [Memory forensics](memory-forensics.md)
 - [Defensive operations](../security/defensive-operations.md)
-- [Threat modeling](../security/threat-modeling.md)
-- [Topic index](../reference/topic-index.md)
 
-## References
+## Sources and References
 
-Kent, K., Chevalier, S., Grance, T., & Dang, H. (2006). *Guide to integrating forensic techniques into incident response* (NIST SP 800-86). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-86
+Kent, K., Chevalier, S., Grance, T., & Dang, H. (2006). *Guide to integrating forensic techniques into incident response* (NIST Special Publication 800-86). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-86
 
-## Editorial and verification record
+Scientific Working Group on Digital Evidence. (2025). *Best practices for digital evidence collection* (SWGDE 18-F-002-2.0, version 2.0). https://swgde.org/wp-content/uploads/2025/12/2025-11-20-Best-Practices-for-Digital-Evidence-Collection-18-F-002-2.0.pdf
 
-NIST SP 800-86 was checked on 2026-11-29. The GitHub scenario and diagram are original illustrations. No live incident artifact was acquired or independently reviewed. Markdown structure and internal links were checked automatically; independent technical review is pending.
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
