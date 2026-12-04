@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Embeddings for Retrieval and Vector Search",
+  "meta_description": "Learn how embeddings represent content, how vector scores rank passages, and why revisions, permissions, and labeled tests determine retrieval quality.",
+  "slug": "embeddings",
+  "primary_keyword": "embeddings",
+  "secondary_keywords": [
+    "text embeddings",
+    "vector similarity",
+    "cosine similarity",
+    "retrieval evaluation",
+    "RAG security"
+  ],
+  "category": "AI",
+  "tags": [
+    "embeddings",
+    "vector search",
+    "retrieval",
+    "RAG",
+    "similarity",
+    "access control"
+  ],
+  "excerpt": "Embeddings map content to vectors that can help rank related passages. This article explains model revisions, similarity scores, source metadata, retrieval evaluation, and security boundaries. Its manual example is hypothetical; only simple vector arithmetic was run locally, not an embedding model.",
+  "social_copy": "A close vector match does not prove a passage is current, authorized, or correct. Keep source revisions and permissions alongside every embedding.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/embeddings-feature.svg",
+      "description": "source chunks through vector ranking to authorized passage"
+    },
+    {
+      "filename": "media/diagrams/embeddings-scoring.svg",
+      "description": "dot product and cosine values for two illustrative vectors"
+    },
+    {
+      "filename": "media/diagrams/embeddings-evaluation.svg",
+      "description": "retrieval, filtering, and answer-stage failure distinctions"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1671,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Sentence-BERT and RAG papers, Sentence Transformers scoring docs, and OWASP LLM08 checked; arithmetic reproduced with Python, article structure, relative links, repository checks, metadata, and SVG XML checked locally. No embedding model or index executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent retrieval-system review",
+    "No model, index, permission, or answer pipeline execution",
+    "Visual content not independently reviewed"
+  ]
+}
