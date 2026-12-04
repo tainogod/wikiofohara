@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "LM Studio Desktop Model Evaluation and Local Serving",
+  "meta_description": "Use LM Studio to select local models, compare task results, and serve a controlled API with documented versions, licensing, authentication, and recovery.",
+  "slug": "lm-studio",
+  "primary_keyword": "LM Studio",
+  "secondary_keywords": [
+    "local language models",
+    "LM Studio desktop",
+    "LM Studio API server",
+    "model quantization comparison",
+    "local model evaluation"
+  ],
+  "category": "AI tools",
+  "tags": [
+    "LM Studio",
+    "local AI",
+    "model evaluation",
+    "model serving",
+    "desktop",
+    "security"
+  ],
+  "excerpt": "LM Studio combines desktop model discovery, chat, and local API serving. This profile covers artifact and license checks, repeatable task evaluation, endpoint protection, loading behavior, concurrency, and recovery. No app, model, or API was tested for this revision.",
+  "social_copy": "A successful desktop chat is not a service test. Record the model artifact, runtime, task results, endpoint security, and restart behavior.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/lm-studio-feature.svg",
+      "description": "desktop discovery chat and serving workflow"
+    },
+    {
+      "filename": "media/diagrams/lm-studio-evaluation.svg",
+      "description": "model comparison factors and task evidence"
+    },
+    {
+      "filename": "media/diagrams/lm-studio-readiness.svg",
+      "description": "downloaded loaded reachable useful stages"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1711,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "LM Studio model download, app comparison, server, authentication, parallel requests, system requirements, headless, CLI, terms, and 0.4.0 release sources checked; article structure, links, repository checks, metadata, SVG XML checked locally. No app or model run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent model-serving or security review",
+    "No desktop installation, model evaluation, API, or network test",
+    "Deployment-specific external service rights need case-specific terms review",
+    "Visual content not independently reviewed"
+  ]
+}
