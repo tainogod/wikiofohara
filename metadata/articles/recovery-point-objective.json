@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Recovery Point Objective: Measure Recoverable Data Age",
+  "meta_description": "Define an RPO from business loss tolerance, design consistent restore points, and measure recovered data age separately from service recovery time.",
+  "slug": "recovery-point-objective",
+  "primary_keyword": "recovery point objective",
+  "secondary_keywords": [
+    "RPO calculation",
+    "data loss tolerance",
+    "backup restore point",
+    "RPO vs RTO",
+    "consistent recovery"
+  ],
+  "category": "Infrastructure resilience",
+  "tags": [
+    "RPO",
+    "backup",
+    "recovery",
+    "business continuity",
+    "RTO",
+    "data consistency",
+    "disaster recovery"
+  ],
+  "excerpt": "A recovery point objective sets the tolerable age of recovered business data for a stated failure scenario. This article derives the target, separates it from backup frequency and RTO, measures a fictional restore timeline, and explains consistency, clock, and testing limits. The arithmetic was checked; no database restore was performed.",
+  "social_copy": "An hourly backup does not prove a one-hour RPO. Restore a consistent state, compare its age with the disruption time, and report the separate RTO outcome.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/recovery-point-objective-feature.svg",
+      "description": "fictional recovered point, disruption, and age"
+    },
+    {
+      "filename": "media/diagrams/recovery-point-objective-design.svg",
+      "description": "business target, capture, and restore-test path"
+    },
+    {
+      "filename": "media/diagrams/recovery-point-objective-comparison.svg",
+      "description": "RPO data age versus RTO service downtime"
+    }
+  ],
+  "publication_iso": "2026-12-03T00:06:21-08:00",
+  "publication_evidence": "Original publication Git commit d6946fd16fe573a4d9c2dc028462103ebdbef6aa author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1600,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked NIST SP 800-34 Rev. 1 updated final and NIST CSRC RPO glossary. Python time arithmetic verified 10:00 minus 09:52 equals 8 minutes and 10:00 minus 09:15 equals 45 minutes. Article structure, links, JSON metadata, SVG XML, and repository checks performed locally. No backup or database restore operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent continuity or recovery review",
+    "No live backup, log replay, cross-store consistency, or service restore test",
+    "No service-specific failure scenario or clock offsets measured",
+    "Visual content not independently reviewed"
+  ]
+}

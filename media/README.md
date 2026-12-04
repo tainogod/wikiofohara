@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 16242)
+Total output lines: 274
+
 Warning: truncated output (original token count: 16224)
 Total output lines: 272
 
@@ -142,11 +145,7 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/encryption-at-rest-layers.svg` | [Encryption at rest](../articles/encryption-at-rest.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/encryption-at-rest-diagnosis.svg` | [Encryption at rest](../articles/encryption-at-rest.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
-| `diagrams/edr-feature.svg` | [Endpoint detection and response](../articles/endpoint-detection-and-response.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-aut…224 tokens truncated…ki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending; chart values from Google DeepMind model card |
-| `diagrams/gemma-3-deployment.svg` | [Gemma 3 model family](../articles/gemma-3-model-family.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending; chart values from Google DeepMind model card |
-
-| `diagrams/github-branch-protection-feature.svg` | [GitHub branch protection](../articles/github-branch-protection.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/github-branch-protection-gates.svg` | [GitHub branch protection](../articles/github-branch-protection.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/edr-feature.svg` | [Endpoint detection and response](../articles/endpoint-detection-and-res…242 tokens truncated…rams/github-branch-protection-gates.svg` | [GitHub branch protection](../articles/github-branch-protection.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/github-branch-protection-audit.svg` | [GitHub branch protection](../articles/github-branch-protection.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
 | `diagrams/gpt-oss-feature.svg` | [gpt-oss model family](../articles/gpt-oss-model-family.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
@@ -269,3 +268,6 @@ For external images, record author, title, source URL, license, modifications, a
 | diagrams/rag-security-feature.svg | [Article](../articles/rag-security.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/rag-security-access.svg | [Article](../articles/rag-security.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/rag-security-evidence.svg | [Article](../articles/rag-security.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/recovery-point-objective-feature.svg | [Article](../articles/recovery-point-objective.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/recovery-point-objective-design.svg | [Article](../articles/recovery-point-objective.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/recovery-point-objective-comparison.svg | [Article](../articles/recovery-point-objective.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
