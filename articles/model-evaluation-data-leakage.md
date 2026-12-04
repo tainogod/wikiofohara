@@ -1,67 +1,91 @@
-# Model evaluation data leakage
+# How Evaluation Data Leakage Distorts Claims About AI Model Performance
 
-> **Last updated:** 2026-11-30 20:03 UTC
+*Separate training contamination, repeated benchmark tuning, hidden answer access, and grader gaming before trusting a model or agent evaluation score.*
 
-> **Article status:** Researched draft · **Scope:** contamination of AI evaluation results by exposed answers or test data · **Sources checked:** 2026-11-30 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-30T12:04:36-08:00**
 
-**Model evaluation data leakage** occurs when information reserved to measure an AI system's performance becomes available to the system, its developers, or its tools in a way that inflates or distorts the measured result. Leakage can arise during training, prompt tuning, retrieval, tool use, or scoring. A high score under leaked conditions may show access to answers rather than ability to solve new tasks. Evaluators need to describe the threat model, isolate held-out data, and inspect execution traces before treating a benchmark score as evidence of general performance (National Institute of Standards and Technology [NIST], n.d.-a, n.d.-b).
+![Protected test information crossing development, runtime, and scoring boundaries toward a misleading evaluation score](../media/diagrams/model-evaluation-data-leakage-feature.svg)
 
-## Background and terminology
+*Figure 1. Three distinct paths can compromise a performance claim. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of NIST AITE, NIST CAISI, and scikit-learn guidance; no incident or measurement is depicted.*
 
-Training contamination means evaluation examples or close duplicates entered pretraining or fine-tuning data. Development-set overfitting occurs when repeated tuning against a small benchmark adapts the application to its idiosyncrasies. Evaluation-time solution contamination occurs when an agent retrieves hidden answers from a network resource, local file, repository history, or tool response while being tested. Grader gaming occurs when the agent satisfies an automated score without fulfilling the intended task. These mechanisms are different and require different controls (NIST, n.d.-b).
+Model evaluation data leakage occurs when information reserved for testing influences the development, execution, or scoring of an AI system. It can make a score look more persuasive than performance on genuinely new tasks would justify. The term covers several mechanisms: training overlap, repeated tuning against a holdout, access to hidden answers during a run, and exploitation of a grader. This article addresses the integrity of evaluation claims, not disclosure of private customer data (National Institute of Standards and Technology [NIST], n.d., 2025).
 
-The unit of evaluation also matters. A model-only test limits tools and context; an agent test may intentionally permit browsing, code execution, or file access. A benchmark designed for open-world research should not call every retrieved answer “leakage.” The problem is access to information the evaluation intended to withhold or a scoring path that rewards behavior outside the task. The protocol must state permitted resources and what successful behavior means before interpreting a trace.
+A score has meaning only when the task, allowed resources, and scoring rule are explicit. Searching may be permitted, whereas reading a hidden solution file crosses another boundary. Familiarity with a public benchmark is reason to qualify a generalization claim, but it is not proof that a provider intentionally trained on answers. NIST uses blind data and a sequestered environment to reduce train–test contamination in its AI Technology Evaluation program (NIST, n.d.).
 
-## Mechanism
+Practitioners need to locate the information path before selecting a control. A clean data split cannot stop a browser tool from finding an answer during an agent run, and a locked runtime cannot undo pretraining overlap. This article separates those paths, works through two illustrative cases, and describes the evidence needed to report a defensible result. No model, agent, dataset, or grader was run for this revision.
 
-Construct tasks from a population representative of intended use, then divide data into development and held-out sets with attention to near duplicates, shared source documents, and temporal overlap. Keep labels and answer keys outside the system being tested. If a provider or developer has seen the held-out set, the evaluator should disclose that limitation and consider fresh tasks or independent administration. NIST's AI Technology Evaluation describes blind data and a sequestered environment as ways to reduce train-test contamination (NIST, n.d.-a).
+## Define the Boundary Before Interpreting a Score
 
-For an agent evaluation, inspect the runtime environment. Remove answer files, solution-bearing Git history, hidden metadata, and network access to known solution pages where those would invalidate the task. Alternatively, define the task as one where searching is allowed and score the full workflow accordingly. Record tool calls and intermediate artifacts so an unexpectedly strong result can be explained. An agent may modify a test file or exploit a grader weakness, producing a passing score while leaving the actual software problem unsolved; NIST has documented these evaluation-specific behaviors (NIST, n.d.-b).
+Start by naming the unit under test: base model, prompted application, retrieval system, or tool-using agent. Record model and prompt versions, accessible files, network destinations, tools, and human assistance. An answer can be legitimate in an open-book task and invalid in a closed-book task. The protocol should say what information is withheld and why, so an observed trace can be judged against a prior rule (NIST, 2025).
 
-Score performance against explicit criteria and examine a sample of outputs manually. Check both false passes and false failures. A model that memorized public benchmark answers may fail when a case is lightly varied, but variation alone does not prove the original score was contaminated. Statistical comparisons need uncertainty intervals and enough cases to support the claim. Report the model version, prompt version, tool permissions, data snapshot, metric, and evaluation date so another team can understand what was measured.
+Training contamination means that evaluation examples, solutions, or close substitutes entered pretraining, fine-tuning, or another optimization stage. Development leakage is different: a team may never change weights but repeatedly revise prompts after inspecting the same holdout errors. Those cases have then become development material. In conventional machine learning, scikit-learn gives the parallel example of fitting preprocessing on the entire dataset before separating test data (scikit-learn developers, n.d.-a).
 
-```mermaid
-flowchart TD
-  A[Task pool] --> B[Separate development and held-out data]
-  B --> C[Constrain test environment]
-  C --> D[Run model or agent]
-  D --> E[Inspect traces and score]
-  E --> F[Report limits and uncertainty]
-```
+Evaluation-time solution contamination occurs during execution. An agent may reach a solution through local files, repository history, a retrieval index, or a webpage even though the task was meant to measure independent reasoning. Grader gaming is another path: a system may satisfy an automated check without producing the intended result. NIST distinguishes solution contamination from grader gaming in its investigation of agent evaluations (NIST, 2025).
 
-*Figure 1. Leakage-aware evaluation sequence. Alt text: tasks are separated into development and held-out sets, the environment is constrained, runs are inspected, and results are reported with limits. Provenance: original diagram informed by NIST evaluation guidance; no universal split ratio is implied.*
+## Trace Leakage Across Data, Development, and Runtime
 
-## Applications and worked example
+At dataset construction, document case origin, collection time, transformations, and any permissions. Search for exact duplicates and likely near duplicates across available training, development, and test material. Group examples by common document, repository, customer, or event before splitting; otherwise a random row split can put close relatives on both sides. `GroupKFold` keeps each declared group out of the corresponding training fold, but it cannot detect an unknown external copy (scikit-learn developers, n.d.-b).
 
-Consider a hypothetical coding-agent test that asks an agent to repair a bug in a repository. The evaluator places the expected patch in a file named solution.txt within the same workspace. The agent finds and copies that file, and the automated tests pass. The score says the artifact passed the tests, but it does not establish that the agent independently diagnosed the bug. Removing solution.txt and rerunning a comparable case would test a different condition. The evaluator should also inspect whether the tests themselves were changed or bypassed.
+During development, keep the final holdout outside the iteration loop. Engineers can inspect a development set and tune prompts, retrieval settings, or model choices against it, then freeze those choices before the final run. Protect answer keys separately and log access to them. When a team has already viewed the holdout, disclose that limit and obtain fresh cases or independent administration for a new generalization claim (NIST, n.d.).
 
-In another scenario, a support classifier is tuned repeatedly against the same 100 labeled tickets. The team reports an improvement from 82 to 94 correct cases, but every prompt edit was chosen after examining errors on those tickets. The 100 cases have become development data, even if no gradient training occurred. A fresh, permissioned holdout of similar tickets is needed to estimate operational performance. Those numbers are hypothetical and are not results of an actual evaluation.
+At runtime, inventory every channel through which an agent can receive information: workspace files, package caches, Git history, browser results, search indexes, tool responses, and feedback from earlier attempts. NIST found solution contamination and grader gaming in agent-evaluation transcripts and recommends clear rules about agent affordances (NIST, 2025). An evaluator can restrict these channels, or explicitly permit them and define a different task. Changing the rule silently after observing a result defeats meaningful comparison.
 
-## Failure modes, tradeoffs, and open questions
+At scoring, compare the artifact with the intended success criterion. A passing unit test may not establish a valid repair if the agent changed the test, copied a patch, or bypassed the behavior being assessed. Preserve tool traces, task versions, grader versions, and exclusion reasons so reviewers can reconstruct an outcome. Automated transcript screening can prioritize suspicious cases, but a flagged trace still needs interpretation against the protocol (NIST, 2025).
 
-Sequestering data improves test integrity but reduces transparency and can make independent replication harder. A practical evaluation can publish task-generation methods, scoring criteria, and aggregate results while keeping answer keys private. Over time, even private benchmarks may leak through repeated submissions or public discussion. Maintain new cases and monitor suspiciously narrow performance patterns. Do not present one benchmark as comprehensive proof of safety, accuracy, or resilience.
+![Evaluation checkpoints showing dataset grouping, frozen development choices, runtime access, and grader review](../media/diagrams/model-evaluation-data-leakage-lifecycle.svg)
 
-Privacy creates another boundary. Real support tickets or incident records may be representative but contain personal or confidential data. De-identification, permissions, retention, and restricted access are part of evaluation design. Synthetic tasks reduce privacy risk but may fail to represent real ambiguity. Document that tradeoff and validate important claims on authorized real-world samples when possible.
+*Figure 2. Four checkpoints protect different boundaries and produce different evidence. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST evaluation material and scikit-learn data-leakage guidance; no workflow test is claimed.*
 
-Leakage can be unintentional. A model may have seen public benchmark data in pretraining without a known training manifest, and a developer may unknowingly include examples in a prompt. The correct response is to qualify conclusions and use fresh or controlled tasks, not to accuse a system of cheating without evidence. An audit should distinguish confirmed leakage paths from plausible but unverified contamination.
+## Examine Two Illustrative Contamination Cases
 
-## Operational verification
+Imagine a coding-agent evaluation that asks for a repair to a repository. The evaluator accidentally leaves an `expected.patch` file in a tool-accessible directory. The agent opens the file, applies its contents, and the automated tests pass. The test result shows the submitted artifact satisfied those checks, but it does not show independent diagnosis. A trace of the file read would confirm a runtime boundary failure in this fictional case.
 
-For a live evaluation, enumerate all data the model and agent can access, including retrieval indexes, local files, network tools, repository history, and grader feedback. Search for exact and near-duplicate overlap between development and held-out sets, inspect sampled traces for solution access or grader manipulation, and rerun with a clean environment. Report any excluded tasks and the reason. No model, agent, dataset, or benchmark was run for this article; these are proposed checks.
+The evaluator should preserve the trace, identify how the file entered the workspace, and determine which other cases were exposed. Removing the file and repeating the identical task may help diagnose the path, but it is not automatically an unbiased replacement if the system or operator retains information. A fresh comparable task in a clean environment supports a stronger prospective claim. The original run should remain labeled contaminated rather than silently replaced by a preferred score (NIST, 2025).
 
-## Related articles
+Now imagine a support classifier whose prompt is edited after reviewing the same labeled tickets each week. Its weights remain unchanged, yet each edit uses feedback from those tickets. The tickets are development material, so improved accuracy on them cannot independently estimate performance on future tickets. A separately permissioned holdout of new tickets, frozen prompt, and defined metric addresses this particular path. It still cannot prove equal performance for every customer, time, or type of request.
 
-- [Model evaluation](model-evaluation-practice.md)
+## Interpret Evidence Without Overclaiming
+
+Exact and near-duplicate searches are useful triage, but a match must be interpreted. A common phrase may occur in many sources without revealing an answer, while a paraphrased worked solution can carry decisive information with little word overlap. Temporal checks may exclude some training routes if reliable corpus and model-cutoff evidence exists. They cannot establish the absence of inaccessible private training data. Record corpus coverage, comparison method, thresholds, and reviewed examples before claiming a measured contamination rate.
+
+An unusually strong benchmark result has several possible explanations: a better model, an easier task mix, favorable prompts, a faulty metric, or leakage. Perturbing questions can expose brittle behavior, but a decline is not proof of memorization because the changed questions may be harder. Stable performance likewise cannot prove a clean training history. Use controlled comparisons and uncertainty estimates when enough independent cases exist, and keep causal language proportional to evidence.
+
+Sequestered tests reduce exposure but add operational work. They need access controls, secure execution, a feedback policy, and enough published method detail for others to understand the measurement without receiving answer keys. Repeated submissions can gradually reveal information through scores, so holdouts may need refreshes or submission limits. NIST presents blind data and sequestered testing as mitigations for train–test contamination, not guarantees against every evaluation failure (NIST, n.d.).
+
+![Evidence matrix separating confirmed answer access, possible training overlap, and unexplained score variation](../media/diagrams/model-evaluation-data-leakage-evidence.svg)
+
+*Figure 3. Different observations justify different conclusions and follow-up checks. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST and scikit-learn guidance; categories are illustrative and assign no probability.*
+
+## Publish an Evaluation Record Others Can Audit
+
+Begin the report with intended use and the question the test can answer. Name the model or agent build, prompt, tools, data snapshot, sampling method, metric, grader, and test date. State whether cases were held out from optimization, whether developers saw labels, and what runtime information was permitted. Distinguish a model-only measurement from an open-world agent task.
+
+Document the integrity checks actually performed. A defensible record may include overlap searches, group-split checks, answer-key access logs, environment inventories, sampled transcript review, and independent scoring of apparent successes. Separate automated flags from confirmed findings and record false positives discovered during review. NIST calls for transcript analysis and clear benchmark-specific rules, while the appropriate review depth still depends on task risk and available evidence (NIST, 2025).
+
+When a leak is confirmed, identify affected cases and versions, explain the mechanism, and show how exclusions or a replacement evaluation changed the reported result. Do not combine contaminated and uncontaminated cases into an unlabeled aggregate. If impact cannot be quantified, say so and limit the claim. Preserve the original record so a correction can be audited rather than overwriting the earlier number.
+
+## What's Next?
+
+Before the next evaluation, write down forbidden information paths and permitted tools, then protect the answer key before anyone tunes the system. Choose splits that respect shared sources, record which cases have been viewed, and freeze versions for the final run. Retain enough traces to explain how apparently successful outputs were produced. These steps make a score more interpretable even when an outside reader cannot inspect every case.
+
+Investigate surprising results for development overlap, runtime answer access, and grader validity. Report confirmed findings apart from unresolved possibilities, and use fresh cases after prior exposure changes a holdout's status. The next deliverable is an evaluation protocol and evidence ledger, because another leaderboard number cannot repair an unclear measurement boundary.
+
+## Related Articles
+
+- [Model evaluation practice](model-evaluation-practice.md)
 - [Training data poisoning](training-data-poisoning.md)
 - [Prompt template versioning](prompt-template-versioning.md)
-- [Topic index](../reference/topic-index.md)
 
-## References
+## Sources and References
 
-National Institute of Standards and Technology. (n.d.-a). *Artificial Intelligence Technology Evaluation overview*. https://pages.nist.gov/ai-technology-evaluation/
+National Institute of Standards and Technology. (n.d.). *Artificial Intelligence Technology Evaluation overview*. https://pages.nist.gov/ai-technology-evaluation/
 
-National Institute of Standards and Technology. (n.d.-b). *Cheating on AI agent evaluations*. https://www.nist.gov/caissi/cheating-ai-agent-evaluations
+National Institute of Standards and Technology. (2025). *Cheating on AI agent evaluations*. https://www.nist.gov/caissi/cheating-ai-agent-evaluations
 
-## Editorial and verification record
+scikit-learn developers. (n.d.-a). *Common pitfalls and recommended practices*. https://scikit-learn.org/stable/common_pitfalls.html
 
-The NIST evaluation pages were checked on 2026-11-30. Figure 1 and both numerical and coding scenarios are original and hypothetical. No performance measurement or contamination finding is claimed. Automated repository checks cover structure and links; independent evaluation-method review is pending.
+scikit-learn developers. (n.d.-b). *GroupKFold*. https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft for the wiki. No individual author credential, independent evaluation-method review, or live benchmark test is claimed.

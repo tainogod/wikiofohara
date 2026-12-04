@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Where evaluation evidence can leak">
+<title>Where evaluation evidence can leak</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Where evaluation evidence can leak</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Different paths call for different controls</text>
+<rect x="90" y="230" width="420" height="260" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Development</text>
+<text x="118" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">test cases in training</text>
+<text x="118" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">or repeated tuning</text>
+<rect x="590" y="230" width="420" height="260" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="618" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Runtime</text>
+<text x="618" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">hidden answer reached</text>
+<text x="618" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">through agent tools</text>
+<rect x="1090" y="230" width="420" height="260" rx="22" fill="#f8dada" stroke="#183047" stroke-width="2"/>
+<text x="1118" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Scoring</text>
+<text x="1118" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">grader rewards an</text>
+<text x="1118" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">unintended shortcut</text>
+<rect x="490" y="620" width="620" height="135" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="518" y="675" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Result</text>
+<text x="518" y="722" font-family="Arial,sans-serif" font-size="23" fill="#183047">score no longer answers the stated question</text>
+<path d="M300 500 L650 620" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M800 500 L800 620" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1300 500 L950 620" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Conceptual diagram; no measured data</text>
+</svg>
