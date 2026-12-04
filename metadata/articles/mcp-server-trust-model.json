@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "MCP Server Trust Model: Hosts, Tools, and Data",
+  "meta_description": "Map MCP server trust boundaries across hosts, tool definitions, returned content, local processes, remote tokens, and backend access controls.",
+  "slug": "mcp-server-trust-model",
+  "primary_keyword": "MCP server trust model",
+  "secondary_keywords": [
+    "MCP host security",
+    "MCP tool trust",
+    "MCP server permissions",
+    "MCP prompt injection",
+    "MCP backend credentials"
+  ],
+  "category": "AI security",
+  "tags": [
+    "MCP",
+    "AI agents",
+    "tool security",
+    "prompt injection",
+    "authorization",
+    "trust boundaries"
+  ],
+  "excerpt": "An MCP connection confirms protocol compatibility, not server safety. This article maps host, client, server, and backend responsibilities; separates tool descriptions and results from authority; and explains local and remote control checks through fictional examples. No live system was tested.",
+  "social_copy": "An MCP server can return useful data and still carry untrusted instructions. Check host policy, server identity, token audience, and backend privileges separately.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/mcp-server-trust-model-feature.svg",
+      "description": "host and two server-backend boundaries"
+    },
+    {
+      "filename": "media/diagrams/mcp-server-trust-model-content.svg",
+      "description": "tool definition, host decision, and result data"
+    },
+    {
+      "filename": "media/diagrams/mcp-server-trust-model-controls.svg",
+      "description": "local, host, remote, and backend enforcement"
+    }
+  ],
+  "publication_iso": "2026-12-01T00:07:49-08:00",
+  "publication_evidence": "Original publication Git commit a6a4474bd6c625796fcbd6d714075a8ed2f18868 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1661,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked MCP 2026-07-28 architecture, tools, authorization, and security guidance. Article structure, links, repository checks, metadata, and SVG XML checked locally. No MCP server, model, OAuth flow, backend, or approval test run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent MCP security review",
+    "No live local server, remote token, prompt-injection, or backend test",
+    "Visual content not independently reviewed"
+  ]
+}

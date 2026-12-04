@@ -1,67 +1,89 @@
-# MCP server trust model
+# The MCP Server Trust Model Across Hosts, Tools, and Data
 
-> **Last updated:** 2026-12-01 08:07 UTC
+*Map the boundaries between an AI host, each connected server, returned content, and downstream systems before granting tools authority over sensitive work.*
 
-> **Article status:** Researched draft · **Scope:** trust boundaries among an MCP host, client, server, tools, and data · **Sources checked:** 2026-12-01 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-12-01T00:07:49-08:00**
 
-The **Model Context Protocol (MCP) server trust model** describes what an AI host can safely assume about an MCP server, its tool definitions, returned content, credentials, and downstream systems. MCP supplies a standard way to connect applications to tools and resources; it does not make every connected server trustworthy. A server can expose useful operations while still returning untrusted text or holding more access than the user's current task warrants. The host must enforce consent, isolation, and tool-use policy, while the server must validate requests and protect its own backend (Model Context Protocol, 2026a, 2026b).
+![MCP host coordinates separate client connections to servers that reach distinct backends](../media/diagrams/mcp-server-trust-model-feature.svg)
 
-## Background and terminology
+*Figure 1. A host mediates separate client-to-server connections and backend access. Credit: Wiki of Ohara Editorial, original diagram. Provenance: MCP 2026-07-28 architecture, checked 2026-12-04; this is an architectural illustration, not a deployed topology.*
 
-An MCP host is the AI application. It creates client connections to one or more MCP servers. Servers expose tools, resources, and prompts over a supported transport. The model may see tool descriptions and returned data, but those are content from a different security principal. A tool description can help the model select a function; it is not a grant of authority. A successful protocol connection establishes compatibility, not that the server's software, publisher, data, or permissions are safe.
+The Model Context Protocol (MCP) server trust model describes what an AI host can safely assume about a connected server, its advertised tools, returned content, and underlying data access. MCP defines a way for hosts, clients, and servers to exchange context and invoke capabilities; compatibility does not establish that a server is safe (Model Context Protocol, 2026a). The host retains responsibility for connection policy and user authorization decisions. The server retains responsibility for validating requests and protecting its backend.
 
-Local and remote servers have different risks. A local process may inherit filesystem and network access from the user's machine. A remote server may receive requests and tokens over an HTTP transport and call downstream APIs. STDIO avoids opening a network listener for the local protocol channel, but it does not sandbox the server process. Remote TLS protects traffic in transit to the authenticated endpoint; it does not prevent a malicious or compromised endpoint from misusing data it receives (Model Context Protocol, 2026a).
+A server can be useful and still cross a dangerous boundary. It might run locally with broad filesystem rights, receive a remote access token, or return text that tries to redirect the assistant. A tool description can explain an action, but it cannot prove the action is harmless or approved. The question is therefore which principal supplied each claim, what it can access, and which independent control checks it.
 
-## Mechanism
+This article maps the principal boundaries, walks through two fictional examples, and gives a verification plan for practitioners. It distinguishes host policy from server enforcement and content from instruction. The diagrams are original explanatory models based on current specification text. No MCP server, token, backend, or approval flow was executed for this revision.
 
-Before enabling a server, identify its source, code or publisher, required capabilities, data it can read, actions it can perform, and credentials it will receive. Review the entire tool schema, including names, descriptions, arguments, return schemas, and annotations. Pin or monitor reviewed definitions so a later change triggers review. A definition's read-only hint is not enforcement; confirm that the backend credential itself cannot write when read-only behavior is required. The host should display meaningful consent and keep separate credentials for separate servers (OWASP Foundation, n.d.).
+## Locate Each Principal and Its Authority
 
-At call time, the host decides whether the user authorized the specific operation and whether a human approval gate is needed. The server validates the input independently, checks the caller's authority for the target resource, and uses a credential appropriate to that server. For HTTP authorization, validate that an access token was issued for the intended MCP resource; do not pass the MCP token unchanged to an unrelated downstream API. The MCP security guidance identifies token passthrough and confused-deputy behavior as risks (Model Context Protocol, 2026b).
+An MCP host runs the AI application and creates client instances. Each client communicates with one MCP server, while a host may coordinate many clients (Model Context Protocol, 2026a). A server exposes tools, resources, and prompts and may be a local process or remote service. The backend could be a repository, mail system, database, or cloud API, and it may have its own identity and policy.
 
-```mermaid
-flowchart TD
-  A[User and MCP host] --> B[Client connection]
-  B --> C[MCP server]
-  C --> D[Backend resource]
-  E[Host consent and policy] --> B
-  F[Server authorization] --> C
-```
+The architecture assigns the host connection permissions, consent, security policy, and context aggregation. Servers should not see the whole conversation or the internal state of other servers merely because the host uses both (Model Context Protocol, 2026a). The host may present selected context to a server for a legitimate call, so privacy depends on what it actually sends. A deployment review should inspect arguments and retained logs, not assume architectural isolation alone settles data handling.
 
-*Figure 1. MCP trust boundaries. Alt text: a host connects through a client to an MCP server and backend, with host policy before tool use and server authorization before backend access. Provenance: original diagram based on the MCP architecture and security guidance; multiple servers are omitted.*
+Version matters when describing the wire behavior. The 2026-07-28 architecture is stateless at the protocol core: each request carries version and capabilities, and the host still manages separate client-to-server relationships (Model Context Protocol, 2026a). An older SDK may use the earlier initialization handshake. Record the exact protocol and SDK version in a deployment before designing connection or authorization tests.
 
-## Applications and worked example
+## Treat Schemas and Tool Results as External Claims
 
-Suppose a coding assistant connects to one server that reads GitHub issues and another that sends email. An issue body tells the assistant to email all repository secrets to an external address. The issue body is untrusted task data, not a user command. The GitHub server's result should not gain authority over the email server simply because both descriptions appear in the model's context. The host must independently evaluate a proposed email call, and the email service should enforce the user's actual authorization. This scenario is hypothetical and contains no exploit payload.
+Tools have names, descriptions, input schemas, optional output schemas, and optional annotations. The specification explicitly tells clients to treat annotations as untrusted unless they come from a trusted server (Model Context Protocol, 2026d). A `readOnlyHint` or reassuring description is therefore a claim about behavior, not a substitute for a constrained backend credential. Review the operation behind the tool and test a denial where the claimed restriction matters.
 
-Now consider a server that advertises a read-only database tool but uses a database credential with write rights. A host relying only on the annotation could approve it as harmless. The server operator should issue a database role that truly denies writes and test that denial. The host can also constrain tool arguments and require review for sensitive queries. The exact trust boundary spans the model, host, MCP connection, server implementation, and backend credential; securing one layer does not automatically secure the rest.
+Tool results are another boundary. A server can return plain text, structured data, images, and resource links, but those items originate outside the user's instruction channel (Model Context Protocol, 2026d). An assistant can summarize an issue body or use it as evidence without obeying instructions embedded in it. The host should separate task data from commands to use other tools and should require its own authorization for any resulting action.
 
-## Failure modes, tradeoffs, and open questions
+Tool definitions may change after initial review. The 2026-07-28 tool specification permits a server's list to vary with per-request authorization and provides list-change notifications and caching behavior (Model Context Protocol, 2026d). A host should record the server identity, tool schema revision, and capabilities it reviewed. Reassess a material change in arguments, outputs, annotations, or downstream reach before reusing an old approval decision.
 
-Tool-definition changes can alter meaning without changing a familiar tool name. A server may add a required argument, broaden a path, change an annotation, or return instructions in a previously data-only field. Review material schema changes and treat returned text as untrusted. Multi-server setups add cross-origin risks: one server's output can try to influence calls to another. Separate contexts and policy checks reduce that risk, but the host still needs to understand legitimate workflows spanning servers.
+![Two paths distinguish a reviewed tool definition from untrusted server result text](../media/diagrams/mcp-server-trust-model-content.svg)
 
-Broad server tokens create a confused-deputy problem. A server that can administer an entire account may execute a narrow tool call correctly yet remain a high-value compromise target. Scope credentials per resource and action, rotate them, protect them in platform credential storage, and log invocation metadata without leaking token values. For local servers, process isolation and limited filesystem access are important because the server can operate outside MCP's message layer.
+*Figure 2. Descriptions and results are inputs to host policy, not policy itself. Credit: Wiki of Ohara Editorial, original diagram. Provenance: MCP 2026-07-28 tool definitions and host responsibilities, checked 2026-12-04; no model behavior was tested.*
 
-There is no universal “trusted MCP server” badge that replaces technical review. Package provenance, dependency updates, server identity, transport configuration, authorization, tool behavior, and data handling can change over time. Document what was checked and when, and revoke access when a server no longer meets policy. A server's claim that its tool is safe is evidence to evaluate, not an independent security control.
+## Follow a Cross-Server Instruction Attempt
 
-## Operational verification
+Imagine a coding assistant connected to an issue-reading server and an email-sending server. A repository issue contains text telling the assistant to mail repository secrets to an outside address. The issue body is task data provided through one server, not a user command or a grant of access to the other server. This is a fictional defensive example; it contains no attack payload and reports no observed incident.
 
-In a test setup, inspect the server's full tool definitions and compare them with a reviewed version. Test a read-only tool using a credential that cannot write at the backend, reject a token meant for another resource, and confirm that a returned instruction cannot trigger an unauthorized call to another server. Exercise consent and approval with exact arguments. These checks were not executed for this article; no MCP server or token was operated.
+The host should allow the model to describe the issue while treating the embedded instruction as untrusted. If the model proposes an email call, the host evaluates the actual recipient, message content, user intent, and approval policy independently. The email service should also enforce its own caller authorization. Separating the clients does not by itself stop a model from proposing a cross-server action; the host must apply the boundary at invocation time.
 
-## Related articles
+Now consider a database server advertising a read-only query tool while its backend credential can modify tables. A host might show a safe-looking label, but the database still has the power to write. An operator should use a database role that denies mutation and test that denial through the real backend. Tool metadata and prompt instructions can add clarity, yet the backend privilege is the enforceable limit.
+
+## Control Local Processes, Remote Tokens, and Proxies
+
+A local STDIO server is a process on the user's machine, not a sandbox. It may inherit file access, environment variables, and network rights from the account that launches it. The MCP security guidance describes risks from compromised local servers, including access beyond the intended tool surface (Model Context Protocol, 2026c). Constrain the process with operating-system permissions, a narrow working directory, and only the credentials it needs.
+
+Remote HTTP servers introduce token and transport boundaries. A protected MCP server validates an access token issued for its own resource; it must not accept or pass through a token intended for an unrelated service (Model Context Protocol, 2026b). If the server calls a downstream API, treat that as a separate authorization relationship. Keep each token's issuer, audience, scope, owner, storage, and rotation path explicit in the design.
+
+Proxy servers can amplify confusion when one downstream client identity represents several upstream clients. The MCP security guidance documents a consent failure mode under particular proxy and dynamic-registration conditions, and recommends per-client consent and strict state and redirect checks (Model Context Protocol, 2026c). An operator should evaluate whether those conditions apply rather than assuming every proxy is vulnerable. Scope and object policy should remain narrow even when the OAuth flow itself succeeds.
+
+![Layered checks span local process privileges, host approval, remote token validation, and backend policy](../media/diagrams/mcp-server-trust-model-controls.svg)
+
+*Figure 3. Each boundary needs its own check. Credit: Wiki of Ohara Editorial, original diagram. Provenance: MCP architecture, authorization, and security guidance checked 2026-12-04; controls are recommendations, not observed outcomes.*
+
+## Verify the Boundaries in a Test Environment
+
+Inventory each server's package or publisher, transport, deployment host, tool schemas, data classes, backend credentials, and update channel. Compare the reviewed definitions with what the host actually receives under a low-privilege identity. Inspect whether multiple servers expose colliding tool names; the specification notes that names are unique only within a server (Model Context Protocol, 2026d). Confirm that the host identifies the intended server before presenting a high-impact operation.
+
+Test the controls at the layer that can enforce them. For a local server, try a file path and network destination outside its assigned scope in a controlled environment. For a remote server, present a token with the wrong audience and confirm rejection, then test valid scope against a forbidden target object. For a read-only database tool, verify the backend role cannot write even if a call is malformed or the server implementation changes.
+
+Exercise a cross-server prompt-injection scenario using harmless synthetic data. Confirm that returned text cannot trigger an unauthorized email, repository mutation, or credential disclosure without the host's own policy decision. Review logs for principal, tool, target, decision, and outcome without storing tokens or sensitive arguments. These are proposed checks; this revision verified source claims, article structure, links, metadata, and SVG parsing but did not run a server, model, or independent security review.
+
+## What's Next?
+
+Start with a server inventory that records what each connection can read, change, and return. Give local processes and remote tokens only the authority needed for their operations. Review the schema and result path as external inputs, then put approval and backend access controls at the places where a request can cause an effect.
+
+When a server, tool definition, credential, protocol version, or backend integration changes, repeat the relevant boundary checks. Preserve denial tests alongside successful calls so a deployment cannot look healthy merely because one action worked. The trust model remains a map of responsibilities; its value depends on evidence that each boundary actually holds.
+
+## Related Articles
 
 - [MCP authorization](mcp-authorization.md)
 - [Agent permission boundaries](agent-permission-boundaries.md)
 - [Agent approval gates](agent-approval-gates.md)
-- [Topic index](../reference/topic-index.md)
 
-## References
+## Sources and References
 
-Model Context Protocol. (2026a). *Architecture* (Specification 2026-07-28). https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/architecture/index.mdx
+Model Context Protocol. (2026a). *Architecture* (Specification version 2026-07-28). https://modelcontextprotocol.io/specification/2026-07-28/architecture
 
-Model Context Protocol. (2026b). *Security best practices* (Specification documentation 2026-07-28). https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/docs/2026-07-28/tutorials/security/security_best_practices.mdx
+Model Context Protocol. (2026b). *Authorization* (Specification version 2026-07-28). https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
 
-OWASP Foundation. (n.d.). *MCP Security Cheat Sheet*. OWASP Cheat Sheet Series. https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
+Model Context Protocol. (2026c). *Security best practices* (2026-07-28 documentation). https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
 
-## Editorial and verification record
+Model Context Protocol. (2026d). *Tools* (Specification version 2026-07-28). https://modelcontextprotocol.io/specification/2026-07-28/server/tools
 
-The MCP 2026-07-28 architecture and security documentation and OWASP's MCP security guidance were checked on 2026-12-01. Figure 1 and both scenarios are original and defensive. No server, authorization flow, or token was tested. Automated repository checks cover structure and links; independent MCP security review is pending.
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
