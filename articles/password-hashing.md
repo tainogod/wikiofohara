@@ -1,60 +1,85 @@
-# Password hashing
+# Password Hashing Protects Stored Verifiers After an Account Database Breach
 
-> **Last updated:** 2026-11-29 13:32 UTC
+*Choose a password-specific scheme, isolate salts and secret keys correctly, plan work-factor upgrades, and test the complete verification path under realistic load.*
 
-> **Article status:** Researched draft · **Scope:** storage and verification of human-chosen passwords · **Sources checked:** 2026-11-29 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-29T05:36:16-08:00**
 
-**Password hashing** converts a password into a stored verifier using a password-specific, deliberately expensive one-way scheme. A verifier compares a candidate password with that record at sign-in. The goal is to make an offline attack against a stolen verifier database costly; hashing does not stop phishing, session theft, or guessing against a live login endpoint (National Institute of Standards and Technology [NIST], 2025).
+![A password enters a dedicated hashing scheme with a unique salt and work factor, producing a stored verifier without keeping plaintext](../media/diagrams/password-hashing-feature.svg)
 
-## Background and terminology
+*Figure 1. Enrollment stores a verifier and its parameters rather than the password. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of NIST SP 800-63B-4 and OWASP password-storage guidance checked 2026-12-04; no measured resistance is depicted.*
 
-A general-purpose digest such as a single SHA-256 computation is fast by design. Fast computation is useful for file integrity but gives an attacker many guesses per unit of time after a database leak. A password hashing scheme instead accepts a password, a unique salt, and work parameters, and returns a verifier that can be recomputed for comparison. A **salt** is public, random per-password input; it prevents identical passwords from producing identical stored records and frustrates reuse of precomputed tables. A server-held **pepper** is different: it is secret, should live outside the database, and adds an operational key-management problem (NIST, 2025; OWASP Foundation, n.d.).
+Password hashing stores a verifier that an application can recompute when a user signs in. It uses a password-specific scheme with a salt and configurable cost, increasing the work an attacker must perform if a verifier database is stolen. The password itself should not remain in the account record, logs, or support exports (National Institute of Standards and Technology [NIST], 2025).
 
-The current NIST SP 800-63B revision requires salted password storage and recommends an approved password hashing scheme. The algorithm identifier, salt, and cost parameters need to remain available with the verifier so the service can check old records and migrate them. A password manager or passkey changes the authentication workflow, but an application that still accepts passwords must protect the verifier database (NIST, 2025).
+This control addresses offline guessing against captured records. It does not prevent a fraudulent login page from collecting a password, an attacker from trying guesses through the live service, or a stolen session from being reused. A safe design therefore combines storage protection with account recovery controls, abuse monitoring, and appropriate authentication methods.
 
-## Mechanism
+The explanation below focuses on human-chosen passwords at a central verifier. It distinguishes the public per-account salt from an optional server-held secret, and it treats work-factor values as settings to test on real hardware. No production store, password corpus, or target platform was benchmarked for this revision.
 
-At enrollment, the service generates a fresh salt, selects work parameters that fit its capacity and threat model, computes the password verifier, and stores the result with the algorithm metadata. At login, it reads the record, recomputes with the submitted password and stored parameters, and compares the derived value without exposing the stored record to the caller. Successful login can be an opportunity to upgrade an older record: after verifying with its old parameters, recompute with a current scheme and replace it atomically (OWASP Foundation, n.d.).
+## Understand the Stored Verifier and Threat Model
 
-```mermaid
-flowchart TD
-  A["Password and fresh salt"] --> B["Password hashing scheme"]
-  B --> C["Store salt, cost, algorithm, verifier"]
-  D["Login password"] --> E["Recompute from stored parameters"]
-  C --> E
-  E --> F["Compare and decide"]
-```
+A plain digest such as one pass of SHA-256 is deliberately fast, which makes it unsuitable as the sole password-storage scheme. An attacker who copies the account database can test candidate passwords offline without the service's rate limits. A suitable password hashing scheme imposes a configurable cost on each guess. That raises attack cost but cannot guarantee that a weak password remains secret after compromise (NIST, 2025; OWASP Foundation, n.d.).
 
-*Figure 1. Original password-verifier lifecycle. Alt text: enrollment stores the salt and work parameters beside the verifier; login recomputes and compares. Provenance: original diagram based on NIST SP 800-63B and the OWASP Password Storage Cheat Sheet.*
+At enrollment, the service supplies the password and a distinct salt to the scheme, along with its chosen cost parameters. It stores the resulting verifier, salt, algorithm identifier, and cost information. The salt is not secret: its purpose is to make identical passwords produce different records and prevent efficient reuse of precomputed results. NIST requires a salt of at least 32 bits and says it should be chosen to minimize collisions; a deployment may choose a longer random value under its selected library's guidance (NIST, 2025).
 
-## Applications and worked example
+Think of the database breach as a boundary, not a single attack outcome. An adversary may obtain a current table, an older backup, or logs containing enough information to defeat the intended protection. Access control and backup protection remain necessary because even a well-formed verifier can be attacked offline. The hash design reduces the rate and convenience of those guesses; it does not make the copied records harmless.
 
-Suppose a GitHub-connected training portal stores 10,000 password accounts. Two users choose the same password. With distinct random salts, their stored verifier records differ even when the scheme and cost parameters match. If the portal later raises its cost setting, it can migrate each record after the user's next successful login; accounts that never return need a separate expiration or reset policy. This is an illustrative design, not a test of a live portal.
+## Select an Algorithm and Fit Its Cost to Operations
 
-An operator should measure verification latency on the actual deployment hardware and under realistic concurrent sign-in load. A high cost that exhausts the server during an ordinary traffic spike can create an availability problem, while an extremely low cost weakens resistance to offline guessing. Rate limits and abuse monitoring still matter because password hashing protects the stored-verifier scenario, not the online endpoint (NIST, 2025).
+OWASP's password-storage guidance discusses Argon2id, scrypt, bcrypt, and PBKDF2 with different resource and compatibility properties (OWASP Foundation, n.d.). Argon2id and scrypt offer configurable memory use; bcrypt has a legacy ecosystem and an input-length limitation that implementations must handle deliberately. PBKDF2 can be appropriate when a deployment has a governing approval requirement. The name alone says little without the exact implementation, parameters, and platform constraints.
 
-## Failure modes, tradeoffs, and open questions
+NIST requires salted storage and recommends an approved password hashing scheme, with the cost as high as practical without damaging verifier performance (NIST, 2025). It does not provide one permanent cost value for every server. Set a candidate using current library guidance, then measure sign-in latency and CPU or memory demand on the actual hardware at realistic concurrency. Include low-capacity instances, login bursts, and account-recovery paths in that measurement.
 
-Reusing a salt, omitting algorithm and cost metadata, or truncating derived output can complicate validation or migration. Logging submitted passwords defeats the storage design. A database backup containing password verifiers needs the same access controls as the primary store. Weak user-selected passwords can still be recovered eventually, so breached-password screening and phishing-resistant authentication reduce risks that hashing alone cannot address (NIST, 2025).
+A higher cost can slow an offline attacker and also exhaust a busy service if each request consumes too much memory or CPU. A lower cost may make a stolen database cheaper to guess. Record the chosen parameters, the library and version, test hardware, latency distribution, and operational limit. Revisit those values as hardware and guidance change, instead of copying a number from an old article or assuming framework defaults remain suitable.
 
-Argon2id, scrypt, PBKDF2, and bcrypt have different resource and compatibility properties; a deployment must follow its governing standard and tested implementation rather than treating their names as interchangeable. The exact work factor is a maintained operational setting, not a timeless number to copy from an article (OWASP Foundation, n.d.).
+![Enrollment and sign-in lifecycle showing a fresh salt, stored algorithm and cost metadata, recomputation, and migration after a successful login](../media/diagrams/password-hashing-lifecycle.svg)
 
-## Operational verification
+*Figure 2. The stored record supports both verification and later upgrades. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original workflow based on NIST SP 800-63B-4 and OWASP guidance; no implementation or timing result is implied.*
 
-An application owner can review the storage path without learning any user's password. Inspect a test account record to confirm that the algorithm identifier, salt, and cost parameters are present and that no plaintext or reversible password field is stored. Create two test accounts with the same test password and verify that their stored records differ. Then check that a correct password succeeds, an incorrect one fails, and a migrated record still authenticates after the work factor changes. These checks require a controlled test environment; they were not executed for this article. A penetration test of the login endpoint serves a different purpose, because it examines online guessing controls rather than the resistance of a leaked verifier file. Finally, review backups, error logs, and support exports for accidental password or verifier disclosure. The security property belongs to the whole storage and operational path, not only the chosen hashing function.
+## Keep the Salt, Pepper, and Password Separate
 
-## Related articles
+A salt is public account-specific input; a pepper is a server-held secret that should stay outside the password database. NIST recommends an additional keyed hashing or encryption operation with a key known only to the verifier and specifies separate protected storage if it is used (NIST, 2025). OWASP likewise distinguishes peppering from salting. A pepper can reduce the value of a database-only theft, but it adds key availability, rotation, and recovery duties.
 
-- [Security foundations](../security/foundations.md)
-- [Threat modeling](../security/threat-modeling.md)
-- [Topic index](../reference/topic-index.md)
+Do not store a pepper beside the verifier and call the combination protected. A vault, hardware security module, or another controlled key service may support isolation, depending on the threat model and implementation. If that key is lost, existing verifiers may become unusable; if it is disclosed, its extra defense may disappear. Plan key backup, access control, incident response, and rotation before introducing it.
 
-## References
+The password must also stay out of debug logs, analytics events, exception reports, and support tickets. Transport protection matters when users submit it, and backups containing verifiers deserve the same access review as the primary database. Avoid irreversible input transformations that the user cannot predict. A password manager or passkey can improve the user workflow, but a service that still accepts passwords must maintain a safe verifier path.
+
+## Upgrade Old Records Without Breaking Accounts
+
+Store the algorithm and cost beside each verifier so a service can recognize older records. After a successful login against an old record, the verifier has the submitted password briefly and can compute a replacement under the current scheme. Replace the record atomically and discard the plaintext input. This pattern avoids requiring every active user to reset immediately, while keeping verification of old records available during a planned migration (OWASP Foundation, n.d.).
+
+Inactive accounts will not migrate through successful login. A service may set a reset requirement, disable a retired path after a deadline, or preserve an old verifier until a controlled sign-in, depending on its risk and continuity needs. It must avoid a silent downgrade where a new account is created with the old weak scheme. A rollback plan should include how old and new application versions interpret both record formats.
+
+Suppose a fictional training portal has two users with the same password and different salts. Their verifier records should differ, yet both should still pass a correct-password check. If the portal changes its work factor, a login by one user can upgrade that account while the other remains on the previous setting until a later event. This example describes expected behavior, not a measured result from a real portal.
+
+![A migration decision map separates current records, legacy records eligible for login-time upgrade, inactive accounts, and compromised-key response](../media/diagrams/password-hashing-migration.svg)
+
+*Figure 3. Record upgrades and key emergencies follow different paths. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST and OWASP storage requirements; account examples and branches are illustrative.*
+
+## Verify the Full Storage and Login Path
+
+Create controlled test accounts with a chosen test password. Inspect their records to confirm that the password is absent, the salts differ, and each record carries the algorithm and work parameters needed for verification. Confirm that a correct password succeeds and an incorrect one fails without disclosing which part of a stored record caused the failure. Inspect backups, logs, and support exports for accidental password or verifier disclosure.
+
+Exercise an upgrade using a deliberately older test record, then confirm that the new record verifies under the current configuration. Test rollback behavior before deploying a format change, and decide how inactive accounts will be treated. Measure normal and burst authentication load on the intended hardware to find a cost that fits service capacity. These are proposed tests only; no application, password verifier, or benchmark was run for this article.
+
+Separately, test online defenses such as rate limits, suspicious-login monitoring, account recovery, and credential screening. NIST calls for screening newly chosen passwords against a blocklist of common or compromised values (NIST, 2025). A storage algorithm cannot compensate for a reusable password entered on a phishing site or a stolen session cookie. Document which controls address each attack path so a passing hash test is not mistaken for a complete authentication review.
+
+## What's Next?
+
+Inventory the verifier formats in use, including backups and any legacy authentication service. Choose an implementation that meets your governing standard, record its exact parameters, and run controlled latency and concurrency tests before raising its cost. Build a login-time upgrade path and a policy for accounts that never return.
+
+Then check the boundaries around the verifier: key storage if a pepper is used, logging, backup access, recovery, online guessing controls, and phishing-resistant options. The sources and example behavior here were reviewed against NIST and OWASP publications, but no live application or hardware test was performed. Independent technical and visual review remains pending.
+
+## Related Articles
+
+- [Authentication factors](authentication-factors.md)
+- [Secrets management](secrets-management.md)
+- [Key rotation](key-rotation.md)
+
+## Sources and References
 
 National Institute of Standards and Technology. (2025). *Digital identity guidelines: Authentication and authenticator management* (NIST SP 800-63B-4). https://pages.nist.gov/800-63-4/sp800-63b.html
 
 OWASP Foundation. (n.d.). *Password storage cheat sheet*. https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
 
-## Editorial and verification record
+## About the Author
 
-NIST SP 800-63B-4 and the OWASP guidance were checked on 2026-11-29. The portal scenario and diagram are original illustrations; no password-hashing benchmark was run. Markdown and internal links were checked automatically. Independent technical review is pending.
+Wiki of Ohara Editorial maintains practitioner-focused technical reference articles. This revision synthesizes current NIST requirements and OWASP guidance while distinguishing documented recommendations from live test results. No individual author credential or independent reviewer is asserted.
