@@ -1,0 +1,52 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "DNSSEC Validation and Trust-Chain Diagnosis",
+  "meta_description": "Trace DNSSEC trust anchors, DS and DNSKEY records, signatures, and denial proofs to distinguish secure, insecure, bogus, and indeterminate DNS answers.",
+  "slug": "dnssec-validation",
+  "primary_keyword": "DNSSEC validation",
+  "secondary_keywords": [
+    "DNSSEC trust anchor",
+    "DS record",
+    "DNSKEY",
+    "RRSIG",
+    "NSEC3"
+  ],
+  "category": "networking",
+  "tags": [
+    "DNS",
+    "DNSSEC",
+    "validation",
+    "network security",
+    "trust chain"
+  ],
+  "excerpt": "DNSSEC validation authenticates DNS record sets through a chain of keys and signed delegation evidence. This article explains positive and negative answers, the four validation states, and practical diagnosis. Its lookup is hypothetical; no live resolver or signature was tested.",
+  "social_copy": "A DNSSEC signature is only as useful as the trust path behind it. Trace the anchor, DS, DNSKEY, RRSIG, and denial proof before assigning a failure cause.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/dnssec-validation-feature.svg",
+      "description": "trust anchor to signed answer chain"
+    },
+    {
+      "filename": "media/diagrams/dnssec-validation-states.svg",
+      "description": "four distinct DNSSEC validation outcomes"
+    },
+    {
+      "filename": "media/diagrams/dnssec-validation-diagnosis.svg",
+      "description": "trust path diagnosis questions"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:29:44-08:00",
+  "publication_evidence": "Original publication Git commit f8673b4444f21ab9aafee19339e9009146884d0d author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1609,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "RFCs 4033, 4034, 4035, and 5155 checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No live DNS query or cryptographic validation executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent DNSSEC review",
+    "No live resolver or cryptographic signature test",
+    "Visual content not independently reviewed"
+  ]
+}
