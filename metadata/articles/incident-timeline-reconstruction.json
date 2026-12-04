@@ -1,0 +1,52 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Incident Timeline Reconstruction and Clock Error",
+  "meta_description": "Reconstruct incident timelines by preserving raw records, documenting clock offsets, correlating bounded identifiers, and marking uncertain event order.",
+  "slug": "incident-timeline-reconstruction",
+  "primary_keyword": "incident timeline reconstruction",
+  "secondary_keywords": [
+    "forensic timeline",
+    "clock offset",
+    "log correlation",
+    "event timestamps",
+    "incident evidence"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "incident response",
+    "digital forensics",
+    "timeline",
+    "logs",
+    "time synchronization"
+  ],
+  "excerpt": "An incident timeline combines evidence from systems with different clocks, delays, and gaps. This article explains preservation, timestamp normalization, bounded correlation, and qualified conclusions. Its three-system example is hypothetical; only the simple clock-offset arithmetic was checked locally.",
+  "social_copy": "A sorted log is not a defensible incident timeline. Preserve raw timestamps, record clock error, and mark where event order remains uncertain.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/incident-timeline-feature.svg",
+      "description": "preserved source records through normalized and reviewed timeline"
+    },
+    {
+      "filename": "media/diagrams/incident-timeline-clock.svg",
+      "description": "three-minute fast clock correction from 09:05 to 09:02"
+    },
+    {
+      "filename": "media/diagrams/incident-timeline-confidence.svg",
+      "description": "observation, inference, and hypothesis distinctions"
+    }
+  ],
+  "publication_iso": "2026-12-03T00:06:21-08:00",
+  "publication_evidence": "Original publication Git commit d6946fd16fe573a4d9c2dc028462103ebdbef6aa author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1547,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "NIST SP 800-86, NIST SP 800-92, and RFC 3339 checked; illustrative clock correction reproduced with Python datetime; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No incident records analyzed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent forensic-timeline review",
+    "No incident log or production clock measurement",
+    "Visual content not independently reviewed"
+  ]
+}

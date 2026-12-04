@@ -1,61 +1,87 @@
-# Incident timeline reconstruction
+# Incident Timeline Reconstruction Connects Events Without Hiding Clock Uncertainty
 
-> **Last updated:** 2026-12-03 08:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Building and qualifying a defensible event sequence from incident evidence · **Sources checked:** 2026-12-03 · **Technical review:** pending
+*Preserve raw timestamps, normalize with documented offsets, and distinguish observed records from hypotheses before asserting an attack sequence.*
 
-**Incident timeline reconstruction** is the process of arranging evidence from multiple systems into a defensible sequence of events. It helps responders answer when access began, what changed, what data moved, and which actions followed containment. A timeline is an analytical product, not a raw sort of timestamps. Different clocks, time zones, missing logs, delayed collection, and uncertain attribution can make a simple chronological list misleading (Kent et al., 2006).
+**By Wiki of Ohara Editorial · Published 2026-12-03T00:06:21-08:00**
 
-## Background and terminology
+![Preserved records from several systems are normalized, correlated, and reviewed with uncertainty before becoming a timeline](../media/diagrams/incident-timeline-feature.svg)
 
-An event record has at least two relevant times: when an event occurred according to its source, and when an analyst collected or received the record. Some systems also record processing or ingestion time. These values should remain distinct. A cloud audit event written minutes after an API call may be useful, but its ingestion timestamp is not automatically the call time. The analyst should preserve the original timestamp, stated offset or zone, source clock, and the normalized time used for comparison (Kent et al., 2006).
+*Figure 1. A defensible timeline adds source context and uncertainty to chronological order. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST SP 800-86 and SP 800-92, checked 2026-12-03; no incident records were processed.*
 
-An observation is a directly recorded fact, such as a log line that an account authenticated. An inference is a conclusion drawn from one or more observations, such as the claim that a particular person controlled the account. A hypothesis is a possible explanation still awaiting evidence. Putting these in one unqualified narrative creates false certainty. A useful timeline labels the evidentiary status of each entry and links it back to the original record or acquisition reference.
+Incident timeline reconstruction arranges evidence from different systems into a qualified sequence of events. Responders use it to ask when access began, what changed, what data moved, and how containment affected the environment. A timeline is an analytical product, not a raw sort of timestamps. Clock error, ingestion delay, missing records, and uncertain attribution can all change the apparent order (Kent et al., 2006).
 
-## Mechanism
+One event can carry several times: the time assigned by its source, the time a collector received it, and the time an analyst exported or processed it. Those values answer different questions. A cloud audit entry delivered minutes after an action should not have its ingestion time silently substituted for event time. Preserve the original value and its time-zone offset alongside any normalized comparison value.
 
-Start by defining the incident question and affected systems. Preserve relevant logs, disk or memory artifacts, cloud records, tickets, and network observations before retention limits or remediation erase them. Record who collected each source, how, when, and with what integrity checks. NIST's forensic guidance emphasizes preserving evidence and understanding each source's value and limitations during analysis. A timeline built from altered or undocumented sources is hard to defend (Kent et al., 2006).
+This article focuses on evidence handling, time normalization, correlation, uncertainty, and review. A fictional VPN, application, and GitHub sequence illustrates why clock error can defeat a neat narrative. It is not a report of an actual intrusion. No log set, disk artifact, network capture, or production clock was analyzed for this revision.
 
-```mermaid
-flowchart TD
-  A["Preserve source records"] --> B["Normalize time"]
-  B --> C["Link related events"]
-  C --> D["Mark evidence and uncertainty"]
-  D --> E["Review sequence"]
-```
+## Preserve Each Record Before Building a Sequence
 
-*Figure 1. Original editorial workflow for timeline reconstruction. Alt text: preserve records, normalize timestamps, link events, label uncertainty, and review the resulting sequence. Provenance: created from NIST forensic guidance; no external image is reused.*
+Define the incident question and the systems likely to answer it. Preserve relevant logs, cloud audit exports, endpoint artifacts, tickets, and network observations before retention limits or remediation remove them. Record how each source was acquired, by whom, when, and with what integrity or completeness checks. NIST's forensic guidance emphasizes understanding source limitations and maintaining documentation through analysis (Kent et al., 2006).
 
-Normalize times into a common reference, usually UTC, while retaining the raw source value. Determine whether each host clock was synchronized and whether a known offset can be measured. If a clock was five minutes slow during the incident, an event stamped 10:00 may have occurred near 10:05. Do not silently shift it; record the correction, evidence for the offset, and uncertainty range. NIST notes that unsynchronized clocks complicate event reconstruction. The relative order of two events can remain uncertain even after a correction (Kent et al., 2006).
+Keep the raw timestamp, original offset or zone, source identifier, and event ID for every consequential entry. A copied spreadsheet of normalized times is not a substitute for the underlying record. Retain the collection request, pagination, and filter criteria for provider exports. If the source records only seconds, do not later present a millisecond-level event time as though the source measured it.
 
-Next, correlate events using stable identifiers: account IDs, request IDs, process IDs, hostnames, file hashes, session tokens, or transaction IDs where available. A shared IP address is weaker evidence because it can represent many users or a proxy. A process ID can be reused after reboot. The analyst should identify the scope and lifetime of each identifier before treating two records as the same activity. Keep the raw evidence and the normalized timeline linked so another reviewer can challenge or reproduce the correlation.
+Separate source facts from analyst labels. A log may record that an account authenticated, while a claim that a particular person used it is an inference. A possible stolen-token explanation is a hypothesis until other records support it. Mark those levels in the timeline so a reader can trace an assertion back to its actual evidence rather than treating every row as an equally direct observation.
 
-## Applications and worked example
+## Normalize Time Without Erasing Its Origin
 
-Consider a **hypothetical** intrusion investigation involving a VPN gateway, an application server, and a GitHub repository. The VPN log reports a login at 09:02, the application server reports a privileged action at 09:05, and GitHub reports a token use at 09:07. The application server is later found to be three minutes fast. After correction, the privileged action may have occurred near 09:02, too close to confidently order it after the VPN login without more evidence. The timeline should show the corrected estimate and uncertainty rather than asserting a neat chain.
+Choose a common comparison reference, often UTC, and retain the original time value beside the conversion. RFC 3339 provides a widely used timestamp representation with an offset, but a well-formed timestamp does not prove that the source clock was accurate (Klyne & Newman, 2002). Determine whether each system synchronized time and whether a measured offset exists for the incident interval. NIST log-management guidance treats consistent time as important for correlating records (National Institute of Standards and Technology [NIST], 2006).
 
-The team then examines session IDs, account IDs, request identifiers, and network records. If the same account appears in each system, that supports correlation but does not prove one human operated all three. A token may have been stolen or delegated. If an application log includes a request ID linked to a specific VPN session, confidence increases. If no such link exists, the analyst should preserve alternative explanations. This example is illustrative; no incident records were processed for this article.
+A clock correction must be explicit. If a server clock was three minutes fast, an event it stamped 09:05 may correspond to about 09:02 on a trusted reference. Record the offset evidence, when it was measured, and whether it may have changed during the incident. A correction derived from one later measurement may be less certain than a time-service record spanning the event.
 
-An event row can contain source ID, original timestamp, normalized timestamp, estimated clock error, event description, actor or account, affected resource, evidence location, confidence, and analyst note. The row should avoid storing secrets copied from logs. A timeline can include “first observed” and “last observed” markers, but these are not necessarily the actual start and end of attacker activity. Log retention or collection gaps can hide earlier or later actions. State the observation window explicitly.
+Time precision and uncertainty differ by source. A file timestamp may have coarse resolution, while a packet capture may offer finer resolution but depend on a host clock with its own error. Represent an event as an interval when the evidence supports only a range. If two intervals overlap, their order may remain unresolved even after normalization. Do not force a total order merely to make the narrative smoother.
 
-## Failure modes, tradeoffs, and open questions
+![An event stamped 09:05 by a clock three minutes fast maps near 09:02, with source and uncertainty preserved](../media/diagrams/incident-timeline-clock.svg)
 
-Sorting by timestamp without clock analysis is the most common failure. Another is confusing detection time with event time. A third is building a single narrative too early and discarding contradictory records. Keep alternative hypotheses visible until evidence rules them out. Automation can parse and merge millions of events, but it cannot independently establish that two accounts belong to the same operator or that a missing event never happened (Kent et al., 2006).
+*Figure 2. The offset changes the estimated event time but does not eliminate uncertainty. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original arithmetic example checked locally on 2026-12-03; no production clock was measured.*
 
-Time precision also varies. A file timestamp may have one-second resolution, while a network capture has finer resolution and a cloud service may report rounded or delayed times. Presenting all entries with millisecond precision can imply accuracy the evidence does not have. Where evidence supports only an interval, use an interval. If two events overlap within uncertainty, mark their order unresolved. This is especially important when assessing whether a control blocked an action before or after exfiltration.
+## Correlate Events Through Bounded Identifiers
 
-Preserve versions of the timeline as new evidence arrives. Record corrections to earlier entries, the source that changed the conclusion, and who made the analytical change. Independent review should inspect representative source records, clock assumptions, and the link between consequential claims and evidence. A timeline is strongest when a reader can trace every important sentence back to a preserved artifact and understand what remains unknown.
+After time normalization, connect events with identifiers whose scope is known. Account IDs, request IDs, session IDs, process IDs, host IDs, and file hashes can support a link, but each has limits. A shared IP address may represent a proxy or many users; a process ID can be reused after restart. State why two records are linked and which alternatives remain plausible.
 
-## Related articles
+In a fictional investigation, a VPN records a login at 09:02, an application records a privileged action at 09:05, and GitHub records token use at 09:07. The application clock is later found to be three minutes fast, so its action may belong near 09:02. Without tighter clock evidence, the analyst cannot confidently say it occurred after the VPN login. The arithmetic was checked locally; the scenario contains no observed logs.
+
+The same account appearing in all three systems strengthens an investigative lead but does not establish one human operator. A stolen token or delegated access could produce a similar pattern. A request ID linked to a specific session, a matching host, and corroborating network records can narrow the explanation. Preserve contradictory records and missing links alongside the preferred hypothesis.
+
+## Mark What the Timeline Cannot Establish
+
+A first observed event is not necessarily the attack's first action. Logging may have started late, a provider may have expired older records, or an attacker may have used an unmonitored path. Likewise, the last observed event does not prove the actor stopped. Label the observation window and every known retention or collection gap. A timeline should not convert silence into a negative finding without coverage evidence.
+
+Detection time, event time, and response time can be far apart. An alert generated at 10:00 may summarize behavior that began earlier, and a ticket opened at 10:15 may mark only when an analyst noticed it. Keep those events separately named. If a containment action changed the system, document its time and the effect on later evidence rather than placing it in the same causal chain as attacker activity without qualification.
+
+Revise the timeline as new evidence arrives, but preserve the earlier version and the reason for each change. An independent reviewer should inspect source records, offset assumptions, and consequential links. Automation can merge and sort many rows, yet it cannot decide that two identities represent one person merely from proximity in time. Keep the analytical judgment visible.
+
+![A timeline row distinguishes recorded observation, correlated inference, and unresolved hypothesis](../media/diagrams/incident-timeline-confidence.svg)
+
+*Figure 3. Claims of different evidentiary status should remain distinct. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST forensic and log-management guidance, checked 2026-12-03; no confidence scores are invented.*
+
+## Verify the Sequence Against Original Evidence
+
+For a review, select a consequential timeline entry and trace it to the preserved artifact, collection record, raw timestamp, normalized conversion, and correlation rationale. Confirm the source's clock condition and any offset calculation. Check whether a change in one event's time would alter a major conclusion. This review should be performed on controlled copies so the original remains available.
+
+Test the hypothetical arithmetic separately: subtracting a three-minute fast-clock offset from 09:05 yields 09:02. That simple calculation was reproduced locally, but the real uncertainty would require measurements of drift and precision. Do not report a corrected instant more precisely than the evidence allows. If two events still overlap, mark their order unknown.
+
+For this revision, NIST SP 800-86, NIST SP 800-92, and RFC 3339 were checked as primary sources. Article structure, relative links, metadata, SVG XML, and the illustrative offset calculation were checked locally. No incident records or clock measurements were analyzed. Independent forensic-timeline review remains pending.
+
+## What's Next?
+
+Choose one incident question and identify the records needed to answer it. Preserve the originals, record each source's time format and clock condition, and create a small timeline that keeps raw and normalized times side by side. Mark every link as observation, inference, or hypothesis.
+
+Ask a second analyst to trace the most important conclusion back to its sources and challenge the assumed order where intervals overlap. Update the timeline with that review while preserving earlier versions. A useful reconstruction explains both what the evidence supports and where the sequence remains uncertain.
+
+## Related Articles
 
 - [Incident evidence preservation](incident-evidence-preservation.md)
 - [Security log normalization](security-log-normalization.md)
 - [NTP and secure time](ntp-and-secure-time.md)
 
-## References
+## Sources and References
 
-Kent, K., Chevalier, S., Grance, T., & Dang, H. (2006). *Guide to integrating forensic techniques into incident response* (NIST SP 800-86). National Institute of Standards and Technology. https://csrc.nist.gov/pubs/sp/800/86/final
+Kent, K., Chevalier, S., Grance, T., & Dang, H. (2006). *Guide to integrating forensic techniques into incident response* (NIST Special Publication 800-86). National Institute of Standards and Technology. https://csrc.nist.gov/pubs/sp/800/86/final
 
-## Editorial and verification record
+Klyne, G., & Newman, C. (2002). *Date and time on the Internet: Timestamps* (RFC 3339). RFC Editor. https://www.rfc-editor.org/rfc/rfc3339
 
-NIST SP 800-86 was checked on 2026-12-03 for evidence handling, timestamps, and event correlation. The figure and three-system scenario are original and hypothetical. No logs were acquired or reconstructed for this article. The example's clock correction was checked arithmetically; actual uncertainty would require measurement. Independent technical review is pending.
+National Institute of Standards and Technology. (2006). *Guide to computer security log management* (Special Publication 800-92). https://csrc.nist.gov/pubs/sp/800/92/final
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
