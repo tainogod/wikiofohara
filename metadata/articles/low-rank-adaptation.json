@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Low-Rank Adaptation: LoRA Mechanism and Limits",
+  "meta_description": "Understand LoRA matrix factors, parameter savings, target modules, training evaluation, adapter packaging, and the critical base-model dependency.",
+  "slug": "low-rank-adaptation",
+  "primary_keyword": "low-rank adaptation",
+  "secondary_keywords": [
+    "LoRA fine-tuning",
+    "parameter-efficient training",
+    "adapter rank",
+    "LoRA matrix factorization",
+    "adapter deployment"
+  ],
+  "category": "AI training",
+  "tags": [
+    "LoRA",
+    "fine-tuning",
+    "adapters",
+    "training",
+    "model evaluation",
+    "AI"
+  ],
+  "excerpt": "LoRA trains two small matrices as an update to frozen model weights. This article derives the update, checks an illustrative parameter count, and covers training data, evaluation, packaging, and limits. No adapter was trained or deployed for this revision.",
+  "social_copy": "A LoRA adapter saves trainable parameters, not the entire base model. Track the checkpoint, tokenizer, rank, target modules, and measured task behavior.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/low-rank-adaptation-feature.svg",
+      "description": "frozen weight and trainable factor paths"
+    },
+    {
+      "filename": "media/diagrams/low-rank-adaptation-count.svg",
+      "description": "illustrative full versus rank-16 parameter count"
+    },
+    {
+      "filename": "media/diagrams/low-rank-adaptation-deployment.svg",
+      "description": "adapter base dependency and validation"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1529,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Hu et al. 2021 original paper and Hugging Face PEFT main LoRA conceptual guide checked; 4096×4096 and rank-16 counts recalculated arithmetically; article structure, links, repository checks, metadata, SVG XML checked locally. No training or inference run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent ML review",
+    "No adapter training, compatibility, or inference test",
+    "PEFT implementation version not installed or tested",
+    "Visual content not independently reviewed"
+  ]
+}

@@ -201,4 +201,8 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/lm-studio-evaluation.svg` | [LM Studio](../articles/lm-studio.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/lm-studio-readiness.svg` | [LM Studio](../articles/lm-studio.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
+| `diagrams/low-rank-adaptation-feature.svg` | [Low-rank adaptation](../articles/low-rank-adaptation.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/low-rank-adaptation-count.svg` | [Low-rank adaptation](../articles/low-rank-adaptation.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/low-rank-adaptation-deployment.svg` | [Low-rank adaptation](../articles/low-rank-adaptation.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+
 For external images, record author, title, source URL, license, modifications, and attribution text before use. A citation does not by itself grant permission to reuse an image.
