@@ -1,63 +1,85 @@
-# DHCPv4 lease lifecycle
+# DHCPv4 Leases Move From Address Selection Through Renewal and Expiration
 
-> **Last updated:** 2026-11-29 20:04 UTC
+*Follow the client states, messages, and timers that govern IPv4 address use, then diagnose outages with packet and server evidence.*
 
-> **Article status:** Researched draft · **Scope:** address allocation, renewal, rebinding, and expiration in DHCPv4 · **Sources checked:** 2026-11-29 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-29T12:09:42-08:00**
 
-The **DHCPv4 lease lifecycle** is the sequence by which a client obtains an IPv4 address and other network configuration for a limited time, then renews, rebinds, or releases that allocation. A lease is a time-bounded authorization to use an address, not a permanent identity for a device. This article covers the DHCPv4 state and message sequence in RFC 2131; DHCPv6 has a related but separate protocol and lifetime model (Droms, 1997).
+![DHCPv4 client states move from discovery to bound use, renewal at T1, rebinding at T2, and expiration](../media/diagrams/dhcp-lease-lifecycle-feature.svg)
 
-## Background and terminology
+*Figure 1. The principal DHCPv4 lease path, with error and reboot branches omitted for clarity. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original rendering of RFC 2131 state and timer descriptions, checked 2026-12-03; no packet capture was used.*
 
-A DHCP server manages a pool or other policy for address allocation. A client can start without a usable address and broadcast to discover servers. A **relay agent** may forward messages across a router so the server can serve another subnet. The familiar four-message acquisition shorthand is DISCOVER, OFFER, REQUEST, ACK, but the actual protocol also includes renewal, negative acknowledgment, decline, release, and information-only paths. Options can carry a router, DNS servers, and lease time; those are configuration values, not guarantees that the named services are reachable (Droms, 1997).
+A DHCPv4 lease lets a client use an IPv4 address and related configuration for a bounded period. The client obtains an offer, requests an allocation, and receives an acknowledgment before using the assigned settings. It later tries to renew the lease, then to rebind through any suitable server if the original server does not respond. Expiration ends authorization to keep using the address.
 
-The client tracks a lease expiration and two earlier timers, **T1** and **T2**. T1 triggers renewal with the server that granted the address. T2 triggers rebinding, in which the client can seek an extension from another available server. RFC 2131 gives defaults of half the lease duration for T1 and 0.875 of the duration for T2 when the server does not specify them. These are relative durations; the client does not need to synchronize its clock with the server to use them (Droms, 1997).
+A lease is not a permanent device identity. The same address can be reassigned after expiration, and a device can receive a different one after a network move. Troubleshooting therefore requires time-bound client and server evidence rather than an address alone. A working address also does not establish that the default router or DNS service supplied in options is reachable.
 
-## Mechanism
+This article covers DHCP for IPv4 as specified in RFC 2131, with option numbers from RFC 2132. DHCPv6 has a separate specification and should not be inferred from these states or default timers. The eight-hour lease example below is calculated from RFC defaults, not observed on a live network. No DHCP server, relay, or client was exercised for this revision.
 
-In the initial state, the client sends DHCPDISCOVER and can receive one or more DHCPOFFER messages. It selects an offer and sends DHCPREQUEST to announce its selection. The selected server replies with DHCPACK if the allocation stands, and the client enters BOUND after applying the configuration. A DHCPNAK instead rejects the proposed address and sends the client back toward initialization. This flow is subject to retransmission and state-specific rules, so a capture may not always show exactly one of each message (Droms, 1997).
+## Discover an Offer and Request One Address
 
-At T1, the bound client sends a unicast DHCPREQUEST to the original server. A DHCPACK extends the lease and returns it to BOUND. If that does not succeed by T2, the client broadcasts a DHCPREQUEST in REBINDING so another server can respond. If the lease expires without an ACK, the client must stop using that address and seek a new configuration. A client can also send DHCPRELEASE when it voluntarily gives up the address, although a device that disappears without sending RELEASE simply leaves the server to reclaim the lease later (Droms, 1997).
+A client without a usable lease typically sends DHCPDISCOVER to locate servers. One or more servers can return DHCPOFFER messages with an address and proposed configuration. The client chooses an offer and sends DHCPREQUEST to indicate the selection. The selected server replies with DHCPACK if it commits the allocation, after which the client enters BOUND and can use the parameters (Droms, 1997).
 
-```mermaid
-stateDiagram-v2
-  [*] --> SELECTING: DISCOVER
-  SELECTING --> REQUESTING: OFFER and REQUEST
-  REQUESTING --> BOUND: ACK
-  BOUND --> RENEWING: T1
-  RENEWING --> BOUND: ACK
-  RENEWING --> REBINDING: T2
-  REBINDING --> BOUND: ACK
-  REBINDING --> SELECTING: lease expires
-```
+The familiar discover-offer-request-ack sequence is a useful shorthand, not the entire protocol. The client may retransmit messages, reject an unusable address, or return through initialization after a negative acknowledgment. A client with a remembered lease can use a reboot verification path instead of beginning with a fresh selection. Captures should be interpreted against the current client state rather than expected to show one perfect four-packet exchange.
 
-*Figure 1. Simplified DHCPv4 lease states. Alt text: a client selects an offer, becomes bound, attempts renewal at T1, rebinding at T2, and returns to selection if the lease expires. Provenance: original diagram derived from RFC 2131; error and reboot states are omitted.*
+A relay agent can forward client messages to a server on another subnet. This arrangement lets one service manage addresses for several networks, but it adds a path that can fail independently of the server. Identify the link, relay, server, transaction ID, and client identifier when correlating logs. A packet observed near the client may not be the same packet format the server sees after relay processing.
 
-## Applications and worked example
+## Track Lease Time, T1, and T2 Separately
 
-Consider an illustrative eight-hour lease with no explicit T1 or T2 option. Using the RFC defaults, renewal begins around four hours and rebinding around seven hours after the lease begins. If the original server is temporarily unavailable at hour four but another authorized server responds at hour seven, the client may keep the address after a successful ACK. If no server responds before hour eight, the client cannot assume the address remains valid. The arithmetic is 0.5 × 8 = 4 and 0.875 × 8 = 7; actual timer behavior can include randomization and server-supplied values (Droms, 1997).
+The lease duration sets the outside boundary for using the assigned address. T1 is the point at which a BOUND client begins RENEWING with the server that granted it the lease. T2 is the later point at which the client enters REBINDING and can ask another server to extend the allocation. RFC 2131 computes expiration from the client's DHCPREQUEST send time and the duration in the ACK; its defaults are 0.5 times the lease for T1 and 0.875 times the lease for T2 when the server does not supply values (Droms, 1997).
 
-When troubleshooting a client that loses connectivity at regular intervals, correlate packet capture, client lease state, server logs, relay configuration, and actual lease timers. A missing DHCPACK may indicate packet loss, relay failure, server policy, address conflict, or an unreachable server. An address seen in a packet capture should not automatically be attributed to the same device days later, because leases can be reassigned.
+RFC 2132 defines the IPv4 address lease time option as code 51, renewal time as code 58, and rebinding time as code 59 (Alexander & Droms, 1997). Inspect the actual ACK before using defaults, since a server may specify different valid times. These timers are relative to the lease, so ordinary client-server wall-clock synchronization is not needed to count them. Logs still need time-zone and clock context when incidents are reconstructed.
 
-## Failure modes, tradeoffs, and open questions
+For an illustrative eight-hour lease without explicit T1 or T2 values, the default renewal point is four hours and the default rebinding point is seven hours. The calculations are 0.5 × 8 = 4 and 0.875 × 8 = 7. They identify state-transition thresholds, not guaranteed moments when an ACK appears. Retransmission timing and network conditions can shift observed packets.
 
-Overlapping pools, unauthorized DHCP servers, incorrect relay configuration, and exhausted address ranges can produce confusing or conflicting configuration. A DHCPACK can give a valid address with an unusable default gateway or DNS server, so address assignment alone does not prove connectivity. Client identifiers and MAC addresses can aid correlation, but both can change or be spoofed; durable asset identity needs more than a lease log.
+![An eight-hour illustrative lease marks T1 at four hours, T2 at seven hours, and expiry at eight hours](../media/diagrams/dhcp-lease-lifecycle-timers.svg)
 
-Short leases reclaim addresses quickly but increase renewal traffic and sensitivity to outages. Long leases reduce churn but keep abandoned addresses allocated longer. Administrators should choose duration using pool size, mobility, and server resilience, then test the behavior when one server or relay is unavailable.
+*Figure 2. Default timer arithmetic for a hypothetical eight-hour lease with no explicit T1 or T2 options. Credit: Wiki of Ohara Editorial, original diagram. Provenance: calculation from RFC 2131 defaults, checked 2026-12-03; the figure is not a captured lease.*
 
-## Operational verification
+## Renew, Rebind, or Stop Using the Address
 
-In a controlled test network, capture a client's DHCP traffic from acquisition through a forced renewal and inspect the message type, transaction ID, server identifier, address, and lease-time options. Compare the observed T1 and T2 options with the server configuration. Do not assume the defaults if the server supplied explicit values. Review server logs to map the lease to a client identifier and time interval, preserving the log's time zone. A test that simply runs an operating-system address display command proves only the client's present configuration; it does not demonstrate how the lease was granted or whether rebinding works. These steps are a proposed test plan and were not executed for this article.
+At T1, the client in RENEWING sends DHCPREQUEST to the original server, normally by unicast. A DHCPACK extends or updates the lease and returns the client to BOUND. A client that receives a DHCPNAK cannot simply continue to treat its previous configuration as valid. RFC 2131 specifies state-dependent responses and retransmission behavior, so operators should consult the packet sequence rather than infer one cause from a missing ACK (Droms, 1997).
 
-## Related articles
+If no renewal succeeds before T2, the client enters REBINDING and broadcasts a DHCPREQUEST. This gives other authorized servers a chance to respond. Rebinding can help when the original server is unreachable, provided the other server can make a valid decision about the address. A successful ACK restores a bound lease; otherwise the client keeps trying only until the lease expires.
+
+When the lease expires before an ACK, RFC 2131 requires the client to stop using that network address and return to initialization. The client may send DHCPRELEASE when voluntarily giving it up, but a powered-off device may disappear without doing so. The server can reclaim the lease according to its own state and policy later. This explains why a former lease entry is evidence of past allocation, not perpetual ownership.
+
+## Diagnose Failures With State and Packet Evidence
+
+Regular connectivity loss near a lease boundary is a clue, not a diagnosis. Compare the client state and lease options with packet capture, server logs, relay configuration, and link behavior. A renewal request may be absent because the client failed to send it, or an ACK may be lost on the return path. Different observations point to different owners of the next check.
+
+Overlapping pools, an unauthorized DHCP server, exhausted addresses, or a misconfigured relay can produce conflicting or missing offers. A valid ACK may still include an unusable router or DNS option, leaving the client addressed but unable to reach its application. Distinguish address acquisition from subsequent connectivity tests. The server's allocation record and the client's applied configuration should agree before investigating higher layers.
+
+Short leases reclaim addresses sooner and can increase renewal traffic and sensitivity to a server outage. Long leases reduce churn but can hold abandoned addresses longer. Choose a duration using pool size, mobility, and resilience requirements rather than a fixed universal number. Rehearse behavior during loss of one server or relay before claiming the design tolerates that failure.
+
+![A diagnostic split distinguishes missing discover, missing offer, missing acknowledgment, and valid lease with failed services](../media/diagrams/dhcp-lease-lifecycle-diagnosis.svg)
+
+*Figure 3. Observations that separate allocation failure from later connectivity failure. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial diagnostic model based on RFC 2131 and RFC 2132, checked 2026-12-03; no network was measured.*
+
+## Verify a Lease in a Controlled Network
+
+Capture a controlled client's traffic from acquisition through a forced renewal. Record message type, transaction ID, client and server identifiers, assigned address, and lease, T1, and T2 options. Compare the decoded options with server configuration and the client's displayed state. A present address alone proves neither which server supplied it nor whether rebinding works.
+
+Test a server interruption only in a safe test network. Observe whether the client attempts unicast renewal, enters broadcast rebinding at the configured T2, and stops using an unextended address at expiration. Preserve the packet timestamps and the server log time zone. Do not generalize one client implementation's retransmission cadence to every platform.
+
+These are proposed checks, not completed tests for this article. RFC 2131 and RFC 2132 were checked and the eight-hour arithmetic was verified directly; the diagrams are explanatory drawings. The repository's structural, link, metadata, and SVG checks do not substitute for a live network test. Independent protocol review remains pending.
+
+## What's Next?
+
+For an intermittent client, collect its actual ACK options and compute the expected renewal and rebinding windows. Place packet and server events on the same time axis, then identify where the expected exchange stops. Keep a record of which address belonged to which client during the relevant lease interval.
+
+For a new DHCP deployment, test an unavailable server and a failed relay before relying on lease duration as a resilience mechanism. Confirm that router and DNS options work after the lease is granted. An explicit state trace turns “DHCP is down” into a smaller, testable network question.
+
+## Related Articles
 
 - [Networking](../it/networking.md)
 - [DNSSEC validation](dnssec-validation.md)
-- [Topic index](../reference/topic-index.md)
+- [Defensive operations](../security/defensive-operations.md)
 
-## References
+## Sources and References
+
+Alexander, S., & Droms, R. (1997). *DHCP options and BOOTP vendor extensions* (RFC 2132). RFC Editor. https://www.rfc-editor.org/rfc/rfc2132
 
 Droms, R. (1997). *Dynamic Host Configuration Protocol* (RFC 2131). RFC Editor. https://www.rfc-editor.org/rfc/rfc2131
 
-## Editorial and verification record
+## About the Author
 
-RFC 2131 was checked on 2026-11-29. The eight-hour example was calculated directly from the RFC defaults. The diagram is original. No live packet capture or DHCP server test was performed. Markdown and internal links were checked automatically; independent technical review is pending.
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
