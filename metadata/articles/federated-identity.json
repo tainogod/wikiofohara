@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Federated Identity Trust and Assertion Validation",
+  "meta_description": "Follow identity provider assertions, relying-party validation, account mapping, and session revocation to understand federated login and its limits.",
+  "slug": "federated-identity",
+  "primary_keyword": "federated identity",
+  "secondary_keywords": [
+    "identity provider",
+    "relying party",
+    "federation assertion",
+    "OpenID Connect ID token",
+    "single sign-on"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "identity",
+    "federation",
+    "single sign-on",
+    "OpenID Connect",
+    "authentication",
+    "authorization"
+  ],
+  "excerpt": "Federated identity lets a relying party accept authentication evidence from a trusted identity provider. This article explains assertion validation, issuer-subject mapping, local authorization, key rollover, and revocation. Its wiki deployment is hypothetical; no login or token was tested.",
+  "social_copy": "A valid identity assertion is not permission to every resource. Check issuer, audience, session binding, account mapping, and local role rules.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/federated-identity-feature.svg",
+      "description": "user, identity provider, and relying-party trust path"
+    },
+    {
+      "filename": "media/diagrams/federated-identity-validation.svg",
+      "description": "issuer, audience, binding, and account-mapping checks"
+    },
+    {
+      "filename": "media/diagrams/federated-identity-lifecycle.svg",
+      "description": "identity-provider and relying-party session lifecycles"
+    }
+  ],
+  "publication_iso": "2026-11-30T12:04:36-08:00",
+  "publication_evidence": "Original publication Git commit 860f3ed497b00cbea0fe04b9630c7b46f0b87839 author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1614,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "NIST SP 800-63C-4 and OpenID Connect Core 1.0 incorporating errata set 2 checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No IdP, RP, or token tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent identity-engineering review",
+    "No login, token validation, key rollover, or revocation test",
+    "Visual content not independently reviewed"
+  ]
+}

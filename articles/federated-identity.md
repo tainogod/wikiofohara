@@ -1,67 +1,85 @@
-# Federated identity
+# Federated Identity Transfers Authentication Evidence Across a Defined Trust Boundary
 
-> **Last updated:** 2026-11-30 20:01 UTC
+*Follow the identity provider, protected assertion, and relying party checks to separate successful login from local authorization and session control.*
 
-> **Article status:** Researched draft · **Scope:** trust relationships and assertions between an identity provider and relying party · **Sources checked:** 2026-11-30 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-30T12:04:36-08:00**
 
-**Federated identity** lets one service, the identity provider (IdP), authenticate a person and convey a protected assertion to another service, the relying party (RP). The RP can then establish a local session without collecting the person's primary credential. Federation can support single sign-on across organizations, but it transfers trust to the IdP, the protocol configuration, and the RP's validation logic. An assertion is a statement about an account and authentication event; it is not automatic authorization to every resource at the RP (National Institute of Standards and Technology [NIST], 2025).
+![A user authenticates with an identity provider and a relying party validates an assertion before creating a local session](../media/diagrams/federated-identity-feature.svg)
 
-## Background and terminology
+*Figure 1. The relying party validates an assertion under a prior trust agreement. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST SP 800-63C-4 and OpenID Connect Core 1.0, checked 2026-12-03; protocol messages are simplified.*
 
-An IdP controls authentication for subscriber accounts. An RP consumes a federation assertion, such as an OpenID Connect ID token or a SAML assertion, under a trust agreement. The assertion includes a subject or federated identifier, audience, issuer, time restrictions, and other protocol-specific data. The RP maps that identifier to a local account or creates an account under a provisioning policy. The identity proofing and authenticator strength behind the login affect what confidence the RP can place in the assertion (NIST, 2025).
+Federated identity lets a relying party (RP) accept authentication evidence from a separate identity provider (IdP). The person authenticates at the IdP, which issues a protected assertion for the RP under a configured trust relationship. The RP validates that assertion and may establish its own application session. It need not collect the person's primary credential, but it becomes dependent on the IdP and the validation rules at the boundary (National Institute of Standards and Technology [NIST], 2025).
 
-Federation is often described as “one login,” but several independent decisions remain. The IdP decides whether a user authenticated; the RP decides what that user may do locally. A directory group or role claim can inform authorization only if the RP trusts its source, meaning, freshness, and provisioning process. A shared email address is not a stable identity key by itself, because addresses can be renamed or reassigned. Persistent mapping should use a protocol-defined identifier scoped to the issuer.
+Federation often appears to users as single sign-on, yet authentication and authorization remain separate decisions. The IdP can say which account authenticated and under what conditions; the RP decides what that account may do in its own service. A valid assertion intended for another RP must not create a local session. A successful login also does not prove that a role claim is current or that an existing RP session has been revoked.
 
-## Mechanism
+This article focuses on the trust arrangement, assertion validation, account mapping, and session lifecycle. OpenID Connect provides a concrete protocol example; SAML can express similar federation goals with different message formats and bindings. A fictional wiki deployment illustrates the decisions, not the actual Wiki of Ohara configuration. No IdP, RP, token, or login flow was tested for this revision.
 
-The parties establish trust before a user logs in. The RP configures the intended IdP, accepted signing keys or metadata, protocol endpoints, client identity, redirect addresses, and permitted claims. The IdP registers the RP and constrains which assertions it may receive. During login, the RP creates a request tied to the browser session. The user authenticates at the IdP, which returns a protected assertion through the specified protocol channel. The RP verifies signature or other protection, issuer, audience, expiration, correlation with its request, and any required replay protection before establishing its own session (NIST, 2025).
+## Establish Trust Before a User Starts Login
 
-Back-channel and front-channel federation expose different information to the browser and require different safeguards. Regardless of channel, a replayed or substituted assertion must not authenticate an unrelated session. The RP should reject an assertion intended for another service even if the same IdP signed it. When multiple IdPs are allowed, the account mapping must include the issuer so identical subject strings cannot collide. User logout, account disablement, and session revocation require explicit design; a valid assertion at one moment does not ensure indefinite access.
+An RP first decides which IdP it will trust, which protocol endpoints and signing keys are accepted, which client or service identifier represents it, and which claims it needs. The IdP registers the RP and constrains where authentication responses may be delivered. Metadata and keys are security inputs, not merely convenience settings. An uncontrolled change to their source can alter who may assert identities to the RP.
 
-```mermaid
-sequenceDiagram
-  participant U as User
-  participant R as Relying party
-  participant I as Identity provider
-  U->>R: Request protected service
-  R->>I: Initiate federated login
-  U->>I: Authenticate
-  I-->>R: Protected assertion
-  R->>R: Validate and map account
-  R-->>U: Local session
-```
+NIST describes federation as exchanging protected assertions between parties with defined roles and safeguards (NIST, 2025). In OpenID Connect, the ID token carries claims about an authentication event and has an issuer, subject, audience, and expiration among its core fields (Sakimura et al., 2023). The RP must interpret them under the exact protocol profile it uses. A token's readable claims do not make it trustworthy before validation.
 
-*Figure 1. Simplified federation transaction. Alt text: the user accesses a relying party, authenticates at an identity provider, and the relying party validates an assertion before creating a session. Provenance: original diagram based on NIST SP 800-63C-4; protocol-specific messages are abbreviated.*
+The trust agreement should also define attribute meaning and privacy. A group name might mean “employee” at one IdP but have a different lifecycle at another. The RP should request only attributes needed to deliver its service and decide which system is authoritative for each. A broker can reduce integration work, but it becomes another party able to transform or relay identity information and needs its own accountability.
 
-## Applications and worked example
+## Validate the Assertion and Bind It to the Session
 
-Consider a hypothetical company that lets staff use its managed identity service to sign in to a GitHub-connected wiki. The wiki trusts one configured issuer and maps each issuer-subject pair to a wiki account. An employee whose IdP account is disabled cannot start a new federated login, but an already active wiki session may remain until the RP expires or revokes it. The operational design therefore defines session lifetime and how provisioning or deprovisioning events reach the wiki. This scenario does not assert any capability of the actual Wiki of Ohara deployment.
+A browser-based login begins with an RP request tied to a local browser session. After the person authenticates, the IdP returns protocol material to the RP, sometimes through both browser and back-channel steps. The RP verifies the protection on the assertion and checks the intended issuer, audience, validity period, and correlation or replay safeguards. OpenID Connect Core specifies ID-token validation requirements and flow-specific checks; a generic “signature valid” flag is insufficient (Sakimura et al., 2023).
 
-Suppose a contractor also has an account at another accepted IdP and both accounts use the same email address. The wiki must not merge them automatically on email alone. The person should link accounts through a controlled process if the organization wants one local identity. The RP then applies its own permissions, such as editor or reader, rather than treating every successful federation as an editor approval. That distinction matters when group claims are stale or a trust agreement changes.
+An assertion signed by a trusted IdP can still be wrong for this login if it targets another client or arrives outside its permitted time. A replayed assertion must not authenticate an unrelated session. When multiple IdPs are configured, the RP must bind the subject to its issuer rather than treating an identical subject string from two issuers as one person. NIST's federation requirements address assertion protection against manufacture and reuse at a different RP (NIST, 2025).
 
-## Failure modes, tradeoffs, and open questions
+Only after validation should the RP map the federated identity to a local account and create a local session. A persistent subject identifier scoped to the issuer is safer for mapping than email alone because addresses can change or be reassigned. The RP then applies its own permissions. A role or group claim may inform them, but the RP must know its source, freshness, and provisioning rules before granting access.
 
-Misconfigured issuer or audience validation can turn a valid token for one client into an unauthorized login at another. Stale signing keys can break legitimate access; unconstrained key discovery can weaken the trust boundary. Protect metadata updates and rehearse IdP certificate or key rotation. An IdP outage can prevent new logins even if the RP itself is healthy, so critical services may need an explicit break-glass procedure with separate logging and oversight.
+![Issuer, audience, time, correlation, and account mapping are distinct relying-party checks](../media/diagrams/federated-identity-validation.svg)
 
-Provisioning can lag authentication. A user may authenticate successfully but lack a local role, or a removed group membership may persist in an RP session. Define how often attributes refresh and which system is authoritative. Privacy also matters: assertions should include only attributes the RP needs, and identifiers should be scoped according to the trust agreement. A federation broker may simplify integrations while adding another party that can see or transform assertions.
+*Figure 2. Each check closes a different substitution or mapping error. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original summary of NIST SP 800-63C-4 and OpenID Connect Core validation requirements, checked 2026-12-03; no token was evaluated.*
 
-The RP should record enough evidence to troubleshoot a failed login without logging complete bearer assertions or sensitive claims. Compare local clocks, redirect configuration, trust metadata, and correlation values. A browser error page may reveal little; an internal trace can distinguish authentication failure at the IdP from assertion validation failure at the RP. Never weaken validation simply to silence an intermittent configuration problem.
+## Map Accounts Without Collapsing Distinct People
 
-## Operational verification
+Consider a hypothetical company that lets staff sign in to an internal wiki through its managed IdP. The wiki maps each issuer-subject pair to one local account and grants editor rights only under a separate local rule. Disabling the IdP account should block a new federated login, but an already active wiki session may continue until the RP expires or revokes it. The organization must define that gap rather than assume deprovisioning is instantaneous everywhere.
 
-In a test tenant, run successful login, wrong-audience, wrong-issuer, expired-assertion, replay, disabled-account, and signing-key-rotation cases. Confirm that a valid identity assertion creates only the intended local permissions and that account linking cannot be triggered merely by matching email. Measure how quickly deprovisioning affects new and existing sessions. These are proposed checks; no IdP or RP deployment was tested for this article.
+Now suppose a contractor signs in through a second accepted IdP and both accounts display the same email address. The RP must not silently merge them just because the address matches. A controlled account-linking process can require the person to prove control of both identities and obtain any necessary approval. Otherwise a reused or reassigned address could attach a new person to old data or privileges.
 
-## Related articles
+Provisioning and login can fail independently. A person may authenticate correctly but lack an RP account or required role; an RP might retain an old group assignment after the IdP changes it. Record whether roles are read from each assertion, synchronized separately, or stored locally. In troubleshooting, distinguish an IdP authentication failure from an RP validation rejection and a valid login that lacks authorization.
+
+## Prepare for Key Changes, Outages, and Revocation
+
+Signing keys and trust metadata change over time. A stale RP key set can reject legitimate assertions, while overly permissive key discovery can weaken the issuer boundary. Rehearse key rollover and verify that old keys stop being accepted according to the protocol and policy. Log enough to diagnose failures without storing complete bearer assertions or unnecessary personal claims.
+
+An IdP outage may prevent new logins even when the RP is available. Critical services may need a separately governed recovery account, with strong protection and explicit audit review. That exception should not quietly bypass the normal trust model for all users. Test outage procedures before they are needed and document which existing sessions continue to function.
+
+Logout and account disablement require their own design. Ending an IdP session does not necessarily terminate every RP session, and an RP can have a valid local session after the original assertion expires. Define session lifetime, refresh behavior, deprovisioning signal, and revocation expectations. Treat any claim of immediate access removal as a testable property of the deployment, not an automatic property of federation.
+
+![An identity lifecycle separates new login, local session, role change, and revocation](../media/diagrams/federated-identity-lifecycle.svg)
+
+*Figure 3. Identity changes can reach the relying party at different times. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST federation guidance and OpenID Connect session behavior, checked 2026-12-03; timing is conceptual, not measured.*
+
+## Verify the Trust Boundary in a Test Tenant
+
+In an authorized test tenant, begin with one successful login and capture the intended issuer, audience, subject mapping, and local role. Then try an assertion or response meant for another client, one with an expired validity period, and one from an untrusted issuer. Confirm that the RP rejects each condition under the protocol's safe test method. Record actual software versions and results rather than treating a checklist as evidence.
+
+Test account lifecycle separately. Disable a test account at the IdP and observe whether new login fails and when an existing RP session ends. Exercise signing-key rollover, local role removal, and a same-email account from another IdP. Check that logs explain the decision without exposing reusable tokens. These are proposed tests; none was run for this article.
+
+For this revision, NIST SP 800-63C-4 and OpenID Connect Core 1.0 incorporating errata set 2 were checked as primary sources. Article structure, relative links, metadata, and SVG XML were checked locally. No token validation, IdP outage, account linking, or revocation behavior was observed. Independent identity-engineering review remains pending.
+
+## What's Next?
+
+Draw the trust path for one RP: which IdP can issue assertions, how keys and metadata are obtained, which claims identify the person, and how local privileges are assigned. Verify one successful login and one rejection for a wrong audience or issuer in a controlled environment. Keep the observed evidence with the configuration.
+
+Then test a lifecycle change that matters to your organization, such as termination, role removal, or signing-key rotation. Measure how long existing sessions continue and decide whether that behavior meets the service's requirements. Federation becomes dependable when the trust agreement and the RP's actual validation and revocation behavior match.
+
+## Related Articles
 
 - [OpenID Connect ID tokens](openid-connect-id-tokens.md)
 - [Password hashing](password-hashing.md)
-- [Agent permission boundaries](agent-permission-boundaries.md)
-- [Topic index](../reference/topic-index.md)
+- [Threat modeling](../security/threat-modeling.md)
 
-## References
+## Sources and References
 
 National Institute of Standards and Technology. (2025). *Digital identity guidelines: Federation and assertions* (Special Publication 800-63C-4). https://csrc.nist.gov/pubs/sp/800/63/c/4/final
 
-## Editorial and verification record
+Sakimura, N., Bradley, J., Jones, M., de Medeiros, B., & Mortimore, C. (2023). *OpenID Connect Core 1.0 incorporating errata set 2*. OpenID Foundation. https://openid.net/specs/openid-connect-core-1_0.html
 
-NIST SP 800-63C-4 was checked on 2026-11-30. Figure 1 and the wiki scenario are original and illustrative. No identity provider was operated and no token was validated in a test tenant. Automated repository checks cover structure and links; independent identity-engineering review is pending.
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
