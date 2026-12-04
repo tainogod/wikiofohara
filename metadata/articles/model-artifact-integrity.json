@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Model Artifact Integrity: Exact Files and Releases",
+  "meta_description": "Pin model revisions, verify every file, assess loader formats and provenance, and release a complete bundle with reproducible rollback controls.",
+  "slug": "model-artifact-integrity",
+  "primary_keyword": "model artifact integrity",
+  "secondary_keywords": [
+    "model file hashes",
+    "model revision pinning",
+    "model provenance",
+    "safe model loading",
+    "model release manifest"
+  ],
+  "category": "AI security",
+  "tags": [
+    "model security",
+    "artifact integrity",
+    "provenance",
+    "Hugging Face",
+    "Safetensors",
+    "supply chain"
+  ],
+  "excerpt": "Model artifact integrity ties a deployment to exact weights, tokenizer, configuration, adapters, and loader code. This article explains revision pinning, byte checks, provenance, loader risk, release manifests, and rollback. The deployment example is fictional, and no model file, signature, or loader was tested for this revision.",
+  "social_copy": "A model weight hash alone cannot identify the deployed system. Pin and verify the tokenizer, adapter, configuration, code, and runtime with the base weights.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/model-artifact-integrity-feature.svg",
+      "description": "repository revision and complete model bundle"
+    },
+    {
+      "filename": "media/diagrams/model-artifact-integrity-gates.svg",
+      "description": "source, revision, digest, and approval gates"
+    },
+    {
+      "filename": "media/diagrams/model-artifact-integrity-release.svg",
+      "description": "complete release and rollback dependency"
+    }
+  ],
+  "publication_iso": "2026-11-30T12:04:36-08:00",
+  "publication_evidence": "Original publication Git commit 860f3ed497b00cbea0fe04b9630c7b46f0b87839 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1631,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked Hugging Face downloading files, pickle scanning, Safetensors guidance, and SLSA provenance v1.2. Article structure, links, metadata, repository checks, and SVG XML checked locally. No model download, hash, signature, loader, or behavioral test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent model-security review",
+    "No real artifact hash, signature, loader, or evaluation test",
+    "No publisher-specific attestation verification",
+    "Visual content not independently reviewed"
+  ]
+}
