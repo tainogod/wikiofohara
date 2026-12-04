@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Personal AI Agent Data Boundaries and Safe Sharing",
+  "meta_description": "Limit a personal AI agent\u2019s connector reads, persistent memory, and external sends through scoped grants, provenance, authorization, and exact-action review.",
+  "slug": "personal-agent-data-boundaries",
+  "primary_keyword": "personal AI agent data boundaries",
+  "secondary_keywords": [
+    "agent connector permissions",
+    "agent memory privacy",
+    "AI agent data sharing",
+    "tool authorization",
+    "prompt injection boundaries"
+  ],
+  "category": "AI security",
+  "tags": [
+    "personal agents",
+    "data privacy",
+    "tool permissions",
+    "memory",
+    "prompt injection",
+    "OAuth",
+    "approval"
+  ],
+  "excerpt": "A personal agent can combine mail, calendar, files, web content, tools, and persistent memory. This article traces the resulting data paths, distinguishes retrieved content from user authority, and explains scoped connector grants, execution gates, exact-action review, and deletion tests. All scenarios are hypothetical; no live connector or agent was tested.",
+  "social_copy": "A user task grants an agent limited authority. Check connector scope, source provenance, memory retention, and the exact recipient and payload before an external send.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/personal-agent-data-boundaries-feature.svg",
+      "description": "user task, agent context, and execution gate"
+    },
+    {
+      "filename": "media/diagrams/personal-agent-data-boundaries-flow.svg",
+      "description": "task to connector to agent to authorization gate"
+    },
+    {
+      "filename": "media/diagrams/personal-agent-data-boundaries-decisions.svg",
+      "description": "private display versus persistent memory versus external send"
+    }
+  ],
+  "publication_iso": "2026-11-30T00:10:36-08:00",
+  "publication_evidence": "Original publication Git commit 825e445fc0c45a92b46c1f10c2b100194fa5cec8 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1704,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked OWASP AI Agent Security Cheat Sheet, OWASP LLM01:2026 Prompt Injection, RFC 9700, and NIST AI RMF 1.0. Article structure, links, JSON metadata, SVG XML, and repository checks performed locally. No agent, connector, memory store, external send, or revocation flow tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent agent-security or privacy review",
+    "No live connector, memory, approval, send, or revocation test",
+    "No provider-specific scope or retention analysis",
+    "Visual content not independently reviewed"
+  ]
+}
