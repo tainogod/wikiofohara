@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Patch Management: Prioritize, Deploy, Verify",
+  "meta_description": "Patch management connects inventory, advisories, staged rollout, and verified service health. Learn prioritization, exception tracking, and recovery planning.",
+  "slug": "patch-management",
+  "primary_keyword": "patch management",
+  "secondary_keywords": [
+    "enterprise patching",
+    "patch prioritization",
+    "software update verification",
+    "patch exceptions",
+    "emergency patching"
+  ],
+  "category": "Cybersecurity operations",
+  "tags": [
+    "patch management",
+    "vulnerability management",
+    "asset inventory",
+    "software updates",
+    "firmware",
+    "change management",
+    "verification"
+  ],
+  "excerpt": "Enterprise patch management connects a known asset and vendor advisory to an accountable deployment and verified service state. This article explains how to prioritize, obtain, test, stage, and prove updates, including exceptions and recovery planning. The worked example is fictional; no production rollout or live patch test was performed.",
+  "social_copy": "A patch is complete when the affected running asset and service are verified. Track availability, delivery, installation, workload state, and health separately.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/patch-management-feature.svg",
+      "description": "asset-to-verification patch loop"
+    },
+    {
+      "filename": "media/diagrams/patch-management-priority.svg",
+      "description": "threat, asset, and change priority inputs"
+    },
+    {
+      "filename": "media/diagrams/patch-management-evidence.svg",
+      "description": "evidence states from available update to healthy service"
+    }
+  ],
+  "publication_iso": "2026-11-29T12:09:42-08:00",
+  "publication_evidence": "Original publication Git commit de04d22a6fd9db53475e4bb3c1f303193c9f6818 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1725,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked final NIST SP 800-40 Rev. 4, final NIST SP 1800-31, and CISA Known Exploited Vulnerabilities catalog guidance. Article structure, links, JSON metadata, SVG XML, and repository checks performed locally. No patch, fleet, firmware, recovery, or service-health test operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent patch-management or security review",
+    "No live deployment, restore, firmware, or fleet verification test",
+    "No vendor-specific advisory or fixed build selected",
+    "Visual content not independently reviewed"
+  ]
+}

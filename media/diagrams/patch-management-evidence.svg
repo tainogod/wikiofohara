@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="What did the patch evidence prove?">
+<title>What did the patch evidence prove?</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">What did the patch evidence prove?</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">A delivery event is only the beginning of verification</text>
+<rect x="90" y="230" width="270" height="340" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Available</text>
+<text x="118" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">vendor publishes</text>
+<text x="118" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">update</text>
+<rect x="395" y="230" width="270" height="340" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="423" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Sent</text>
+<text x="423" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">manager queues</text>
+<text x="423" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">package</text>
+<rect x="700" y="230" width="270" height="340" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="728" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Installed</text>
+<text x="728" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">device reports</text>
+<text x="728" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">fixed build</text>
+<rect x="1005" y="230" width="270" height="340" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="1033" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Running</text>
+<text x="1033" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">workload uses</text>
+<text x="1033" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">fixed artifact</text>
+<rect x="1310" y="230" width="200" height="340" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="1338" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Healthy</text>
+<text x="1338" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">service check</text>
+<text x="1338" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">passes</text>
+<path d="M360 400 L390 400" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M665 400 L695 400" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M970 400 L1000 400" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1275 400 L1305 400" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Each state supports a more complete claim than the one before it.</text>
+</svg>

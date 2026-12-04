@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Patch management is a loop">
+<title>Patch management is a loop</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Patch management is a loop</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Follow each affected asset from advisory to verified state</text>
+<rect x="90" y="245" width="320" height="300" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="300" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Discover</text>
+<text x="118" y="347" font-family="Arial,sans-serif" font-size="23" fill="#183047">inventory assets</text>
+<text x="118" y="384" font-family="Arial,sans-serif" font-size="23" fill="#183047">match advisories</text>
+<rect x="455" y="245" width="320" height="300" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="483" y="300" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Prioritize</text>
+<text x="483" y="347" font-family="Arial,sans-serif" font-size="23" fill="#183047">exploit evidence</text>
+<text x="483" y="384" font-family="Arial,sans-serif" font-size="23" fill="#183047">local exposure</text>
+<rect x="820" y="245" width="320" height="300" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="848" y="300" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Deploy</text>
+<text x="848" y="347" font-family="Arial,sans-serif" font-size="23" fill="#183047">authentic package</text>
+<text x="848" y="384" font-family="Arial,sans-serif" font-size="23" fill="#183047">staged rollout</text>
+<rect x="1185" y="245" width="320" height="300" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="1213" y="300" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Verify</text>
+<text x="1213" y="347" font-family="Arial,sans-serif" font-size="23" fill="#183047">installed build</text>
+<text x="1213" y="384" font-family="Arial,sans-serif" font-size="23" fill="#183047">service health</text>
+<path d="M410 395 L450 395" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M775 395 L815 395" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1140 395 L1180 395" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Review exceptions and feed findings back into inventory.</text>
+</svg>
