@@ -1,59 +1,87 @@
-# Data classification
+# Data Classification Connects Information Impact to Practical Handling Rules
 
-> **Last updated:** 2026-11-29 20:04 UTC
+*Assess confidentiality, integrity, and availability, then carry clear handling decisions through repositories, collaboration tools, exports, backups, and retention.*
 
-> **Article status:** Researched draft · **Scope:** assigning handling requirements to information according to its impact · **Sources checked:** 2026-11-29 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-29T12:09:42-08:00**
 
-**Data classification** assigns information to categories that determine how people and systems may store, share, retain, and protect it. The classification should reflect the harm from unauthorized disclosure, alteration, or loss of availability, not merely a label that sounds important. A classification scheme is useful only when a person can apply it consistently and when the resulting controls follow the data through repositories, backups, exports, and collaboration tools (National Institute of Standards and Technology [NIST], 2004).
+![Information types are assessed for disclosure, alteration, and unavailability before handling rules follow each copy](../media/diagrams/data-classification-feature.svg)
 
-## Background and terminology
+*Figure 1. Classification begins with impact and ends with enforceable handling decisions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of NIST FIPS 199 and SP 800-60 Volume I, checked 2026-12-03; local labels are illustrative.*
 
-Organizations often use labels such as public, internal, confidential, and restricted. Those names are local policy choices; their meaning must be defined in terms of permitted recipients, storage locations, encryption, approval, and retention. FIPS 199 provides a federal security-categorization model based on the potential impact of losing confidentiality, integrity, or availability. It does not mandate those four commercial labels. Treating a single confidentiality label as the entire risk decision can miss a public dataset whose integrity is essential to operations (NIST, 2004).
+Data classification assigns information to documented categories so people and systems know how to handle it. A label should reflect the likely consequences of unauthorized disclosure, modification, or unavailability. It should trigger concrete decisions about access, storage, sharing, retention, and disposal. A label printed in a spreadsheet has little value if exported copies and backups ignore those decisions.
 
-**Owner** means the person or function authorized to decide how data should be used and protected. A **custodian** operates the systems that store it. A data subject may have rights or expectations that constrain both. Classification should travel with the information or remain traceable through metadata and inventory records, particularly when a GitHub repository, issue, or build artifact duplicates part of a source system.
+The common words public, internal, confidential, and restricted are organization-specific labels rather than a universal scale. NIST FIPS 199 provides a federal method for assessing the potential impact of loss of confidentiality, integrity, and availability; it does not require that four-label scheme (National Institute of Standards and Technology [NIST], 2004). A public dataset can have low confidentiality concern but high integrity importance. Treating “sensitive” as one undifferentiated value can hide that distinction.
 
-## Mechanism
+This article explains how to define information types, make and record an impact judgment, translate that judgment into handling rules, and follow the data through copies. A hypothetical training-team example shows how context changes an apparently ordinary document. The final section proposes verification checks. No organization's policy or live repository was tested for this revision.
 
-Begin with the data's purpose, origin, applicable obligations, and plausible misuse. Assess the consequences of disclosure, modification, and unavailability separately. Then map the assessment to a documented label and handling rules. A system containing several data types may inherit the most demanding relevant controls, while individual records can retain more specific handling decisions. Reassess when the data is combined with another dataset, published, anonymized, or retained beyond its original purpose (NIST, 2004).
+## Define the Information and Its Decision Owner
 
-```mermaid
-flowchart TD
-  A["Identify information and owner"] --> B["Assess disclosure, change, and loss"]
-  B --> C["Assign documented label"]
-  C --> D["Apply access, storage, and retention rules"]
-  D --> E["Review after use or context changes"]
-```
+Identify what the record actually contains and why it exists. A document title or file extension rarely captures the whole risk: a CSV may contain public counts, private names, or operational secrets. Record the source, purpose, owner, users, and applicable obligations before assigning a category. NIST SP 800-60 Volume I describes information types as a starting point for security categorization and guides agencies in adjusting impact levels to their circumstances (Stine et al., 2008).
 
-*Figure 1. Original classification workflow. Alt text: identify the information, assess three impact types, assign a label, apply controls, and review changes. Provenance: original diagram informed by FIPS 199; the labels are organization-specific.*
+Name who can decide the data's intended use and who maintains the storage system. A business owner may understand the harm from exposure, while a system custodian can explain where backups, exports, and logs create copies. Legal or privacy specialists may need to interpret specific obligations. The roles should be written down so a downgrade or disclosure decision is accountable.
 
-## Applications and worked example
+Separate a record from the system containing it. Several information types can share a repository or database, and the system may need controls appropriate to the highest relevant impact. FIPS 199 uses a high-water-mark approach when categorizing an information system across the types it contains (NIST, 2004). Individual records can still retain more specific handling metadata even when the hosting system is protected at a higher level.
 
-Suppose a training team keeps public lesson plans, internal instructor notes, and a roster containing learner names and accommodations. The lesson plans may be publishable, but the roster needs restricted access and a documented retention period. If someone copies an example from the roster into a GitHub issue, the issue inherits the sensitivity of the copied information even though the repository is normally used for public documentation. The team should remove the exposed copy, assess who could see it, and update the workflow that allowed it. This is a hypothetical example, not a report of a real disclosure.
+## Assess Three Distinct Forms of Harm
 
-For an operational check, take three representative records and ask two trained staff members to classify them independently using the policy. Compare the labels and the controls each person would apply. Disagreement points to ambiguous definitions or missing context. Check whether access permissions, export restrictions, backup handling, and deletion behavior match the chosen labels in the actual systems. The review should report exceptions rather than silently treating a label in a spreadsheet as proof of protection.
+Assess confidentiality by asking what unauthorized access or disclosure could do to people, operations, and obligations. Assess integrity by asking what an unauthorized or accidental alteration could change. Assess availability by asking what harm follows if the information cannot be used when needed. FIPS 199 defines low, moderate, and high potential-impact levels for each objective in its federal context (NIST, 2004).
 
-## Failure modes, tradeoffs, and open questions
+These judgments can differ for one dataset. Public emergency instructions may be freely readable yet require strong change control and reliable availability. A private training roster may have significant disclosure consequences but modest availability needs after a class ends. Record a short rationale for each dimension instead of copying one label into three fields. Where uncertainty is material, say what is unknown and who will resolve it.
 
-Overclassification can block useful work and encourage unauthorized workarounds. Underclassification can expose sensitive information. A label can become stale when a dataset is enriched; combining seemingly harmless records may identify individuals or reveal business patterns. Classification also does not substitute for data minimization: if the organization no longer needs a record, keeping it with a strong label may still create avoidable risk.
+The final classification maps that assessment to local policy, not directly to a universal color or word. Define who may receive the data, whether approval is needed for external sharing, where it may be stored, and what protections and retention period apply. Review the mapping with people who actually handle records. If two trained users reach different labels for the same example, the policy may lack enough context or clear definitions.
 
-Automated classifiers can find patterns and suggest labels, but they cannot always infer context, contractual obligations, or the effect of combining datasets. The owner should resolve uncertainty and record exceptions. The program should define who can downgrade a label, what evidence supports the decision, and whether downstream copies can be located and updated.
+![Three separate axes for confidentiality, integrity, and availability feed a documented local handling category](../media/diagrams/data-classification-impact.svg)
 
-## Operational verification
+*Figure 2. Three impact judgments can differ for the same information type. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original conceptual rendering of FIPS 199's three security objectives, checked 2026-12-03; no real dataset was assessed.*
 
-A useful control test follows one sample record from creation to archive. Confirm that its label appears where users make sharing decisions, that access checks enforce the stated audience, and that logs can show a transfer without unnecessarily copying the sensitive content. Export the record to a test location and check whether the destination retains or recreates the handling rule. Restore a backup copy in a controlled environment and confirm that classification metadata or an equivalent inventory record survives. These are proposed checks, not tests conducted for this article. The review should identify untracked copies such as attachments, local downloads, and build artifacts because they often sit outside the primary application's controls.
+## Apply Rules Where the Data Travels
 
-Record the policy version and the date on which each sample was classified. Without that context, a later audit cannot distinguish a broken control from a policy changed after the record was created. Recheck the sample after a migration or sharing-policy change.
+Suppose a training team keeps public lesson plans, internal instructor notes, and a learner roster containing names and accommodation details. The lesson plans may be intended for publication, while the roster needs a narrower audience and a defined retention period. Copying a roster excerpt into a public GitHub issue changes its location, not its underlying sensitivity. This is a hypothetical scenario, not a report of an actual disclosure.
 
-## Related articles
+Handling rules should follow the data through collaboration tools, build artifacts, attachments, local downloads, exports, backups, and archived versions. Metadata can travel with a file where systems support it; elsewhere, an inventory or data-lineage record can preserve the relationship. A copy that loses its label can still require the same protection. Check the destination's access controls before transfer rather than assuming the source platform's permissions persist.
+
+Map each category to operations a user can understand. An owner may approve external release; a custodian may configure access groups, encryption, logging, or deletion workflows. NIST SP 800-53 provides control families that include access control, media protection, and privacy considerations, but a specific control baseline requires the organization's own risk decision (Joint Task Force, 2020). The label is a routing signal for those decisions, not evidence that they were implemented.
+
+## Reassess When Context or Copies Change
+
+Classification can become stale. A dataset may gain identifying fields, be joined with another table, or move to a service with a broader audience. A public extract may reveal sensitive patterns when combined with other releases. Reassess after enrichment, a change of purpose, publication, migration, or a material policy update. Keep the earlier classification and decision date so reviewers can understand why a past transfer was allowed.
+
+Overclassification has costs as well. If ordinary information is marked restricted without a plausible impact rationale, work may slow and staff may seek informal ways to share it. Underclassification can expose information or impair critical operations. A useful program permits justified exceptions and downgrades, but records who approved them, what evidence was considered, and which downstream copies must change.
+
+Automated discovery and pattern matching can suggest a category, yet they cannot always infer context, contractual duties, or the effect of combining records. An owner should resolve uncertain cases. Data minimization is a separate decision: retaining an unnecessary record with a strict label still creates ongoing exposure. Classification should work alongside retention and disposal, not become an excuse to keep everything.
+
+![A source record fans into repository, export, backup, and attachment copies that need traceable handling decisions](../media/diagrams/data-classification-copies.svg)
+
+*Figure 3. A copy inherits a handling concern even when its label does not transfer automatically. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial workflow illustration informed by NIST categorization and control guidance, checked 2026-12-03; no repository was tested.*
+
+## Verify the Label Against Real Controls
+
+Select a few representative records and ask independent staff members to classify them using the written policy. Compare both the label and the handling rule each person would apply. A disagreement can expose ambiguous definitions or missing facts. Document the policy version and the date of each decision so the assessment can be repeated after a change.
+
+Follow one sample record from creation to archive. Check whether access permissions match its intended audience and whether a test export retains or recreates the handling decision. Inspect an authorized backup restore in a controlled environment and identify whether the label or an equivalent inventory link survives. Include attachments and build artifacts, because they can sit outside the primary application's control path.
+
+These are proposed verification steps, not tests performed for this article. This revision checked the NIST publications, article structure, internal links, metadata, and SVG parsing. It did not assess a live organization policy, user permission, export path, or backup. Independent technical and policy review remains pending before the article could claim reviewed status.
+
+## What's Next?
+
+Begin with one information type that commonly moves between systems. Write down its owner, purpose, three impact judgments, handling category, and the actual controls at its usual destinations. Compare the policy's promise with a sample repository, export, and backup path.
+
+Then test classification consistency with realistic examples and revise ambiguous rules. Reassess when a record's content, audience, or purpose changes, and preserve the rationale for exceptions. The goal is a repeatable decision that follows information into practice, not a label that merely looks orderly.
+
+## Related Articles
 
 - [Security foundations](../security/foundations.md)
 - [Threat modeling](../security/threat-modeling.md)
-- [Topic index](../reference/topic-index.md)
+- [Defensive operations](../security/defensive-operations.md)
 
-## References
+## Sources and References
 
-National Institute of Standards and Technology. (2004). *Standards for security categorization of federal information and information systems* (FIPS PUB 199). https://doi.org/10.6028/NIST.FIPS.199
+Joint Task Force. (2020). *Security and privacy controls for information systems and organizations* (NIST Special Publication 800-53, Revision 5). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-53r5
 
-## Editorial and verification record
+National Institute of Standards and Technology. (2004). *Standards for security categorization of federal information and information systems* (FIPS Publication 199). https://doi.org/10.6028/NIST.FIPS.199
 
-FIPS 199 was checked on 2026-11-29. The training-data example and diagram are original illustrations. No organization policy or live data store was tested. Internal links and Markdown structure were checked automatically; independent review is pending.
+Stine, K., Kissel, R., Barker, W., Fahlsing, J., & Gulick, J. (2008). *Guide for mapping types of information and information systems to security categories* (NIST Special Publication 800-60, Volume I, Revision 1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-60v1r1
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
