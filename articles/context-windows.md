@@ -1,49 +1,89 @@
-# Context windows in language models
+# Context Windows Set the Working Limits of Language Model Requests
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Model inference
+*Understand token budgets, long-context failure modes, and runtime limits before sending large documents or trusting an answer that may have lost evidence.*
 
-A model's **context window** is the maximum sequence of tokens it can process in one invocation under a specified configuration. It may include system and user messages, retrieved passages, tool descriptions, previous assistant output, and space reserved for the next response. The limit is measured in tokens, not words or characters. A published 128K-token capacity does not mean the application can always send 128K input tokens and also receive a long output. Runtime and endpoint limits may be lower than the model's architectural maximum.
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-The number is only one aspect of long-context performance. A model can accept a long sequence while failing to use a small fact buried in the middle. Liu et al. (2024) found position-related degradation in long-context question answering. Application teams should test retrieval and answer quality at the lengths they actually use, rather than infer reliability from the stated token limit.
+![A request budget is divided among instructions, user and retrieved content, conversation, reasoning, and output headroom](../media/diagrams/context-windows-feature.svg)
 
-## What occupies the window
+*Figure 1. A context window constrains the whole request, not only the uploaded document. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of OpenAI conversation-state guidance, checked 2026-12-03; segment sizes are illustrative and not measured.*
 
-A chat application serializes roles and content into model-specific tokens. Tool schemas and system instructions consume capacity before the user supplies a document. A coding agent may add file excerpts, test output, and earlier reasoning. A retrieval application may place several chunks with citations in the same request. The serving runtime must also reserve room for generated output, and some models allocate tokens to intermediate reasoning. Count with the exact tokenizer and template used by the target checkpoint. A rough words-to-tokens conversion can be wrong for code, non-English text, or structured data.
+A language model's context window is the maximum token sequence it can use in one request under a particular model and serving configuration. Instructions, conversation history, retrieved evidence, tool descriptions, and generated output may all consume that allowance. The limit is expressed in tokens, which are model-specific units rather than words or characters. A model's advertised context size is therefore not the amount of source text an application can always submit.
 
-## Computational cost
+Capacity and comprehension are separate questions. A request may fit technically while the model overlooks a decisive clause buried among distractors. Liu and colleagues (2024) found that the position of relevant material affected performance in their long-context tests. Their result motivates application-specific evaluation; it does not establish that every model or task has the same position effect.
 
-Long input increases prefill work and often the memory consumed by the KV cache. The exact cost depends on architecture, attention pattern, precision, batch size, and serving implementation. With concurrent users, each active sequence can add cache pressure. The [gpt-oss](gpt-oss-model-family.md) profile describes a 131,072-token native limit; that specification alone does not say whether a 16 GB host can sustain multiple requests at that length. Measure maximum stable input length and latency on the deployed hardware.
+Practitioners need to know which component counts tokens, what happens at the limit, and what evidence the model actually received. This article explains the budget, the serving cost, and ways to manage long tasks. It then presents an evaluation design and an operational record for deployments. The policy-assistant scenario below is illustrative; no model endpoint was run for this revision.
 
-## Managing long tasks
+## Count the Complete Serialized Request
 
-Use retrieval to select relevant evidence, keeping source location and revision. Summarize earlier state when necessary, but retain links to the underlying record because a summary can omit an exception. For code, load the files and line ranges implicated by the task and tests. For policy or legal documents, preserve enough surrounding text to avoid severing conditions from rules. If a document exceeds the window, process it in sections and consolidate claims with traceable references.
+The application constructs more than the visible user message. A chat request can include system and developer instructions, tool schemas, role delimiters, previous turns, selected file passages, and other structured content. Different model tokenizers can split the same text differently, especially for code, non-English text, and punctuation-heavy data. Count with the target model's supported tokenizer or token-count endpoint after final serialization rather than estimating from a document's word count (OpenAI, n.d.-b).
 
-Some systems use a sliding window, sparse attention, or external memory. Those approaches change the accessible information and its cost; they do not create perfect memory. A long-running agent should periodically re-read authoritative files or tool state before a consequential action. See [context engineering](context-engineering.md) and [AI agents](ai-agents.md).
+Output needs headroom too. OpenAI describes a context window as a total that includes input and output, with reasoning tokens counting for some models (OpenAI, n.d.-a). A separate maximum-output setting may be lower than the overall context. Thus a published window of a given size does not mean an equally sized input can be sent and still yield a useful response. Check the current model specification and the endpoint's request rules together.
 
-## Evaluation protocol
+An application can impose a smaller budget for cost, latency, or quality. A gateway, client library, or deployed server can impose another limit; their behavior at overflow may differ. The safest record names the model snapshot, serving endpoint, tokenizer or token-count method, allowed output, and application reserve. The number reported on a model card is one input to this record, not a substitute for it.
 
-### Truncation as a product failure
+## Understand Cost, Cache, and Capacity
 
-Suppose an internal policy assistant receives a 70,000-token policy bundle and a question about a clause near the end. The client library may reserve output tokens, add tool schemas, and silently trim older messages. The model then answers from a clause it can see, but the user has no indication that the governing exception was removed. The fix begins with instrumentation: count tokens after serialization, record which sources were included, and reject or explicitly restructure a request that exceeds the configured budget. A plausible answer after silent truncation is more dangerous than an explicit “document too long” error.
+Longer inputs generally require more prefill computation, and continued generation uses attention state from preceding tokens. Transformer serving systems often keep key-value data so they need not recompute the entire preceding sequence for each next token. Hugging Face's cache documentation describes several cache strategies and notes that cache memory can become a bottleneck with long context (Hugging Face, n.d.). The precise memory and latency curve depends on the model, attention pattern, precision, batch size, and runtime.
 
-The system can split the bundle into sections, retrieve relevant passages, and retain stable section IDs. It can ask the model to identify which clauses support the answer, then verify those IDs in application code. This process trades extra retrieval work for traceability. It also creates new failure cases: an index may omit a clause, a chunk boundary may sever a condition, or an old revision may outrank a current one. A long context window and a good retrieval pipeline are complementary tools; neither alone establishes correctness.
+Concurrency changes the practical limit. A server that accepts one long request may fail to sustain several at the same length when cache memory is shared. Prompt caching can reduce repeated work for identical prefixes in some implementations, but it does not guarantee a free or unlimited window. The deployment should record stable request length and latency under its actual traffic pattern instead of inferring capacity from an architecture label.
 
-### Output reservation
+The larger window can also increase the amount of irrelevant or stale material placed before the model. More tokens do not automatically improve evidence selection. Keeping every earlier tool result may crowd out a fresh authoritative source or leave inadequate output space. This is a design tradeoff between direct inclusion and targeted retrieval, not a reason to assume one method is universally superior.
 
-When measuring capacity, include the maximum response length and any model-specific reasoning tokens. A 128K context does not mean an application should send 128K tokens of source text. Set an input budget that leaves room for the answer and system overhead. Test whether the server rejects excess input, truncates it, or changes the requested output cap. These behaviors are runtime-specific and should be recorded for the deployed endpoint.
+![Four budget layers show published model context, server configuration, client request cap, and application reserve](../media/diagrams/context-windows-limits.svg)
 
-Place answer-bearing evidence near the beginning, middle, and end of otherwise comparable long inputs. Measure answer correctness and citation precision at each position. Repeat with realistic distractors and changed documents. Record input token count, output tokens, latency, memory, truncation behavior, and model settings. If a request is silently truncated by the client, a plausible answer can conceal missing evidence.
+*Figure 2. A deployment may have several nested token limits. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial model informed by OpenAI conversation-state guidance and Hugging Face cache documentation, checked 2026-12-03; no product configuration was tested.*
 
-### Operational limit record
+## Keep Evidence Available Across Long Tasks
 
-Document four separate limits: the model's published context, the server's configured context, the client library's request cap, and the application's own input budget. They may differ. Test an over-limit request and record whether it fails, truncates, or silently changes the output allowance. A production monitor should report the serialized token count and truncation decision with a request ID. This evidence makes a wrong answer diagnosable instead of leaving operators to guess whether the model saw the relevant passage.
+Consider an internal policy assistant given a long bundle and a question about an exception near the end. A client may add instructions and tool definitions, reserve output, and then omit older or later passages to fit. The model can still produce fluent prose from the clauses it sees. Without an inclusion trace, the operator cannot tell whether the governing exception was absent, ignored, or contradicted.
 
-## References
+One response is to retrieve relevant sections with stable document and revision identifiers. Another is to process a long document in parts, preserving section boundaries and the surrounding conditions needed to interpret each rule. Both approaches introduce their own risks: a search index can omit a passage, and a summary can compress away a qualification. Link any condensed state to its underlying source and re-read critical evidence before a consequential decision.
 
-Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). *Lost in the middle: How language models use long contexts*. Transactions of the Association for Computational Linguistics, 12, 157–173. https://doi.org/10.1162/tacl_a_00638
+Long-running agents face the same boundary across many calls. Conversation compaction, external memory, and rolling summaries can carry task state into a fresh request, but none recreates an exact transcript automatically. Preserve unresolved questions, decisions, file paths, and source versions in a durable record. When a tool can change external state, check the current authoritative state before acting rather than trusting an old summary.
 
-OpenAI. (2025). *gpt-oss-120b & gpt-oss-20b model card*. https://deploymentsafety.openai.com/gpt-oss/architecture
+## Measure What Happens Near the Limit
 
-## See also
+Build test requests whose final serialized size is known, then place the answer-bearing passage near the beginning, middle, and end of otherwise comparable material. Include realistic distractors and a changed source revision. Measure answer correctness and citation support separately: a correct answer may cite the wrong passage, while a relevant citation may not support the inference. Liu et al. (2024) used controlled changes in evidence position to expose one class of long-context failure.
 
-[Context engineering](context-engineering.md) · [Inference performance](inference-performance.md) · [RAG](retrieval-augmented-generation.md)
+Test overflow behavior directly. Submit a request just below and just above the configured cap with a safe, identifiable fixture. Record whether the client rejects it, the service rejects it, content is truncated, the output cap changes, or the request is processed differently. OpenAI's API guidance explains that input, output, and reasoning tokens can contribute to the total and that oversized requests may yield truncated output; the behavior of a particular deployment still requires observation (OpenAI, n.d.-a).
+
+Capture the model and server versions, token counts, output reservation, request ID, latency, memory, and exact sources included. Repeat under expected concurrency, since a single-request pass does not establish steady capacity. Do not report a universal maximum based on one run or a model card. This article did not execute these experiments, so no throughput, accuracy, or memory result is claimed.
+
+![An evaluation grid separates evidence position, overflow behavior, and concurrency from answer and citation outcomes](../media/diagrams/context-windows-evaluation.svg)
+
+*Figure 3. Distinct checks for long-context quality and serving behavior. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of Liu et al. (2024), OpenAI guidance, and Hugging Face cache documentation, checked 2026-12-03; cells describe tests, not observed outcomes.*
+
+## Document the Effective Operating Window
+
+Record at least four figures: the model's published context, the serving runtime's configured context, any client request cap, and the application's input budget after output reserve. State which one is effective for a specific endpoint. If a model is swapped or its service settings change, revisit the record and the tokenizer. A number copied from another deployment can be misleading even when the model name is the same.
+
+For every request that matters, log the final token count and whether any passage was dropped, summarized, or trimmed. Tie those decisions to stable source IDs so a reviewer can inspect what the model saw. A monitor should expose a near-limit condition rather than wait for a silent quality regression. Protect these logs because prompts and source identifiers may contain sensitive information.
+
+Choose a response strategy for over-budget work before the failure occurs. Explicit rejection, targeted retrieval, chunked processing, and state compaction each have different audit consequences. Document when an answer lacks full-document coverage, and avoid presenting that answer as if the entire corpus was read. The practical limit is the length at which the deployed application meets its accuracy, latency, access, and cost requirements, not simply the largest request the server accepts.
+
+## What's Next?
+
+Inspect one representative long request after serialization. Identify how much room remains for output, which passages are actually included, and how the service behaves at the cap. Then run a small position-and-overflow evaluation with recorded fixtures before increasing the input budget.
+
+If the task spans more than one window, select a traceable strategy for retrieval or compaction and test what it loses. Recheck answers against source versions and monitor near-limit events in production. A larger window is useful only when the application can account for the evidence, cost, and decisions inside it.
+
+## Related Articles
+
+- [Context engineering](context-engineering.md)
+- [Context compaction](context-compaction.md)
+- [Inference performance](inference-performance.md)
+
+## Sources and References
+
+Hugging Face. (n.d.). *Cache strategies*. Transformers documentation. https://huggingface.co/docs/transformers/en/kv_cache
+
+Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. *Transactions of the Association for Computational Linguistics, 12*, 157–173. https://doi.org/10.1162/tacl_a_00638
+
+OpenAI. (n.d.-a). *Conversation state*. OpenAI API documentation. https://developers.openai.com/api/docs/guides/conversation-state
+
+OpenAI. (n.d.-b). *Counting tokens*. OpenAI API documentation. https://developers.openai.com/api/docs/guides/token-counting
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
