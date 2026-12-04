@@ -1,59 +1,95 @@
-# Content Security Policy
+# Content Security Policy Limits What a Browser May Load and Execute
 
-> **Last updated:** 2026-12-02 20:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Browser enforcement of Content Security Policy for a web document · **Sources checked:** 2026-12-02 · **Technical review:** pending
+*CSP can constrain injected scripts and resource loading, but effective protection depends on directive semantics, trustworthy nonces, tested page behavior, and continued application fixes.*
 
-**Content Security Policy (CSP)** is a browser-enforced policy that constrains which resources a web page may load or execute. It is typically delivered in the `Content-Security-Policy` HTTP response header. CSP can reduce the effect of some cross-site scripting and resource-injection defects by limiting script execution and other resource fetches. It does not repair an unsafe application, make untrusted HTML safe to render, or replace output encoding and input handling. This article focuses on the policy mechanism and a practical deployment workflow (Mozilla, n.d.-a).
+**By Wiki of Ohara Editorial · Published 2026-12-02T12:06:30-08:00**
 
-## Background and terminology
+![A document response provides a CSP that the browser applies to scripts, connections, images, and framing decisions](../media/diagrams/content-security-policy-feature.svg)
 
-A policy consists of directives. Fetch directives such as `script-src`, `style-src`, `img-src`, and `connect-src` specify allowed sources for particular resource types. `default-src` provides a fallback for some resource categories when a specific directive is absent. Other directives address framing, form targets, and related behavior. The exact fallback rules matter: a page can appear to have a restrictive default while an explicitly broad `script-src` permits more than intended. Browser support and directive semantics should be checked for the clients the site serves (Mozilla, n.d.-a).
+*Figure 1. The browser enforces policy for a document's attempted actions. Credit: Wiki of Ohara Editorial, CC BY 4.0. Provenance: original 1600 × 900 SVG based on the W3C Content Security Policy Level 3 working draft; no browser test is depicted.*
 
-For scripts, a source list may name hosts, hashes, or a cryptographic nonce. A nonce is a fresh unpredictable value generated for a response and attached to scripts that the server intends to execute. Reusing a static nonce defeats the point because injected content could learn and reuse it. Hashes bind permission to exact inline script content. Host allowlists can be difficult to maintain and may be weaker than a carefully designed nonce- or hash-based policy, especially when a trusted host serves attacker-controlled JavaScript (Mozilla, n.d.-a, n.d.-b).
+Content Security Policy (CSP) is a browser-enforced set of restrictions on what a web document may load or execute. A server usually sends it in the `Content-Security-Policy` HTTP response header, and the browser evaluates relevant actions against its directives. CSP can reduce the impact of some script-injection defects by blocking unapproved execution. It cannot make unsafe application code safe or replace context-aware output encoding (World Wide Web Consortium [W3C], 2026; OWASP Foundation, n.d.).
 
-## Mechanism
+The central deployment problem is fitting a policy to the site's actual resource graph without opening broad exceptions. A documentation page may need local scripts, images, fonts, and an API connection, while a login page may have a different set. A copied policy can silently allow too much or break legitimate behavior. The browser's effective decision also depends on directive fallback rules and support in the clients being served.
 
-When the browser receives a document response, it parses the CSP header and records the effective policy for that document. Before loading a resource or executing a script, it checks the relevant directive. If the action is not allowed, the browser blocks it and may generate a violation report if reporting is configured. The policy applies in the browser context; it does not stop a server from exposing data through an API to a caller who already has access. It also does not police native applications or every embedded browser identically (Mozilla, n.d.-a).
+This article explains the policy model, script authorization, a staged rollout, and failure modes. A hypothetical documentation site supplies the example, but no browser, response header, or violation endpoint was operated for this article. The examples are planning illustrations rather than measured protection. The W3C Level 3 working draft and OWASP deployment guidance are the principal sources (W3C, 2026; OWASP Foundation, n.d.).
 
-```mermaid
-flowchart TD
-  A["Document response and CSP"] --> B["Browser parses directives"]
-  B --> C["Resource request or script"]
-  C --> D["Match allowed source"]
-  D --> E["Load or block"]
-```
+## Read directives as browser decisions, not labels
 
-*Figure 1. Original editorial browser-enforcement diagram. Alt text: the browser reads a document's CSP, compares each attempted resource or script with its directives, then loads or blocks it. Provenance: created from Mozilla CSP documentation; no external visual is reused.*
+Fetch directives constrain categories of resources. For example, `script-src` governs script sources, `img-src` images, `connect-src` script-initiated network connections, and `style-src` styles. `default-src` supplies a fallback for certain fetch directives when they are absent. An explicitly specified directive does not inherit the default's stricter values merely because the default looks safe (W3C, 2026).
 
-The `script-src` directive is especially important because script execution can read page data and act with the user's session. A policy that includes `'unsafe-inline'` broadly permits inline script and weakens this defense. Nonces or hashes allow specific inline scripts without a blanket permission. The `'strict-dynamic'` keyword can extend trust from a nonce- or hash-authorized script to scripts it loads dynamically, which changes how host expressions are interpreted in supporting browsers. It should be used with a clear understanding of the site's loader behavior (Mozilla, n.d.-b).
+Other directives answer different questions. `frame-ancestors` controls which parents may embed the protected document; `form-action` restricts form submission destinations; `base-uri` constrains the document's base URL. They are not interchangeable with `frame-src`, which controls frames loaded by the document. A team should map each requirement to its actual directive instead of grouping every source under one broad allowlist.
 
-## Applications and worked example
+The browser applies a policy to a particular response and checks attempted loads or execution in that document's context. It may block a disallowed action and generate a violation report when reporting is configured. This does not stop a server-side API from returning data to an already authorized caller or govern a native application. The boundary is the participating browser and the document that received the policy (W3C, 2026).
 
-Imagine a **hypothetical** documentation site that serves its own JavaScript bundle and images, makes requests to one API, and has no third-party widgets. A proposed policy could begin with `default-src 'none'`, then explicitly allow the site's script, image, style, and API destinations. The team would inspect actual network requests and decide whether the script should be authorized by a nonce or hash. A copied policy from another site is unlikely to fit because each page's resource graph differs. The policy should be tested on all important page types, including error and login pages.
+Multiple page types may receive different policies. A content page that needs no script can use a smaller allowance than a rich editor, and an error page should not accidentally omit the header. Inventory pages, redirects, embedded contexts, and third-party dependencies before choosing a site-wide rule. The result should be a written policy rationale, not just a long header string.
 
-Roll out in report-only mode first when feasible, collect violations, and separate genuine application requirements from blocked injections or browser extensions. Report-only mode provides visibility but does not block a violating load. After fixing legitimate breakage, enable enforcement and continue monitoring. A violation count alone does not say whether users are protected: a policy may be too permissive, or reports may be lost. Record the exact policy header, page URL, browser versions, and representative observed outcomes during testing. This example is a deployment plan, not a claim that a site was tested for this article (Mozilla, n.d.-a).
+## Authorize scripts with deliberate source rules
 
-Consider a reflected input defect that inserts a `<script>` element into a page. If the script has no permitted nonce or hash and no other allowance applies, a restrictive CSP can block its execution. The defect still exists and should be fixed with context-appropriate output encoding or safe DOM APIs. If the application uses a permissive `script-src`, a dangerous script source, or an attacker-controlled trusted script, the CSP may offer little protection. The distinction between fixing the injection and limiting its effects is essential.
+Script execution is a high-value target because an injected script can read page content and act within the user's browser session. A broad `'unsafe-inline'` allowance can permit many inline scripts that a restrictive policy would block. Host allowlists can also be undermined when an allowed host serves attacker-controlled code. OWASP recommends nonce- or hash-based approaches for strong script restrictions where the application can support them (OWASP Foundation, n.d.).
 
-## Failure modes, tradeoffs, and open questions
+A nonce is a fresh unpredictable value placed in the response policy and on the specific script element the server intends to authorize. It must change for each response; a static value ceases to distinguish trusted server output from later injection. Caching needs care because a response and its embedded nonce must remain paired. A hash authorizes the exact inline content it covers, so a script edit requires a new hash (W3C, 2026).
 
-Policies frequently break legitimate features during initial deployment, encouraging broad exceptions. Adding `https:` or `'unsafe-inline'` merely to silence reports may erase the intended protection. Third-party scripts can introduce dynamic dependencies and make a policy hard to maintain. A nonce-based approach requires dynamic response generation and careful caching; a cache that serves the same nonce with user-influenced content can undermine the boundary. Hash-based policies require updates whenever exact script content changes (Mozilla, n.d.-a, n.d.-b).
+`'strict-dynamic'` can extend trust from a nonce- or hash-authorized script to scripts it loads dynamically in supporting browsers. That changes the role of host expressions in those browsers and can surprise a team expecting a simple host allowlist. Review the trusted loader's behavior before relying on it. A compromised authorized loader can still introduce unwanted code (W3C, 2026).
 
-CSP reports can contain URLs or other sensitive context. Collect and retain them under an appropriate privacy policy, and avoid treating reports as trusted commands. Browser extensions and local conditions may generate noise. Also distinguish CSP from headers with related but different roles: `Strict-Transport-Security` concerns HTTPS use, and `frame-ancestors` concerns embedding the protected page. A sound web security program checks all relevant controls independently rather than calling any single header a complete defense.
+The policy should also consider `object-src`, `base-uri`, and other directives relevant to the page. Each addition should have a use case and an owner. If a third-party widget requires `https:` or a broad wildcard, evaluate whether the widget is necessary rather than automatically accepting a weaker boundary. CSP is a defense layer that needs maintenance as dependencies change.
 
-## Related articles
+![A script authorization decision compares a fresh nonce or exact hash with broad inline and host allowances](../media/diagrams/content-security-policy-scripts.svg)
 
-- [Indirect prompt injection defenses](indirect-prompt-injection-defenses.md)
-- [Static application security testing](static-application-security-testing.md)
-- [Web security topics](../reference/topic-index.md)
+*Figure 2. Script allowances differ in what they bind and how easily they broaden trust. Credit: Wiki of Ohara Editorial, CC BY 4.0. Provenance: original 1600 × 900 SVG based on W3C Level 3 source expressions and OWASP guidance; it is a qualitative comparison, not a browser benchmark.*
 
-## References
+## Roll out a policy against real page behavior
 
-Mozilla. (n.d.-a). *Content Security Policy (CSP)*. MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+Imagine a hypothetical documentation site with a same-origin script bundle, local images, and calls to one API. Begin with a candidate policy that denies unneeded resource types and explicitly permits the necessary script, image, style, and connection paths. Decide whether a nonce, hash, or external script source best fits each page. Do not copy an example header into production without mapping these dependencies.
 
-Mozilla. (n.d.-b). *Content-Security-Policy: script-src directive*. MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src
+Use `Content-Security-Policy-Report-Only` to observe candidate violations before enforcement when feasible. Report-only mode does not block the violating action; it is a diagnostic step (W3C, 2026). Exercise login, search, editing, error, and embedded views in supported browsers, then separate genuine breakage from extension or injected-content noise. A zero-report dashboard does not prove a restrictive policy was delivered.
 
-## Editorial and verification record
+After correcting legitimate breakage, send an enforcing `Content-Security-Policy` header and repeat the representative journeys. Inspect the response header actually received by the browser, not only a server configuration file. Confirm that intended resources load and a controlled disallowed action is blocked. Record the browser version, page, policy value, and observation rather than claim universal coverage from one test.
 
-Mozilla's CSP guide and `script-src` reference were checked on 2026-12-02. The hypothetical site and diagram are original. No browser, header, or violation report was tested for this article. A production rollout needs browser-specific checks and actual page inventory. Independent technical review is pending.
+Violation reporting needs its own design. Reporting endpoints must accept untrusted client-supplied data and may receive URLs containing sensitive query information. Limit access and retention, and avoid treating a report as a command to relax policy. Reports help detect unexpected behavior, but they can be incomplete or noisy. This article performed none of these tests or report collection.
+
+## Distinguish protection from common false confidence
+
+CSP does not repair cross-site scripting. A reflected HTML injection remains a defect even when a current policy prevents one script from executing. Fix unsafe output handling and DOM construction, then use CSP to reduce the effect of missed defects. A policy that permits the injected path may not block it at all (OWASP Foundation, n.d.).
+
+Permissive exceptions can accumulate during rollout. Adding `'unsafe-inline'`, a broad scheme source, or a wildcard solely to silence reports may undermine the original goal. A host that serves user-controlled JavaScript can also make a narrow-looking allowlist unsafe. Review the authority each source grants, not just the number of entries in the header.
+
+Nonces and hashes have operational failure modes. A nonce reused across responses or exposed to attacker-controlled markup may lose its intended boundary; a hash can become stale after a deploy. A dynamic loader authorized with `'strict-dynamic'` can expand the script trust graph. Test the server's cache and templating behavior as well as browser enforcement.
+
+Browser implementations and page contexts can vary. A report-only test in one browser is not evidence that every supported client enforces the same rule. Framing protection, mixed content, transport security, and cookie controls also solve different problems. Record the versions and conditions tested, and leave unsupported or unobserved paths as explicit gaps.
+
+![A rollout matrix separates report-only observation, enforced blocking, application fixes, and privacy-safe report handling](../media/diagrams/content-security-policy-rollout.svg)
+
+*Figure 3. A rollout has distinct observation and enforcement gates. Credit: Wiki of Ohara Editorial, CC BY 4.0. Provenance: original 1600 × 900 SVG of proposed review gates based on W3C and OWASP guidance; no measured site result is shown.*
+
+## Maintain policy as the application changes
+
+Assign an owner for each permitted script source and external dependency. When a new widget, API, or build process arrives, review the policy with the feature rather than add an exception after users report breakage. Keep the header under version control and link changes to the behavior they enable. This makes later removal of unused allowances possible.
+
+Monitor violation reports without equating their volume with attack volume. A browser extension or local software can cause a report, while an unsafe but permitted script may cause none. Investigate a representative sample and compare the effective header with the intended configuration. Preserve privacy controls around stored report URLs.
+
+Run controlled negative tests after material changes. An inline script lacking an authorized nonce or hash should be blocked under the intended script policy; an approved script should still run. Check framing and form destinations separately if those directives are in scope. These are proposed checks, not results from a deployed site.
+
+Keep CSP in a broader web security program. Code review, output encoding, safe DOM APIs, dependency control, and application tests address causes that CSP cannot remove. The most defensible claim is narrow: a named policy, on named pages and browsers, blocked named actions in observed tests. Anything broader needs additional evidence.
+
+## What's Next?
+
+Inventory one page's scripts, connections, images, styles, forms, and embedding needs. Write a candidate policy with a reason for every allowance, then observe it through report-only mode in representative browsers. Fix breakage without treating every report as a reason to broaden the rule.
+
+Enable enforcement in a controlled rollout and test both allowed and disallowed actions. Record the exact header and browser observations, then revisit the policy when the page changes. This article remains a researched draft because no header, browser, or reporting endpoint was tested and no independent technical review was performed.
+
+## Related Articles
+
+- [HTTP Security Headers](http-security-headers.md)
+- [Cross-Site Request Forgery](cross-site-request-forgery.md)
+- [Dynamic Application Security Testing](dynamic-application-security-testing.md)
+
+## Sources and References
+
+OWASP Foundation. (n.d.). *Content Security Policy cheat sheet*. OWASP Cheat Sheet Series. https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+
+World Wide Web Consortium. (2026). *Content Security Policy Level 3* [Working draft]. https://www.w3.org/TR/CSP3/
+
+## About the Author
+
+Wiki of Ohara Editorial prepares researched reference material for practitioners in information technology, cybersecurity, infrastructure, GitHub, and artificial intelligence. No individual credential, browser test, deployed policy, report collection, or independent reviewer is asserted for this article.
