@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Indirect Prompt Injection Defenses for AI Agents",
+  "meta_description": "Keep retrieved text below application authority with source labels, limited context, tool checks, scoped credentials, and safe injection tests.",
+  "slug": "indirect-prompt-injection-defenses",
+  "primary_keyword": "indirect prompt injection defenses",
+  "secondary_keywords": [
+    "retrieved content injection",
+    "AI agent tool authorization",
+    "prompt injection prevention",
+    "context provenance",
+    "least privilege agents"
+  ],
+  "category": "AI security",
+  "tags": [
+    "prompt injection",
+    "agents",
+    "tool security",
+    "retrieval",
+    "authorization",
+    "AI security"
+  ],
+  "excerpt": "Indirect prompt injection uses lower-trust content to steer an AI application's behavior. This article explains source boundaries, context hygiene, tool authorization, memory laundering, and safe verification. Its issue and policy-document examples are hypothetical; no model or tool was tested.",
+  "social_copy": "A retrieved page can inform an agent without authorizing its tools. Keep source labels and validate every consequential action in trusted code.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/indirect-prompt-injection-feature.svg",
+      "description": "retrieved data kept below application policy gate"
+    },
+    {
+      "filename": "media/diagrams/indirect-prompt-injection-context.svg",
+      "description": "source labeling and task-specific extraction"
+    },
+    {
+      "filename": "media/diagrams/indirect-prompt-injection-tools.svg",
+      "description": "target, argument, authority, and execution checks"
+    }
+  ],
+  "publication_iso": "2026-12-01T12:07:27-08:00",
+  "publication_evidence": "Original publication Git commit 0fe641e81d5d3280fea4d49497ea14e9ece38351 author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1587,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Greshake et al. indirect-injection paper, OWASP LLM01:2026, and OWASP prevention cheat sheet checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No agent or tool executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI-security review",
+    "No live model, classifier, memory, or tool gate test",
+    "Visual content not independently reviewed"
+  ]
+}

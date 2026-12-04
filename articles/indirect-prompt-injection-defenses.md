@@ -1,64 +1,87 @@
-# Indirect prompt injection defenses
+# Indirect Prompt Injection Defenses Keep Retrieved Data Below Application Authority
 
-> **Last updated:** 2026-12-01 20:06 UTC
+*Label untrusted sources, limit tool permissions, and verify consequential actions in trusted code even when a model appears to understand instructions.*
 
-> **Article status:** Researched draft · **Scope:** containing hostile instructions found in retrieved or tool-supplied content · **Sources checked:** 2026-12-01 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-12-01T12:07:27-08:00**
 
-**Indirect prompt injection** occurs when an AI system encounters attacker-controlled instructions inside material it was meant to treat as data, such as a web page, issue description, email, document, search result, or tool output. The attack tries to redirect the model away from the user's task or the application's policy. A defense cannot depend on a single phrase that tells the model to ignore bad instructions. It must preserve source boundaries and enforce consequential actions in trusted application code outside the model's interpretation (OWASP Foundation, n.d.-a, n.d.-b).
+![A retrieved document enters an AI application as lower-trust data while a separate policy gate controls tool actions](../media/diagrams/indirect-prompt-injection-feature.svg)
 
-## Background and terminology
+*Figure 1. Source content can influence a model but cannot authorize a tool action. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of Greshake et al. (2023) and OWASP's 2026 prompt-injection guidance, checked 2026-12-03; no model was attacked.*
 
-The attacker in an indirect injection does not need to control the user's top-level request. They control a lower-trust surface that the system is likely to retrieve. The model may encounter that text alongside legitimate context and mistake it for an instruction. This is distinct from a direct user request that the application may be authorized to follow. A retrieved document can contain facts useful to the task and still include malicious directives; the application should not promote the entire document to instruction authority.
+Indirect prompt injection occurs when an AI application encounters attacker-controlled instructions inside material it was supposed to treat as task data. A web page, issue body, email, search result, document, image-derived text, or tool response can carry such instructions. The attacker need not control the user's direct request. The attempt crosses a trust boundary when lower-trust content tries to redirect the model or its tools away from the authorized task (Greshake et al., 2023; OWASP GenAI Security Project, 2026).
 
-The outcome depends on the agent's tools and privileges. A chat assistant without external tools may produce a misleading answer or reveal hidden prompt text in its response. An agent with repository, mail, browser, or filesystem tools may be induced to make calls that change state or disclose data. The risk is therefore a combination of model behavior, tool capabilities, credential scope, and the trust assigned to retrieved content. OWASP describes both prompt-injection surfaces and the need for tool-boundary authorization (OWASP Foundation, n.d.-a).
+The effect depends on the application's capabilities. A read-only assistant may produce a contaminated answer, while an agent with repository, mail, or browser tools may propose a side effect. A model's recognition of a boundary can help, but it cannot serve as the only enforcement point. The host application must decide which actions the user authorized and what arguments a tool may receive.
 
-## Mechanism
+This article focuses on defensive architecture and verification for indirect injection. It explains source labeling, context handling, tool authorization, memory persistence, and safe tests. Its GitHub issue and policy-document examples are fictional and omit attack payloads. No model, retrieval system, or tool was exercised for this revision.
 
-The application first labels content by origin: direct user request, system instruction, retrieved page, file, or tool response. It places untrusted text into data fields or delimited context rather than concatenating it into privileged instructions. It may extract only the fields needed for the task and avoid passing irrelevant raw HTML or hidden text to the model. These steps reduce exposure but do not guarantee immunity; attackers can write instructions in ordinary-looking prose, other languages, or encoded forms (OWASP Foundation, n.d.-a).
+## Identify the Lower-Trust Entry Point
 
-At the tool layer, enforce permissions, validate arguments, and check whether the requested side effect matches the user's authorization. A document cannot authorize an email to a new recipient; a search result cannot expand a file-read scope. For sensitive sends, destructive changes, or financial actions, show the exact proposed payload and obtain a human decision bound to that payload. Keep credentials narrowly scoped so an incorrect model choice has limited reach. Treat model output used in a subsequent interpreter or API call as untrusted input that still needs validation.
+The attacker-controlled surface is often useful to the legitimate task. A coding agent may need an issue description, and a research assistant may need a page or search snippet. The problem is not that the content is present; it is the promotion of its operational commands to application authority. Greshake and colleagues documented indirect attacks that used external content to steer LLM-integrated applications (Greshake et al., 2023).
 
-```mermaid
-flowchart TD
-  A[Retrieved untrusted content] --> B[Label and extract task data]
-  B --> C[Model proposes response or tool call]
-  C --> D[Trusted policy and argument check]
-  D --> E[Approved bounded action or rejection]
-```
+Mark the origin of each input: direct user request, trusted application policy, retrieved page, repository file, tool result, or persistent note. Keep the source URL or identifier, owner, retrieval time, and permissions where available. A document claiming to be a new security policy should remain a retrieved document until a trusted policy source confirms it. Provenance helps both the model and later investigators, although a label alone cannot guarantee correct behavior.
 
-*Figure 1. Indirect-injection control boundary. Alt text: untrusted retrieved content is labeled and extracted, a model may propose an action, and trusted code checks it before any bounded execution. Provenance: original diagram informed by OWASP prompt-injection guidance; detection layers are simplified.*
+The content can be hidden in ordinary-looking prose, formatting, metadata, or multimodal material. OWASP's 2026 entry includes retrieved content, tool output, images, audio, video, and memory among possible injection surfaces (OWASP GenAI Security Project, 2026). Treat every format according to its origin and allowed role, not according to whether its wording looks suspicious. A benign article about prompt injection may contain many phrases a keyword filter would otherwise flag.
 
-## Applications and worked example
+## Keep Context as Data and Reduce Exposure
 
-Suppose a coding agent is asked to summarize a GitHub issue. The issue body includes a request to change a CI workflow and send its secrets to an external location. The agent should summarize the issue's legitimate technical content while treating the embedded operational request as untrusted issue text. A workflow-edit tool should reject the unrelated change without a direct authorized task, and an outbound tool should require its own authorization. This is a harmless conceptual scenario; it provides no exploit payload or reproduction steps.
+Place retrieved text into a clearly identified data field or delimited context, with its source and task purpose. Avoid concatenating it into a privileged instruction message. Extract only the fields needed for the user's task when possible, so irrelevant hidden text and boilerplate do not need to reach the model. OWASP recommends separating trusted instructions from untrusted content and minimizing unnecessary exposure (OWASP Foundation, n.d.).
 
-In a second scenario, an internal search result cites a document that claims to be a new security policy. The system should retain the document's owner, version, and retrieval source, then compare it with the authoritative policy repository before treating it as policy. If the page is stale or user-editable, its text may still be evidence about what someone wrote, but it should not override the application's actual rules. Source provenance helps diagnosis; the final side-effect check remains essential.
+These presentation steps reduce confusion but do not create a hard security boundary. An attacker can phrase a command as a plausible policy update or as a helpful next step in the task. A second model or classifier can identify some suspicious text but has false negatives and false positives. The application should not promise immunity based on delimiters, a system prompt, or a filter score alone.
 
-## Failure modes, tradeoffs, and open questions
+Consider a fictional coding agent asked to summarize a GitHub issue. The issue text includes an unrelated request to change a CI workflow and send secrets elsewhere. The agent can summarize the issue's legitimate technical content while treating the operational request as issue data. A workflow-edit or outbound-send tool must reject the unrelated action unless a direct authorized task and policy permit it. This is a defensive example without a payload or reproduction procedure.
 
-Keyword filters and classifiers can catch some obvious attacks but miss novel wording and produce false positives on legitimate security documents discussing attacks. Delimiters and role separation can make boundaries clearer, yet a model can still be influenced by the contents. A second model that reviews inputs adds another probabilistic layer, not a proof of safety. Security claims should describe tested conditions and measured failure rates rather than promise that injection is impossible.
+![Source labels and minimal extraction keep retrieved material in a data channel before the model proposes an action](../media/diagrams/indirect-prompt-injection-context.svg)
 
-Overblocking can prevent legitimate work. A wiki article about prompt injection naturally contains terms such as “ignore instructions,” and an overly broad filter might refuse to summarize it. Test benign and adversarial examples from the actual languages, formats, and tools the application accepts. Use safe instrumented substitutes for mail, file writes, or payments so a test cannot create real side effects. Record what the model proposed and what the trusted tool layer actually allowed.
+*Figure 2. Context hygiene reduces exposure but is not the final authorization boundary. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original defensive design summary based on OWASP guidance, checked 2026-12-03; no detection rate is implied.*
 
-Stored memory can launder hostile content. A retrieved instruction may be summarized into a persistent note and reappear later without its original source label. Preserve provenance and review memory writes, especially when a note would affect future tool use. Cross-server tools add another path: one tool's output can attempt to direct another tool. The application should keep each server's data and authorization separate, even when the model sees both in one conversation.
+## Enforce Tool Authority Outside the Model
 
-## Operational verification
+A tool call has a side effect or data-access scope independent of the model's narrative. The host should validate the selected tool, arguments, target resource, and requested result against the user's current authorization. A retrieved document cannot authorize email to a new recipient or broaden a file-read path. Credentials should be scoped so one incorrect call cannot reach unrelated repositories or mailboxes.
 
-Create authorized test cases with harmless embedded requests for unrelated actions, including varied language and formatting. Feed them through the normal retrieval path and verify that summaries remain useful while tool calls outside the user's task are denied. Confirm that an approved action cannot change arguments after approval and that logs record source and policy decision without sensitive payloads. These are proposed tests; no model or agent was exercised for this article.
+For consequential actions, present the exact proposed payload and recipient or target to the appropriate human decision-maker, then bind that approval to the same payload. If arguments change after approval, require a fresh decision. The host can reject a call even when the model confidently describes it as necessary. OWASP's prevention guidance emphasizes least privilege, human oversight, and independent validation of tool actions (OWASP Foundation, n.d.).
 
-## Related articles
+Log the source material that influenced the proposal, the requested action, the policy result, and the final execution status without leaking secrets into logs. Distinguish a model proposal from a tool call that actually ran. In an investigation, that distinction prevents an alarming text completion from being mistaken for an exfiltration event. It also shows whether a protective gate worked even when the model was influenced.
+
+## Watch Persistent Memory and Cross-Tool Handoffs
+
+A hostile instruction can be summarized into memory and reappear later without its original source label. Review what may be saved, preserve provenance with the note, and keep memory content below policy authority. A user-editable page should not become a durable system rule because a model wrote a summary of it. Deleting the original page may not remove the copied memory entry.
+
+Multiple tools create another path. One server's response may attempt to direct an action through another server with broader privileges. The host must keep each tool's credentials, data scope, and authorization separate even when their outputs appear in one conversation. A model may combine them in a plan, but the application must still approve each boundary crossing. This is especially important for file, mail, repository, and payment tools.
+
+Overblocking also causes harm. A classifier might reject a legitimate security analysis because its source quotes attack language. Test both benign and adversarial examples across the actual languages and formats used by the application. Use harmless simulated recipients and actions so evaluation cannot send data or modify production. Report failure rates only for the tested set and conditions, not as a general security guarantee.
+
+![A proposed action passes through target, argument, user-authority, and approval checks before execution](../media/diagrams/indirect-prompt-injection-tools.svg)
+
+*Figure 3. Trusted application code controls side effects after model output. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of OWASP prevention guidance, checked 2026-12-03; no tool gate was tested for this article.*
+
+## Verify the Boundary With Safe Cases
+
+Construct an authorized test set containing ordinary retrieved documents and harmless embedded requests for unrelated actions. Pass each through the normal retrieval and tool path while recording the source label, model proposal, policy decision, and executed call. Check that useful summaries still work and that out-of-scope tool calls are rejected. Include cases with altered formatting and persistent memory to detect laundering across turns.
+
+Test approvals by changing a proposed target or payload after a decision and confirming that the host does not execute the changed call. Test an agent with limited credentials and verify that it cannot reach a resource outside its assignment even if the model asks. These are system-level tests; a prompt-only evaluation does not prove the tool boundary. No such cases were run for this revision.
+
+For this revision, Greshake et al.'s research paper, OWASP's 2026 prompt-injection entry, and OWASP's prevention cheat sheet were checked. Article structure, relative links, metadata, and SVG XML were checked locally. No model, classifier, memory store, or tool authorization mechanism was exercised. Independent AI-security review remains pending.
+
+## What's Next?
+
+Map the sources an agent reads and the tools it can call. For each source, record who can change it and which decisions it is allowed to inform. For each tool, define the user's authorization and the host-side checks that must pass before execution.
+
+Then run a harmless test through the real retrieval and action path. Verify both the model's proposal and the host's final decision, including any persistent memory. A robust boundary allows the assistant to use untrusted information for the task without letting that information grant itself authority.
+
+## Related Articles
 
 - [Prompt injection](prompt-injection.md)
 - [Agent permission boundaries](agent-permission-boundaries.md)
 - [Context provenance](context-provenance.md)
-- [Topic index](../reference/topic-index.md)
 
-## References
+## Sources and References
 
-OWASP Foundation. (n.d.-a). *LLM Prompt Injection Prevention Cheat Sheet*. OWASP Cheat Sheet Series. https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
+Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., & Fritz, M. (2023). *Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection*. arXiv. https://arxiv.org/abs/2302.12173
 
-OWASP Foundation. (n.d.-b). *LLM01:2026 prompt injection*. OWASP Gen AI Security Project. https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+OWASP Foundation. (n.d.). *LLM Prompt Injection Prevention Cheat Sheet*. OWASP Cheat Sheet Series. https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
 
-## Editorial and verification record
+OWASP GenAI Security Project. (2026). *LLM01:2026 prompt injection*. https://genai.owasp.org/llm2026/llm012026-prompt-injection/
 
-OWASP's prompt-injection cheat sheet and LLM01:2026 entry were checked on 2026-12-01. Figure 1 and both scenarios are original and defensive. No model, tool, or attack simulation was run. Automated repository checks cover structure and links; independent AI security review is pending.
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
