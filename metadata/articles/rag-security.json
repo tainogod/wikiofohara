@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "RAG Security: Sources, Indexes, Access, and Answers",
+  "meta_description": "Secure RAG sources, vector indexes, tenant-scoped retrieval, citations, and tool actions. Learn to test data leaks, poisoned content, and stale results.",
+  "slug": "rag-security",
+  "primary_keyword": "RAG security",
+  "secondary_keywords": [
+    "retrieval access control",
+    "RAG poisoning",
+    "vector index security",
+    "RAG citation validation",
+    "multi-tenant RAG"
+  ],
+  "category": "AI security",
+  "tags": [
+    "RAG",
+    "retrieval",
+    "vector search",
+    "access control",
+    "prompt injection",
+    "data provenance",
+    "AI security"
+  ],
+  "excerpt": "A RAG system crosses boundaries at ingestion, indexing, retrieval, generation, and tool execution. This article explains source provenance, tenant-scoped search, citation checking, evaluation, and response to poisoned or stale material. Its operations-manual scenario is hypothetical, and no vector store, model, or security test was operated.",
+  "social_copy": "A relevant retrieved chunk is not automatically authorized or reliable. Enforce access before search results reach the model, track source revisions, and check citations and actions.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/rag-security-feature.svg",
+      "description": "source-to-answer RAG trust stages"
+    },
+    {
+      "filename": "media/diagrams/rag-security-access.svg",
+      "description": "server-enforced tenant-scoped retrieval"
+    },
+    {
+      "filename": "media/diagrams/rag-security-evidence.svg",
+      "description": "retrieval, generation, and action evaluation dimensions"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1692,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked Lewis et al. original RAG paper, OWASP LLM01:2026 Prompt Injection, and OWASP LLM09:2026 Vector and Embedding Weaknesses. Article structure, links, JSON metadata, SVG XML, and repository checks performed locally. No corpus, vector index, embedding service, model, or tool tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent RAG security or privacy review",
+    "No live multi-tenant access, deletion propagation, or poisoning test",
+    "No model, index, or embedding system evaluated",
+    "Visual content not independently reviewed"
+  ]
+}
