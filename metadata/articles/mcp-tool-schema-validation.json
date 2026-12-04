@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "MCP Tool Schema Validation: Input and Output Contracts",
+  "meta_description": "Understand MCP input and output schemas, test argument boundaries, compare protocol revisions, and separate structural validation from authorization and trust.",
+  "slug": "mcp-tool-schema-validation",
+  "primary_keyword": "MCP tool schema validation",
+  "secondary_keywords": [
+    "MCP inputSchema",
+    "MCP outputSchema",
+    "MCP structuredContent",
+    "JSON Schema tool validation",
+    "MCP tool contract"
+  ],
+  "category": "AI security",
+  "tags": [
+    "MCP",
+    "JSON Schema",
+    "tool calling",
+    "validation",
+    "authorization",
+    "AI agents"
+  ],
+  "excerpt": "MCP tool schemas define the shapes of arguments and structured results. This article explains server and client validation, compares the 2025-11-25 and 2026-07-28 contracts, and checks a fictional issue-listing schema locally. A valid shape still requires authorization and careful handling of returned content.",
+  "social_copy": "An MCP inputSchema can reject malformed calls. It cannot grant repository access or make returned text trustworthy. Test each boundary separately.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/mcp-tool-schema-validation-feature.svg",
+      "description": "proposed call, input schema, policy, and output schema"
+    },
+    {
+      "filename": "media/diagrams/mcp-tool-schema-validation-path.svg",
+      "description": "accepted versus rejected issue-listing arguments"
+    },
+    {
+      "filename": "media/diagrams/mcp-tool-schema-validation-boundaries.svg",
+      "description": "schema, policy, and content failure boundaries"
+    }
+  ],
+  "publication_iso": "2026-12-02T00:06:53-08:00",
+  "publication_evidence": "Original publication Git commit 4cb67d64497227cd2a86cd9a7addd20eaa22e5df author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1690,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked MCP tools specifications 2025-11-25 and 2026-07-28 and current TypeScript SDK schema-library guide. Python jsonschema 4.26.0 Draft 2020-12 example: valid case accepted; wrong type, over-limit, extra-key cases rejected. Article structure, links, metadata, SVG XML and repository checks locally. No MCP SDK, server, network or backend test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent protocol/security review",
+    "No live MCP SDK or server validation test",
+    "No authorization or downstream API test",
+    "Visual content not independently reviewed"
+  ]
+}

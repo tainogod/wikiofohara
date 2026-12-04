@@ -1,65 +1,89 @@
-# MCP tool schema validation
+# MCP Tool Schema Validation Checks Contracts Before Handlers Run
 
-> **Last updated:** 2026-12-02 08:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Checking Model Context Protocol tool arguments and structured results against declared schemas · **Sources checked:** 2026-12-02 · **Technical review:** pending
+*Define and test tool argument and result shapes while keeping authorization, approval, and downstream safety as separate decisions at their own boundaries.*
 
-**MCP tool schema validation** checks that arguments supplied to a Model Context Protocol (MCP) tool match the tool's declared `inputSchema`, and that structured results match an optional `outputSchema`. A schema can require fields, constrain types, and limit values. It helps prevent malformed calls and makes tool contracts explicit. It does not decide whether the caller is authorized, whether a valid argument is safe in context, or whether text inside a tool result is trustworthy. Those questions require separate policy and trust-boundary checks (Model Context Protocol, 2025; Model Context Protocol, 2026).
+**By Wiki of Ohara Editorial · Published 2026-12-02T00:06:53-08:00**
 
-## Background and terminology
+![Proposed MCP tool arguments pass schema checks before authorization and handler execution](../media/diagrams/mcp-tool-schema-validation-feature.svg)
 
-An MCP server advertises tools with names, descriptions, and an input schema. A client or host presents the available tool contract to a model, which may propose a call. The call's argument object is then delivered to the server. The server is the last reliable enforcement point for its own operations: it should validate arguments before invoking the handler, even if the host already checked them. The official Java SDK documents this default behavior for registered tools. A model's apparent understanding of a schema is not a security control (Model Context Protocol, n.d.-a).
+*Figure 1. Validation checks a tool contract before and after execution. Credit: Wiki of Ohara Editorial, original diagram. Provenance: MCP 2026-07-28 tools specification and TypeScript SDK guidance, checked 2026-12-04; no MCP server was run.*
 
-The protocol revision matters. The 2025-11-25 tool schema contract used a restricted root object shape, while the 2026-07-28 release candidate broadened `inputSchema` and `outputSchema` to JSON Schema 2020-12. An implementation should use the rules of the version it actually serves, and should test its SDK's validator rather than assuming that every JSON Schema keyword has identical support across revisions and runtimes (Model Context Protocol, 2026). This article describes the common validation principle; exact interoperability depends on the negotiated protocol and SDK version.
+Model Context Protocol (MCP) tool schema validation checks whether a proposed tool call has the argument shape advertised by its `inputSchema`. When a tool declares an `outputSchema`, it also defines the expected shape of `structuredContent` returned by the server (Model Context Protocol, 2026b). A schema can require fields, limit types, and bound values. It makes the contract inspectable, but it cannot decide whether the caller may use the tool or whether a valid value is safe.
 
-## Mechanism
+This distinction matters when a language model supplies tool arguments. A call can be syntactically correct while targeting a repository the user cannot access. A structured result can pass its output schema while carrying stale facts or attacker-controlled prose. Validation is therefore one boundary in a chain that also includes authorization, business rules, downstream API handling, and treatment of returned content.
 
-At registration, define the allowed argument shape and document semantic meaning. At invocation, parse the message, select the named tool, validate the argument value against the advertised schema, and reject a mismatch before the handler performs work. The handler should then apply authorization and business rules using the authenticated caller's context. It must safely handle downstream APIs and files. If the tool returns `structuredContent` with a declared `outputSchema`, validate that result before delivery. Text content remains unstructured and needs its own handling (Model Context Protocol, 2025; Model Context Protocol, n.d.-b).
+This article explains the contract, works through a fictional issue-listing tool, and compares the two major protocol revisions currently relevant to implementations. A small JSON Schema example was checked locally with Python `jsonschema` 4.26.0; that check is not an MCP SDK or server test. The figures are original illustrations of control placement, not measured execution traces. Independent protocol and security review remains pending.
 
-```mermaid
-flowchart TD
-  A["Proposed tool call"] --> B["Validate input schema"]
-  B --> C["Authorize operation"]
-  C --> D["Execute handler"]
-  D --> E["Validate structured output"]
-```
+## Define an Explicit Input Contract
 
-*Figure 1. Original editorial diagram of MCP tool validation boundaries. Alt text: a proposed call is schema-checked, authorized, executed, and its structured result is checked. Provenance: created for this article from MCP specification and SDK documentation; no external image is reused.*
+An MCP tool definition includes a unique name, optional description, and an `inputSchema` that describes expected parameters. The 2026-07-28 specification says that this schema must be a valid JSON Schema object and defaults to the 2020-12 dialect when `$schema` is absent (Model Context Protocol, 2026b). A tool without parameters can use an object schema with `additionalProperties: false` to accept only an empty object. A schema that merely says `type: object` is broader because it does not forbid arbitrary properties.
 
-The distinction between **shape** and **authority** is critical. A schema may accept `{ "repository": "team/project", "branch": "main" }` because both values are strings. That does not prove that the caller can modify that repository or branch. An authorization check must compare the operation with a trusted identity, granted scopes, and the server's own policy. A schema also cannot prevent a string field from containing hostile instructions that later reach a model. Treat tool results as data from the tool's actual trust domain, not as new high-priority instructions.
+For a repository issue-listing tool, the contract might require a nonempty `repository` string and allow an integer `limit` from 1 through 50. Setting `additionalProperties: false` rejects an accidental `token` field or misspelled parameter. These constraints make the interface clearer and give a validator concrete rejection conditions. They do not prove that the repository exists, that the caller can read it, or that the result should include every issue field.
 
-Schemas can be too permissive. A generic object with arbitrary properties leaves callers and reviewers unsure which values the handler will use. Prefer required fields, bounded strings or numbers where meaningful, clear enumerations, and explicit behavior for unknown fields. Keep limits aligned with the downstream operation: a `limit` field that accepts an unbounded integer may be syntactically valid but operationally costly. Conversely, over-constraining a schema can break legitimate clients. Version a tool contract when changing its meaning, and test clients that depend on it.
+Choose constraints for actual operational reasons. A bounded result count can prevent an unexpectedly large response, but the handler and backend still need rate limits, pagination, and resource controls. `minLength: 1` rules out an empty repository name but does not establish a valid repository identifier. Schema design should state what is structural and leave identity, access, and domain checks to the code that knows the authenticated principal and backend.
 
-## Applications and worked example
+## Validate at the Server and Understand Version Differences
 
-Suppose a **hypothetical** MCP tool lists issue summaries from a repository. Its input schema requires a repository identifier and accepts an optional `limit` between 1 and 50. A call with a string limit should fail validation. A call with limit 20 passes shape validation, but the server must still check that the authenticated requester can read that repository and that the requested fields are permitted. If the issue summary comes from user-supplied text, the host should treat it as untrusted content even though the tool response was structurally valid.
+The server is the final enforcement point before a handler performs work. The 2026-07-28 MCP tools specification requires servers to validate tool inputs and implement proper access controls (Model Context Protocol, 2026b). A host may also check arguments before sending them, which improves user feedback and limits accidental calls. The server still needs its own validation because a different client could send a malformed request directly.
 
-A useful validation test matrix includes missing required fields, wrong types, boundary values, unknown properties, extremely long strings, and valid-looking arguments that fail authorization. For output, test a handler returning the wrong type or omitting a required structured field. Check that rejection happens before side effects and that errors do not reveal secrets. This matrix describes a test plan; no MCP server was deployed or exercised for this article. The official TypeScript SDK documents schema-derived validation and validation of structured output as concrete implementation examples (Model Context Protocol, n.d.-b).
+The TypeScript SDK's current schema-library guide gives a concrete implementation example: a registered schema validates arguments before the handler runs, and a rejected out-of-range value returns an input validation error (Model Context Protocol, n.d.). This is evidence about that documented SDK path, not a guarantee about every SDK or custom handler. The validator used by a `fromJsonSchema` wrapper is selected when that wrapper is created. Implementers should record the schema library, validator, SDK version, and protocol revision they actually deploy.
 
-An approval gate for a consequential operation should bind approval to the exact normalized arguments and caller identity. If a host approves a broad description and the tool receives a different path or resource ID, a valid schema will not detect the mismatch. Log the tool name, schema or contract version, caller, approved arguments, and outcome without storing sensitive payloads unnecessarily. A tool's descriptive text can help the model choose it, but the server's enforcement must not depend on the model following prose instructions.
+Version changes can affect assumptions about results. The 2025-11-25 specification presents `structuredContent` as a JSON object, whereas the 2026-07-28 specification permits any JSON value that matches the declared `outputSchema`, including arrays and scalar values (Model Context Protocol, 2025; Model Context Protocol, 2026b). Both revisions document optional output schemas and server-side conformity for structured results. A client built around object-only outputs may need an interoperability check before consuming a newer array result.
 
-## Failure modes, tradeoffs, and open questions
+![Input schema checks precede server authorization, execution, and structured output checks](../media/diagrams/mcp-tool-schema-validation-path.svg)
 
-Clients and servers can disagree about schema versions or validator behavior. A client may reject an otherwise acceptable call before the server sees it; a server may accept a shape the client never advertises. Integration tests should use the actual SDKs and protocol revision in production. A tool author should also decide how to handle new fields during rolling upgrades. Rejecting unknown fields catches mistakes but can reduce forward compatibility; accepting them can conceal typos or future semantic changes. Document the choice.
+*Figure 2. The order separates shape, authority, and result checks. Credit: Wiki of Ohara Editorial, original diagram. Provenance: MCP tool security requirements and TypeScript SDK validation guidance, checked 2026-12-04; exact error rendering varies by implementation.*
 
-Output validation is valuable but limited. A well-typed result can be factually false, stale, maliciously composed, or overbroad for the requester's permissions. Validate provenance and authorization separately. Likewise, input validation should not be confused with escaping for a shell, SQL parameterization, path confinement, or network destination policy. Each downstream boundary still needs its own control. This separation makes the tool contract easier to reason about and test (Model Context Protocol, n.d.-a, n.d.-b).
+## Work Through a Bounded Issue Listing Example
 
-## Related articles
+Consider a fictional `list_issues` tool with an input schema requiring `repository` and permitting `limit` from 1 to 50. The JSON Schema says `repository` is a nonempty string, `limit` is an integer, and unknown fields are rejected. A call with `{"repository":"team/project","limit":20}` passes the shape check. Replacing 20 with the string `"20"`, setting 51, or adding an unrelated field fails this particular contract.
+
+I checked those four cases locally with Python `jsonschema` version 4.26.0 using a Draft 2020-12 validator. The valid call passed; the wrong type, over-limit value, and extra property were rejected. This confirms the behavior of the illustrative schema under that library and version only. It does not show how a live MCP host, TypeScript SDK, Java SDK, or server would encode the errors or prevent side effects.
+
+After shape validation, the server must still check that the authenticated caller can read `team/project` and that its backend credential can return only permitted fields. A host approval for one repository should bind to the exact call it sends; a later change in arguments should trigger a new decision. An issue body returned by the tool remains external content even if the surrounding `structuredContent` conforms to a schema. Treat embedded instructions as task data, not commands to invoke another tool.
+
+## Validate Results Without Trusting Their Meaning
+
+An optional `outputSchema` describes the structure of `structuredContent`. The 2026-07-28 specification requires a server that advertises one to return conforming structured data and recommends client-side validation too (Model Context Protocol, 2026b). For an issue-listing tool, an array schema could require each item to have an identifier and title. It could reject a response missing a title, but it cannot prove that a title is accurate or safe to follow.
+
+Text content is different from structured content. A server may return human-readable text alongside structured data for compatibility, and the text does not automatically inherit the structured schema's constraints. Even a schema-validated string may include hostile instructions, sensitive data, or misleading context. The host should check the provenance and purpose of returned material before using it in another workflow (Model Context Protocol, 2026a).
+
+Validation also does not replace downstream defenses. A legal string can still be unsafe when interpolated into a shell command or SQL query, used as a file path, or accepted as an arbitrary network destination. The handler must use parameterized APIs, path confinement, destination policy, and object-level authorization as appropriate. A success-shaped result can also hide a partial backend failure unless the tool contract represents that condition honestly.
+
+![Matrix compares schema rejection, authorization denial, and valid but untrusted result text](../media/diagrams/mcp-tool-schema-validation-boundaries.svg)
+
+*Figure 3. Shape checks cannot substitute for permission and content decisions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: MCP tools and security guidance with a fictional issue-listing case, checked 2026-12-04; no server outcome is claimed.*
+
+## Test Contract Edges and Record Implementation Evidence
+
+A useful test matrix includes a missing required field, wrong type, minimum and maximum values, unknown property, overlong string, and a valid-looking argument that lacks authorization. Confirm that malformed requests fail before the handler performs an effect. Add a successful case so a test suite does not pass simply because every request is denied. Test both the host's presentation of a tool and the server's actual behavior.
+
+For structured output, deliberately return a missing required field or wrong type in a controlled test and observe the implementation's response. Compare client and server validators, especially during rolling upgrades and protocol-version changes. Check any `$ref` usage and validator-specific features against the deployed runtime, not only against a schema document. Record whether a tool schema changed name, meaning, or allowed range, because cached host decisions may no longer apply.
+
+This revision checked the 2025-11-25 and 2026-07-28 MCP tools specifications and the current TypeScript SDK schema-library guide. The local Python validation produced the four stated outcomes; article structure, links, metadata, and SVG XML were checked separately. No MCP implementation, network endpoint, authorization policy, or downstream API was exercised. An independent technical reviewer has not signed off on the article.
+
+## What's Next?
+
+Start with the tool's real operation and write the narrowest practical input and output contracts that describe it. Test a small set of boundary cases with the exact validator and SDK used in deployment. Keep the schema revision with the tool definition so a later change can be reviewed and reproduced.
+
+Then verify that authorization and backend controls reject requests that are structurally valid but not permitted. Inspect returned text and structured values as external data, especially when they could influence another tool. A passing schema check is useful evidence about shape; the remaining trust decisions need their own tests and records.
+
+## Related Articles
 
 - [MCP server trust model](mcp-server-trust-model.md)
 - [MCP authorization](mcp-authorization.md)
 - [Agent approval gates](agent-approval-gates.md)
 
-## References
+## Sources and References
 
-Model Context Protocol. (2025). *Tools: MCP specification, 2025-11-25*. https://modelcontextprotocol.io/specification/2025-11-25/server/tools
+Model Context Protocol. (n.d.). *Schema libraries*. TypeScript SDK documentation. Retrieved December 4, 2026, from https://ts.sdk.modelcontextprotocol.io/v2/advanced/schema-libraries
 
-Model Context Protocol. (2026). *The 2026-07-28 MCP specification release candidate*. https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/
+Model Context Protocol. (2025). *Tools* (Specification version 2025-11-25). https://modelcontextprotocol.io/specification/2025-11-25/server/tools
 
-Model Context Protocol. (n.d.-a). *MCP Server: Java SDK*. https://java.sdk.modelcontextprotocol.io/latest/server/
+Model Context Protocol. (2026a). *Security best practices* (2026-07-28 documentation). https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
 
-Model Context Protocol. (n.d.-b). *Schema libraries: TypeScript SDK*. https://ts.sdk.modelcontextprotocol.io/v2/advanced/schema-libraries
+Model Context Protocol. (2026b). *Tools* (Specification version 2026-07-28). https://modelcontextprotocol.io/specification/2026-07-28/server/tools
 
-## Editorial and verification record
+## About the Author
 
-The MCP specification and official SDK documentation were checked on 2026-12-02. The article distinguishes the 2025-11-25 protocol from the 2026-07-28 release candidate and does not claim that every SDK implements every keyword. No MCP implementation was run; the example and test matrix are illustrative. The figure is original. Independent technical review is pending.
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
