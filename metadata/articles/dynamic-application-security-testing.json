@@ -1,0 +1,52 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Dynamic Application Security Testing for Web Apps",
+  "meta_description": "Learn to scope, authenticate, and validate dynamic application security testing so scanner findings and coverage claims reflect a running web service.",
+  "slug": "dynamic-application-security-testing",
+  "primary_keyword": "dynamic application security testing",
+  "secondary_keywords": [
+    "DAST",
+    "authenticated web scan",
+    "web application testing",
+    "scanner coverage",
+    "finding validation"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "application security",
+    "DAST",
+    "web testing",
+    "authorization",
+    "scanner validation"
+  ],
+  "excerpt": "Dynamic application security testing observes a running service through client-visible interfaces. This article explains authorization boundaries, route and role coverage, active testing, finding validation, and report limits. Its ticket service example is hypothetical; no scanner or live target was run.",
+  "social_copy": "A clean DAST scan says little if the scanner missed login or restricted routes. Verify scope, role coverage, and alerts before making security claims.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/dast-feature.svg",
+      "description": "authorized scope through retest workflow"
+    },
+    {
+      "filename": "media/diagrams/dast-coverage.svg",
+      "description": "public, user, and administrator route coverage"
+    },
+    {
+      "filename": "media/diagrams/dast-findings.svg",
+      "description": "alert validation and remediation workflow"
+    }
+  ],
+  "publication_iso": "2026-11-29T12:09:42-08:00",
+  "publication_evidence": "Original publication Git commit de04d22a6fd9db53475e4bb3c1f303193c9f6818 author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1572,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "OWASP Developer Guide, Web Security Testing Guide, and ZAP contexts documentation checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No scanner or target tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent application-security review",
+    "No live scanner or authenticated route test",
+    "Visual content not independently reviewed"
+  ]
+}
