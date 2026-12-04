@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "GitHub Branch Protection and Publishing Gates",
+  "meta_description": "Learn how GitHub branch protection, reviews, status checks, rulesets, and bypass paths control publishing and how to verify the final main branch.",
+  "slug": "github-branch-protection",
+  "primary_keyword": "GitHub branch protection",
+  "secondary_keywords": [
+    "protected branch",
+    "GitHub rulesets",
+    "required status checks",
+    "pull request reviews",
+    "branch bypass"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "GitHub",
+    "branch protection",
+    "repository governance",
+    "status checks",
+    "code review",
+    "rulesets"
+  ],
+  "excerpt": "GitHub branch protection controls how changes reach important branches. This article explains rule targeting, review and check gates, bypass paths, and final-branch verification. Its wiki workflow is hypothetical; no repository rule or pull request was tested.",
+  "social_copy": "A green pull request is not proof that the intended commit landed on main. Check effective rules, bypasses, required jobs, and the final branch tree.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/github-branch-protection-feature.svg",
+      "description": "proposed change through review, checks, and verified main"
+    },
+    {
+      "filename": "media/diagrams/github-branch-protection-gates.svg",
+      "description": "different purposes of review, status checks, and merge-state verification"
+    },
+    {
+      "filename": "media/diagrams/github-branch-protection-audit.svg",
+      "description": "rule target, check source, and bypass audit questions"
+    }
+  ],
+  "publication_iso": "2026-12-01T12:07:27-08:00",
+  "publication_evidence": "Original publication Git commit 0fe641e81d5d3280fea4d49497ea14e9ece38351 author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1532,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "GitHub protected branches, branch protection rule, and rulesets documentation checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No live repository rule or PR tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent GitHub administration review",
+    "No live branch-rule, check, or bypass test",
+    "Visual content not independently reviewed"
+  ]
+}

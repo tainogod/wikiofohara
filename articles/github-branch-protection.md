@@ -1,64 +1,87 @@
-# GitHub branch protection
+# GitHub Branch Protection Makes Publishing Conditions Explicit and Testable
 
-> **Last updated:** 2026-12-01 20:06 UTC
+*Connect required review, status checks, bypass permissions, and final-branch verification to the risks a repository actually needs to control.*
 
-> **Article status:** Researched draft · **Scope:** enforcing review and change conditions on GitHub branches · **Sources checked:** 2026-12-01 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-12-01T12:07:27-08:00**
 
-**GitHub branch protection** applies repository rules to a branch so changes meet defined conditions before they land. A rule can require pull-request review, passing status checks, linear history, signed commits, or restrictions on force pushes and deletion, depending on configuration and plan. These controls protect the change process; they do not prove that reviewed code is correct or that a passing test covers every risk. GitHub's current documentation also describes rulesets, which may provide another way to govern branch updates (GitHub, n.d.-a).
+![A proposed change moves through review and status checks before GitHub evaluates applicable branch rules and the final branch is verified](../media/diagrams/github-branch-protection-feature.svg)
 
-## Background and terminology
+*Figure 1. A protected change requires both pre-merge gates and post-merge verification. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of GitHub's protected-branch and ruleset documentation, checked 2026-12-03; it depicts no repository's actual settings.*
 
-A branch is a moving reference to a commit. The main branch is often the published state of a project. A pull request proposes changes, while a status check reports the result of a build, test, or policy workflow. Branch protection can make selected checks and approvals prerequisites for merging or pushing. The exact effect depends on the rule pattern, who can bypass it, whether it applies to administrators, and whether direct pushes are permitted. A rule named “protected” is not evidence of its effective configuration.
+GitHub branch protection applies conditions to updates of selected branch references. A repository can require pull-request reviews, passing checks, restrictions on pushes, or other rules before a change reaches an important branch. The aim is to control the change path, not to certify that the resulting code or article is correct. The rule's actual effect depends on its target pattern, bypass permissions, required checks, and repository settings (GitHub, n.d.-a).
 
-Review requirements can specify a minimum number of approvals and dismiss stale approvals after changes. CODEOWNERS can route review requests, but ownership and required approval behavior must be configured and tested. Status checks can be required from named workflows or applications. GitHub notes that ambiguous job names across workflows can block merges. A check that always reports success may satisfy the branch rule while providing little assurance (GitHub, n.d.-a, n.d.-b).
+A green pull request is only one stage of publication. Its checks may have run on a commit that differs from the final combined state, or an authorized actor may have used a bypass path. A rule called “protected” can also target the wrong branch. Operators should inspect the effective policy and confirm the expected commit and paths on the destination branch after merge.
 
-## Mechanism
+This article covers GitHub's branch protection rules and their relationship to rulesets, not every GitHub governance feature. It follows a hypothetical wiki change through review, checks, merge, and verification. No branch rule was modified or tested for this revision, and no claim is made about the actual Wiki of Ohara protection configuration. Official GitHub documentation supplies the product behavior described here.
 
-Identify the branch and the change risks: unreviewed content, broken builds, accidental deletion, unauthorized release, or history rewriting. Configure rules that map to those risks. For a public wiki, a review requirement can make editorial approval visible; a structural check can catch broken links; a restricted push path can limit who publishes. Protect workflow files and rule settings themselves because someone able to change a required check into a no-op may weaken the gate without editing an article.
+## Match Rules to the Branch and Change Risk
 
-When a pull request arrives, GitHub evaluates applicable rules and required checks against the proposed commit. Reviewers inspect the diff, source claims, and test results. If the branch changes, an up-to-date requirement or merge queue may cause checks to run again on the combined state. After merge, verify that the expected commit and paths are on main. A green pull request before merge is not the same as confirming that the final branch contains the intended content.
+Start with the exact branch reference that publishes or deploys work. A branch is a movable name for a commit, and a rule pattern must match that name to have its intended effect. Identify the risk the rule should reduce: unreviewed edits, broken builds, force pushes, accidental deletion, or direct publishing without an audit trail. Then select controls that address those risks rather than checking every available box by habit.
 
-```mermaid
-flowchart TD
-  A[Proposed change] --> B[Review and checks]
-  B --> C[Branch rule evaluation]
-  C --> D[Merge or rejection]
-  D --> E[Verify main commit and paths]
-```
+GitHub documents branch protection rules and rulesets as related ways to control branch updates (GitHub, n.d.-a, n.d.-c). A repository may have more than one applicable ruleset, while branch protection has its own pattern and precedence behavior. Read the effective rule view instead of assuming the policy from one settings page. The responsible administrator also needs to know which people or apps can edit rules or bypass enforcement.
 
-*Figure 1. Protected-branch change path. Alt text: a proposed change receives review and checks, GitHub evaluates the branch rule, then the result is verified on main. Provenance: original diagram informed by GitHub's protected-branch documentation; bypass and merge-queue variants are omitted.*
+Rules have a governance dependency: someone with permission to change the gate can weaken it. Protect the workflow definition, status-check source, and rule administration path as part of the same threat model. A check that always reports success can satisfy a technical requirement while providing no meaningful assurance. Review the check's purpose, inputs, and failure output before making it mandatory.
 
-## Applications and worked example
+## Require Evidence Before a Change Reaches Main
 
-Imagine a hypothetical repository where main publishes an encyclopedia. Its rule requires one review and a Markdown link check before a pull request can merge. A contributor changes an article and accidentally adds a link to a missing file. The check fails, the contributor fixes the link, and the check passes on the new commit. If stale approvals are dismissed, the reviewer must inspect the revised diff before merge. The maintainer then verifies the article path on main. This is a hypothetical workflow, not a claim about the actual Wiki of Ohara rules.
+A pull-request review requirement can require approvals before merge. Stale-approval handling matters when the diff changes after review; an approval of the old content does not evaluate a later edit. CODEOWNERS can help route a review request, but the repository must configure the relevant approval rule for ownership to function as a gate. A numerical approval count still depends on reviewers examining the actual diff and source evidence.
 
-Suppose an administrator can bypass the rule for an emergency fix. That may be a deliberate recovery path, but it should be narrow, logged, and reviewed afterward. If every editor uses bypass for routine work, the configured review requirement is largely ceremonial. Periodic audit should compare the intended policy with actual merge history, bypass events, and rule settings.
+Required status checks can make a build, test, or documentation validator part of the merge decision. A check needs a stable identity and a clear failure condition; GitHub warns that ambiguous job names across workflows can produce confusing merge behavior (GitHub, n.d.-a). For a wiki, a structural checker can catch missing internal links while an editorial reviewer assesses factual claims. Passing one does not replace the other.
 
-## Failure modes, tradeoffs, and open questions
+When main advances during review, an up-to-date requirement or merge queue can test the proposed change against a newer combined state. GitHub describes merge queue as a way to run required checks on queued changes applied to the latest target branch (GitHub, n.d.-a). After the merge, read main again and verify the expected commit and paths. The final published tree is the evidence that the change landed.
 
-Mis-scoped patterns can leave an important branch unprotected or apply an unintended rule to a different branch. A check tied to a workflow name can stop running after a rename, potentially blocking merges or weakening assurance depending on settings. Test an unapproved change, a failed check, a force push, and a deletion attempt using safe branches or a test repository. Verify who can edit the protection rule and whether administrators are covered.
+![Review, status-check, and merge-state gates answer different questions](../media/diagrams/github-branch-protection-gates.svg)
 
-Review quality is a human factor. An approval clicked without reading the diff meets the numerical requirement but does not provide meaningful editorial or security scrutiny. CODEOWNERS can help route subject expertise, while independent review and clear check outputs help reviewers decide. Status checks should be deterministic enough to diagnose failures and should not expose secrets in logs. The branch rule cannot prevent malicious code in an approved dependency or a compromised reviewer account by itself.
+*Figure 2. Three distinct checks prevent different classes of publishing error. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original comparison based on GitHub's protected-branch documentation, checked 2026-12-03; no check execution is implied.*
 
-Protection adds operational friction. A small documentation correction may wait for an unavailable reviewer, while a critical security patch may need a fast path. Design explicit emergency procedures and measure delay rather than weakening all rules. A normal fast-forward update by an authorized automation still needs to respect the repository's actual policy; the fact that an API accepted a ref update does not prove the rule is configured as intended.
+## Use Bypass and Emergency Paths Deliberately
 
-## Operational verification
+A hypothetical encyclopedia repository requires one review and a Markdown link check for main. A contributor adds an internal link to a missing page, so the check fails. They fix the link and the check passes on the new commit; a reviewer then examines that new diff before merge. The maintainer verifies the article path on main. This is an illustrative workflow, not a description of this repository's observed rule settings.
 
-Read the repository's effective branch rules and bypass permissions, then use a test branch to try a change without approval, with a failed check, and with an outdated approval. Confirm the expected rejection and record the rule version. Inspect a completed merge on main and compare the reviewed commit with the published tree. No GitHub branch rule was changed or tested for this article; these are proposed checks.
+An emergency path may allow a designated actor to bypass a rule when a critical fix cannot wait. That path should have a narrow scope, a recorded reason, and subsequent review. If editors use bypass for routine work, the configured review gate no longer reflects the real publishing process. Inspect bypass events and merge history as part of a periodic policy audit.
 
-## Related articles
+Automation is another privileged actor. An app that can update a protected branch must still be understood in terms of its granted permissions and the applicable rule configuration. A successful API ref update proves that GitHub accepted that update; it does not prove a human review occurred or that all intended controls are enabled. Record what checks the automation actually performed and verify the resulting branch head.
+
+## Investigate Misconfiguration and Human Failure
+
+A pattern can omit a release branch or target more branches than intended. A renamed workflow may leave a required check unavailable, and an overly broad bypass list can erase the policy's value. Test the effective rules in a safe repository or disposable branch, using an unapproved pull request and a failing check. Document which action GitHub rejects and which identity attempted it.
+
+Review quality cannot be inferred from the number of approvals. A rushed reviewer may miss a dependency change, an unsupported citation, or a secret in a diff. A compromised reviewer account could satisfy a count while undermining its purpose. Add independent checks where they address known failure modes, but do not imply that any finite checklist eliminates review risk.
+
+Branch protection can slow legitimate work when reviewers are unavailable or checks are flaky. Investigate check reliability and response time instead of silently weakening the gate. For urgent changes, define an authorized exception that can be audited later. A normal fast-forward update remains preferable to force pushing because it preserves the branch's ancestry, but the repository's effective rule determines whether a particular update is permitted.
+
+![Rule targeting, check identity, and bypass permissions create separate policy failure modes](../media/diagrams/github-branch-protection-audit.svg)
+
+*Figure 3. Policy audit questions identify distinct gaps behind a “protected” label. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of GitHub's branch protection and ruleset documentation, checked 2026-12-03; no live policy audit was run.*
+
+## Verify the Effective Rule and Published Tree
+
+Read the repository's branch protection rules, rulesets, target patterns, required check names, review conditions, and bypass permissions. Confirm which rule or rules apply to the precise publishing branch. In a safe test context, attempt a change lacking approval, a change with a failing check, and an unauthorized branch update. Record the observed rejection, rule revision, actor, and time.
+
+For a completed change, compare the reviewed commit or merge result with the final branch head and inspect the expected paths. If main moved during the process, rerun relevant checks on the actual combined state before counting the change as published. Preserve status-check URLs and review records so the published result can be traced back to its gates. Do not call a hypothetical workflow a tested repository control.
+
+For this revision, GitHub's protected-branch, rule-management, and ruleset documentation were checked. Article structure, relative links, metadata, and SVG XML were checked locally. No branch rule, pull request, bypass permission, or status check was exercised. Independent GitHub administration review remains pending.
+
+## What's Next?
+
+Identify one branch whose updates matter, then list the exact risks it faces and the rules that should address them. Read the effective configuration, including every bypass identity and required check source. Test one denial and one successful reviewed change in a safe setting, and keep the result with the policy record.
+
+After a real merge, verify the commit and paths on the destination branch. Repeat the policy review when workflows, administrators, or publishing methods change. A branch is protected in practice only when the configured gates and observed update history match the intended process.
+
+## Related Articles
 
 - [Git](../tools/git.md)
 - [Infrastructure as code review](infrastructure-as-code-review.md)
 - [Dependency pinning](dependency-pinning.md)
-- [Topic index](../reference/topic-index.md)
 
-## References
+## Sources and References
 
 GitHub. (n.d.-a). *About protected branches*. GitHub Docs. https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
 
 GitHub. (n.d.-b). *Managing a branch protection rule*. GitHub Docs. https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule
 
-## Editorial and verification record
+GitHub. (n.d.-c). *About rulesets*. GitHub Docs. https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
 
-GitHub's protected-branch and rule-management pages were checked on 2026-12-01. Figure 1 and the wiki scenario are original and hypothetical. No repository rule was modified or tested. Automated repository checks cover structure and links; independent GitHub administration review is pending.
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
