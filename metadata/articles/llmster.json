@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "llmster Headless Model Serving and Operations",
+  "meta_description": "Run llmster as a headless LM Studio service with clear installation, model loading, API readiness, authentication, licensing, and recovery checks.",
+  "slug": "llmster",
+  "primary_keyword": "llmster",
+  "secondary_keywords": [
+    "LM Studio headless",
+    "lms daemon",
+    "local model server",
+    "JIT model loading",
+    "LM Studio authentication"
+  ],
+  "category": "AI tools",
+  "tags": [
+    "llmster",
+    "LM Studio",
+    "local AI",
+    "model serving",
+    "headless",
+    "security"
+  ],
+  "excerpt": "llmster is LM Studio\u2019s headless model-serving daemon. This profile separates the CLI, daemon, model, and client, then explains installation provenance, loading, readiness, licensing, and endpoint protection. No installer, model, or API was run for this revision.",
+  "social_copy": "A running llmster process does not prove inference works. Verify the model, listener, authentication, and a real request after startup and recovery.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/llmster-feature.svg",
+      "description": "CLI daemon model and client architecture"
+    },
+    {
+      "filename": "media/diagrams/llmster-provenance.svg",
+      "description": "artifact provenance and licensing review"
+    },
+    {
+      "filename": "media/diagrams/llmster-readiness.svg",
+      "description": "downloaded cold and warm model readiness"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1724,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "LM Studio headless, CLI, authentication, comparison docs, 0.4.0 release post, and August 23, 2026 app terms checked; article structure, links, repository checks, metadata, SVG XML checked locally. No installer, lms command, model, or API executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent LM Studio operator review",
+    "No live installation, model load, or API test",
+    "Specific customer-facing rights require case-specific terms review",
+    "Visual content not independently reviewed"
+  ]
+}

@@ -1,62 +1,95 @@
-# llmster
+# llmster Runs LM Studio Models as a Headless Local Service
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched tool article · **Subject:** Headless local model service
+*Separate the daemon, command-line controller, model files, and API endpoint before operating a local inference service without a desktop interface.*
 
-**llmster** is LM Studio's headless model-serving daemon. It runs without the LM Studio desktop interface. The **`lms`** program is the CLI that controls llmster or the desktop app. LM Studio documents llmster for Linux servers, GPU systems without displays, background services, and development pipelines (LM Studio, n.d.-a). This distinction matters in automation: installing only a desktop interface on a headless host introduces a display dependency, while treating `lms` as the server confuses the control tool with the service.
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-llmster is one implementation of [self-hosted AI](self-hosted-ai.md). It does not determine which model is suitable for a task or how the calling application authorizes tools. Those decisions belong to the operator.
+![The lms command-line tool controls llmster, which loads a model and exposes an API endpoint to a client](../media/diagrams/llmster-feature.svg)
 
-## Installation and first service
+*Figure 1. The CLI, daemon, model, and client are separate operational components. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial interpretation of LM Studio's headless and CLI documentation, checked 2026-12-03; no daemon was installed or run.*
 
-The vendor currently publishes installation scripts for Linux/macOS and Windows (LM Studio, n.d.-b). Review an installation script and its required privileges before executing it in a managed environment. The documented high-level workflow is:
+llmster is LM Studio's standalone, headless daemon for serving local models without its desktop interface. The `lms` program is the command-line controller; a model file is a separate dependency; and an application reaches inference through a server endpoint. LM Studio introduced llmster as a server-native packaging of its core in version 0.4.0 (LM Studio Team, 2026). Keeping those parts distinct helps operators diagnose whether a failure is in service startup, model loading, or client access.
 
-1. Install **llmster** using the official procedure for the host operating system.
-2. Run `lms daemon up`, then `lms daemon status` to verify that the daemon is running.
-3. Run `lms get <model-id>` for a model whose size and license fit the host and use case. The vendor's example is `openai/gpt-oss-20b`.
-4. Run `lms load <model-id>`, then `lms ps` to verify the model is resident.
-5. Run `lms server start`, then `lms server status`. Check the listener from the intended client and verify it is not accessible from unintended networks.
-6. Send a known test prompt through the chosen LM Studio API and record latency, response, model identifier, and memory use.
+A headless service suits a host that has no display, a background service, or an automation environment. It does not decide whether a model is appropriate for the task, whether its license permits a use, or whether an external client may invoke tools. Those decisions belong to the operator and the surrounding application. An apparently running daemon is not evidence that a chosen checkpoint can load or answer a request.
 
-The current CLI documentation gives the exact syntax for each command. In a production script, check exit codes and wait for daemon readiness; a successful process start does not prove the model can serve an inference request. Use a service manager for restart policy and log rotation on the target host.
+This profile covers architecture, acquisition and terms, setup, loading behavior, and operational safeguards. Its command sequence follows current vendor documentation and is presented as a procedure to verify on a target host. No installer, `lms` command, API call, model inference, or failover test was run for this revision. Independent tool and security review remains pending.
 
-## Just-in-time loading
+## Separate the Daemon From the Desktop App and CLI
 
-LM Studio documents just-in-time (JIT) loading for REST endpoints. When enabled, an inference request can load a downloaded model that is not currently in memory. Its OpenAI-compatible `/v1/models` list may then show all downloaded models. With JIT disabled, that list contains only loaded models, and the operator must load one before inference (LM Studio, n.d.-b). A health check that only calls `/v1/models` can therefore miss the cost and possible failure of a first inference. Test cold start and warm start separately.
+LM Studio documents three related products: the desktop application, llmster, and `lms` (LM Studio, n.d.-c). The desktop application provides a graphical interface and can also run a local server. llmster packages the serving core for use without that interface. `lms` controls either the daemon or relevant desktop features; treating the CLI itself as the inference server obscures the actual process and listener.
 
-JIT loading can make a server easier to operate but also creates a resource decision at request time. Limit which models clients may request, estimate load time, and avoid letting untrusted callers cause repeated large model swaps. Monitor memory, disk, and GPU contention. For latency-sensitive use, a pinned resident model may be more predictable.
+A minimal service path has a host, installed llmster, downloaded model, loaded runtime, local API listener, and client. The model's weights and quantization determine much of the memory requirement, while the runtime and concurrency settings influence latency. A client may use a native LM Studio endpoint or a compatible API, depending on the application. Document which endpoint and model identifier the client actually requests rather than assuming that a visible download is active.
 
-## Licensing, releases, and support
+LM Studio's 0.4.0 announcement says llmster can run on Linux servers, cloud hosts, GPU systems, or local machines without a GUI (LM Studio Team, 2026). The headless guide also describes a different option: running the desktop app in a background mode (LM Studio, n.d.-d). A deployment inventory should name which mode is installed. Service supervision, startup behavior, and upgrade paths may differ between them.
 
-**Cost and source status:** LM Studio offers local model operation at no charge for home and internal work use under its product terms. llmster is distributed as a vendor daemon, not as an MIT-licensed component merely because its `lms` CLI is MIT-licensed. Confirm the exact rights for a headless or customer-facing service in the current LM Studio terms. A downloaded model's license is independent of both components (LM Studio, 2025; LM Studio, n.d.-d).
+## Establish Terms, Platform, and Installation Provenance
 
-llmster, the `lms` CLI, and model files have distinct licensing and distribution conditions. The `lms` CLI is MIT-licensed according to its documentation; consult LM Studio's current product terms for llmster and the selected publisher's license for model weights. The official LM Studio docs and bug tracker are the primary support channels. Check release notes, current security advisories, and installed version before an upgrade. Test a rollback because changes to the serving runtime or prompt template can change answers even when the model file is unchanged.
+The vendor documents installers for Linux and macOS and a PowerShell installer for Windows (LM Studio, n.d.-d). These are downloaded scripts; inspect the current script, destination, privileges, and update behavior before running one on a managed host. Confirm the operating system and hardware support in the vendor's current requirements. Record the installed component and runtime versions after installation because documentation may change independently of a particular build.
 
-## Security and reliability
+LM Studio announced free use at home and work in July 2025, and its desktop app terms show an August 23, 2026 version (Burowski, 2025; LM Studio, 2026). The `lms` CLI documentation states that the CLI is MIT licensed (LM Studio, n.d.-b). That statement does not make llmster or the downloaded model weights MIT licensed. The exact rights for redistribution, customer-facing service, and each model should be checked against the applicable current terms and model license before deployment.
 
-### Operating a headless service
+Use the official headless guide as the installation entry point, then verify the source of the downloaded artifacts. The public 0.4.0 release post establishes when llmster was introduced, but it is not a complete current changelog. Consult the vendor documentation and release history before upgrading, and keep a known-good runtime and model configuration for rollback. The upstream bug tracker is a reporting channel, not proof that a particular build has no security issues.
 
-On a Linux server, configure the service manager to start llmster under a dedicated low-privilege account. Keep its model directory and logs writable only where necessary. A startup check should run `lms daemon status`, `lms server status`, and a small inference request. A process that reports “running” may still be unable to load the requested checkpoint because a GPU is unavailable or model files are missing. Capture the model identifier and error category in monitoring.
+![An installation review separates installer origin, component versions, model license, and endpoint exposure](../media/diagrams/llmster-provenance.svg)
 
-When deploying a new model, download it before switching clients, verify its hash and license, and test it on a separate endpoint or host if capacity permits. Then change the routing configuration and monitor task-level errors. Retain the prior model and runtime configuration for rollback. If JIT loading is enabled, limit the model IDs a client may request; otherwise a caller can trigger expensive downloads or repeated load/unload cycles if the surrounding API permits them.
+*Figure 2. Acquisition and licensing checks apply to different artifacts. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original deployment checklist based on LM Studio's documentation, terms, and release post, checked 2026-12-03; no installer was executed.*
 
-### Version history and advisories
+## Start, Load, and Verify a Local Service
 
-LM Studio introduced llmster as a distinct headless service in its 0.4.0 release materials, and its current headless documentation describes installation and daemon control. Consult the [LM Studio release history](https://lmstudio.ai/blog), [headless documentation](https://lmstudio.ai/docs/developer/core/headless), and official [bug tracker](https://github.com/lmstudio-ai/lmstudio-bug-tracker) for changes and reported security issues. Check the installed component version and deployment configuration before deciding whether a bulletin applies.
+After installing through the reviewed vendor procedure, `lms daemon up` starts the daemon and `lms daemon status` checks its state. `lms get <model-id>` downloads a selected model, and `lms load <model-id>` loads it into memory; `lms ps` lists loaded models. `lms server start` starts the API server, and `lms server status` reports its state (LM Studio, n.d.-b; LM Studio, n.d.-d). Substitute a real model identifier whose license, size, and format fit the host.
 
-For a remote service, put authentication, encrypted transport, request limits, and per-user authorization in front of the model endpoint. Do not give the daemon broad access to host secrets or writable production directories unless the use case requires them. Separate the model's proposed tool calls from the execution layer. Log model identifier, runtime version, request ID, and error category, while avoiding unnecessary retention of prompt content. Restore the service after a reboot and verify a real inference, not only process status.
+A useful verification sequence has three levels. First confirm that the daemon process starts and survives a restart. Next confirm that the intended model appears as loaded, not merely downloaded. Finally send a small, known request from the intended client path and record the model identifier, response status, time to first token, total latency, and memory use. The first two checks cannot establish that inference works.
 
-## References
+For an automated deployment, use a service manager and an unprivileged account with only the directories the runtime needs. Wait for readiness rather than assuming that process creation means the model is ready. Keep model files and logs under controlled permissions. If the endpoint is meant only for local applications, verify the actual bind address and network reachability from another host before calling it private.
 
-LM Studio. (n.d.-a). *LM Studio, llmster, and lms*. Retrieved November 29, 2026, from https://lmstudio.ai/docs/app/basics/lmstudio-vs-llmster-vs-lms
+## Account for Just-in-Time Loading and Concurrency
 
-LM Studio. (n.d.-b). *Run LM Studio as a service (headless)*. Retrieved November 29, 2026, from https://lmstudio.ai/docs/developer/core/headless
+LM Studio's headless guide says just-in-time loading can start a downloaded model when an inference request arrives (LM Studio, n.d.-d). With JIT on, the OpenAI-compatible `/v1/models` listing may contain all downloaded models; with JIT off, it lists loaded models only. A health check that queries the model list can therefore report success while the first real request still incurs load time or fails because the model does not fit memory.
 
-LM Studio. (n.d.-c). *lms: LM Studio's CLI*. Retrieved November 29, 2026, from https://lmstudio.ai/docs/cli
+Measure cold and warm requests separately. A server that appears responsive after one model is resident may stall when clients request a second large checkpoint. Limit the model identifiers and concurrency that clients can request according to the service's purpose, then observe model load events, queueing, memory pressure, and errors. LM Studio's 0.4.0 release notes describe parallel requests and continuous batching for its llama.cpp engine, while noting engine-specific support at release time (LM Studio Team, 2026). Current capability should be confirmed on the installed build.
 
-LM Studio. (n.d.-d). *LM Studio desktop app terms of service*. Retrieved November 29, 2026, from https://lmstudio.ai/app-terms
+The daemon does not turn local inference into an automatically safe application. The surrounding host and API decide which callers can reach it and what side effects connected tools may perform. LM Studio's authentication documentation says API token enforcement is off by default and can be enabled in server settings for version 0.4.0 or newer (LM Studio, n.d.-a). If the listener is reachable beyond a trusted local boundary, enable and test authentication and encrypted transport through the chosen deployment path.
 
-LM Studio. (2025, July 8). *LM Studio is free for use at work*. https://lmstudio.ai/blog/free-for-work
+![Cold start and warm request paths show how a downloaded model can be listed before it serves an answer](../media/diagrams/llmster-readiness.svg)
 
-## See also
+*Figure 3. Model listing and daemon status are weaker checks than a real inference. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original readiness model derived from LM Studio's JIT and authentication documentation, checked 2026-12-03; no latency values are implied.*
 
-[LM Studio](lm-studio.md) · [Self-hosted AI](self-hosted-ai.md) · [Ollama](ollama.md)
+## Operate and Recover the Service
+
+For routine operation, monitor daemon state, listener state, loaded model identity, request failures, queueing, memory, storage, and runtime changes. Log request IDs and error categories without retaining sensitive prompts unnecessarily. A version change can alter model loading, prompt formatting, or API behavior even when model weights stay the same. Test an upgrade with representative tasks and retain the prior build or configuration until recovery is demonstrated.
+
+A recovery plan should cover reboot, failed model download, unavailable accelerator, corrupted model files, and a client requesting the wrong identifier. Verify that the service restarts under the expected account, loads the intended model, and answers an actual request. If JIT loading is used, include a cold-start probe. If a model change degrades answers, roll back the complete runtime and model configuration rather than only the API routing label.
+
+This revision checked LM Studio's product comparison, headless, CLI, and authentication documentation, the 0.4.0 release post, and its published terms. Article structure, local links, metadata, and original SVG files were checked locally. No llmster build, installer, license entitlement, endpoint, or model was tested. The applicable rights for a specific customer-facing deployment remain a case-specific question for its operator.
+
+## What's Next?
+
+Select a host and model that match one real workload, then review the installer and model license. Record the component versions, model identifier, runtime, listen address, and authentication setting before serving traffic. Run the daemon, model-load, and real-inference checks from the intended client path in a controlled environment.
+
+Repeat the request after a reboot and after an upgrade. Compare cold and warm latency and confirm that an unauthorized client cannot reach the endpoint. Keep the observed results with the deployment record so the service's readiness rests on tested behavior rather than a running-process indicator.
+
+## Related Articles
+
+- [LM Studio](lm-studio.md)
+- [Self-hosted AI](self-hosted-ai.md)
+- [Inference performance](inference-performance.md)
+
+## Sources and References
+
+Burowski, Y. (2025, July 8). *LM Studio is free for use at work*. LM Studio. https://lmstudio.ai/blog/free-for-work
+
+LM Studio. (n.d.-a). *Authentication*. Retrieved December 3, 2026, from https://lmstudio.ai/docs/developer/core/authentication
+
+LM Studio. (n.d.-b). *lms — LM Studio's CLI*. Retrieved December 3, 2026, from https://lmstudio.ai/docs/cli
+
+LM Studio. (n.d.-c). *LM Studio, llmster, and lms*. Retrieved December 3, 2026, from https://lmstudio.ai/docs/app/basics/lmstudio-vs-llmster-vs-lms
+
+LM Studio. (n.d.-d). *Run LM Studio as a service (headless)*. Retrieved December 3, 2026, from https://lmstudio.ai/docs/developer/core/headless
+
+LM Studio. (2026). *LM Studio desktop app terms of service* (version August 23, 2026). https://lmstudio.ai/app-terms
+
+LM Studio Team. (2026, January 28). *Introducing LM Studio 0.4.0*. LM Studio. https://lmstudio.ai/blog/0.4.0
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
