@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Model Context Protocol: Hosts, Tools, and Trust",
+  "meta_description": "Understand MCP hosts, clients, servers, tools, resources, prompts, local and HTTP transports, and the security checks needed for practical AI integrations.",
+  "slug": "model-context-protocol",
+  "primary_keyword": "Model Context Protocol",
+  "secondary_keywords": [
+    "MCP host and server",
+    "MCP tools",
+    "MCP resources",
+    "MCP prompts",
+    "MCP transports"
+  ],
+  "category": "AI agents",
+  "tags": [
+    "MCP",
+    "AI agents",
+    "tool calling",
+    "resources",
+    "prompts",
+    "integrations",
+    "security"
+  ],
+  "excerpt": "Model Context Protocol connects AI hosts to servers that expose resources, tools, and prompts. This article explains the 2026-07-28 architecture, local and HTTP transports, and a fictional repository workflow. It separates protocol compatibility from authorization, approval, and returned-content trust. No live integration was tested.",
+  "social_copy": "MCP standardizes how an AI host reaches tools and data. It does not certify a server or authorize every call. Map each client, credential, and backend boundary.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/model-context-protocol-feature.svg",
+      "description": "host, clients, and server roles"
+    },
+    {
+      "filename": "media/diagrams/model-context-protocol-primitives.svg",
+      "description": "resources, tools, and prompts compared"
+    },
+    {
+      "filename": "media/diagrams/model-context-protocol-transports.svg",
+      "description": "STDIO versus Streamable HTTP boundaries"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1643,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked MCP 2026-07-28 specification, architecture, tools, resources, prompts, transports, and authorization pages. Article structure, links, metadata, repository checks, and SVG XML checked locally. No live host, server, model, transport, or authorization test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent MCP protocol/security review",
+    "No live integration or transport test",
+    "No actual host authorization or retry behavior checked",
+    "Visual content not independently reviewed"
+  ]
+}
