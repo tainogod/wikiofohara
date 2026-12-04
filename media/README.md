@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 16063)
+Total output lines: 265
+
 # Media library
 
 > **Last updated:** 2026-11-29 08:34 UTC
@@ -134,7 +137,7 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/encryption-at-rest-diagnosis.svg` | [Encryption at rest](../articles/encryption-at-rest.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
 | `diagrams/edr-feature.svg` | [Endpoint detection and response](../articles/endpoint-detection-and-response.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/edr-investigation.svg` | [Endpoint detection and response](../articles/endpoint-detection-and-response.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/edr-investigation.svg` | [Endpoint d…63 tokens truncated…ing |
 | `diagrams/edr-coverage.svg` | [Endpoint detection and response](../articles/endpoint-detection-and-response.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
 | `diagrams/federated-identity-feature.svg` | [Federated identity](../articles/federated-identity.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
@@ -260,3 +263,6 @@ For external images, record author, title, source URL, license, modifications, a
 | diagrams/prompt-template-versioning-feature.svg | [Article](../articles/prompt-template-versioning.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/prompt-template-versioning-record.svg | [Article](../articles/prompt-template-versioning.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/prompt-template-versioning-rollback.svg | [Article](../articles/prompt-template-versioning.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/public-key-infrastructure-feature.svg | [Article](../articles/public-key-infrastructure.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/public-key-infrastructure-issuance.svg | [Article](../articles/public-key-infrastructure.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/public-key-infrastructure-validation.svg | [Article](../articles/public-key-infrastructure.md) | Original Wiki of Ohara Editorial diagram, 2026-12-04 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |

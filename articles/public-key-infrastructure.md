@@ -1,64 +1,89 @@
-# Public key infrastructure
+# Public Key Infrastructure Connects Certificates to Trusted Service Identity
 
-> **Last updated:** 2026-12-01 08:05 UTC
+*Understand certificate issuance, chain and hostname validation, key protection, revocation signals, and the operational evidence needed for reliable TLS trust.*
 
-> **Article status:** Researched draft · **Scope:** certificate trust, issuance, validation, and lifecycle · **Sources checked:** 2026-12-01 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-12-01T00:07:49-08:00**
 
-**Public key infrastructure (PKI)** is the system of authorities, certificates, keys, policies, and operations that binds public keys to identities or services. It lets a client verify that a presented public key belongs to an intended name under a trusted authority. The certificate alone does not prove the service is harmless or that its private key has never been copied. Trust depends on issuance checks, certificate-path validation, key protection, revocation or status handling, and the client's configured trust anchors (Cooper et al., 2008; National Institute of Standards and Technology [NIST], 2019).
+![A configured trust anchor validates an intermediate authority and a leaf certificate while the client separately matches the intended service name](../media/diagrams/public-key-infrastructure-feature.svg)
 
-## Background and terminology
+*Figure 1. A valid chain and a matching service identity are separate checks. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of RFC 5280 and RFC 9525 checked 2026-12-04; no live certificate chain is depicted.*
 
-A public-private key pair supports signatures or key establishment according to its algorithm and intended use. A certificate contains a public key, subject or subject alternative names, issuer, validity period, serial number, extensions, and an issuer signature. A certificate authority (CA) issues certificates after following its policy for checking the requester's authority over an identity or service name. A root CA is a trust anchor installed or otherwise configured by the relying system. Intermediate CAs form chains between leaf certificates and the root, allowing operational separation from the root's highly protected key.
+Public key infrastructure (PKI) combines keys, certificates, authorities, policies, and operational processes to bind a public key to a named subject or service. A relying client uses its configured trust anchors to decide whether a presented certificate path is acceptable. A certificate is evidence within that decision, not proof that the service is harmless or that its private key has never been copied (Cooper et al., 2008).
 
-X.509 certificates are used in TLS, client authentication, code signing, and other contexts, but their validation rules differ by application. An HTTPS client should check that the server certificate is valid for the hostname it intended to reach, not merely that some trusted CA signed a certificate. Extensions constrain whether a certificate may act as a CA or serve a particular purpose. RFC 5280 defines core Internet X.509 certificate and path-validation behavior, including name and policy constraints (Cooper et al., 2008).
+The familiar HTTPS example has several separate questions. Did an acceptable authority issue the certificate, is it valid for the service name the client intended, is it usable for this purpose, and does the peer possess the corresponding private key? A mathematically correct signature answers only part of that set. Revocation policy and client behavior add further operational conditions.
 
-## Mechanism
+This article covers Internet X.509 certificate issuance and validation with TLS as its running example. Code signing, client certificates, and private enterprise PKIs use related components but can have different policy and application checks. The example is fictional; no CA, key pair, certificate chain, or TLS endpoint was operated for this revision.
 
-Issuance begins when a subject generates a key pair and submits a certificate request containing the public key and requested names. The CA validates the request under its issuance policy, assigns a serial number and validity interval, then signs the certificate. The private key should remain controlled by the subject; a CA signing the public key does not need to learn the subject's private key. The resulting certificate and intermediate chain can be presented to clients.
+## Identify Keys, Certificates, and Trust Anchors
 
-During validation, a relying party builds a path from the leaf through permitted intermediates to a configured trust anchor. It verifies signatures, validity times, basic constraints, key usage, name constraints, and relevant policy. The application then checks the intended service name and purpose. Certificate status may be evaluated through CRLs, OCSP, short lifetimes, or other policy-specific mechanisms. A path that cryptographically verifies but ends at an untrusted root is not accepted merely because its signatures are mathematically correct (Cooper et al., 2008).
+A public-private key pair supports an algorithm-specific operation such as digital signing or key establishment. The certificate carries the public key and identifying fields along with an issuer signature, validity interval, serial number, and extensions. The subject controls the private key; a CA normally signs a certificate request containing the public key without needing that private key. Protecting the private half is therefore a separate operational duty.
 
-```mermaid
-flowchart TD
-  A[Configured trust anchor] --> B[Intermediate CA]
-  B --> C[Leaf certificate]
-  C --> D[Service proves private-key possession]
-  D --> E[Client checks path, name, purpose, and time]
-```
+A certificate authority issues a certificate under an issuance policy after checking the requester's control or identity as that policy requires. An intermediate CA can sign leaf certificates while a more protected root remains offline or tightly controlled. The client begins validation at a trust anchor configured in its store or application policy. A self-signed root shown by a server is not automatically trusted merely because its signature verifies.
 
-*Figure 1. Simplified PKI trust path. Alt text: a root trust anchor signs an intermediate CA, which signs a leaf certificate; the service proves possession of its private key and the client validates the path and intended name. Provenance: original diagram derived from RFC 5280; protocol-specific proof messages are omitted.*
+RFC 5280 defines the Internet X.509 certificate and certificate revocation list profile, including basic constraints, key usage, name constraints, and path validation (Cooper et al., 2008). The same encoded certificate can be considered differently by two clients whose trust stores or policies differ. An internal CA installed widely can gain authority over many names, so its distribution and private-key custody deserve careful governance.
 
-## Applications and worked example
+## Issue a Certificate for the Intended Service
 
-Suppose an internal GitHub-connected service uses HTTPS at wiki.example.org. Its server presents a leaf certificate containing wiki.example.org and an intermediate certificate. The browser builds a path to a trusted root, checks that the certificate is within its validity period and usable for server authentication, and verifies that the hostname matches. The TLS handshake also demonstrates that the server has the corresponding private key. If the leaf instead names api.example.org, a trusted signature alone is insufficient for wiki.example.org. This is a fictional example; no live certificate was inspected.
+The service operator generates a key pair and submits a certificate-signing request with the public key and requested identifiers. The CA checks the request under its policy, assigns a serial number and validity period, and signs the certificate. The operator then installs the leaf certificate, necessary intermediate certificates, and private key on the intended workload. Issuance success does not prove that every instance serving traffic received the new material.
 
-A team operating its own internal CA must distribute the root carefully and maintain issuance records. Installing a broad internal root on every laptop gives that CA authority over many names, so a compromise of the CA key has large consequences. Narrower intermediates, key protection, documented enrollment, and monitoring reduce risk. Certificate automation can prevent expiration outages, but it must also verify that the correct names and keys are issued to the correct workloads.
+For a TLS service, the name in the certificate must match the client's reference identity under the applicable service-identity rules. RFC 9525 specifies procedures for representing and verifying service identity in TLS and supersedes RFC 6125 (Saint-Andre & Salz, 2023). A certificate for a different hostname is not suitable simply because the issuer is trusted. Name matching is an application check in addition to validating the certificate path.
 
-## Failure modes, tradeoffs, and open questions
+Consider a fictional GitHub-connected wiki served at `wiki.example.org`. The operator requests a certificate for that name and installs it on the load balancer that terminates TLS. A successful request to `api.example.org` using the same certificate would require that name to be covered too, according to the client's reference identity. The example describes expected checks; no certificate for either name was created or inspected.
 
-Expiration is an availability failure when a service fails to renew, not evidence that a certificate's key was compromised. Revocation signals suspected or known invalidity, but clients may differ in how they obtain and enforce status. A certificate for the correct hostname can still be issued improperly or used on an attacker-controlled server if the private key is stolen. Certificate transparency, monitoring, and key replacement help discover and respond to misissuance or compromise, but none substitutes for secure issuance controls.
+![Certificate issuance path from subject key generation and request through CA checks to deployment of leaf and intermediate certificates](../media/diagrams/public-key-infrastructure-issuance.svg)
 
-Cross-signing and multiple trust stores complicate analysis. A certificate may validate in one client but fail in another because trust anchors, algorithms, name constraints, or status policy differ. Operators should test the actual client population. A command that prints “certificate valid” might check only signatures and dates; inspect whether it also checked hostname and intended use. Never weaken hostname checks as a routine fix for a misconfigured certificate.
+*Figure 2. Issuance and deployment are separate stages. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original abstraction of RFC 5280 issuance roles and RFC 9525 service identity; no certificate request was submitted.*
 
-Private-key handling is part of PKI. Limit who can export or use a CA or service key, rotate when compromise is suspected, and keep recovery material under separate controls. NIST's key-management guidance distinguishes key purpose and lifecycle, which should guide backup and retirement decisions. A certificate's public details can be shared; the private key must remain protected (NIST, 2019).
+## Validate the Chain, Purpose, Name, and Time
 
-## Operational verification
+The relying client builds a candidate path from the leaf through permitted intermediates to a configured trust anchor. It checks issuer relationships, signatures, validity periods, and the path constraints required by its policy. Extensions can limit whether a certificate may act as a CA, which names it may cover, and which uses are appropriate. RFC 5280 describes path validation; the client's TLS implementation and application policy determine how it applies those results.
 
-For a real service, retrieve the full certificate chain using a controlled client and verify issuer path, trust anchor, hostname, key usage, expiration, and status behavior under the application's policy. Confirm the service's private key is restricted and that renewal is monitored before expiry. Test an intentionally wrong hostname in a lab to ensure the client rejects it. These are proposed checks; no certificate chain or CA was tested for this article.
+The client also compares the presented identity with the service it intended to contact. A certificate path can be cryptographically valid while the leaf names another service. During the TLS handshake the peer demonstrates control of the key associated with its certificate, but that alone does not establish that the named service is trustworthy for every purpose. A client that skips name checking weakens the identity binding that users expect from HTTPS.
 
-## Related articles
+Time matters twice: a certificate has a validity interval, and any status information has freshness bounds. An inaccurate client clock can reject an otherwise usable certificate or accept stale information under a permissive policy. The [secure time article](ntp-and-secure-time.md) covers clock integrity separately. A command that prints “certificate valid” should be examined for which checks it actually performed, including hostname and intended usage.
 
-- [Networking](../it/networking.md)
-- [DNSSEC validation](dnssec-validation.md)
-- [Cryptographic key rotation](key-rotation.md)
-- [Topic index](../reference/topic-index.md)
+## Handle Revocation and Key Compromise Carefully
 
-## References
+Revocation is a signal that an issued certificate should no longer be accepted before its stated expiration. RFC 5280 defines certificate revocation lists, while RFC 6960 defines the Online Certificate Status Protocol for obtaining a certificate's status without downloading a full CRL (Cooper et al., 2008; Santesson et al., 2013). Client policies vary in how status is obtained and whether a missing or stale response blocks a connection. A general statement that all clients enforce revocation the same way would be inaccurate.
 
-Cooper, D., Santesson, S., Farrell, S., Boeyen, S., Housley, R., & Polk, W. (2008). *Internet X.509 public key infrastructure certificate and certificate revocation list (CRL) profile* (RFC 5280). RFC Editor. https://www.rfc-editor.org/rfc/rfc5280
+An expired certificate is an availability and validation problem; it does not by itself prove private-key compromise. A stolen service key requires replacing the key and certificate, assessing exposure, and using the status and incident process appropriate to the environment. A misissued certificate poses a different problem: the issuer may have bound a key to a name without proper authority. Monitoring and issuance controls help discover those cases, but a chain's mathematical validity cannot reveal every error in the CA's checks.
 
-National Institute of Standards and Technology. (2019). *Recommendation for key management: Part 2—Best practices for key management organizations* (Special Publication 800-57 Part 2, Revision 1). https://csrc.nist.gov/pubs/sp/800/57/pt2/r1/final
+Key lifecycle planning covers generation, storage, backup, access, rotation, and retirement. NIST SP 800-57 Part 2 Revision 1 discusses organizational key-management policy and planning, including responsibilities and practice statements (Barker & Barker, 2019). CA keys and service keys have different blast radii, so their protection and recovery plans should differ. Do not copy a private key into a repository or log simply to make certificate deployment easier.
 
-## Editorial and verification record
+![Validation decision path checks trust anchor, chain constraints, service name, usage, time, and policy-specific status before accepting TLS identity](../media/diagrams/public-key-infrastructure-validation.svg)
 
-RFC 5280 and NIST SP 800-57 Part 2 Revision 1 were checked on 2026-12-01. Figure 1 and the service example are original. No certificate or CA was operated. Automated repository checks cover structure and links; independent PKI review is pending.
+*Figure 3. Acceptance depends on several checks after signature verification. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of RFC 5280, RFC 9525, and RFC 6960; client-specific status policy is intentionally left explicit.*
+
+## Operate Renewal and Verify the Actual Client
+
+Inventory certificates, private-key locations, owners, issuing CAs, covered names, expiration dates, and dependent services. Automate renewal where appropriate, but verify that the new leaf and intermediates reach every load balancer, pod, proxy, and secondary region serving traffic. A renewal job that succeeds in a vault while an old certificate remains active on an endpoint has not restored service trust. Monitor the presented chain from the same paths clients use.
+
+In a controlled test environment, connect with the actual client implementation and verify the trust anchor, chain, hostname, purpose, time, and status behavior under its policy. Test a wrong hostname and a missing intermediate without weakening validation to make the test pass. Record the client version, trust store, reference identity, certificate fingerprints, and result. These are proposed checks only; no TLS client or CA was operated for this article.
+
+When clients disagree, compare their trust stores, supported algorithms, path-building choices, name rules, and status policies. Do not infer that the stricter client is broken merely because another accepts the certificate. Keep an issuance and renewal record so a later incident can distinguish an expired certificate, incorrect deployment, suspected key theft, and CA misissuance. Independent PKI review remains pending.
+
+## What's Next?
+
+Choose one service and inspect its presented certificate chain with the actual client that users depend on. Confirm the reference hostname, trusted anchor, validity interval, intended usage, and the application's status behavior. Trace the deployed private key to its authorized custody and renewal process.
+
+Then rehearse a wrong-name rejection and a renewal in a controlled environment, including the path through load balancers or proxies. Record the observed result rather than calling a certificate “valid” without naming the checks performed. This revision checked the cited RFCs and NIST key-management guidance; it does not claim a live certificate test or independent technical review.
+
+## Related Articles
+
+- [TLS 1.3 handshake](tls-1-3-handshake.md)
+- [Certificate revocation](certificate-revocation.md)
+- [Key rotation](key-rotation.md)
+
+## Sources and References
+
+Barker, E., & Barker, W. (2019). *Recommendation for key management: Part 2—Best practices for key management organizations* (NIST SP 800-57 Part 2, Rev. 1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-57pt2r1
+
+Cooper, D., Santesson, S., Farrell, S., Boeyen, S., Housley, R., & Polk, W. (2008). *Internet X.509 public key infrastructure certificate and certificate revocation list (CRL) profile* (RFC 5280). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc5280
+
+Saint-Andre, P., & Salz, R. (2023). *Service identity in TLS* (RFC 9525). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc9525
+
+Santesson, S., Myers, M., Ankney, R., Malpani, A., Galperin, S., & Adams, C. (2013). *X.509 Internet public key infrastructure online certificate status protocol—OCSP* (RFC 6960). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc6960
+
+## About the Author
+
+Wiki of Ohara Editorial maintains practitioner-focused technical reference articles. This revision synthesizes IETF certificate and TLS standards with NIST key-management guidance while distinguishing proposed checks from live results. No individual credential, certificate test, or independent reviewer is asserted.

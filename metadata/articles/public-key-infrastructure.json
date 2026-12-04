@@ -1,0 +1,56 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Public Key Infrastructure: Certificates and TLS Trust",
+  "meta_description": "Understand PKI trust anchors, certificate issuance, chain and hostname validation, revocation signals, key protection, and practical TLS verification.",
+  "slug": "public-key-infrastructure",
+  "primary_keyword": "public key infrastructure",
+  "secondary_keywords": [
+    "PKI certificate chain",
+    "trust anchor",
+    "TLS hostname validation",
+    "certificate revocation",
+    "CA key protection"
+  ],
+  "category": "Cryptography and identity",
+  "tags": [
+    "PKI",
+    "X.509",
+    "certificates",
+    "TLS",
+    "trust anchors",
+    "certificate authorities",
+    "OCSP",
+    "key management"
+  ],
+  "excerpt": "Public key infrastructure binds public keys to names through certificates, authorities, and client trust policy. This article separates issuance, deployment, path validation, service-name matching, revocation, and key custody. A fictional HTTPS service illustrates what an operator should verify; no live CA, certificate, or TLS client was operated.",
+  "social_copy": "A signed certificate is one part of TLS trust. Check the anchor, chain, service name, purpose, time, status policy, and deployed key before calling the endpoint verified.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/public-key-infrastructure-feature.svg",
+      "description": "trust anchor, intermediate, leaf, and service identity"
+    },
+    {
+      "filename": "media/diagrams/public-key-infrastructure-issuance.svg",
+      "description": "key generation, CA signing, deployment, client observation"
+    },
+    {
+      "filename": "media/diagrams/public-key-infrastructure-validation.svg",
+      "description": "path, identity, status, and peer checks"
+    }
+  ],
+  "publication_iso": "2026-12-01T00:07:49-08:00",
+  "publication_evidence": "Original publication Git commit a6a4474bd6c625796fcbd6d714075a8ed2f18868 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1769,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked RFC 5280, RFC 9525, RFC 6960, and NIST SP 800-57 Part 2 Rev. 1. Article structure, links, JSON metadata, SVG XML, and repository checks performed locally. No CA, key pair, certificate, TLS endpoint, or revocation client operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent PKI or TLS review",
+    "No live certificate-chain, hostname, status, or renewal test",
+    "No client-specific trust-store policy selected",
+    "Visual content not independently reviewed"
+  ]
+}
