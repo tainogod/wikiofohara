@@ -1,64 +1,87 @@
-# NTP and secure time
+# How NTP and Network Time Security Support Trustworthy System Clocks
 
-> **Last updated:** 2026-12-01 20:06 UTC
+*Understand clock offset, source selection, authenticated time exchange, and the evidence needed to trust timestamps during operations and investigations.*
 
-> **Article status:** Researched draft · **Scope:** clock synchronization, authenticated time, and security consequences of clock error · **Sources checked:** 2026-12-01 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-12-01T12:07:27-08:00**
 
-**Network Time Protocol (NTP)** helps computers align their clocks with time sources across a network. Accurate time supports certificate validation, log correlation, token expiration, scheduled work, and incident reconstruction. An aligned clock is not automatically a trustworthy clock: the system must choose suitable sources, detect failures, and protect the path against manipulation where the threat model requires it. Network Time Security (NTS) adds cryptographic protection for NTP client-server synchronization, but it does not guarantee that the selected server's own time is correct (Mills et al., 2010; Franke et al., 2020).
+![Reference clocks feed several time servers; authenticated and monitored exchanges reach clients that timestamp security events](../media/diagrams/ntp-secure-time-feature.svg)
 
-## Background and terminology
+*Figure 1. Trustworthy timestamps depend on source quality, network exchange, and client monitoring. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of RFC 5905, RFC 8633, and RFC 8915; no measured clock accuracy is depicted.*
 
-Clock offset is the difference between a local clock and a reference. Delay is the time a request and response spend in transit. Jitter describes variation among measurements. NTP uses multiple observations and selection algorithms to estimate offset and discipline the local clock. A primary time server is synchronized to a reference clock; downstream servers and clients derive time through a hierarchy. The hierarchy is not a simple guarantee of quality, because source accuracy, network conditions, and configuration all matter (Mills et al., 2010).
+Network Time Protocol (NTP) lets a computer estimate its clock difference from network time sources and adjust its local clock. Accurate timestamps help correlate logs, evaluate certificate validity, schedule work, and reconstruct incidents. A daemon can be running while its selected source is wrong or unreachable, so process health alone does not establish time quality. Network Time Security (NTS) protects the client-server exchange cryptographically, but it does not certify the upstream source of time (Mills et al., 2010; Franke et al., 2020).
 
-Computer clocks drift because their oscillators are imperfect and conditions change. Synchronization software may adjust the clock gradually or step it when error is large, depending on policy and implementation. A sudden time step can affect logs, databases, distributed leases, and scheduled jobs. Applications should use monotonic clocks for measuring elapsed time where appropriate and wall-clock time for civil timestamps, with explicit time zones. Synchronization should report uncertainty rather than pretending every timestamp is exact.
+A clock can be wrong in several distinct ways. Its oscillator drifts while disconnected, network delay distorts a sample, a server may disagree with its peers, or a client may trust a spoofed response. Each condition calls for different evidence and repair. The operational question is not simply whether NTP is enabled, but how close the clock was to a trusted reference when a consequential event occurred.
 
-## Mechanism
+This article explains the timestamp exchange, source selection, NTS boundaries, and incident-timeline consequences. It uses a fictional two-host example to show why offset history matters more than a single status check after an event. The protocol descriptions come from the NTPv4 specification, the IETF's best-current-practice document, and the NTS specification. No time daemon, packet exchange, server certificate, or incident log was tested for this revision.
 
-An NTP client exchanges timestamped messages with configured or discovered servers. It estimates round-trip delay and offset using the timestamps, discards unsuitable samples, and adjusts its local clock. Multiple independent sources help detect a bad source, but only if the sources are not all derived from the same compromised upstream clock. Operators should monitor which source was selected, offset, dispersion, reachability, and recent clock changes. A daemon status of “running” is not enough to show useful synchronization (Mills et al., 2010).
+## Estimate Clock Offset From Timestamped Exchanges
 
-Unauthenticated NTP can be vulnerable to spoofed or modified responses in some network settings. NTS defines an initial key-establishment exchange over TLS and authenticated NTP extension fields for later time messages. It helps a client authenticate the server and protect packet integrity. The server still needs a reliable time source, and the client must verify the server identity and handle certificate and key renewal. A private network alone should not be assumed immune to internal misconfiguration or compromise (Franke et al., 2020).
+An NTP client records when it sends a request and when the response arrives; the server records its receive and transmit times. RFC 5905 labels these four timestamps T1 through T4 and uses them to estimate relative offset and round-trip delay. With the server ahead of the client, the idealized offset is `[(T2 − T1) + (T3 − T4)] / 2`; round-trip delay is `(T4 − T1) − (T3 − T2)` (Mills et al., 2010). Network asymmetry can leave residual error even when the arithmetic is correct.
 
-```mermaid
-flowchart TD
-  A[Reference clock] --> B[Time server]
-  B --> C[Authenticated NTP exchange]
-  C --> D[Client estimates offset]
-  D --> E[Clock adjustment and monitoring]
-```
+NTP collects more than one sample and applies filtering, selection, and clock-discipline logic rather than stepping the clock on every response. Offset is the estimated clock difference; delay reflects the exchange path, while dispersion and jitter describe uncertainty and variation in the source and samples. Stratum describes distance in a hierarchy from a reference clock, not a guarantee that a server is reliable. RFC 5905 specifies the variables and algorithms, but an implementation's status interface may label them differently (Mills et al., 2010).
 
-*Figure 1. Time synchronization path. Alt text: a reference clock feeds a server, a client exchanges time messages, estimates offset, adjusts its clock, and monitors the result. Provenance: original diagram based on RFC 5905 and RFC 8915; NTP selection algorithms are simplified.*
+A computer oscillator drifts when the host loses synchronization, and the amount depends on hardware and conditions. An implementation may slew a modest error or step a large one according to policy; a sudden step can disrupt software that assumes wall time moves smoothly. Use a monotonic clock for elapsed-duration measurements and a wall clock with explicit time-zone information for civil timestamps. For evidence, preserve the original timestamp and its offset or zone rather than silently rewriting a source record. A single corrected clock reading cannot reconstruct all earlier drift.
 
-## Applications and worked example
+## Select Diverse Sources and Watch Their Health
 
-Suppose two servers record the same security incident. One clock is five minutes fast and the other is thirty seconds slow. Sorting raw timestamps could make a later action appear to precede its cause. Investigators should obtain each host's clock-offset evidence, normalize time zones, and annotate uncertainty before reconstructing the sequence. A single NTP status check after the event cannot prove the clock was synchronized during the event; historical monitoring or independent logs improve confidence. This is a hypothetical timeline, not a measured case.
+A client should use time sources whose independence is understood. Four configured names do not provide four independent opinions if they share one upstream reference or network path. RFC 8633 recommends multiple sources and explains that diversity helps identify a faulty source; it also warns that conflicting leap-smear practices can make otherwise functioning sources disagree (Reilly et al., 2019). Treat a source disagreement as a signal to investigate, not a reason to select the most convenient answer.
 
-In a GitHub-connected application, a clock that is significantly wrong can reject an otherwise valid token as expired or not yet valid, and it can misdate publication logs. The correct response is to check synchronization and token-validation configuration rather than grant a broad clock-skew allowance. A small allowed tolerance may be necessary for normal distributed behavior, but an overly generous tolerance increases the time in which replayed credentials may be accepted.
+Monitor selected peer, reachability, offset, delay, dispersion, and recent state changes over time. RFC 8633 advises operators to monitor NTP sources and system logs so they can find out-of-sync servers and abuse attempts (Reilly et al., 2019). Keep historical observations because an incident investigator often needs the clock state at an earlier hour. A post-incident green status proves only the condition at the moment checked.
 
-## Failure modes, tradeoffs, and open questions
+Adding servers improves resilience only when the new sources add useful independence and the client can compare them. During an outage, record how long each host has been unsynchronized and whether its estimated error is growing. Plan for source replacement and recovery without erasing past measurements. If the source topology is unknown, label that uncertainty instead of claiming a precise accuracy bound.
 
-One compromised time source can influence many downstream systems if clients blindly trust it. Diversify authoritative sources and monitor disagreement. However, simply adding many servers is not sufficient when they share the same upstream or network path. Choose sources with known operators and document their dependency. During an outage, a host's clock continues to drift; record how long it has been unsynchronized and how large the estimated error may be.
+![Several time servers with distinct upstream references converge on a client, while a shared upstream is shown as a common-mode risk](../media/diagrams/ntp-secure-time-sources.svg)
 
-Large clock corrections can break applications that assume wall time moves only forward. Test how certificates, databases, job schedulers, and logs react to an intentional clock error in a lab. Container and virtual-machine clocks may inherit host behavior, so correcting a guest alone may not solve the root problem. Time zones introduce a separate issue: a correct UTC clock displayed in a local zone can look wrong to an analyst who ignores the offset. Preserve UTC and original offsets in evidence.
+*Figure 2. Source count and source independence are different properties. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original topology based on RFC 8633 guidance; no specific network or numerical threshold is implied.*
 
-NTS addresses network authentication and integrity, not all time-origin risks. A server with a faulty reference clock can send authenticated but incorrect time. Certificate trust for NTS key establishment also depends on a plausible client clock, creating a bootstrapping issue for severely wrong systems. Plan recovery for newly installed or long-offline devices and avoid treating the protocol as an independent source of absolute truth.
+## Add NTS Without Assuming the Time Is True
 
-## Operational verification
+Unauthenticated NTP packets can be spoofed or modified on an exposed path. NTS defines an initial key-establishment exchange over TLS, called NTS-KE, followed by protected NTP messages using extension fields and authenticated encryption. The client verifies the server's identity and receives material used to authenticate later time exchanges (Franke et al., 2020). It does not verify that the server's reference clock or operator is trustworthy.
 
-On an authorized test host, inspect selected peers, offset, dispersion, synchronization state, and last successful update. Compare against an independent trusted reference and record the difference. If NTS is configured, confirm authenticated association and reject behavior when the server certificate or packet authentication fails. Correlate an application log timestamp with the host's measured clock state. These are proposed checks; no NTP client or NTS server was operated for this article.
+Certificate validation creates a bootstrapping problem when the client clock is badly wrong. RFC 8915 discusses how an unreliable initial clock complicates checking certificate validity periods and describes mitigations rather than a universal bypass (Franke et al., 2020). Record the client's policy for first synchronization, trusted names, certificate validation, and renewal. Treating every apparently expired certificate as acceptable would weaken the authentication NTS is intended to provide.
 
-## Related articles
+NTS also cannot prevent every availability or delay problem. An on-path actor may delay packets without forging their contents, and the server may send authenticated but incorrect time if its own upstream is faulty. RFC 8915 discusses delay attacks and the value of multiple sources or paths in some threat models (Franke et al., 2020). Monitor authenticated association, selected source, and observed offsets together. Security is a property of the whole time path, not a checkbox attached to a transport.
+
+## Reconstruct Events When Host Clocks Disagree
+
+Imagine two fictional servers recording one incident. Server A's clock is five minutes fast, while Server B's is thirty seconds slow at the event time. Sorting their raw wall-clock timestamps could make a response appear to precede its trigger. An investigator should preserve both original records, normalize their time zones, and annotate the estimated offset and uncertainty for each host.
+
+Historical monitoring, independent service logs, and packet or application sequence evidence can constrain the timeline. A clock status command executed after remediation cannot prove the earlier offset, especially if the clock stepped or the host rebooted. Look for source changes, reachability gaps, large adjustments, and virtualization or host-clock dependencies near the event. When the evidence supports only an interval, report an interval rather than inventing a precise ordering.
+
+Clock error also affects applications that compare timestamps to validity windows. A badly wrong clock may reject an otherwise valid certificate or token, while a generous skew allowance may extend acceptance beyond the intended window. Investigate the time service and validation configuration before broadening that allowance. Use controlled lab tests to see how the application handles backward and forward time corrections.
+
+![Two incident log streams with different clock offsets are normalized into a time range rather than forced into a false exact order](../media/diagrams/ntp-secure-time-timeline.svg)
+
+*Figure 3. Offset evidence can change how an incident timeline is interpreted. Credit: Wiki of Ohara Editorial, original fictional example. Provenance: original scenario informed by RFC 5905 clock-offset concepts; offsets are illustrative, not measured.*
+
+## Verify the Time Path and Preserve Evidence
+
+On an authorized host, inspect synchronization state, selected sources, reachability, offset, delay, and the last successful update using that implementation's tools. Compare against an independent trusted reference and record both observations with their own timestamps. Review monitoring history for source switches, clock steps, and intervals without valid samples. This verifies more than a daemon process listing, but it still cannot prove absolute correctness if the supposedly independent reference shares the same fault.
+
+If NTS is configured, confirm the authenticated association and verify how the client reacts to an invalid server identity or failed packet authentication in a controlled test. Record the implementation, version, certificate policy, server name, and selected peer. Avoid treating a configured NTS address as proof that every subsequent time sample was authenticated. The key-establishment and time-exchange stages have different failure modes (Franke et al., 2020).
+
+Preserve an evidence trail for important systems: source inventory, configuration history, offset monitoring, time-zone settings, and known correction events. Link clock observations to incident records and publication logs without overwriting their original timestamps. Review the setup when a source, network, host image, or certificate policy changes. A trustworthy timeline depends on maintained measurement and explicit uncertainty, even when the time service itself is functioning as designed.
+
+## What's Next?
+
+Map the reference clocks, servers, and client paths that support your highest-value logs and authentication systems. Check whether the sources are genuinely diverse, whether clients monitor offsets, and whether NTS fits the threat model and implementation. Define what an out-of-sync alarm means for each dependent service. Store historical clock-state evidence before an incident forces a reconstruction from incomplete records.
+
+Then test a controlled loss of synchronization and a controlled source failure on nonproduction systems. Observe the client's selection, adjustment, and alert behavior, and document what applications do when wall time moves. Keep the result tied to specific software versions and hardware. The protocol sources establish mechanisms and recommended practices; independent time-service review and live validation remain pending for this article.
+
+## Related Articles
 
 - [Security log normalization](security-log-normalization.md)
 - [Public key infrastructure](public-key-infrastructure.md)
-- [Incident timeline reconstruction](../security/defensive-operations.md)
-- [Topic index](../reference/topic-index.md)
+- [Defensive operations](../security/defensive-operations.md)
 
-## References
+## Sources and References
 
 Franke, D., Sibold, D., Teichel, K., Dansarie, M., & Sundblad, R. (2020). *Network Time Security for the Network Time Protocol* (RFC 8915). RFC Editor. https://www.rfc-editor.org/rfc/rfc8915
 
 Mills, D., Martin, J., Burbank, J., & Kasch, W. (2010). *Network Time Protocol Version 4: Protocol and algorithms specification* (RFC 5905). RFC Editor. https://www.rfc-editor.org/rfc/rfc5905
 
-## Editorial and verification record
+Reilly, D., Stenn, H., & Sibold, D. (2019). *Network Time Protocol best current practices* (RFC 8633, BCP 223). RFC Editor. https://www.rfc-editor.org/rfc/rfc8633
 
-RFC 5905 and RFC 8915 were checked on 2026-12-01. The diagram and clock-skew scenario are original. No time service, packet trace, or certificate was tested. Automated repository checks cover structure and links; independent time-service review is pending.
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft for the wiki. No individual author credential, independent time-service review, or live NTP/NTS test is claimed.

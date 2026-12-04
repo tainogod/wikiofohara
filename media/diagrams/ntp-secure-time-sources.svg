@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Four names can hide one source">
+<title>Four names can hide one source</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Four names can hide one source</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Independent upstreams matter more than a long server list</text>
+<rect x="90" y="240" width="370" height="215" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="118" y="295" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Reference A</text>
+<text x="118" y="342" font-family="Arial,sans-serif" font-size="23" fill="#183047">independent clock</text>
+<rect x="90" y="520" width="370" height="215" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="575" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Reference B</text>
+<text x="118" y="622" font-family="Arial,sans-serif" font-size="23" fill="#183047">independent clock</text>
+<rect x="615" y="240" width="370" height="215" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="643" y="295" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Server 1 and 2</text>
+<text x="643" y="342" font-family="Arial,sans-serif" font-size="23" fill="#183047">both inherit A</text>
+<rect x="615" y="520" width="370" height="215" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="643" y="575" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Server 3 and 4</text>
+<text x="643" y="622" font-family="Arial,sans-serif" font-size="23" fill="#183047">both inherit B</text>
+<rect x="1135" y="350" width="375" height="260" rx="22" fill="#f8dada" stroke="#183047" stroke-width="2"/>
+<text x="1163" y="405" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Client</text>
+<text x="1163" y="452" font-family="Arial,sans-serif" font-size="23" fill="#183047">compare disagreement</text>
+<text x="1163" y="489" font-family="Arial,sans-serif" font-size="23" fill="#183047">monitor selected peer</text>
+<path d="M460 350 L612 350" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M460 630 L612 630" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M985 350 L1132 440" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M985 630 L1132 520" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Diagram shows two upstream dependencies, not four independent references.</text>
+</svg>

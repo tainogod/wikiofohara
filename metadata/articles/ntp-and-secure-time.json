@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "NTP and Network Time Security for Reliable Clocks",
+  "meta_description": "Understand NTP clock-offset estimates, diverse time sources, NTS authentication, and the monitoring evidence needed for reliable security timestamps.",
+  "slug": "ntp-and-secure-time",
+  "primary_keyword": "NTP and secure time",
+  "secondary_keywords": [
+    "NTPv4 clock offset",
+    "Network Time Security",
+    "NTS key establishment",
+    "time source diversity",
+    "incident timestamp accuracy"
+  ],
+  "category": "IT infrastructure",
+  "tags": [
+    "NTP",
+    "NTS",
+    "time synchronization",
+    "incident response",
+    "security logs",
+    "RFC 5905",
+    "RFC 8915"
+  ],
+  "excerpt": "Accurate security timestamps depend on more than a running NTP daemon. This article explains the four-timestamp exchange, source diversity, NTS authentication, clock-drift evidence, and a fictional incident-timeline example. It distinguishes authenticated packets from a trustworthy upstream clock and records the checks still needed on a live host.",
+  "social_copy": "A synchronized clock is an evidence source. Check upstream diversity, offset history, NTS association, and clock corrections before trusting incident timestamps.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ntp-secure-time-feature.svg",
+      "description": "reference-to-client time trust boundaries"
+    },
+    {
+      "filename": "media/diagrams/ntp-secure-time-sources.svg",
+      "description": "four named servers with only two upstream references"
+    },
+    {
+      "filename": "media/diagrams/ntp-secure-time-timeline.svg",
+      "description": "fictional raw versus normalized incident timestamps"
+    }
+  ],
+  "publication_iso": "2026-12-01T12:07:27-08:00",
+  "publication_evidence": "Original publication Git commit 0fe641e81d5d3280fea4d49497ea14e9ece38351 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1776,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked RFC 5905 timestamp equations and selection concepts, RFC 8633 source diversity and monitoring guidance, and RFC 8915 NTS-KE, authenticated packets, certificate bootstrapping, and delay limitations. Fictional timeline normalized in Python: 10:05 five minutes fast = 10:00; 10:00:30 thirty seconds slow = 10:01. Article structure, links, metadata, repository checks, and SVG XML checked locally. No NTP daemon, NTS server, packet trace, or certificate test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent time-service or incident-response review",
+    "No live NTP/NTS association, failure, certificate, or offset test",
+    "No historical clock data from an actual incident",
+    "Visual content not independently reviewed"
+  ]
+}
