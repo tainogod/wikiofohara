@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Memory Forensics: Acquisition, Integrity, and Analysis",
+  "meta_description": "Understand when to capture volatile memory, document acquisition, preserve image integrity, interpret process artifacts, and corroborate incident findings.",
+  "slug": "memory-forensics",
+  "primary_keyword": "memory forensics",
+  "secondary_keywords": [
+    "RAM acquisition",
+    "volatile evidence",
+    "memory image integrity",
+    "Volatility 3 analysis",
+    "incident response forensics"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "memory forensics",
+    "incident response",
+    "digital evidence",
+    "Volatility 3",
+    "acquisition",
+    "chain of custody"
+  ],
+  "excerpt": "Memory forensics can reveal process and network artifacts that disappear after shutdown. This article explains the decision to capture RAM, acquisition records, image integrity, parser limitations, and corroboration with other evidence. The incident example is fictional. No host memory was captured or analyzed for this revision.",
+  "social_copy": "A memory image is a time-bound observation, not a full incident history. Record the acquisition footprint, preserve the image, and corroborate every consequential finding.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/memory-forensics-feature.svg",
+      "description": "live endpoint, preserved image, analysis copy"
+    },
+    {
+      "filename": "media/diagrams/memory-forensics-acquisition.svg",
+      "description": "source, method, and artifact documentation"
+    },
+    {
+      "filename": "media/diagrams/memory-forensics-corroboration.svg",
+      "description": "observation, independent records, supported finding"
+    }
+  ],
+  "publication_iso": "2026-11-30T00:10:36-08:00",
+  "publication_evidence": "Original publication Git commit 825e445fc0c45a92b46c1f10c2b100194fa5cec8 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1698,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked NIST SP 800-86 publication and author record, SWGDE 22-F-003-2.0 remote collection guidance, and Volatility 3 Windows tutorial at 2.29.0. Article structure, links, metadata, repository checks, and SVG XML checked locally. No host memory acquisition or parser run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent forensic review",
+    "No live memory collection, hash, or Volatility parser test",
+    "No case-specific legal or privacy review",
+    "Visual content not independently reviewed"
+  ]
+}
