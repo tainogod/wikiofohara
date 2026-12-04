@@ -109,4 +109,8 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/dhcp-lease-lifecycle-timers.svg` | [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/dhcp-lease-lifecycle-diagnosis.svg` | [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
+| `diagrams/disk-forensics-feature.svg` | [Disk forensics](../articles/disk-forensics.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/disk-forensics-acquisition.svg` | [Disk forensics](../articles/disk-forensics.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/disk-forensics-interpretation.svg` | [Disk forensics](../articles/disk-forensics.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+
 For external images, record author, title, source URL, license, modifications, and attribution text before use. A citation does not by itself grant permission to reuse an image.
