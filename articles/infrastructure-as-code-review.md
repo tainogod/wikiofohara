@@ -1,67 +1,89 @@
-# Infrastructure as code review
+# Infrastructure as Code Review Connects Source Changes to Deployment Consequences
 
-> **Last updated:** 2026-11-30 08:07 UTC
+*Review the code diff, target environment, plan, policy result, and apply evidence before a declared change alters live infrastructure.*
 
-> **Article status:** Researched draft · **Scope:** reviewing proposed infrastructure changes before apply · **Sources checked:** 2026-11-30 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-30T00:10:36-08:00**
 
-**Infrastructure as code (IaC) review** examines the intended and predicted effects of a configuration change before it alters a deployed environment. It joins ordinary source review with a plan, policy checks, ownership context, and a decision about when the change can be applied. This article uses Terraform terminology for concrete examples, but the method also applies to other declarative tools. A reviewed plan is evidence about a particular configuration, state snapshot, variables, provider version, and time; it is not a guarantee that a later apply will perform exactly the same actions (HashiCorp, n.d.-a).
+![Source diff, target workspace, proposed plan, approval, and verified deployment in a review sequence](../media/diagrams/infrastructure-as-code-review-feature.svg)
 
-## Background and terminology
+*Figure 1. Infrastructure review follows the change from source to observed resource. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of HashiCorp plan and run documentation, checked 2026-12-03; no infrastructure was changed.*
 
-An IaC repository declares desired resources, such as networks, identity bindings, storage, and compute. A tool compares that declaration with a state representation and provider observations to propose actions. Reviewers need to see both the code diff and the planned resource changes. A one-line module version change can alter many resources, while a large formatting diff may alter none. State is operationally sensitive: it can contain identifiers and even secrets. A plan file may also contain sensitive values, so it should be protected rather than attached indiscriminately to a public pull request (HashiCorp, n.d.-a).
+Infrastructure as code (IaC) review examines whether a proposed configuration change should alter a particular environment. It combines source review with the tool's predicted resource actions, policy checks, ownership, and post-apply verification. This article uses Terraform for its concrete vocabulary, but the reasoning applies to other declarative systems. A plan describes one configuration and state context; it is evidence, not a timeless guarantee of the final deployed state (HashiCorp, n.d.-d).
 
-The review boundary includes the repository, module sources, provider constraints, environment variables, remote state, cloud account, and deployment identity. A plan generated for a development workspace cannot be treated as evidence about production. A speculative plan for a pull request helps reviewers anticipate effects, but a fresh plan is needed at apply time if state, configuration, or external resources have changed. HCP Terraform distinguishes speculative plans from plans that proceed to apply in its run workflow (HashiCorp, n.d.-b).
+A small code change can have a large operational effect. Updating a shared module may replace a key or database even when the pull request title says “cleanup.” Conversely, a large refactor may leave resources untouched. The reviewer needs to identify what changed in source, which resources the tool proposes to change, and which assumptions are still unknown.
 
-## Mechanism
+The sections below separate the review boundaries, plan interpretation, an illustrative storage change, common failure modes, and the evidence to retain. The storage scenario is hypothetical and does not claim a real Terraform run. No cloud account, plan, apply, policy engine, or rollback was exercised for this revision. Independent operational review remains pending.
 
-Begin by identifying the change owner and target environment. Review the diff for module source changes, provider updates, variable defaults, resource lifecycle rules, IAM permissions, network exposure, data retention, and destructive operations. Check that the change has a specific operational reason and a rollback or recovery method. For an identity binding, the critical question may be who gains a permission; for storage, it may be whether data is destroyed or copied. Comments like “minor cleanup” do not answer either question.
+## Establish Scope Before Reading the Plan
 
-Next, generate a plan in the intended workspace with pinned tool and provider versions and the correct variables. Inspect actions such as create, update, replace, and destroy. Ask why replacement is needed and whether resources outside the change request appear. For a public endpoint, verify firewall rules, authentication, logging, and exposure. For database changes, consider snapshots, replication, and service downtime. A plan can show computed or unknown values whose final values are resolved only during apply; reviewers should identify those uncertainties rather than silently treat the plan as complete (HashiCorp, n.d.-a).
+Identify the change owner, target account or organization, workspace, region, and service affected. Match the pull request to a concrete operational request and expected outcome. A plan generated for a development workspace cannot establish the effects in production. HCP Terraform's run workflow distinguishes speculative plans from runs that can proceed to apply, making that context part of the evidence (HashiCorp, n.d.-a).
 
-Automated policy checks can reject prohibited patterns, such as public object storage or overly broad network access, but policy coverage is limited to the fields and scenarios encoded. Tests of modules can verify selected outputs and conditions, yet they do not substitute for reviewing the deployed account's actual permissions and resources. Separate duties where the risk merits it: the person requesting a production privilege increase should not be the sole approver of that privilege. Preserve the change request, approvals, plan metadata, apply result, and post-change evidence in a traceable record.
+Inspect the source diff for module and provider upgrades, variable defaults, lifecycle rules, identity permissions, network exposure, retention, and resource deletion. The question is not only whether syntax is valid; it is whether the intended authority and blast radius are acceptable. Read dependency changes and lock files because a module source or provider version can change behavior beyond the visible resource block. Record the exact commit being reviewed.
 
-```mermaid
-flowchart TD
-  A[Code change] --> B[Source and ownership review]
-  B --> C[Plan in target workspace]
-  C --> D[Policy and impact review]
-  D --> E[Fresh plan before apply]
-  E --> F[Apply and verify]
-```
+Treat plan and state artifacts as sensitive. HashiCorp warns that a saved plan can contain sensitive data in cleartext even when terminal output obscures it (HashiCorp, n.d.-d). Store plans under restricted access and avoid attaching them indiscriminately to public pull requests. State files can also contain sensitive values and need access control and a suitable backend (HashiCorp, n.d.-b).
 
-*Figure 1. A review sequence that rechecks the environment before apply. Alt text: a code change is reviewed, planned, checked against policy, replanned, applied, and verified. Provenance: original editorial workflow informed by Terraform plan and HCP Terraform run documentation; exact gates vary by organization.*
+## Compare Declared Intent With Planned Actions
 
-## Applications and worked example
+Run or inspect a plan in the intended workspace using documented tool, provider, module, variable, and state versions. Review each create, update, replace, and destroy action, not just aggregate counts. A proposed replacement can imply downtime or data movement even when the new resource has a similar name. Identify resources that appear outside the change request and ask what dependency caused them to move.
 
-Consider a hypothetical pull request that adds a storage bucket for build artifacts. The source diff sets an expiration rule and denies public access. The plan, however, also proposes replacement of an existing encryption key because a shared module version was updated. A reviewer should pause the apply, identify why the key would be replaced, determine whether encrypted objects depend on it, and separate that module update if it is unrelated. Merely observing “one bucket added” in the code diff misses the operational risk. This is a constructed example; no Terraform plan was run for it.
+Terraform's plan is calculated from configuration, prior state, and refreshed information available at planning time. Some values remain unknown until apply, and out-of-band changes can alter the environment afterward (HashiCorp, n.d.-d). If the apply runs later, recheck the target context and plan. When a saved plan is used, bind approval to that exact artifact and commit; when a new plan is generated, compare its actions with the approved scope before execution.
 
-An approval can state specific conditions: the bucket is in the intended account and region, public access is blocked, retention meets the request, the key replacement has been removed or separately approved, and the apply will use the reviewed commit. At apply time, the pipeline checks that main still contains the approved change and generates a current plan. After apply, verify the actual bucket properties through the provider and record the resource identity. A successful command exit indicates that the tool completed its operation; it does not independently prove that every downstream service works or that a cloud policy will never drift.
+Use policy checks as specific gates, not general assurance. A rule may detect public storage, broad ingress, or unapproved regions, but only for conditions it encodes and inputs it sees. A human reviewer still needs to interpret unknown values, intended identities, and business impact. The deployment credential and pipeline path must also be reviewed, because a policy gate has little value if another identity can apply an unreviewed change.
 
-## Failure modes, tradeoffs, and open questions
+![Source diff and plan columns expose a shared module update that changes more resources than the request describes](../media/diagrams/infrastructure-as-code-review-diff.svg)
 
-Drift arises when someone changes infrastructure outside IaC or a provider reads a changed remote object. Plans can expose drift, but only if the tool has sufficient access and the plan is current. Concurrent applies can invalidate assumptions; use state locking where supported and do not override a lock without investigating its owner. A stale saved plan may be rejected or may omit new context, depending on the tool and workflow. Reviewers should treat uncertainty as a reason to gather evidence, not as proof of safety.
+*Figure 2. A code diff and resource plan answer different questions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: fictional storage-and-key example based on Terraform planning semantics, checked 2026-12-03; no plan output is reproduced.*
 
-Third-party modules and providers are dependencies with their own release and supply-chain risks. Pin versions, inspect source and changelogs, and apply updates deliberately. A policy gate can be bypassed if the apply path is different from the reviewed path, so protect branches, credentials, and pipeline settings. The deployment identity should have permissions limited to the environment and resource types it manages; otherwise a compromised workflow can exceed the change request.
+## Work Through a Storage Change Example
 
-Review latency is a real tradeoff. Requiring a full committee for every low-risk tag change can encourage out-of-band edits, while auto-approving replacement of production data stores is reckless. Risk tiers should account for blast radius, reversibility, data sensitivity, and the quality of plan evidence. Emergency changes may require a faster path, but they still need recorded ownership, verification, and later review.
+Consider a fictional request to add a storage bucket for build artifacts. The source diff introduces expiration and blocks public access. The plan also proposes replacement of an existing encryption key because a shared module version changed. The reviewer should pause and trace that replacement before approving the bucket; a summary that says “one bucket added” hides the more consequential action.
 
-## Operational verification
+The reviewer asks which objects or services depend on the key, whether their data can be read after replacement, and whether the key update belongs in a separate change. They verify the target account and region, retention requirement, access policy, encryption setting, and expected service behavior. If a value is unknown until apply, record the uncertainty and define a check for the deployed resource. These are questions for a real review, not claims that this scenario was tested.
 
-For a real change, retain the commit, workspace name, tool and provider versions, plan summary, policy results, approval, and apply result. Run a fresh plan before apply and compare it with the approved scope. After apply, inspect the resource in the cloud provider and run service-level checks appropriate to the change. Test rollback or recovery steps in a nonproduction setting before relying on them. This article documents a review method; no cloud account, plan, apply, or policy engine was tested for it.
+An approval can be conditional and precise: apply the reviewed commit to the named workspace only after the unrelated key replacement is removed or separately authorized. The deployer records the final plan, policy result, approval, apply event, and resource identity. After apply, inspect the actual bucket and run a service-level check for artifact creation and retrieval. A successful apply exit indicates that Terraform completed its run; it does not by itself prove that the consuming application works.
 
-## Related articles
+## Account for Drift, Concurrency, and Dependencies
 
-- [Cloud and operations](../infrastructure/cloud-and-operations.md)
-- [Git](../tools/git.md)
-- [Threat modeling](../security/threat-modeling.md)
-- [Topic index](../reference/topic-index.md)
+Drift occurs when a resource changes outside the declared configuration or when a provider observes a different remote value. A current plan may reveal it, but only within the provider's visibility and permissions. A stale plan can mislead a reviewer about what will happen next. HashiCorp's plan reference explains saved-plan behavior and the sensitivity of its contents (HashiCorp, n.d.-d).
 
-## References
+Concurrent applies can compete over state. Terraform uses state locking when the backend supports it; disabling or forcing a lock without investigating its owner can create inconsistent operations (HashiCorp, n.d.-c). Confirm the backend, lock behavior, and recovery procedure before a high-risk apply. Separate emergency access from routine deployment identity and record when it was used.
 
-HashiCorp. (n.d.-a). *terraform plan command reference*. https://developer.hashicorp.com/terraform/cli/commands/plan
+Modules and providers introduce supply-chain and compatibility risk. Pinning a version improves repeatability but does not prove that the dependency is safe. Review release notes and relevant source when an update changes planned resources, especially identity, network, or data-retention settings. Automated tests can detect selected regressions, but a mocked module test does not prove the live account's permissions or provider observations.
 
-HashiCorp. (n.d.-b). *HCP Terraform runs and workspaces*. https://developer.hashicorp.com/terraform/cloud-docs/run
+![Review decision chart showing low-impact changes, uncertain replacements, and blocked destructive actions](../media/diagrams/infrastructure-as-code-review-decision.svg)
 
-## Editorial and verification record
+*Figure 3. Escalation follows impact and uncertainty, not the size of the source diff. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original editorial decision model informed by HashiCorp planning and state guidance, checked 2026-12-03; not a measured risk score.*
 
-HashiCorp's plan and run documentation were checked on 2026-11-30. Figure 1 and the bucket scenario are original. The scenario is hypothetical, and no production change was applied. Repository structure and links are checked automatically; independent review of the operational guidance is pending.
+## Verify the Applied Environment and Retain Evidence
+
+A review record should include the source commit, target workspace and account, tool and provider versions, plan identifier or restricted artifact, policy result, approver decision, apply event, and post-change observations. It should distinguish proposed actions from actions that actually ran. Protect the record according to the sensitivity of the plan and state. Keep enough context to explain why an unexpected resource change was accepted or rejected.
+
+Verify the live resource against the request after apply. For a network change, check effective exposure and application reachability; for identity, inspect effective permissions; for storage, check access, encryption, and retention. Choose a service-level test where the infrastructure is only a dependency of the user-facing outcome. Recovery and rollback steps should be rehearsed in an appropriate nonproduction setting before relying on them during an incident.
+
+This revision checked HashiCorp's plan, run, state, and locking documentation. Article structure, relative links, JSON metadata, and original SVG files were checked locally. The example is fictional; no Terraform command, cloud provider, state backend, or live policy rule was tested. Independent IaC and cloud operations review is pending, so readers should confirm tool behavior against their installed versions and environment.
+
+## What's Next?
+
+For the next real change, write the intended resource effect in one or two sentences before opening the plan. Compare every planned create, replace, and destroy action with that intent and annotate anything unexplained. Keep the plan in a protected location, bind approval to the commit and environment, and check the current plan again before apply.
+
+After execution, inspect the resource and the dependent service. Record both the actual result and any remaining uncertainty for the next operator. That sequence turns IaC review from a code-only approval into a traceable deployment decision.
+
+## Related Articles
+
+- [GitHub branch protection](github-branch-protection.md)
+- [Dependency pinning](dependency-pinning.md)
+- [Attack surface inventory](attack-surface-inventory.md)
+
+## Sources and References
+
+HashiCorp. (n.d.-a). *Manage and view runs in HCP Terraform*. Retrieved December 3, 2026, from https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/manage
+
+HashiCorp. (n.d.-b). *State*. Retrieved December 3, 2026, from https://developer.hashicorp.com/terraform/language/state
+
+HashiCorp. (n.d.-c). *State: Locking*. Retrieved December 3, 2026, from https://developer.hashicorp.com/terraform/language/state/locking
+
+HashiCorp. (n.d.-d). *terraform plan command reference*. Retrieved December 3, 2026, from https://developer.hashicorp.com/terraform/cli/commands/plan
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.

@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Infrastructure as Code Review Before Apply",
+  "meta_description": "Review infrastructure as code through source diffs, Terraform plans, policy checks, state changes, approvals, and observed deployment results.",
+  "slug": "infrastructure-as-code-review",
+  "primary_keyword": "infrastructure as code review",
+  "secondary_keywords": [
+    "Terraform plan review",
+    "IaC approval",
+    "infrastructure drift",
+    "state locking",
+    "cloud change verification"
+  ],
+  "category": "cloud and operations",
+  "tags": [
+    "IaC",
+    "Terraform",
+    "cloud",
+    "review",
+    "deployment",
+    "state"
+  ],
+  "excerpt": "Infrastructure as code review connects source changes with predicted and observed resource effects. This article covers plan scope, state and secret handling, a fictional storage change, drift, approvals, and post-apply checks. No Terraform command or cloud resource was exercised.",
+  "social_copy": "A small IaC diff can replace a critical resource. Match the source commit, target workspace, plan, approval, and observed deployment.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/infrastructure-as-code-review-feature.svg",
+      "description": "source through applied resource"
+    },
+    {
+      "filename": "media/diagrams/infrastructure-as-code-review-diff.svg",
+      "description": "fictional source and plan comparison"
+    },
+    {
+      "filename": "media/diagrams/infrastructure-as-code-review-decision.svg",
+      "description": "impact and uncertainty decision levels"
+    }
+  ],
+  "publication_iso": "2026-11-30T00:10:36-08:00",
+  "publication_evidence": "Original publication Git commit 825e445fc0c45a92b46c1f10c2b100194fa5cec8 author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1563,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "HashiCorp plan, HCP Terraform run, state, and state-locking documentation checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No Terraform or cloud test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent IaC or cloud operations review",
+    "No live plan, apply, or cloud verification",
+    "Visual content not independently reviewed"
+  ]
+}
