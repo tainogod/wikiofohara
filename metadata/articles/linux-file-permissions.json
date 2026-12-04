@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Linux File Permissions, ACL Masks, and Directory Access",
+  "meta_description": "Interpret Linux file permissions through mode bits, ownership, directory traversal, ACL masks, default ACLs, and effective process identity.",
+  "slug": "linux-file-permissions",
+  "primary_keyword": "Linux file permissions",
+  "secondary_keywords": [
+    "Linux ACL mask",
+    "directory search permission",
+    "getfacl",
+    "chmod mode bits",
+    "setgid directory"
+  ],
+  "category": "IT and systems",
+  "tags": [
+    "Linux",
+    "permissions",
+    "ACL",
+    "filesystem",
+    "authorization",
+    "operations"
+  ],
+  "excerpt": "Linux file permissions combine ownership, mode bits, ACL entries, and directory traversal. This article explains effective-rights masks, a fictional shared directory, special bits, and a verification method. The octal mapping was checked, but no live permission change was performed.",
+  "social_copy": "A file mode does not explain an access denial if an ancestor directory or ACL mask blocks the process. Trace the entire path and identity.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/linux-file-permissions-feature.svg",
+      "description": "process to discretionary access"
+    },
+    {
+      "filename": "media/diagrams/linux-file-permissions-acl.svg",
+      "description": "ACL mask limiting effective rights"
+    },
+    {
+      "filename": "media/diagrams/linux-file-permissions-diagnosis.svg",
+      "description": "troubleshooting path and enforcement layers"
+    }
+  ],
+  "publication_iso": "2026-12-02T00:06:53-08:00",
+  "publication_evidence": "Original publication Git commit 4cb67d64497227cd2a86cd9a7addd20eaa22e5df author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1635,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Linux acl(5), getfacl(1), inode(7), and GNU Coreutils chmod documentation checked; 0640 mapping verified arithmetically; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No live permission change.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent Linux administration review",
+    "No live mode, ACL, backup, or access test",
+    "Visual content not independently reviewed"
+  ]
+}

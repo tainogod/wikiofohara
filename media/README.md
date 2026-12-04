@@ -189,4 +189,8 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/least-privilege-example.svg` | [Least privilege](../articles/least-privilege.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/least-privilege-review.svg` | [Least privilege](../articles/least-privilege.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
+| `diagrams/linux-file-permissions-feature.svg` | [Linux file permissions](../articles/linux-file-permissions.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/linux-file-permissions-acl.svg` | [Linux file permissions](../articles/linux-file-permissions.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/linux-file-permissions-diagnosis.svg` | [Linux file permissions](../articles/linux-file-permissions.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+
 For external images, record author, title, source URL, license, modifications, and attribution text before use. A citation does not by itself grant permission to reuse an image.
