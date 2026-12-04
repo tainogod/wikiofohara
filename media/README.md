@@ -93,4 +93,8 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/context-windows-limits.svg` | [Context windows](../articles/context-windows.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/context-windows-evaluation.svg` | [Context windows](../articles/context-windows.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
+| `diagrams/cve-and-cvss-feature.svg` | [CVE and CVSS](../articles/cve-and-cvss.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/cve-and-cvss-metrics.svg` | [CVE and CVSS](../articles/cve-and-cvss.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/cve-and-cvss-triage.svg` | [CVE and CVSS](../articles/cve-and-cvss.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+
 For external images, record author, title, source URL, license, modifications, and attribution text before use. A citation does not by itself grant permission to reuse an image.
