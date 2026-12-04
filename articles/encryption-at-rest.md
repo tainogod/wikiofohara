@@ -1,66 +1,89 @@
-# Encryption at rest
+# Encryption at Rest Protects Stored Copies Only Within Defined Boundaries
 
-> **Last updated:** 2026-11-30 08:08 UTC
+*Map every data copy, key path, and authorized read before treating an encryption setting as evidence of confidentiality or recoverability.*
 
-> **Article status:** Researched draft · **Scope:** protecting stored data through encryption and key management · **Sources checked:** 2026-11-30 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-30T00:10:36-08:00**
 
-**Encryption at rest** transforms stored data so that possession of the storage medium alone does not reveal plaintext without the appropriate key. It can operate at a disk, volume, file, database, object, or application layer. Its value depends on the threat model: full-disk encryption is powerful against a lost powered-off laptop, but it does not stop a logged-in adversary from reading files through the operating system. Key control, authorization, backups, and monitoring determine whether a system remains protected in its real operating state (National Institute of Standards and Technology [NIST], 2007, 2020).
+![Stored data copies branch into live volumes, snapshots, exports, logs, and backups with separate key and access paths](../media/diagrams/encryption-at-rest-feature.svg)
 
-## Background and terminology
+*Figure 1. A storage encryption claim must account for copies and key access. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial interpretation of NIST SP 800-111 and SP 800-57 Part 1 Revision 5, checked 2026-12-03; the branches are illustrative, not an inventory of a real system.*
 
-Data at rest includes files, database pages, snapshots, object versions, swap, crash dumps, and backups. A system may encrypt one copy while leaving another in plaintext. “Encrypted” therefore needs a declared boundary: which stores are covered, when keys become available, who can request decryption, and which copies are excluded. Encryption in transit protects a different path. Application authorization and access controls are still necessary after storage decrypts data for normal use.
+Encryption at rest transforms stored data so an adversary who obtains ciphertext without the necessary key cannot directly read its plaintext. The protection can sit at a device, volume, file, database, object, or application layer. Each layer covers a different path to stored bytes and exposes plaintext to different authorized components. A statement that “storage is encrypted” is incomplete until it identifies which copies, keys, and operating states are involved (National Institute of Standards and Technology [NIST], 2007a).
 
-A data-encryption key performs the bulk cryptographic operation. A key-encryption key or key management service can wrap that data key so it can be stored and retrieved under policy. This envelope model separates high-volume data operations from centralized control over key access. Key rotation can mean rewrapping a data key with a new wrapping key or reencrypting every data object; those have different cost and residual-exposure implications. A key identifier in metadata does not prove the associated key remains available or uncompromised (NIST, 2020).
+A powered-off laptop with full-disk encryption illustrates a strong boundary against simple device loss. After the user unlocks the volume, the operating system can serve plaintext to authorized processes, including a compromised process with sufficient rights. A database encryption feature similarly may protect raw data files while a permitted SQL session receives clear results. Encryption therefore works with identity, authorization, monitoring, and recovery controls rather than replacing them.
 
-## Mechanism
+This article covers stored-data confidentiality and the operational decisions that make it real. It separates storage layers, key handling, copy discovery, restore testing, and the limits of encryption against active compromise. A fictional artifact service provides a worked example; it is not a measured deployment. No disk, object store, key service, or recovery process was operated for this revision.
 
-At a storage layer, data is encrypted before it is written and decrypted on authorized reads. Full-disk encryption usually protects a device when shut down or locked before unlocking; once the volume is mounted, applications with sufficient privileges can receive plaintext. File or application-layer encryption can keep separate datasets under different keys, allowing finer access boundaries, but it also creates key distribution and search challenges. Database transparent encryption may cover data files and logs while SQL queries still return plaintext to authorized sessions. Each layer answers a different theft or misuse scenario (NIST, 2007).
+## Define the Protected Copies and Threat Model
 
-Modern authenticated encryption can detect certain unauthorized modifications as well as conceal content, provided its mode and nonce rules are followed. Storage products may instead use modes designed for sectors, so operators should consult the product's cryptographic design rather than infer integrity from the word “encryption.” Encryption alone does not hide file names, sizes, access patterns, or all metadata. Nor does it assure secure deletion if keys and copies persist elsewhere. The system architecture, not a configuration flag, determines the actual protection boundary.
+Data at rest includes more than the primary file or database table. Snapshots, exported reports, replicas, backups, search indexes, temporary files, swap, crash dumps, and logs may contain the same sensitive values. Draw the data flow from creation to deletion and identify the protection applied at each destination. A system can encrypt a live volume while leaving a downloadable export or long-lived backup outside that boundary.
 
-```mermaid
-flowchart TD
-  A[Application data] --> B[Encrypt with data key]
-  B --> C[Encrypted storage and backups]
-  D[Key service] --> E[Release wrapped or usable key under policy]
-  E --> B
-  E --> F[Authorized read and decrypt]
-  C --> F
-```
+State the adversary and condition the design is meant to address. Device encryption can reduce exposure from a stolen powered-off computer; object encryption may limit the impact of a raw storage copy disclosed without key access. Neither condition is the same as an attacker using an authorized application identity to request plaintext. NIST's end-user storage guidance emphasizes matching storage encryption choices to device and threat conditions (NIST, 2007a).
 
-*Figure 1. Simplified data and key paths. Alt text: an application encrypts data for storage, while a separately governed key service controls access to the key needed for decryption. Provenance: original diagram based on NIST storage encryption and key management guidance; product-specific key caching is omitted.*
+The boundary also depends on system state. A mounted volume has a usable key available to some component, and a service must decrypt data to process it. Record whether plaintext appears in memory, application logs, caches, or other storage after that point. If the same administrator can control both data access and key release without oversight, the second layer may add little separation for that threat.
 
-## Applications and worked example
+## Choose the Encryption Layer and Understand Its Limits
 
-Consider a hypothetical build artifact service that stores packages in an object bucket. Server-side encryption uses a customer-managed key. An upload is encrypted under a data key, and the key service controls which service identities can decrypt. This setup helps if someone obtains a raw storage copy without key access. It offers much less protection if the same identity can both list every object and request decryption of every object, or if an application account is compromised. The practical review examines bucket access, key policy, object replication, backup keys, logs, and the ability to revoke a service identity without disabling all workloads.
+Full-disk or volume encryption can cover many files and system artifacts with comparatively simple deployment. File or application-layer encryption can separate datasets under different keys and access rules, but it complicates search, sharing, and key distribution. Database transparent encryption can protect its physical files and logs while ordinary queries still return plaintext to permitted sessions. Choose the layer for the attack path rather than assuming a lower layer covers every use of the data.
 
-Suppose a backup is copied to another region. The destination may use a different key and a different administrative boundary. An operator should verify that a restore works under the destination's key policy, not merely that a backup job reports success. If the key is deleted before retention expires, the backup can become unreadable. Conversely, retaining an old key indefinitely for backup recovery extends the period in which a stolen key could help an attacker. This is a recovery and risk tradeoff that needs explicit ownership.
+Cryptographic mode matters as well. NIST SP 800-38E approves XTS-AES as an option for confidentiality on storage devices; that description should not be stretched into a claim that it authenticates every sector against malicious modification (NIST, 2010). NIST SP 800-38D specifies GCM as an authenticated-encryption mode, but a product must use its key and nonce rules correctly to obtain that property (NIST, 2007b). Inspect the product's stated design rather than infer integrity from the word “encrypted.”
 
-## Failure modes, tradeoffs, and open questions
+Encryption usually does not conceal every surrounding fact. Depending on layer, file names, object sizes, access timing, indexes, and metadata may remain visible. It also cannot erase a plaintext copy already exported elsewhere. Document what the chosen service encrypts, where decryption occurs, and which metadata or copies remain outside the claim. A compliance checkbox is evidence of configuration only, not of the complete data path.
 
-Key loss is a form of data loss. Central key services need availability, controlled changes, auditing, and recovery procedures. A software application that logs plaintext or writes unencrypted temporary files can bypass well-configured disk encryption. Memory dumps and caches may retain secrets while the machine is running. Snapshots and exported data may leave the protected boundary if they inherit weaker policies. Test those paths before asserting complete coverage.
+![Disk, database, and application layers differ in when plaintext becomes available](../media/diagrams/encryption-at-rest-layers.svg)
 
-Shared administrative control weakens separation. If the same administrator can change storage ACLs, key policy, and audit logging without review, the encryption layer may not limit that administrator's access. Separation of duties, least privilege, and logs help detect or restrict misuse, although they add operational cost. Hardware-backed keys can reduce exposure of raw key material, but a service authorized to request decryption can still expose plaintext through its normal interface.
+*Figure 2. The same data can be protected at different layers with different read boundaries. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original comparison informed by NIST SP 800-111, checked 2026-12-03; product-specific modes and caches vary.*
 
-Performance and feature constraints also matter. Encryption can affect latency, indexing, deduplication, and search, depending on layer and product. A narrowly scoped field-encryption design may improve confidentiality while making analytics difficult. The appropriate choice depends on whether the main threat is physical loss, storage-system compromise, cross-tenant access, privileged misuse, or a stolen application credential. No one encryption setting addresses all of them.
+## Manage Keys as a Separate Operational Dependency
 
-## Operational verification
+A data-encryption key protects bulk data; a separate wrapping or key-encryption key may protect that data key under a central service policy. This arrangement can reduce the need to expose a master key to every storage operation. It does not eliminate the need to govern identities that can request decryption. NIST key-management guidance addresses key lifecycle, protection, and compromise recovery as part of the security of encrypted information (NIST, 2020).
 
-Build a data-flow inventory covering live storage, snapshots, exports, logs, temporary paths, and backups. For each store, record its encryption mode, key owner, access policy, rotation process, and restore dependencies. Inspect configuration and audit logs, test access with an unauthorized identity, and perform a controlled backup restore. A test should show that an identity without key permission cannot decrypt even if it can obtain ciphertext, while an intended recovery identity can restore service. These are proposed checks; no storage or key service was operated for this article.
+Rotation can describe different operations. Rewrapping an existing data key with a new wrapping key does not reencrypt all stored bytes under a newly generated data key. Reencrypting objects may be slower and require coordination with replicas and backups, but changes the data key itself. Record which operation a service performs, which versions remain readable, and how a compromised key is retired. A new key ID on a dashboard cannot by itself prove old copies are inaccessible.
 
-## Related articles
+Key loss is data loss when no valid recovery path exists. Backups may depend on an older key, another region's key service, or a recovery identity with separate approval. Test the restore path under the actual destination policy before counting a backup as recoverable. Retaining keys indefinitely improves access to historical copies but extends the period in which those keys can be misused. That tradeoff needs an owner and a documented retention decision.
+
+## Examine Copies, Privileges, and Failure Modes
+
+Consider a fictional build-artifact service that stores packages in an encrypted object bucket. A customer-managed key governs decrypt requests, while service identities control object reads. A raw storage copy without key access should remain unreadable under the intended design. But if one compromised service identity can list every object and obtain decryption for each, storage encryption alone does not contain that identity. This is a hypothetical architecture, not a tested cloud configuration.
+
+Replicas and backups may use different keys and administrators. An export job can write plaintext to a temporary directory even when the source object is encrypted. Application logs may capture request bodies, secrets, or decrypted values. Trace each such branch and review both storage permissions and key-service policies. Verify that an identity denied key use cannot obtain plaintext through another approved component or cached copy.
+
+A hardware-backed key can reduce exposure of raw key material, yet an authorized decrypt interface can still return usable plaintext. Separation of duties, restricted service identities, audit records, and alerts help constrain or detect misuse. They do not guarantee that a running compromised application cannot leak what it is permitted to read. Threat-model the normal decryption path as carefully as the ciphertext store.
+
+![A copy and key review distinguishes ciphertext theft, authorized reads, key loss, and plaintext exports](../media/diagrams/encryption-at-rest-diagnosis.svg)
+
+*Figure 3. Different failure modes require different checks. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of NIST SP 800-111 and SP 800-57 Part 1 Revision 5, checked 2026-12-03; no incident or test result is depicted.*
+
+## Verify Confidentiality and Recovery Claims in Practice
+
+Build an inventory listing each store, copy, key owner, cryptographic mode, service identity, and retention period. Inspect configuration and audit records rather than relying on a single “encryption enabled” label. Test an authorized read and a denied read with separate identities under controlled conditions. Record the exact configuration, time, and observed result so another reviewer can distinguish policy intent from behavior.
+
+Perform a controlled restore from the relevant backup and region. Confirm that the recovery identity can obtain the needed key while an unauthorized identity cannot, and that the restored data is complete enough for the service. Check temporary output, logs, and exported reports for unintended plaintext. Repeat after key rotation or service migration because those changes can break recovery without changing the backup job's success status.
+
+For this revision, NIST SP 800-111, SP 800-57 Part 1 Revision 5, SP 800-38E, and SP 800-38D were checked as primary sources. Article structure, internal links, metadata, and SVG XML were checked locally. No encryption implementation, key rotation, denied access, or backup restore was executed. Independent storage-security review remains pending, and the artifact example remains illustrative.
+
+## What's Next?
+
+Select one sensitive dataset and follow it through live storage, snapshots, exports, logs, and backups. Write down where plaintext appears, who can request decryption, and what happens if the key service is unavailable. Match those facts to a concrete threat, such as device loss or unauthorized object copying.
+
+Then test both confidentiality and recovery with controlled identities. A useful result shows that an unauthorized path cannot return plaintext and that an intended restore can still succeed. Keep the evidence with the key and copy inventory so future changes do not silently move data outside the protected boundary.
+
+## Related Articles
 
 - [Cryptographic key rotation](key-rotation.md)
 - [Data classification](data-classification.md)
-- [Cloud and operations](../infrastructure/cloud-and-operations.md)
-- [Topic index](../reference/topic-index.md)
+- [Defensive operations](../security/defensive-operations.md)
 
-## References
+## Sources and References
 
-National Institute of Standards and Technology. (2007). *Guide to storage encryption technologies for end user devices* (Special Publication 800-111). https://csrc.nist.gov/pubs/sp/800/111/final
+National Institute of Standards and Technology. (2007a). *Guide to storage encryption technologies for end user devices* (Special Publication 800-111). https://csrc.nist.gov/pubs/sp/800/111/final
+
+National Institute of Standards and Technology. (2007b). *Recommendation for block cipher modes of operation: Galois/counter mode (GCM) and GMAC* (Special Publication 800-38D). https://csrc.nist.gov/pubs/sp/800/38/d/final
+
+National Institute of Standards and Technology. (2010). *Recommendation for block cipher modes of operation: The XTS-AES mode for confidentiality on storage devices* (Special Publication 800-38E). https://csrc.nist.gov/pubs/sp/800/38/e/final
 
 National Institute of Standards and Technology. (2020). *Recommendation for key management: Part 1—General* (Special Publication 800-57 Part 1, Revision 5). https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
 
-## Editorial and verification record
+## About the Author
 
-NIST SP 800-111 and SP 800-57 Part 1 Revision 5 were checked on 2026-11-30. Figure 1 and both scenarios are original and illustrative. No encryption implementation or recovery test was performed. Automated repository checks cover structure and links; independent technical review is pending.
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
