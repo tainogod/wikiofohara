@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "SPF, DKIM, and DMARC Email Authentication",
+  "meta_description": "Trace SPF, DKIM, and DMARC identities and alignment to diagnose forwarded mail, vendor sending, authentication failures, and receiver policy outcomes.",
+  "slug": "email-authentication-spf-dkim-dmarc",
+  "primary_keyword": "email authentication",
+  "secondary_keywords": [
+    "SPF alignment",
+    "DKIM signing domain",
+    "DMARC policy",
+    "email spoofing",
+    "Authentication-Results"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "email security",
+    "SPF",
+    "DKIM",
+    "DMARC",
+    "domain authentication",
+    "phishing"
+  ],
+  "excerpt": "SPF, DKIM, and DMARC evaluate different domain identities in a message. This article traces the envelope sender, signing domain, and visible From address through alignment and policy decisions. The vendor example is hypothetical; no message was sent or receiver tested.",
+  "social_copy": "An SPF pass for a vendor domain does not authenticate your visible From domain. Trace the envelope, DKIM signer, and DMARC alignment before assigning a mail failure.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/email-authentication-feature.svg",
+      "description": "SPF and DKIM identities compared with From by DMARC"
+    },
+    {
+      "filename": "media/diagrams/email-authentication-alignment.svg",
+      "description": "hypothetical vendor email with aligned DKIM and unaligned SPF"
+    },
+    {
+      "filename": "media/diagrams/email-authentication-diagnosis.svg",
+      "description": "diagnosis of authentication failure, alignment, and message safety"
+    }
+  ],
+  "publication_iso": "2026-11-30T00:10:36-08:00",
+  "publication_evidence": "Original publication Git commit 825e445fc0c45a92b46c1f10c2b100194fa5cec8 author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1676,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "RFCs 7208, 6376, and 9989 checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No live mail, DNS, signature, or receiver test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent mail-system review",
+    "No live message or receiver interoperability test",
+    "Visual content not independently reviewed"
+  ]
+}

@@ -1,67 +1,87 @@
-# Email authentication with SPF, DKIM, and DMARC
+# How SPF, DKIM, and DMARC Authenticate Different Email Domain Identities
 
-> **Last updated:** 2026-11-30 08:05 UTC
+*Trace the envelope sender, signing domain, and visible From address to diagnose alignment, forwarding failures, and the limits of domain authentication.*
 
-> **Article status:** Researched draft · **Scope:** domain authentication and alignment for Internet mail · **Sources checked:** 2026-11-30 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-30T00:10:36-08:00**
 
-**SPF, DKIM, and DMARC** are related controls that let a receiving mail service evaluate whether a message is authorized to use a domain. SPF checks the sending host against a domain's published policy. DKIM verifies a cryptographic signature over selected message content. DMARC connects those results to the domain visible in the From header and publishes a requested disposition and reporting policy. None proves that the human sender is trustworthy or that the message content is safe (Kitterman, 2014; Crocker et al., 2011; Herr & Levine, 2026).
+![An email passes separate SPF and DKIM checks before DMARC compares their domains with the visible From address](../media/diagrams/email-authentication-feature.svg)
 
-## Background and terminology
+*Figure 1. SPF and DKIM provide separate paths to DMARC alignment. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial interpretation of RFCs 7208, 6376, and 9989, checked 2026-12-03; receiver-specific handling is omitted.*
 
-Email has several identities. The SMTP envelope MAIL FROM address is used for delivery status and is commonly called the return path. A message also has a visible RFC 5322 From field. A DKIM signature declares a signing domain in its d= tag. These domains can differ legitimately, especially when a service sends mail for a customer or a mailing list forwards it. That distinction explains why a bare SPF or DKIM pass is insufficient to authenticate the visible author domain under DMARC (Herr & Levine, 2026).
+Email authentication involves several domain identities that a reader may never see. Sender Policy Framework (SPF) authorizes a sending IP address for an SMTP domain, while DomainKeys Identified Mail (DKIM) verifies a signature tied to a signing domain. Domain-based Message Authentication, Reporting, and Conformance (DMARC) asks whether a passing SPF or DKIM identity aligns with the domain in the visible From field. These checks make certain forms of direct domain spoofing harder, but do not establish that a person or message is trustworthy (Kitterman, 2014; Crocker et al., 2011; Herr & Levine, 2026).
 
-The domain owner publishes SPF, DKIM keys, and DMARC policy in DNS. A receiver evaluates the records using the protocol rules and its own local policy. DNS records are declarations by the domain operator; they are not an inventory of all authorized mail unless the operator has enumerated its actual senders. A newly deployed enforcement policy can therefore reject legitimate mail from forgotten systems. The three mechanisms solve a narrower problem than phishing prevention: they constrain certain forms of domain impersonation while leaving lookalike domains, compromised legitimate accounts, malicious links, and social engineering possible.
+The identities often differ for legitimate reasons. A bulk-mail platform may use its own SMTP return-path domain to handle bounces while signing messages for a customer's domain. A mailing list may forward or alter a message after the original sender authenticated it. The receiver must evaluate the actual protocol identifiers rather than treating a vendor logo, display name, or mailbox name as evidence of alignment.
 
-## Mechanism
+This article focuses on domain-level mail authentication and operational diagnosis, not message-content filtering or mailbox compromise. It follows one hypothetical message through SPF, DKIM, and DMARC, then explains deployment and failure modes. The example uses reserved-style fictional domains and describes expected evaluation, not observed delivery. No production message, DNS lookup, or receiver test was performed for this revision.
 
-SPF evaluates whether the connecting IP address is authorized by the SPF record for the relevant SMTP identity. The receiver follows mechanisms such as ip4, ip6, and include, subject to the protocol's lookup and evaluation limits. An SPF pass for a vendor's envelope domain can be entirely valid while having no relationship to the visible From domain. Forwarding may also cause SPF to fail because the forwarder's IP is not in the original domain's authorization set (Kitterman, 2014).
+## Identify the Three Domains Before Reading Results
 
-DKIM signs specified header fields and a body hash with a private key. The domain publishes the corresponding public key under a selector in DNS. The receiver verifies the signature and reports a result for the signing domain. Because the signature covers selected material, message alteration by a mailing list or gateway can break verification. A valid signature indicates that a holder of the signing key took responsibility for the signed material; it does not establish that the content is true, benign, or approved by the visible person named in From (Crocker et al., 2011).
+The SMTP envelope carries a MAIL FROM identity used for delivery status; a receiver can also use a HELO identity in SPF evaluation under the protocol rules. Separately, the message header has an RFC 5322 From field visible to a recipient. A DKIM-Signature header identifies its signing domain with the `d=` tag and its selector with `s=`. The same message can therefore involve three or more domains without any protocol violation (Kitterman, 2014; Crocker et al., 2011).
 
-DMARC evaluates whether at least one authenticated identifier aligns with the visible From domain: an SPF pass aligned through the envelope domain or a DKIM pass aligned through the signing domain. Alignment can be relaxed or strict according to policy. The owner publishes a policy such as none, quarantine, or reject and can request aggregate reports. A receiver ultimately applies its own handling and may have local reasons to depart from the requested disposition. DMARC's current specification is RFC 9989; older implementation discussions often cite RFC 7489, so operational checks should use current requirements (Herr & Levine, 2026).
+DMARC uses the RFC 5322 From domain as its central reference. It does not accept an arbitrary SPF pass for a vendor return path as proof that the visible From domain was authorized. Nor does a valid DKIM signature from an unrelated third party necessarily satisfy DMARC. At least one passing mechanism must have an authenticated domain that aligns under the applicable DMARC policy and organizational-domain rules (Herr & Levine, 2026).
 
-```mermaid
-flowchart TD
-  A[Incoming message] --> B[SPF checks sending IP]
-  A --> C[DKIM verifies signature]
-  B --> D[Compare SPF domain with From]
-  C --> E[Compare DKIM domain with From]
-  D --> F[DMARC result and receiver policy]
-  E --> F
-```
+The sender publishes SPF, DKIM key, and DMARC policy records in DNS, but publication alone does not prove every authorized sender has been inventoried. A forgotten help-desk system can send legitimate mail that fails a newly strict policy. A receiver also applies local policy and may handle a message differently from the domain owner's requested disposition. Distinguish the owner's declaration, the receiver's authentication result, and the final delivery decision.
 
-*Figure 1. Two independent authentication paths can satisfy DMARC alignment. Alt text: SPF and DKIM are checked separately, each authenticated domain is compared with the visible From domain, and the results feed DMARC handling. Provenance: original diagram based on RFC 7208, RFC 6376, and RFC 9989; receiver-specific exceptions are omitted.*
+## Follow the SPF and DKIM Authentication Paths
 
-## Applications and worked example
+SPF asks whether the connecting IP address is authorized by the SPF record for the evaluated SMTP domain. Its mechanisms can refer to IP ranges or other domains, subject to protocol evaluation limits. A pass is specific to that evaluated identity and IP; it says nothing by itself about the message's visible author. Ordinary forwarding can break SPF because the forwarder's IP may be absent from the original sender's policy (Kitterman, 2014).
 
-Consider a hypothetical organization sending from news.example.org through a contracted mail platform. The platform uses bounce.vendor.example as MAIL FROM and signs with d=news.example.org. SPF may pass for bounce.vendor.example yet fail DMARC alignment because its organizational domain differs from example.org. If the DKIM signature passes and d=news.example.org aligns with the visible From domain, DMARC can pass. Conversely, a DKIM signature from vendor.example alone would not establish alignment with news.example.org. The exact organizational-domain comparison follows the DMARC rules; operators should inspect actual authentication results rather than infer alignment from brand names.
+DKIM signs selected header fields and a body hash using a private key. The receiver retrieves the public key from DNS at the selector and signing domain, then verifies the signature. This can survive a change in the sending IP, but message modification by an intermediary may invalidate it. A successful DKIM result means that a holder of the signing key took responsibility for signed material, not that the content is benign or factually correct (Crocker et al., 2011).
 
-A safe deployment starts with an inventory of transactional services, marketing systems, help desks, and infrastructure notifications. Publish correct SPF authorization, configure each service to sign with an aligned DKIM domain where possible, and monitor DMARC aggregate data while policy is at none. Investigate failures by source and domain before increasing enforcement. An aggregate report shows patterns in receiver observations; it does not prove that every individual message was malicious. When a service cannot align, fix its domain configuration or choose an explicit subdomain strategy instead of weakening all mail from the parent domain.
+Consider a hypothetical message with From `alerts@example.org`, MAIL FROM `bounces.vendor.test`, and a DKIM signature using `d=example.org`. SPF may pass for the vendor's envelope domain yet remain unaligned with the visible From domain. If the DKIM signature passes, its signing domain aligns and can satisfy DMARC. If the only passing signature instead uses `d=vendor.test`, neither path necessarily aligns. This is a protocol illustration, not a tested mailbox or DNS configuration.
 
-## Failure modes, tradeoffs, and open questions
+![A fictional vendor-sent message has an unaligned SPF path but an aligned DKIM path](../media/diagrams/email-authentication-alignment.svg)
 
-An SPF record with broad third-party includes increases the number of authorized senders and may hit evaluation limits. A terminal softfail is not a substitute for understanding sender inventory. DKIM keys require protection, rotation, and removal when a vendor relationship ends. Reusing one selector across unrelated systems complicates attribution. Mailing lists and forwarding still need attention: message transformations can break DKIM, and forwarding changes the sending IP. Some intermediaries use ARC to convey upstream authentication assessments, but that is a separate trust decision for the receiver.
+*Figure 2. Distinct outcomes for the same message's envelope and signature domains. Credit: Wiki of Ohara Editorial, original diagram. Provenance: hypothetical identities evaluated against RFC 9989 alignment rules, checked 2026-12-03; no live message was sent.*
 
-DMARC enforcement can reduce direct spoofing of a protected domain but does not stop an attacker from registering a similar domain and authenticating mail from it. It also does not detect an attacker who controls a legitimate mailbox or an authorized sending integration. Security teams should combine authentication with account protection, abuse monitoring, user reporting, and content analysis. In incident triage, retain full headers and distinguish a receiver's authentication result from the domain owner's published intent.
+## Apply DMARC Alignment and Requested Policy
 
-## Operational verification
+DMARC evaluates SPF and DKIM results in relation to the domain in the RFC 5322 From field. Either a passing aligned SPF result or a passing aligned DKIM result can satisfy the authentication requirement. Alignment can be strict, requiring the same domain, or relaxed, permitting a qualifying organizational-domain relationship. The exact relationship depends on the current protocol rules, not a visual similarity between names (Herr & Levine, 2026).
 
-For a controlled message from each authorized sender, inspect Authentication-Results at a receiving system, its SMTP envelope domain, From domain, and DKIM d= value. Check that at least one passing mechanism aligns with From and that DNS records match the intended sender configuration. Then test a rejected or quarantined path in a controlled environment; a DNS lookup alone cannot verify receiver behavior. Compare aggregate reporting over time before tightening policy, especially for low-volume systems that may not appear in a short sample. These are verification steps, not tests performed for this article. RFC requirements and the illustrative alignment logic were source checked, but no production mail was sent.
+The domain owner can request `none`, `quarantine`, or `reject` handling through its published policy. `none` is useful while measuring the effect of a deployment, but it is not an enforcement request against unauthenticated mail. `quarantine` and `reject` express stronger preferences; the receiving system retains discretion under its own local policy. Reported disposition and observed mailbox placement can therefore differ.
 
-## Related articles
+A practical rollout begins with sender inventory, then tests alignment for each stream: transactional mail, marketing, support, internal alerts, and outsourced services. Configure at least one reliable aligned path for every legitimate stream, usually by setting an aligned DKIM signing domain when the envelope domain belongs to a vendor. Examine receiver reports and message headers before tightening policy. RFC 9989 is the current DMARC protocol specification and obsoletes RFC 7489, so older implementation notes need that version context (Herr & Levine, 2026).
+
+## Separate Authentication Failure From Delivery and Safety
+
+A forwarded message may lose SPF alignment because the last sending IP changed, while an intact aligned DKIM signature can still carry DMARC. A mailing list that rewrites a signed header or body can break DKIM as well. These are known interoperability pressures, not proof that the original sender was malicious. Inspect the chain of handlers and the receiver's Authentication-Results before assigning a cause (Kitterman, 2014; Crocker et al., 2011).
+
+SPF records can become difficult to maintain when they include many third-party senders or exceed lookup limits. DKIM keys need protection and removal when a vendor relationship ends; shared selectors can make ownership harder to track. A strict DMARC policy deployed before all senders are aligned may block legitimate mail. Operators should treat failures by source and identity rather than weakening an entire domain's policy in response to one undocumented integration.
+
+Passing domain authentication does not make a message safe. An attacker can register a lookalike domain and authenticate mail from it, or use a compromised legitimate account or authorized sending platform. DMARC also does not validate claims in the body or inspect attachments. Account security, abuse monitoring, user reporting, and content controls address different risks. In an investigation, preserve full headers and separate authentication evidence from judgments about sender intent.
+
+![A diagnosis chart separates failed alignment, broken authentication, and authenticated malicious mail](../media/diagrams/email-authentication-diagnosis.svg)
+
+*Figure 3. Authentication and safety require different conclusions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of RFCs 7208, 6376, and 9989, checked 2026-12-03; examples describe possible outcomes rather than measurements.*
+
+## Verify a Sender Stream Without Inventing a Pass
+
+For each authorized stream, record a controlled message's visible From domain, SMTP envelope domain, sending IP, DKIM `d=` domain, selector, and receiver Authentication-Results. Check the published DNS records against those identities and confirm that at least one passing path aligns. A DNS record lookup alone cannot show how a particular receiver evaluated a message. Retain time, receiver, and message identifiers with sensitive content redacted.
+
+When a message fails, first determine which underlying mechanism failed and whether a passing mechanism was merely unaligned. Check whether forwarding changed the connecting IP, whether a gateway altered signed content, or whether the selected DKIM key is missing or stale. Compare the observed disposition with the published DMARC policy and any local receiver exception. Do not infer the identity of a human sender from domain-level results.
+
+The three primary RFCs were checked for this revision, including the current DMARC specification. Article structure, relative links, metadata, and SVG XML were checked locally. No message was sent, DNS record queried, signature verified, or receiver behavior measured. Independent mail-system review remains pending, and the hypothetical example should not be cited as an interoperability test.
+
+## What's Next?
+
+Start with one real sender stream and list its envelope, signing, and visible From domains. Send a controlled message through its normal route, then examine the receiver's authentication results and the message headers. If no passing mechanism aligns, fix that stream's configuration before changing the parent domain's policy.
+
+Repeat the check across all authorized senders and receivers that matter to your organization. Document forwarding and mailing-list paths separately, because they may alter the evaluation. Only then consider stronger DMARC enforcement, while retaining the evidence needed to distinguish delivery problems from spoofing attempts.
+
+## Related Articles
 
 - [DNSSEC validation](dnssec-validation.md)
 - [Threat modeling](../security/threat-modeling.md)
-- [Topic index](../reference/topic-index.md)
+- [Defensive operations](../security/defensive-operations.md)
 
-## References
+## Sources and References
 
 Crocker, D., Hansen, T., & Kucherawy, M. (2011). *DomainKeys Identified Mail (DKIM) signatures* (RFC 6376). RFC Editor. https://www.rfc-editor.org/rfc/rfc6376
 
+Herr, T., & Levine, J. (2026). *Domain-based message authentication, reporting, and conformance (DMARC)* (RFC 9989). RFC Editor. https://www.rfc-editor.org/rfc/rfc9989
+
 Kitterman, S. (2014). *Sender Policy Framework (SPF) for authorizing use of domains in email, version 1* (RFC 7208). RFC Editor. https://www.rfc-editor.org/rfc/rfc7208
 
-Herr, T., & Levine, J. (2026). *Domain-based Message Authentication, Reporting, and Conformance (DMARC)* (RFC 9989). RFC Editor. https://www.rfc-editor.org/rfc/rfc9989
+## About the Author
 
-## Editorial and verification record
-
-The three primary RFCs were checked on 2026-11-30. The worked example uses fictional domains and describes expected protocol evaluation, not an observed delivery result. Figure 1 is original. Markdown and internal links are subject to automated repository checks. Independent mail-system review and live interoperability testing are pending.
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
