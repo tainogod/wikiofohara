@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Check more than a successful download">
+<title>Check more than a successful download</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Check more than a successful download</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">A local model needs acquisition, load, and task checks</text>
+<rect x="90" y="250" width="335" height="255" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Install</text>
+<text x="118" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">official package</text>
+<text x="118" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">record version</text>
+<rect x="455" y="250" width="335" height="255" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="483" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Pull</text>
+<text x="483" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">exact local tag</text>
+<text x="483" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">check license</text>
+<rect x="825" y="250" width="335" height="255" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="853" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Run</text>
+<text x="853" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">CLI and API</text>
+<text x="853" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">inspect loaded model</text>
+<rect x="1195" y="250" width="320" height="255" rx="22" fill="#f8dada" stroke="#183047" stroke-width="2"/>
+<text x="1223" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Evaluate</text>
+<text x="1223" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">task quality</text>
+<text x="1223" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">memory and latency</text>
+<rect x="300" y="635" width="1000" height="125" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="328" y="690" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Evidence</text>
+<text x="328" y="737" font-family="Arial,sans-serif" font-size="23" fill="#183047">Record tag, version, settings, host, and observed results.</text>
+<path d="M425 375 L452 375" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M790 375 L822 375" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1160 375 L1192 375" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Conceptual diagram; no measured data</text>
+</svg>

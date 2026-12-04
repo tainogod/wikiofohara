@@ -1,58 +1,111 @@
-# Ollama
+# Running Local AI Models With Ollama and Its HTTP API
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched tool article · **Subject:** Local model runtime
+*Install a model, verify where inference runs, use the local API, and protect the listener before connecting applications or sensitive data.*
 
-**Ollama** is a model-management and inference runtime for macOS, Windows, and Linux. It provides a local application, command-line interface, model library, and HTTP API. It can also connect to cloud-hosted models, so an Ollama client should not be assumed to keep every request on the local machine. The operator must select a local model and verify where the request is served (Ollama, n.d.-a).
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-Ollama is useful for an individual workstation, a small internal service, or a prototype where model acquisition and invocation need to be repeatable. Production deployment still requires separate decisions about identity, transport, rate limits, model licenses, and monitoring. See [self-hosted AI](self-hosted-ai.md) for architecture and [model evaluation](model-evaluation-practice.md) for acceptance testing.
+![Ollama on a workstation serves a local model and API while an optional separate route reaches Ollama cloud](../media/diagrams/ollama-feature.svg)
 
-## Install and run a local model
+*Figure 1. Local and cloud inference are separate operational paths. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of Ollama quickstart, API introduction, and cloud documentation checked 2026-12-04; no network capture is depicted.*
 
-1. Download Ollama from the official site for the operating system and install it. Check the current system requirements before selecting a model.
-2. In the [Ollama model library](https://ollama.com/library), choose a specific local model tag. Record its exact name, size, license link, and intended task. A model family name alone can resolve to a different size or revision later.
-3. Open a terminal and run `ollama run <exact-local-tag>`, replacing the placeholder with the selected tag. Ollama downloads the model if it is not present and starts an interactive session.
-4. Ask a small set of prepared questions that have known answers. Check both output quality and resource use. Exit the chat, then use Ollama's documented listing commands to confirm what is installed.
+Ollama is a model-management and inference runtime available for macOS, Windows, and Linux. It offers a command-line interface, a local HTTP service, a model library, and integration paths for applications. Operators can run a downloaded model on their own hardware or connect to Ollama cloud models. Those two modes have different data, account, and cost implications, so a local Ollama installation does not by itself prove that every request stays on the machine (Ollama, n.d.-h, n.d.-i).
 
-These directions refer to the **Ollama CLI**, not ChatGPT, Claude, Gemini, or the LM Studio `lms` CLI. Ollama's current quickstart distinguishes local models, which can be called without an Ollama API key, from cloud requests, which use an account and key (Ollama, n.d.-a). If a tutorial asks for an API key, verify whether it is using Ollama Cloud or another provider.
+Ollama can provide an API for an internal prototype or a coding assistant integration. The model's accuracy, license, and security properties remain separate from the runtime's features. For a service used by other people, the operator still owns access control, network exposure, evaluation, updates, and operational monitoring.
 
-## API and configuration
+This profile follows the current official documentation and distinguishes documented commands from tested results. The examples use placeholders so they do not silently pull a particular model or send a prompt to a service. No Ollama binary, model, local listener, or cloud account was used for this revision.
 
-Ollama exposes a local API for chat, generation, embeddings, and model operations. Its current API reference is authoritative for endpoint names and request fields (Ollama, n.d.-b). An application should specify the model tag explicitly and set timeouts, output limits, and error handling. Responses can stream; client code must handle partial tokens and cancellation. Test the API with a non-sensitive prompt before connecting business data.
+## Choose the Runtime, Model, and License
 
-An Ollama **Modelfile** can define a model base and settings such as a system message or parameters. Version-control the Modelfile and the source model reference. Do not store secrets in it. Runtime parameters such as context length and temperature change behavior and memory use; include them in evaluation records. When two developers report different answers from “the same model,” compare the model digest, prompt template, quantization, and options before concluding that the weights changed.
+Ollama's local runtime and the selected model weights have separate licenses. The public Ollama source repository shows an MIT license, while a model found in the library can carry different terms that must be checked at its source (Ollama, n.d.-f). A free local API call is not evidence that every downloadable model permits a proposed commercial or redistribution use. Record the model's exact tag, published terms, and source before moving beyond a personal experiment.
 
-## Licensing, support, and security
+An operator should install from the official download path, check platform and hardware requirements, and record the installed version before a test (Ollama, n.d.-i). Ollama's cloud option runs inference on its service; cloud access has separate account and API-key paths. The official API introduction distinguishes `http://localhost:11434/api` for a local server from `https://ollama.com/api` for direct cloud access (Ollama, n.d.-a).
 
-**Cost and source status:** Ollama's local runtime is available without an Ollama API key, and its source repository is licensed under MIT. Cloud model use is a separate service with account and key requirements. The selected model weights have their own terms. This distinction matters when a team says it is using “free, open-source AI”: the runtime, model, and optional hosted service have separate licenses and costs (Ollama, n.d.-a, n.d.-d).
+Choose a model by task and resource budget, not by family name alone. Different tags may vary in size, quantization, context behavior, and license. Treat its library description as a starting point, then record the local artifact identifier and evaluate representative tasks. The [model quantization](model-quantization.md) entry explains why nominal bit width does not establish peak runtime memory.
 
-Ollama's software repository is publicly available on GitHub; inspect its current license and release notes before redistribution. A model downloaded through Ollama has its **own** license, which can differ from the runtime's. The official documentation, GitHub issues, and release history are the primary support and version-history sources. Security bulletins and advisories should be checked in the official repository and vendor channels for the installed version; a blank advisory search is not proof of absence.
+## Install and Verify a Local Workflow
 
-Protect the HTTP listener. If a local endpoint is reachable from another host, that host may be able to send requests and consume CPU or GPU resources. Place a remote service behind authentication, encrypted transport, and network controls. Review whether any integration exposes the model to untrusted documents or tools. The model can be induced to propose actions, but application code must authorize them. See [prompt injection](prompt-injection.md) and [AI threat modeling](ai-threat-modeling.md).
+Install the current package from Ollama's official site, then open the app or CLI. The CLI reference documents `ollama pull`, `ollama run`, `ollama ls`, and `ollama ps` (Ollama, n.d.-b). Before pulling, choose a specific tag from the model library and check its license and disk requirement. Use the following commands with a tag you have selected; `<local-tag>` is a placeholder, not a literal model name.
 
-## Operational checks
+```bash
+ollama --version
+ollama pull <local-tag>
+ollama ls
+ollama run <local-tag>
+ollama ps
+```
 
-### Troubleshooting a local request
+The local FAQ explains that its processor column distinguishes CPU, GPU, and partial placement (Ollama, n.d.-e). Run a small non-sensitive prompt first, then a prepared workload whose answers can be checked. Record the tag, runtime version, machine, prompt, context setting, and observed behavior. The commands above were checked against documentation, but not executed here.
 
-If `ollama run <exact-local-tag>` fails, first check that the Ollama service is running and that the tag exists in the model library. Then check disk space and memory against the selected model's download and runtime needs. A model can download successfully and still fail to load because the host lacks free memory. If an API client receives a connection error, confirm the exact endpoint and listener address before changing the model. If it receives a model-not-found response, inspect the installed tag list rather than assuming the runtime will choose a similarly named model.
+If a command fails, check the service before changing the model. A missing tag needs a model-list check; a load failure needs memory and disk inspection. Preserve the actual error message and runtime version. A successful pull only confirms acquisition, not that the model performs the intended task.
 
-If output quality differs between two machines, compare the full model tag or digest, Ollama version, context setting, prompt template, and sampling options. A short test prompt can hide a context-limit mismatch. Run a long, representative prompt and inspect whether the client or server truncated it. For a service used by multiple people, test two concurrent requests and verify that one user's prompt does not appear in another user's response or log view.
+![Local workflow from official download and model selection through pull, run, loaded-model inspection, and task evaluation](../media/diagrams/ollama-local-workflow.svg)
 
-### Version and advisory record
+*Figure 2. Acquisition, loading, and task evaluation are separate checks. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original workflow based on Ollama CLI and local FAQ documentation; commands and expected observations were not executed.*
 
-Record the Ollama executable version and the model digest with each deployment. Review [Ollama releases](https://github.com/ollama/ollama/releases) for version history and [GitHub security advisories](https://github.com/ollama/ollama/security/advisories) for disclosed issues. Check the operating-system package provider as well, because a distributor may backport fixes. A model tag update is separate from a runtime update; test both against the task suite. The linked advisory feed is a place to check, not a claim that any specific release is affected.
+## Use the API and Modelfile Deliberately
 
-For a real deployment, capture Ollama version, operating system, model tag and digest, memory used at idle and at maximum context, latency, throughput, and the endpoint's listening interface. Run a restart test and a concurrent request test. Keep a rollback path when upgrading either the Ollama runtime or model. If the goal is offline operation, disconnect external network access during a representative test and confirm that every required task still works.
+Ollama exposes its local API at `http://localhost:11434/api` by default, while the direct cloud API has a different HTTPS base URL. The official introduction says local requests do not require an Ollama API key; direct cloud requests do (Ollama, n.d.-a). An application should set the base URL explicitly and avoid assuming that an HTTP client silently chooses a local model.
 
-## References
+The `/api/chat` endpoint takes a model name and message array. Its documented `stream` option defaults to true, so a client that expects one JSON object should either handle streaming or request a non-streaming response (Ollama, n.d.-d). For a test, use a chosen local tag and non-sensitive content; do not paste production records into an example command. Set timeouts, cancellation, and output limits in the calling application.
 
-Ollama. (n.d.-a). *Quickstart*. Retrieved November 29, 2026, from https://docs.ollama.com/quickstart
+A Modelfile defines a base model with `FROM` and can set parameters, template, system message, license information, and other instructions (Ollama, n.d.-g). Keep the Modelfile under version control with the source model reference and explain any changes to context or sampling. Avoid storing secrets or private examples in it. Two applications that claim to use the same model may produce different answers because their template, options, quantized artifact, or Ollama version differ.
 
-Ollama. (n.d.-b). *API reference*. Retrieved November 29, 2026, from https://docs.ollama.com/api
+## Secure the Listener and Distinguish Cloud Traffic
 
-Ollama. (n.d.-c). *Ollama source repository*. Retrieved November 29, 2026, from https://github.com/ollama/ollama
+The local FAQ says Ollama binds `127.0.0.1:11434` by default and uses `OLLAMA_HOST` to change the listener address (Ollama, n.d.-e). Binding to a network interface makes the API reachable beyond the local host if other controls allow it. Do not expose the unauthenticated local endpoint directly to an untrusted network. Place a remote service behind suitable network restrictions, authentication, encrypted transport, quotas, and logging designed for the data it handles.
 
-Ollama. (n.d.-d). *License*. https://github.com/ollama/ollama/blob/main/LICENSE
+Ollama documents `OLLAMA_NO_CLOUD=1` and a `disable_ollama_cloud` server setting for local-only mode; it says a restart is required and its logs should show cloud features disabled (Ollama, n.d.-e). Those are configuration controls, not a substitute for an authorized network test when strict offline operation matters. Cloud models process prompts on Ollama's service, while local models run on the host according to the vendor's documentation (Ollama, n.d.-c). Review account, model, and traffic choices together rather than treating the executable as inherently private or remote.
 
-## See also
+The runtime's MIT license does not cover every model weight, and its security update path is separate from a model update. Consult official releases for version history, the [security policy](https://github.com/ollama/ollama/security/policy) for reporting, and the [advisory feed](https://github.com/ollama/ollama/security/advisories) for published notices (Ollama, n.d.-f, n.d.-j, n.d.-k). An empty feed on a given day would not prove that a build has no vulnerabilities. Record the installed version and relevant advisories when making a deployment decision.
 
-[Self-hosted AI](self-hosted-ai.md) · [LM Studio](lm-studio.md) · [Model quantization](model-quantization.md)
+![Trust-boundary matrix separating local API access, optional cloud inference, model licenses, and agent tool permissions](../media/diagrams/ollama-boundaries.svg)
+
+*Figure 3. Four responsibilities remain distinct even when one product connects them. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of Ollama API, cloud, license, and security documentation; no deployment assessment is implied.*
+
+## Operate, Update, and Troubleshoot a Deployment
+
+Record Ollama version, operating system, full model tag, artifact identifier, effective options, listener address, and dependent application versions. The official release feed documents runtime changes, while a model tag or Modelfile can change independently (Ollama, n.d.-j). Run the same task suite after changing either one. A version string without a model reference cannot explain a behavior regression.
+
+Measure the target workload under expected context length and concurrency. Collect time to first response, completion rate, peak memory, model-loading behavior, and errors; do not borrow performance claims from another device. If output differs between machines, compare prompts, templates, model identity, quantization, and options before concluding that one machine is faulty. If an API client cannot connect, check its configured base URL and the listener before widening network exposure. If a model fails to load, inspect host memory and service logs.
+
+For an offline requirement, use a selected local model, disable cloud features, and test representative requests with external network access blocked in an authorized environment. Observe whether any integration still sends data to another service. For a shared service, inspect access controls, request separation, and log visibility with non-sensitive test data. Independent tool and security review remains pending.
+
+## What's Next?
+
+Start with one known local model and a task whose expected output you can judge. Install from the official source, record the version and license, pull the exact tag, and verify that a local command and local API request reach the intended model. Then evaluate memory, latency, and answer quality under the actual workload. Keep the configuration and results together so a later upgrade can be compared honestly.
+
+Before exposing a service to other users, decide who may call it, where prompts travel, which cloud features are enabled, and what the client application may do with its output. Test those boundaries in the intended environment and maintain a release and advisory record. Ollama can simplify model serving, but it does not decide data policy, tool authorization, or acceptance criteria for the organization. No live installation or request is claimed here.
+
+## Related Articles
+
+- [Self-hosted AI](self-hosted-ai.md)
+- [Model quantization](model-quantization.md)
+- [Prompt injection](prompt-injection.md)
+
+## Sources and References
+
+Ollama. (n.d.-a). *API introduction*. https://docs.ollama.com/api/introduction
+
+Ollama. (n.d.-b). *CLI reference*. https://docs.ollama.com/cli
+
+Ollama. (n.d.-c). *Cloud*. https://docs.ollama.com/cloud
+
+Ollama. (n.d.-d). *Generate a chat message*. https://docs.ollama.com/api/chat
+
+Ollama. (n.d.-e). *Local FAQ*. https://docs.ollama.com/faq
+
+Ollama. (n.d.-f). *MIT license*. https://github.com/ollama/ollama/blob/main/LICENSE
+
+Ollama. (n.d.-g). *Modelfile reference*. https://docs.ollama.com/modelfile
+
+Ollama. (n.d.-h). *Ollama source repository*. https://github.com/ollama/ollama
+
+Ollama. (n.d.-i). *Quickstart*. https://docs.ollama.com/quickstart
+
+Ollama. (n.d.-j). *Releases*. https://github.com/ollama/ollama/releases
+
+Ollama. (n.d.-k). *Security policy*. https://github.com/ollama/ollama/security/policy
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched tool profile for the wiki. No individual author credential, independent runtime review, installation, or live API test is claimed.

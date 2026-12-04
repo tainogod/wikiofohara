@@ -1,0 +1,56 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Ollama: Local AI Models, API, and Security",
+  "meta_description": "Learn to run local models with Ollama, use its HTTP API, distinguish cloud requests, and protect model access, licenses, configuration, and updates.",
+  "slug": "ollama",
+  "primary_keyword": "Ollama local models",
+  "secondary_keywords": [
+    "Ollama CLI",
+    "Ollama API",
+    "Ollama Modelfile",
+    "Ollama cloud",
+    "Ollama security"
+  ],
+  "category": "AI tools",
+  "tags": [
+    "Ollama",
+    "local AI",
+    "model serving",
+    "HTTP API",
+    "Modelfile",
+    "cloud inference",
+    "security"
+  ],
+  "excerpt": "Ollama provides a local model runtime, CLI, and HTTP API, with optional cloud inference. This tool profile explains model selection, installation commands, API and Modelfile behavior, listener security, licensing boundaries, and operational checks. All commands were checked against official documentation; no installation, model load, or live request was performed.",
+  "social_copy": "Ollama can serve a local model or route to cloud inference. Verify the exact model, base URL, listener, license, and client permissions before connecting sensitive work.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ollama-feature.svg",
+      "description": "local versus optional cloud inference paths"
+    },
+    {
+      "filename": "media/diagrams/ollama-local-workflow.svg",
+      "description": "install, pull, run, and evaluate local model workflow"
+    },
+    {
+      "filename": "media/diagrams/ollama-boundaries.svg",
+      "description": "local API, cloud, model rights, and agent tool trust boundaries"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1775,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked current official Ollama quickstart, CLI, API introduction and chat endpoint, Modelfile reference, local FAQ, cloud page, MIT license, releases, security policy, and advisory feed. Verified ollama --version flag against upstream CLI source. Article structure, links, metadata, repository checks, and SVG XML checked locally. No Ollama binary, model, listener, API call, or cloud account tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent runtime or security review",
+    "No live install, pull, model load, API request, or offline network test",
+    "No target hardware performance or memory measurement",
+    "Model-specific license and version not selected",
+    "Visual content not independently reviewed"
+  ]
+}
