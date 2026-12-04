@@ -1,65 +1,85 @@
-# Endpoint detection and response
+# Endpoint Detection and Response Connects Device Telemetry to Incident Decisions
 
-> **Last updated:** 2026-11-30 20:02 UTC
+*Evaluate sensor coverage, investigate alerts with corroborating evidence, and choose containment actions that preserve both service continuity and forensic context.*
 
-> **Article status:** Researched draft · **Scope:** endpoint telemetry, detection, investigation, and response actions · **Sources checked:** 2026-11-30 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-30T12:04:36-08:00**
 
-**Endpoint detection and response (EDR)** collects selected activity from computers and servers, analyzes it for suspicious behavior, and gives responders tools to investigate and contain incidents. Common observations include processes, files, network connections, sign-ins, and operating-system changes. An EDR alert is a lead for investigation, not proof of compromise; a quiet console is not proof of safety. The sensor, its collection rules, retention, connectivity, and attacker access all shape what an analyst can see (Microsoft, n.d.; National Institute of Standards and Technology [NIST], 2025).
+![An endpoint sensor sends selected events to detection and investigation before a human chooses containment and recovery](../media/diagrams/edr-feature.svg)
 
-## Background and terminology
+*Figure 1. Endpoint telemetry supports a decision process rather than an automatic proof of compromise. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of Microsoft Defender for Endpoint documentation and NIST SP 800-61 Revision 3, checked 2026-12-03; no product was operated.*
 
-An endpoint is a device or workload where software runs. EDR differs from traditional signature-only antivirus by correlating behavioral telemetry over time and supporting response actions such as isolating a device or quarantining a file, although exact capabilities vary by product and license. It also differs from a general audit log: a sensor may sample, aggregate, or throttle high-volume events. Microsoft's Defender for Endpoint documentation explicitly says its detection capability is not intended to record every endpoint operation. A missing event therefore cannot by itself establish that an action did not occur (Microsoft, n.d.).
+Endpoint detection and response (EDR) collects selected activity from computers and workloads, analyzes it for suspicious patterns, and gives responders ways to investigate and act. Depending on the product, telemetry may describe processes, files, network activity, logons, and operating-system changes. A detection can link related observations into an alert or incident. It remains a lead that requires interpretation, not a declaration that a host is compromised (Microsoft, n.d.).
 
-Detection rules may come from a vendor, an organization's own analysts, or threat intelligence. Alerts can be grouped into incidents to show related activity. An analyst still needs asset context, user activity, change windows, and independent records to decide whether behavior is malicious. A build server spawning a compiler is routine; a document reader spawning a script interpreter may be unusual, but neither pattern is universally conclusive.
+Visibility depends on the sensor, configuration, operating system, retention, connectivity, and privileges of an adversary. A healthy sensor may still omit high-volume or unsupported events. Microsoft explicitly states that Defender for Endpoint is not an audit log of every endpoint operation and may throttle repeated identical events (Microsoft, n.d.). A missing file event therefore cannot prove that no file was written.
 
-## Mechanism
+This article explains what EDR observes, how analysts turn an alert into a scoped incident, and how response actions can help or harm. A fictional laptop alert illustrates the workflow without claiming a real attack or detection result. No endpoint sensor, telemetry set, or response console was tested for this revision. Product capabilities are identified as examples rather than universal features.
 
-The endpoint sensor observes supported activity and sends telemetry to an analysis service. That service applies detections and may correlate events across hosts and identities. Analysts inspect a timeline, process tree, file metadata, network destinations, and related alerts. They form a hypothesis, search for supporting or conflicting evidence, and scope the activity across other endpoints. The quality of this work depends on sensor health and consistent timestamps as much as on a detection rule.
+## Know What the Sensor Can and Cannot See
 
-Response actions can include collecting a file or live-response artifact, stopping a process, quarantining a file, isolating a host from ordinary network traffic, and changing indicators or policies. These actions have operational consequences. Isolating a production server can interrupt service; deleting a suspicious binary can destroy evidence or break a legitimate application. Incident command should match the action to the risk and preserve enough records for later review. NIST's current incident-response guidance treats detection, response, and recovery as coordinated risk-management activities (NIST, 2025).
+An endpoint sensor runs on a supported device or workload and sends selected observations to an analysis service. It may capture process starts, parent-child relationships, file events, network connections, or changes to system configuration. Collection is shaped by product policy and platform support. A responder should record the sensor version, device health, last check-in, policy assignment, and relevant retention window before treating a timeline as complete.
 
-```mermaid
-flowchart TD
-  A[Endpoint sensor] --> B[Selected telemetry]
-  B --> C[Detection and correlation]
-  C --> D[Analyst investigation]
-  D --> E[Containment decision]
-  E --> F[Recovery and lessons]
-```
+EDR differs from a generic system log because it links observations to detection and response workflows. It also differs from signature-only antivirus by looking for behavior over time and supporting investigation across hosts. Those distinctions describe common product design, not a guarantee that every feature exists in every license. Microsoft's own documentation lists different manual response actions for its plan levels (Microsoft, n.d.). Confirm the licensed capabilities in the deployment at hand.
 
-*Figure 1. EDR investigation path. Alt text: an endpoint sensor sends selected telemetry for detection, an analyst investigates, and the team chooses containment and recovery. Provenance: original diagram informed by Microsoft EDR capabilities and NIST SP 800-61 Revision 3; vendor-specific processing is simplified.*
+A sensor's view is only one view of an event. Identity logs, DNS records, proxy traffic, cloud control-plane events, and filesystem evidence may corroborate or contradict it. Time synchronization and consistent host identity matter when those records are joined. An analyst should retain raw event identifiers and timestamps where available so a later reviewer can reconstruct the sequence rather than rely on a console summary.
 
-## Applications and worked example
+## Turn a Detection Into an Investigable Hypothesis
 
-Imagine a hypothetical alert that a laptop's office application launched a script interpreter which then contacted an unfamiliar domain. The analyst checks the process lineage, command-line visibility, downloaded files, user timing, and other hosts with the same destination. They inspect proxy and DNS logs to corroborate the connection and determine whether data was transferred. If the device is still communicating with a suspicious host, isolation may be justified, but the responder should record the decision and coordinate with the user and service owner. This example is illustrative, not a report of an actual attack.
+Detection logic may use behavioral rules, vendor analysis, organization-specific rules, or threat intelligence. A rule can group related activity into an incident, but the grouping itself is an analytical claim. Microsoft's Defender documentation describes alerts aggregated into incidents to support collective investigation (Microsoft, n.d.). Review the underlying events and grouping reason before accepting an incident label as the full story.
 
-Suppose the EDR timeline lacks a file-write event. That absence could mean no write occurred, but it could also reflect sensor coverage, throttling, event loss, or a write outside the monitored path. Investigators should compare filesystem evidence and other logs before saying the payload was never saved. If a responder quarantines a file, retain its hash and relevant metadata and check whether the product preserves a recoverable copy. A console status of “remediated” is one piece of evidence, not a complete incident closure.
+Imagine a fictional laptop where an office application launches a script interpreter and the process contacts an unfamiliar domain. An analyst checks the process lineage, visible command arguments, user activity, destination history, and similar events on other hosts. A build system may legitimately run scripts, and a malicious document may do so as well. The pattern prompts questions; it does not answer them without context.
 
-## Failure modes, tradeoffs, and open questions
+The analyst can then search DNS or proxy records for the connection and inspect files or memory evidence under authorized procedures. If the endpoint timeline lacks a file-write event, compare other evidence rather than concluding no payload was saved. Record both supporting and contrary observations, along with gaps caused by sensor health or retention. This fictional case is a method illustration; no laptop, domain, or process tree was examined for this article.
 
-An attacker with sufficient privilege may tamper with the sensor, disable a service, or move to an unmonitored platform. Network outages can delay telemetry, and cloud workloads can disappear before collection. Coverage reports should identify unmanaged devices, unsupported operating systems, stale agents, and policy drift. Detection engineering also needs false-positive management: an alert that fires constantly may be ignored, while a very narrow rule may miss variations of the same behavior.
+![A process alert is checked against identity, network, and host evidence before incident classification](../media/diagrams/edr-investigation.svg)
 
-EDR retention and privacy require deliberate choices. Detailed process and file telemetry can expose document names, command arguments, and user activity. Limit access to analysts with a need to investigate, document retention, and avoid exporting broad datasets into uncontrolled tools. Response permissions should be separated from ordinary viewing where possible. A compromised analyst account able to isolate every server can cause a wide outage.
+*Figure 2. Corroboration can strengthen or weaken an initial alert. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original defensive workflow informed by NIST SP 800-61 Revision 3 and Microsoft EDR documentation, checked 2026-12-03; the event is hypothetical.*
 
-Product claims about coverage should be tested against the organization's actual estate. A test may show that a simple known behavior is detected, yet sophisticated activity can still evade the sensor. Pair EDR with patching, identity controls, network records, backups, and human response practice. Detection latency, telemetry completeness, and response time are measurable operational properties, not labels supplied by a vendor brochure.
+## Choose Response Actions With Operational Context
 
-## Operational verification
+A responder may isolate a device, quarantine a file, stop a process, collect an artifact, or change a detection policy, depending on product permissions. Each action changes the system being investigated. Isolation can interrupt a production service or a user's work; file quarantine can remove evidence or break a legitimate dependency. Preserve the decision, target, time, reason, and expected side effects before acting when the situation permits.
 
-In an authorized test environment, run a benign activity with known process, file, and network events. Check which events appear, their delay, and whether the sensor reports healthy status. Exercise a controlled alert and confirm that analysts can scope it and that an isolation action works without blocking required management channels. Test recovery from isolation and record exactly what the product did. No endpoint sensor or response action was operated for this article; these are proposed checks.
+NIST's current incident-response guidance treats detection, response, and recovery as connected risk-management activities rather than separate console clicks (NIST, 2025). A suspected active exfiltration may justify rapid containment, while a low-confidence alert on a critical server may call for corroboration and coordinated action. Define who can authorize disruptive actions and how the team will restore normal service. The same playbook should identify exceptions for life-safety or availability-sensitive systems.
 
-## Related articles
+After an action, verify what actually happened. An isolation command may be queued while an endpoint is offline, and a “remediated” label may describe only one file or detection. Check sensor acknowledgment, network reachability, service status, and retained evidence. Recovery includes removing the cause, restoring expected function, and watching for recurrence; clearing an alert is not the same as closing the incident.
+
+## Account for Coverage, Evasion, and Privacy Limits
+
+Unmanaged endpoints, unsupported platforms, stale agents, network outages, and policy drift create visibility gaps. A privileged adversary may interfere with a sensor or shift activity to an unmonitored host or service. A short retention period can remove the beginning of an investigation. Maintain an asset-to-sensor inventory and report coverage by device class rather than assuming an installed agent represents continuous observation.
+
+Detailed telemetry can reveal document names, command-line arguments, and user behavior. Restrict access to analysts who need it, protect exports, and align retention with investigation and privacy requirements. Separate response permissions from read-only investigation where the product allows it. A compromised analyst account with broad isolation rights could disrupt many systems, so EDR administration belongs in the threat model.
+
+A noisy rule can consume analyst attention, while a narrow rule can miss variations. Test detections on representative benign and suspicious activity and preserve the conditions under which they fired. Do not claim an adversary technique is covered solely because a vendor maps a rule to a framework label. The evidence is the observation, detection result, and analyst interpretation in the actual environment.
+
+![Coverage depends on agent health, platform support, policy, connectivity, and retention](../media/diagrams/edr-coverage.svg)
+
+*Figure 3. A quiet console can result from several distinct visibility gaps. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of Microsoft sensor limitations and NIST incident-response guidance, checked 2026-12-03; no measured coverage is implied.*
+
+## Verify Detection and Recovery in a Controlled Environment
+
+Select a benign test action with known process, file, and network observations in an authorized lab. Record the operating system, sensor version, policy, clock, and expected event sequence. Run the action and compare endpoint telemetry with host and network records. Measure delay only from captured timestamps, and state exactly which expected events were present or absent.
+
+Next, test a controlled alert and the analyst workflow that follows it. Confirm that a responder can find the device, inspect the underlying events, and scope related activity. If isolation is approved for the lab, verify both the isolation effect and the path back to normal operation. Avoid using a destructive test as a shortcut for proving a detection rule.
+
+For this revision, Microsoft's EDR documentation and NIST SP 800-61 Revision 3 were checked as primary sources. Article structure, relative links, metadata, and SVG XML were checked locally. No sensor event, alert, isolation, or recovery action was executed. Independent detection-engineering review remains pending, and the fictional laptop case should not be treated as an observed incident.
+
+## What's Next?
+
+Start with a coverage inventory: which devices are enrolled, healthy, current, and sending data under the intended policy? Choose one benign activity and verify that the expected observations reach the analyst with usable timestamps. Record missing events and corroborating sources before drawing conclusions about detection quality.
+
+Then rehearse one alert investigation and one authorized containment decision in a lab. Capture the reason for the action, its observed effect, and the recovery path. This produces evidence about the complete response workflow, rather than treating an alert count or a quiet console as a security result.
+
+## Related Articles
 
 - [Incident evidence preservation](incident-evidence-preservation.md)
 - [Memory forensics](memory-forensics.md)
 - [Defensive operations](../security/defensive-operations.md)
-- [Topic index](../reference/topic-index.md)
 
-## References
+## Sources and References
 
-Microsoft. (n.d.). *Overview of endpoint detection and response capabilities*. Microsoft Learn. https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response
+Microsoft. (n.d.). *Overview of endpoint detection and response*. Microsoft Learn. https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response
 
 National Institute of Standards and Technology. (2025). *Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile* (Special Publication 800-61, Revision 3). https://csrc.nist.gov/pubs/sp/800/61/r3/final
 
-## Editorial and verification record
+## About the Author
 
-Microsoft's EDR documentation and NIST SP 800-61 Revision 3 were checked on 2026-11-30. Figure 1 and the laptop scenario are original. No sensor, telemetry dataset, or response console was tested. Automated repository checks cover page structure and links; independent detection-engineering review is pending.
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.

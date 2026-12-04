@@ -1,0 +1,52 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Endpoint Detection and Response Investigation",
+  "meta_description": "Learn how EDR sensors, alerts, corroborating evidence, and containment decisions support incident response while leaving important coverage gaps.",
+  "slug": "endpoint-detection-and-response",
+  "primary_keyword": "endpoint detection and response",
+  "secondary_keywords": [
+    "EDR telemetry",
+    "endpoint alerts",
+    "host isolation",
+    "incident investigation",
+    "sensor coverage"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "EDR",
+    "incident response",
+    "endpoint security",
+    "detection engineering",
+    "telemetry"
+  ],
+  "excerpt": "Endpoint detection and response connects selected device telemetry to investigation and containment workflows. This article explains sensor limits, alert interpretation, corroboration, operational side effects, and controlled verification. Its laptop case is hypothetical; no product or response console was tested.",
+  "social_copy": "An EDR alert is a lead, and a quiet console is not proof of safety. Check sensor health, corroborate events, and verify containment effects.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/edr-feature.svg",
+      "description": "sensor through detection, analysis, and response"
+    },
+    {
+      "filename": "media/diagrams/edr-investigation.svg",
+      "description": "endpoint alert corroborated with identity and network evidence"
+    },
+    {
+      "filename": "media/diagrams/edr-coverage.svg",
+      "description": "sensor, collection, and delivery gaps"
+    }
+  ],
+  "publication_iso": "2026-11-30T12:04:36-08:00",
+  "publication_evidence": "Original publication Git commit 860f3ed497b00cbea0fe04b9630c7b46f0b87839 author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1558,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Microsoft Defender for Endpoint EDR documentation and NIST SP 800-61 Revision 3 checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No sensor or response console tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent detection-engineering review",
+    "No live sensor, alert, containment, or recovery test",
+    "Visual content not independently reviewed"
+  ]
+}
