@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Language Model Inference Performance Under Load",
+  "meta_description": "Measure language model inference with first-token latency, queue time, output rate, memory, and task quality across realistic request distributions.",
+  "slug": "inference-performance",
+  "primary_keyword": "language model inference performance",
+  "secondary_keywords": [
+    "time to first token",
+    "inter-token latency",
+    "LLM throughput",
+    "KV cache capacity",
+    "inference benchmarking"
+  ],
+  "category": "AI infrastructure",
+  "tags": [
+    "inference",
+    "performance",
+    "benchmarking",
+    "latency",
+    "throughput",
+    "capacity"
+  ],
+  "excerpt": "Inference performance depends on request length, concurrency, memory, and scheduling. This article separates time to first token, inter-token latency, and system throughput, then gives a reproducible capacity worksheet. Its workload example is hypothetical and no server was benchmarked.",
+  "social_copy": "A fast token rate can hide a slow queue. Measure first-token latency, output rate, failures, and task quality for the real workload.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/inference-performance-feature.svg",
+      "description": "request stages and latency components"
+    },
+    {
+      "filename": "media/diagrams/inference-performance-workload.svg",
+      "description": "workload classes and concurrency"
+    },
+    {
+      "filename": "media/diagrams/inference-performance-diagnosis.svg",
+      "description": "symptom to investigation mapping"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1651,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "NVIDIA NIM metrics, TensorRT-LLM benchmark documentation, Hugging Face TGI metrics, and Kwon et al. paper checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No benchmark or task-quality evaluation executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent performance engineering review",
+    "No live model or serving benchmark",
+    "Visual content not independently reviewed"
+  ]
+}

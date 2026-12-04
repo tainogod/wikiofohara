@@ -1,47 +1,89 @@
-# Inference performance for language models
+# Inference Performance Measures How Language Model Services Respond Under Load
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** AI infrastructure
+*Separate queueing, prefill, decoding, and quality so a fast token rate does not hide a slow or unreliable user experience.*
 
-**Inference** is the computation that turns a model input into output. For an autoregressive language model, output is generated token by token after the input has been processed. Two timings matter to users: **time to first token**, which includes queueing and prefill, and **generation rate**, often measured in output tokens per second. A service can have fast generation yet feel slow on long documents because prefill dominates. Median latency also hides overload during peak concurrency.
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-## Workload and hardware
+![Four stages from an arriving request through queueing, prefill, decoding, and completed response](../media/diagrams/inference-performance-feature.svg)
 
-The weight checkpoint consumes memory before a request begins. The KV cache and temporary buffers add memory as context and concurrency grow. Quantization can reduce weight memory, but it may affect answer quality and does not shrink every component equally. A mixture-of-experts model activates only part of its weights per token, yet the complete checkpoint must be available. CPU-only, consumer GPU, and data-center GPU deployments therefore require different size and latency expectations. See [model quantization](model-quantization.md) and [self-hosted AI](self-hosted-ai.md).
+*Figure 1. A response contains several latency components with different remedies. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial interpretation of NVIDIA NIM benchmarking metrics and Hugging Face TGI metrics, checked 2026-12-03; no performance result is depicted.*
 
-Batching can improve hardware utilization by processing requests together. It can also increase latency for an individual request if the scheduler waits or if one request monopolizes memory. Prefix caching may save repeated prefill work when many requests share the same opening context. Its usefulness depends on exact prefix reuse and cache policy. Speculative decoding can accelerate some workloads by proposing tokens with a smaller model and validating them with the target model, but the benefit depends on acceptance rate and implementation.
+Inference performance describes how an already trained model serves real requests. For a language model, this includes the wait before work begins, processing the input, generating output tokens, and delivering the final response. A single tokens-per-second figure cannot describe all of those stages. The relevant unit is a workload on a specified model, runtime, and host, not a model name in isolation (NVIDIA, n.d.-a).
 
-## A measurement procedure
+Interactive users notice the time until the first useful text appears, while batch jobs may care more about aggregate output over an hour. Both can degrade when many requests arrive together. Long inputs consume prefill work and key–value cache space; long outputs occupy decoding capacity. A benchmark that tests only a short prompt with one user can miss the application's actual constraint.
 
-### Example capacity worksheet
+This article defines the common metrics, explains the memory and scheduling mechanisms behind them, and gives a practical measurement design. It distinguishes a hypothetical capacity worksheet from observed results. It also connects speed to answer quality and operational limits. No inference service, accelerator, or hosted API was benchmarked for this revision.
 
-Assume an internal assistant receives mostly 2,000-token inputs, sometimes 20,000-token documents, and must return about 500 tokens within an agreed response time. A test plan should use those distributions, not one 100-token prompt. Run one request and then the expected peak number of simultaneous requests. Report the 50th and 95th percentile time to first token and total completion time, plus failed requests. Repeat after a restart to capture cold model load. Record whether a request waited in a queue, exhausted KV-cache memory, or was truncated by the client.
+## Read Latency and Throughput as Different Measurements
 
-If the large-document case fails, there are several different remedies. Reduce irrelevant context through retrieval, select a smaller model, lower concurrent capacity, add memory, or place an explicit document-size limit in the product. Each changes cost or answer quality. Re-run the task evaluation after changing context selection; a faster answer that omits the governing paragraph is not an improvement.
+Time to first token, or TTFT, is the interval from sending a request to receiving its first nonempty generated token in a streaming client. Depending on the measurement boundary, it includes network transfer, validation, queueing, and prefill. End-to-end latency spans request submission through the final output token. NVIDIA's NIM metrics documentation makes these definitions explicit and cautions that tool implementations differ (NVIDIA, n.d.-a).
 
-Define three request classes: short interactive, typical application, and worst expected input. For each, record input and output tokens, model revision, quantization, hardware, runtime, batch/concurrency, time to first token, total latency, output throughput, peak memory, and failures. Run a cold-start measurement separately from a warmed service. Then test expected peak concurrency and observe queueing. A single “tokens per second” number without the request distribution is not a capacity plan.
+Inter-token latency describes the gaps after the first token. Time per output token is often calculated from end-to-end latency minus TTFT, divided by generated tokens minus one. That expression is undefined for a response of one token or fewer. Streaming chunks may contain multiple tokens, so chunk intervals and per-token averages need not match; NVIDIA's TensorRT-LLM benchmark documentation calls out this distinction (NVIDIA, n.d.-b).
 
-Compare quality under the same configurations. A faster quantized variant may be acceptable for drafting but fail a factual extraction task. Cost per million tokens can also mislead if one model requires more retries or human correction. Measure cost per **successful task** and include infrastructure idle time where a dedicated host is used.
+System output throughput is generated tokens divided by a stated observation interval across concurrent requests. Per-user token rate answers another question: how quickly one client receives its output. More concurrency may raise aggregate throughput while increasing queue time and lowering the experience of each interactive user. Record both measures, the number of successful requests, and failure or timeout counts rather than presenting a maximum rate alone.
 
-## Operating an inference service
+## Connect Memory, Prefill, and Scheduling
 
-### Queueing and tail latency
+A language model's weights occupy device memory before serving a request. Prefill processes the input tokens and builds attention state; decoding extends the response one step at a time. The key–value cache grows with active sequences and token lengths. Those components compete for memory, so the number of simultaneous requests depends on prompt length, output length, model architecture, precision, and runtime policy rather than weight size alone (Kwon et al., 2023).
 
-An inference server with one accelerator may look fast until arrivals exceed service capacity. Requests then wait, and the 95th or 99th percentile latency rises sharply even if tokens per second during active generation stays constant. Measure queue time separately from prefill and decoding. If a model swap occurs between requests, include load time. If the service uses continuous batching, compare throughput and individual latency under different concurrency settings; more batching can improve aggregate tokens per second while making one interactive user wait longer.
+A scheduler can batch requests to use an accelerator efficiently, but a request may wait for capacity or for a prefill slot. Continuous batching admits work as other sequences finish; cache-management methods try to avoid stranded memory. Kwon and colleagues described PagedAttention as a way to manage key–value cache blocks and improve serving throughput in their evaluated settings. Their published gains are results for their test conditions, not a speed promise for a different deployment (Kwon et al., 2023).
 
-Performance reports should state the sequence length distribution. A fixed average can hide a few very long inputs that dominate compute and memory. Apply per-request input and output limits that match the product's needs. For a document assistant, retrieval may reduce input length while preserving relevant evidence. Validate answer quality after the reduction, because an optimization that discards a necessary exception is a functional regression.
+Hugging Face Text Generation Inference exposes separate queue duration, total request duration, input length, generated tokens, and mean time per token metrics (Hugging Face, n.d.). These counters help distinguish a slow model step from a saturated queue. A high queue duration suggests a capacity or arrival-rate issue; a high prefill component may point to long inputs. Before changing the runtime, confirm that the client and server use the same timing boundaries.
 
-### Model and runtime comparison
+![Request classes with short, typical, and long inputs mapped to separate latency and memory observations](../media/diagrams/inference-performance-workload.svg)
 
-When comparing **Ollama**, **LM Studio**, and **llmster**, use the same model weights or record the difference in packaging. A nominally identical model may be quantized differently or served with a different context setting. Record host hardware, runtime version, model digest, prompt template, batch policy, and sampling configuration. Run multiple warm trials and one cold-start trial. Then compare the result with a hosted API only after including network latency and the hosted service's concurrency and rate limits. These measurements support a deployment choice more directly than a generic vendor speed claim.
+*Figure 2. A request distribution tests capacity more honestly than one fixed prompt. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original measurement design informed by NVIDIA and Hugging Face metric definitions, checked 2026-12-03; illustrated classes are hypothetical.*
 
-Set request and output limits to prevent one call from exhausting memory or occupying the server indefinitely. Add health checks that perform a small real inference, since a process can be alive while the model cannot load. Monitor queue depth, error rate, memory, disk, GPU utilization, and model load events. Preserve a known-good version and rollback procedure. A local endpoint still needs authentication and encrypted transport when accessed remotely; the inference runtime's speed features do not replace security controls.
+## Build a Reproducible Capacity Worksheet
 
-## References
+Start with the application's request distribution, not the server's most favorable sample. For an illustrative document assistant, define short questions, typical retrieved passages, and long documents; specify expected input and output token ranges for each. The numbers belong in a local workload specification and are not measurements in this article. Preserve the model revision, tokenizer, prompt template, precision, runtime version, hardware, and input data set so a later comparison has the same basis.
 
-LM Studio. (n.d.). *Parallel requests*. Retrieved November 29, 2026, from https://lmstudio.ai/docs/app/advanced/parallel-requests
+Run warm single-request trials for each class, then a cold start that includes model loading. Increase simultaneous clients and offered request rate toward the expected peak. For each run, collect TTFT, end-to-end latency, inter-token or per-output-token latency, queue time, successful requests, failures, input and output token counts, and peak memory. Report median and tail percentiles with sample count and the exact interval; a percentile without enough observations or a distribution is easy to misread.
 
-OpenAI. (2025). *gpt-oss-120b & gpt-oss-20b model card*. https://deploymentsafety.openai.com/gpt-oss/architecture
+Use the same definitions when comparing platforms. A streaming client that starts its timer before network transit is not directly comparable to a server metric that begins after validation. Record client time and server time separately where available. TensorRT-LLM's serving benchmark reports request throughput, output throughput, TTFT, time per output token, inter-token latency, and end-to-end latency; its example output is documentation, not a result for this wiki (NVIDIA, n.d.-b).
 
-## See also
+## Interpret Optimizations and Their Costs
 
-[Self-hosted AI](self-hosted-ai.md) · [Context windows](context-windows.md) · [Model evaluation](model-evaluation-practice.md)
+Quantization may reduce weight memory and sometimes improve speed, but its effects depend on hardware kernels, model format, and workload. It can also change task accuracy; memory saved on weights does not remove every cache or temporary buffer. Compare the same task evaluation before accepting a faster configuration. See [model quantization](model-quantization.md) for the precision tradeoff and [model evaluation practice](model-evaluation-practice.md) for evaluation design.
+
+Prefix caching can avoid repeated prefill work when requests share an eligible prefix. Retrieval can shorten an oversized input by selecting relevant passages, but an omitted exception may make the answer wrong. Speculative decoding may reduce decoding time when draft tokens are accepted often enough; it adds another model or mechanism and may offer little gain for an unsuitable workload. None of these changes should be judged from throughput alone.
+
+An overloaded service can preserve high active-generation speed while users wait in a queue. Set input, output, concurrency, and timeout limits based on the product's needs; monitor rejections as well as completed requests. A small real inference health check can detect failure to load a model that a process-alive check misses. Keep a rollback path for model and runtime changes, since a seemingly faster build can regress tail latency or quality.
+
+![Decision chart linking queue, prefill, decode, and quality symptoms to targeted investigations](../media/diagrams/inference-performance-diagnosis.svg)
+
+*Figure 3. Different symptoms call for different checks before changing capacity. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original diagnostic synthesis of documented metrics, checked 2026-12-03; arrows are hypotheses to test, not proven fixes.*
+
+## Operate Against a Service-Level Objective
+
+Choose a target that describes the user task, such as successful completion within a specified response window at a stated load. A target should say whether it applies to first token or final response, which request class it covers, and how timeouts count. A batch summarization job may accept a longer first-token wait for higher aggregate throughput; an interactive assistant may not. Keep the quality threshold beside the latency target so an incomplete but fast answer does not pass.
+
+For a comparison across self-hosted runtimes, pin the same checkpoint or document its digest and quantization difference. Record context limit, batch settings, sampling parameters, hardware, network path, and warm-up state. Hosted APIs add rate limits and transit latency that a local server test may omit. Cost per successful task is usually more meaningful than cost per token when retries, human correction, and idle hardware vary.
+
+This revision checked NVIDIA's NIM metric definitions, NVIDIA's TensorRT-LLM benchmark documentation, Hugging Face TGI metrics, and the PagedAttention paper. The article's diagrams were authored for this page and its relative links and SVG files were checked locally. The capacity worksheet remains an illustration; no server, benchmark command, or task-quality evaluation was run. Independent performance engineering review is pending.
+
+## What's Next?
+
+Define three real request classes from application traffic and capture their input and output length distributions without collecting unnecessary sensitive content. Select one model and runtime revision, then measure client-visible latency and server-side stages under warm, cold, and peak-load conditions. Publish both successes and failures with the test environment so others can repeat the comparison.
+
+Investigate the largest measured delay before selecting an optimization. Queue pressure, long prefill, slow decoding, and bad answers have different causes. Re-test task quality and tail latency after any change, then revisit the service-level objective as workload patterns shift.
+
+## Related Articles
+
+- [Model quantization](model-quantization.md)
+- [Context windows](context-windows.md)
+- [Model evaluation practice](model-evaluation-practice.md)
+
+## Sources and References
+
+Hugging Face. (n.d.). *Metrics: Text Generation Inference*. Retrieved December 3, 2026, from https://huggingface.co/docs/text-generation-inference/reference/metrics
+
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J. E., Zhang, H., & Stoica, I. (2023). *Efficient memory management for large language model serving with PagedAttention*. Proceedings of the 29th Symposium on Operating Systems Principles. https://arxiv.org/abs/2309.06180
+
+NVIDIA. (n.d.-a). *Metrics*. NIM Benchmarking Documentation, LLM version 2.0.0. Retrieved December 3, 2026, from https://docs.nvidia.com/nim/benchmarking/llm/metrics
+
+NVIDIA. (n.d.-b). *Run benchmarking with trtllm-serve*. TensorRT-LLM documentation. https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/commands/trtllm-serve/run-benchmark-with-trtllm-serve.md
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
