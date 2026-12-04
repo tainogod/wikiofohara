@@ -153,4 +153,8 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/gpt-oss-boundaries.svg` | [gpt-oss model family](../articles/gpt-oss-model-family.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/gpt-oss-evaluation.svg` | [gpt-oss model family](../articles/gpt-oss-model-family.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
+| `diagrams/http-security-headers-feature.svg` | [HTTP security headers](../articles/http-security-headers.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/http-security-headers-scope.svg` | [HTTP security headers](../articles/http-security-headers.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/http-security-headers-verification.svg` | [HTTP security headers](../articles/http-security-headers.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+
 For external images, record author, title, source URL, license, modifications, and attribution text before use. A citation does not by itself grant permission to reuse an image.

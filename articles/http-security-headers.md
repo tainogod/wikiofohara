@@ -1,65 +1,89 @@
-# HTTP security headers
+# HTTP Security Headers Set Different Browser Boundaries for Web Responses
 
-> **Last updated:** 2026-12-03 08:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Browser-facing HTTP response headers that constrain selected web security behaviors · **Sources checked:** 2026-12-03 · **Technical review:** pending
+*Test transport, script loading, MIME handling, and referrer behavior on real routes instead of treating a header checklist as proof.*
 
-**HTTP security headers** are response fields that tell a browser how to handle selected security-sensitive behaviors for a resource or origin. They can require HTTPS, restrict content execution, limit framing, control referrer information, or prevent MIME-type guessing. They are effective only when delivered in the right response and interpreted by a supporting client. They do not replace application authorization, safe coding, or transport configuration. This article maps the main browser-facing controls and shows how to test a policy set without treating a header checklist as proof of security (Mozilla, n.d.-a).
+**By Wiki of Ohara Editorial · Published 2026-12-03T00:06:21-08:00**
 
-## Background and terminology
+![A browser receives response headers and applies separate transport, content, MIME, and referrer policies](../media/diagrams/http-security-headers-feature.svg)
 
-An HTTP response consists of a status line, fields, and a body. Some fields describe the representation, while others influence browser security decisions. The browser applies each field according to its own specification and the context of the response. A header served on a login page may protect that page but not a separate HTML response that omits it. A proxy can also add, replace, or strip fields. The effective policy is what the browser receives, not simply what an application configuration file says it intended to send (Mozilla, n.d.-a).
+*Figure 1. Security headers share a delivery channel but govern distinct browser decisions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of RFC 6797, CSP Level 3, Referrer Policy, and the Fetch Standard, checked 2026-12-03; no browser was tested.*
 
-The prominent controls have different scopes. `Strict-Transport-Security` (HSTS) tells a browser to use HTTPS for a host on future visits. `Content-Security-Policy` (CSP) constrains resource loading and execution in a document. `X-Content-Type-Options: nosniff` tells the browser to respect declared MIME types in specified contexts. `Referrer-Policy` controls how much referring URL information is sent on navigation and resource requests. `Permissions-Policy` governs access to selected browser features. These controls are related by delivery mechanism, not by a single shared enforcement rule (Mozilla, n.d.-a, n.d.-b, n.d.-c).
+HTTP security headers are response fields that influence how a supporting browser handles a resource or origin. They can direct future transport to HTTPS, restrict resources and scripts in a document, prevent certain MIME-type substitutions, or limit referrer information sent with later requests. Each field has its own scope and processing rules. A header's presence alone says little about whether its policy is appropriate or effective for a particular application.
 
-## Mechanism
+The effective policy is the field value delivered to the client on the relevant response. A server configuration may look correct while a CDN removes a field, a redirect uses different settings, or an error page omits it. Conversely, a proxy may add a second policy that narrows behavior unexpectedly. Review the final response and browser outcome rather than inferring enforcement from an application setting.
 
-When the browser receives an HTTPS response, it parses applicable security fields and stores or applies state according to each header's rules. HSTS is stateful across requests for the named host; the browser needs to receive a valid HSTS response over HTTPS before the policy applies, unless the host is preloaded. CSP is evaluated against attempted loads and script execution for the document. A referrer policy changes what request metadata later leaves the page. A `nosniff` instruction changes how declared content types are treated. One field cannot stand in for another (Mozilla, n.d.-b, n.d.-c).
+This article focuses on four common browser-facing controls: HSTS, CSP, `X-Content-Type-Options`, and `Referrer-Policy`. It explains their different boundaries, rollout choices, and verification methods. A fictional documentation site provides a worked example, not an observed deployment. No CDN, live endpoint, or browser was operated for this revision.
 
-```mermaid
-flowchart TD
-  A["Server or proxy response"] --> B["Browser parses fields"]
-  B --> C["Origin transport policy"]
-  B --> D["Document content policy"]
-  B --> E["Request metadata policy"]
-```
+## Separate Origin Transport From Document Policy
 
-*Figure 1. Original editorial map of header effects. Alt text: a browser parses response fields and applies separate transport, document-content, and request-metadata policies. Provenance: created from Mozilla HTTP header documentation; no external image is reused.*
+`Strict-Transport-Security` (HSTS) tells a conforming user agent to use HTTPS for a host for a declared period after receiving a valid policy over a secure connection. It can also cover subdomains when the owner deliberately uses `includeSubDomains` (Hodges et al., 2012). This is origin transport state, not a per-script allowlist. A first visit without a preloaded policy has a different risk than later visits after the browser stores HSTS.
 
-Correct deployment starts with an inventory of routes and content types. HTML documents, API JSON, downloads, error pages, and redirects may need different headers. A CSP for HTML has a different purpose from MIME correctness on a script response. HSTS should be planned for the whole host and potentially its subdomains; adding `includeSubDomains` before every subdomain supports HTTPS can break access. A server should set accurate `Content-Type` values before using `nosniff` to enforce them. These choices require testing, not copying a universal header string (Mozilla, n.d.-b, n.d.-c).
+`Content-Security-Policy` (CSP) applies restrictions to a protected resource, especially which sources may load or execute in a document. Its directives can govern scripts, styles, framing, and other resource classes under the current specification (West & Sartori, 2026). A CSP on the home page does not automatically protect a separate HTML error page that lacks the field. A policy with broad allowances may meet a scanner's presence check while offering a weak boundary.
 
-## Applications and worked example
+A site needs both transport and content reasoning. HSTS cannot stop an allowed script from executing, and CSP does not replace TLS configuration or certificate validation. Server-side authorization remains necessary even if the browser enforces both headers. The headers constrain selected browser behavior; they do not certify the application logic or the content a user receives.
 
-Consider a **hypothetical** documentation site served through a CDN. The application configures CSP and `Referrer-Policy`, while the CDN adds HSTS and `X-Content-Type-Options`. A reviewer requests the home page, a deep article, a 404 page, a JavaScript bundle, and a redirect, then records the fields actually delivered at the edge. If the 404 page omits CSP and renders user-controlled text, it remains a separate exposure despite the home page's strong policy. If the JavaScript bundle has an incorrect content type, `nosniff` may block it, revealing a deployment bug rather than a reason to remove the header.
+## Constrain MIME Handling and Referrer Disclosure
 
-The reviewer then exercises browser behavior. For HSTS, they inspect whether the host is stored and whether a later HTTP navigation upgrades to HTTPS. For CSP, they test allowed and blocked resources on representative pages, using report-only mode during rollout when appropriate. For referrer policy, they examine a cross-origin request to see what URL detail leaves the site. These are suggested tests; no CDN or browser was used for this article. A command-line header fetch can establish delivered fields but cannot by itself prove browser enforcement.
+`X-Content-Type-Options: nosniff` tells browsers to use declared MIME types in specified request contexts rather than guessing a more convenient type. The Fetch Standard defines the relevant blocking behavior for script and style requests (WHATWG, 2026). A server must first send accurate `Content-Type` values. If a deployment labels a JavaScript bundle incorrectly, `nosniff` can expose that error by blocking the resource.
 
-Header precedence and duplication need attention. A proxy may emit a second CSP field, and the browser may enforce multiple policies together rather than taking only the last one. An application may send a `Referrer-Policy` field while an HTML element supplies a narrower rule for one link. A route may cache an older response after the configuration changes. Diagnose the actual response chain, cache behavior, and browser result before changing a setting. Keep the intended policy in version control with a route-by-route rationale.
+`Referrer-Policy` governs how much information from the current document's URL accompanies later navigation or resource requests. The policy can reduce leakage of path or query details to another origin, though the exact result depends on the selected directive and request context (Farolino, 2026). It does not erase information already sent through a link, form, script, or server log. Choose a directive for the site's privacy and workflow needs, then observe actual requests.
 
-## Failure modes, tradeoffs, and open questions
+A documentation site might serve HTML, JavaScript, JSON, downloads, redirects, and error pages. Those responses need different reasoning: CSP belongs to the document's content boundary, MIME correctness matters for executable resources, and HSTS concerns host transport state. Record what each response should carry rather than pasting one undifferentiated set onto every path. A route inventory is a better starting point than a scanner score.
 
-Security scanners often score whether particular headers are present. Presence is a weak measure. A CSP containing broad script allowances may provide little protection, while an HSTS header with a tiny duration may not meet the intended operational goal. A header on one response does not prove coverage across the site. Some controls apply only to browsers and do not protect API clients that ignore them. The right review tests the behavior and the scope of each field (Mozilla, n.d.-a).
+![HSTS, CSP, nosniff, and Referrer-Policy each act at a different browser decision point](../media/diagrams/http-security-headers-scope.svg)
 
-Compatibility can also drive risky shortcuts. A legacy page with inline scripts may fail under a restrictive CSP, tempting a team to add `'unsafe-inline'`. A subdomain with no HTTPS may make HSTS `includeSubDomains` unsafe to enable. A `Referrer-Policy` that is too strict can remove analytics or workflow data that an application expects. Record the requirement, choose the narrowest workable policy, and test it across supported browsers. Where a browser lacks support, rely on server-side authorization and safe application behavior rather than assuming the header enforced a boundary.
+*Figure 2. The four controls are mapped to the behavior they govern. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original summary of RFC 6797, CSP Level 3, Referrer Policy, and Fetch, checked 2026-12-03; no measured browser outcome is shown.*
 
-Treat header changes as code changes with deployment and rollback plans. Capture the exact response observed, browser versions, known exceptions, and date. Independent review should check that the proposed fields are appropriate for the site's real pages and data flows. Revisit the policy when a CDN, identity provider, third-party script, or application route changes.
+## Deploy Through Every Response Path That Matters
 
-## Related articles
+Imagine a fictional documentation site where the application sets CSP and referrer policy while a CDN adds HSTS and `nosniff`. A reviewer fetches the home page, deep article, 404 page, JavaScript bundle, and redirect from the public edge. They compare delivered fields with the intended policy for each content type. If the 404 page renders untrusted text but lacks CSP, the home page's CSP does not fill that gap. This is a hypothetical review, not a test of a named site.
+
+HSTS rollout deserves care. Before enabling `includeSubDomains`, inventory every subdomain and confirm it can use HTTPS as required. Choose a duration with a recovery plan because browsers may retain policy after a server-side rollback. A preload submission creates a different operational commitment and should follow a separate review. The RFC describes HSTS processing, but an operator must verify the site's actual host and subdomain estate (Hodges et al., 2012).
+
+CSP can begin in report-only mode to reveal resource loads that a proposed enforced policy would affect. Review reports cautiously because they may contain noise or sensitive URL details. Replace broad script allowances with a design that supports the application's legitimate behavior rather than leaving an unsafe exception indefinitely. Multiple CSP fields may all constrain a document, so inspect the final response chain when an application or CDN adds another one (West & Sartori, 2026).
+
+## Diagnose Presence Without Confusing It With Enforcement
+
+A command-line request can show fields delivered for one URL, but it cannot alone demonstrate browser storage of HSTS or execution under CSP. A browser test can show blocked resources, an upgraded navigation, or a reduced referrer under a specific version and path. Capture both observations and the response that produced them. Repeat on representative error, redirect, and cached responses rather than extrapolating from the home page.
+
+A policy can also fail through compatibility pressure. An overly restrictive CSP may break a legacy page, prompting a broad exception that undercuts the intended protection. An HSTS subdomain rule may make an HTTPS-incompatible legacy host unreachable. A strict referrer setting may remove data an application workflow expected. The right decision records the tradeoff and tests the narrowest workable policy, rather than disabling every header after one failure.
+
+Browser support and specification details evolve. CSP Level 3 was a W3C Working Draft dated October 27, 2026, while the Fetch Standard is a living standard (West & Sartori, 2026; WHATWG, 2026). Test supported client versions and record the specification or browser version used to interpret a result. A non-browser API client may ignore browser security fields entirely, so server-side checks still matter.
+
+![A verification matrix checks routes, delivered fields, browser behavior, and exceptions separately](../media/diagrams/http-security-headers-verification.svg)
+
+*Figure 3. A route-level test links policy intent to delivered fields and observed behavior. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of the cited specifications, checked 2026-12-03; the matrix is a test plan, not a completed audit.*
+
+## Verify the Policy as a Running System
+
+Build a route inventory that includes HTML documents, API responses, scripts, redirects, errors, and downloads. For each relevant route, record the intended header, final edge response, and client behavior to be tested. Inspect CDN and application configuration together to find duplicate or stripped fields. Record the response date, cache state, and browser version with each observation.
+
+Test one behavior per control. For HSTS, verify how a supported browser handles a later HTTP navigation after receiving the secure response. For CSP, load representative pages and observe permitted and blocked resources. For `nosniff`, check correct MIME labels and the browser's handling of a controlled mismatch. For referrer policy, inspect the request sent to a controlled cross-origin destination. These are proposed tests; none was run for this article.
+
+For this revision, RFC 6797, the October 2026 CSP Level 3 draft, the March 2026 Referrer Policy editor's draft, and the November 2026 Fetch Standard were checked as primary sources. Article structure, relative links, metadata, and SVG XML were checked locally. No live header, CDN, or browser behavior was measured. Independent web-security review remains pending.
+
+## What's Next?
+
+Choose one public route and trace its response from origin through edge to browser. State the exact threat each proposed field should reduce, then verify the delivered value and one relevant browser behavior. Record exceptions with the route and reason rather than weakening an entire site's policy silently.
+
+Expand the check to redirects, errors, scripts, and other content types that matter to the application. Revisit it after a CDN, identity provider, or frontend deployment changes the response path. The goal is evidence that the right policy reaches the right browser context, not a collection of header names.
+
+## Related Articles
 
 - [Content Security Policy](content-security-policy.md)
 - [TLS 1.3 handshake](tls-1-3-handshake.md)
-- [Web security topics](../reference/topic-index.md)
+- [Threat modeling](../security/threat-modeling.md)
 
-## References
+## Sources and References
 
-Mozilla. (n.d.-a). *HTTP headers*. MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers
+Farolino, D. (Ed.). (2026). *Referrer Policy* (Editor's Draft, March 20). World Wide Web Consortium. https://w3c.github.io/webappsec-referrer-policy/
 
-Mozilla. (n.d.-b). *Strict-Transport-Security header*. MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+Hodges, J., Jackson, C., & Barth, A. (2012). *HTTP strict transport security (HSTS)* (RFC 6797). RFC Editor. https://www.rfc-editor.org/rfc/rfc6797
 
-Mozilla. (n.d.-c). *X-Content-Type-Options header*. MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options
+West, M., & Sartori, A. (Eds.). (2026). *Content Security Policy Level 3* (Working Draft, October 27). World Wide Web Consortium. https://www.w3.org/TR/CSP3/
 
-Mozilla. (n.d.-d). *Referrer-Policy header*. MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+WHATWG. (2026). *Fetch Standard* (Living Standard, November 30). https://fetch.spec.whatwg.org/
 
-## Editorial and verification record
+## About the Author
 
-Mozilla's header references were checked on 2026-12-03. The figure and CDN scenario are original. No live headers, browser, or CDN were tested; the worked example states a verification plan. Browser support and routing behavior require checks against the actual deployment. Independent technical review is pending.
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.

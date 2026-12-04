@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "HTTP Security Headers and Browser Policy Checks",
+  "meta_description": "Test HSTS, CSP, nosniff, and Referrer-Policy on real response paths to distinguish delivered headers from browser enforcement and application safety.",
+  "slug": "http-security-headers",
+  "primary_keyword": "HTTP security headers",
+  "secondary_keywords": [
+    "HSTS",
+    "Content Security Policy",
+    "X-Content-Type-Options",
+    "Referrer-Policy",
+    "browser security"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "web security",
+    "HTTP",
+    "browser",
+    "CSP",
+    "HSTS",
+    "referrer policy"
+  ],
+  "excerpt": "HTTP security headers govern distinct browser behaviors, from HTTPS use to script loading and referrer disclosure. This article maps their scopes, deployment choices, and route-level verification. Its CDN example is hypothetical; no live response or browser was tested.",
+  "social_copy": "A header checklist cannot prove browser protection. Inspect the final response on each relevant route and test the behavior the field is meant to control.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/http-security-headers-feature.svg",
+      "description": "HSTS, CSP, nosniff, and referrer browser decisions"
+    },
+    {
+      "filename": "media/diagrams/http-security-headers-scope.svg",
+      "description": "host, document, resource, and next-request policy scopes"
+    },
+    {
+      "filename": "media/diagrams/http-security-headers-verification.svg",
+      "description": "route, delivered field, browser behavior, and exception verification"
+    }
+  ],
+  "publication_iso": "2026-12-03T00:06:21-08:00",
+  "publication_evidence": "Original publication Git commit d6946fd16fe573a4d9c2dc028462103ebdbef6aa author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1619,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "RFC 6797, W3C CSP Level 3 Working Draft October 2026, W3C Referrer Policy Editor's Draft March 2026, and WHATWG Fetch Standard November 2026 checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No browser or CDN tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent web-security review",
+    "No live header, CDN, or browser enforcement test",
+    "Visual content not independently reviewed"
+  ]
+}
