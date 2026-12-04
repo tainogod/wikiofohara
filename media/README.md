@@ -181,4 +181,8 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/key-rotation-transition.svg` | [Cryptographic key rotation](../articles/key-rotation.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/key-rotation-decision.svg` | [Cryptographic key rotation](../articles/key-rotation.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
+| `diagrams/kubernetes-rbac-feature.svg` | [Kubernetes RBAC](../articles/kubernetes-rbac.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/kubernetes-rbac-scope.svg` | [Kubernetes RBAC](../articles/kubernetes-rbac.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/kubernetes-rbac-review.svg` | [Kubernetes RBAC](../articles/kubernetes-rbac.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+
 For external images, record author, title, source URL, license, modifications, and attribution text before use. A citation does not by itself grant permission to reuse an image.

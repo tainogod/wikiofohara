@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Kubernetes RBAC Roles, Bindings, and Effective Access",
+  "meta_description": "Understand Kubernetes RBAC rules, Roles, ClusterRoles, namespace bindings, service account tokens, and positive and negative access checks in practice.",
+  "slug": "kubernetes-rbac",
+  "primary_keyword": "Kubernetes RBAC",
+  "secondary_keywords": [
+    "Kubernetes RoleBinding",
+    "ClusterRoleBinding",
+    "service account permissions",
+    "kubectl auth can-i",
+    "namespace authorization"
+  ],
+  "category": "cloud and operations",
+  "tags": [
+    "Kubernetes",
+    "RBAC",
+    "authorization",
+    "service accounts",
+    "least privilege",
+    "cloud"
+  ],
+  "excerpt": "Kubernetes RBAC grants API operations through roles and bindings after authentication. This article explains effective permissions, namespace scope, a fictional controller, escalation paths, token exposure, and verification. No cluster or kubectl command was exercised.",
+  "social_copy": "A ClusterRole is not automatically a cluster-wide grant. Follow the binding, subject, namespace, and all other grants before deciding access.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/kubernetes-rbac-feature.svg",
+      "description": "identity to API authorization"
+    },
+    {
+      "filename": "media/diagrams/kubernetes-rbac-scope.svg",
+      "description": "binding scope comparison"
+    },
+    {
+      "filename": "media/diagrams/kubernetes-rbac-review.svg",
+      "description": "effective access review steps"
+    }
+  ],
+  "publication_iso": "2026-12-02T12:06:30-08:00",
+  "publication_evidence": "Original publication Git commit 5e6f9c6f7a88475bfc4e725d3cdcf28d23a547e7 author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1519,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Kubernetes RBAC, authorization, and service account documentation checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No cluster or kubectl test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent Kubernetes administration review",
+    "No live cluster authorization or token test",
+    "Visual content not independently reviewed"
+  ]
+}

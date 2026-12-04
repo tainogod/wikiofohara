@@ -1,63 +1,87 @@
-# Kubernetes RBAC
+# Kubernetes RBAC Grants API Actions Through Roles and Scoped Bindings
 
-> **Last updated:** 2026-12-02 20:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Kubernetes API authorization with Roles, ClusterRoles, and bindings · **Sources checked:** 2026-12-02 · **Technical review:** pending
+*Trace an authenticated identity through rules, subjects, and namespace scope before deciding whether a workload truly has the access it needs.*
 
-**Kubernetes role-based access control (RBAC)** is an authorization mechanism for requests to the Kubernetes API. It groups allowed API actions into roles and grants those roles to users, groups, or service accounts through bindings. It does not authenticate the requester, filter traffic between Pods, or decide what an application inside a Pod may do to its own data. This article explains how RBAC objects combine, how namespace scope affects a grant, and why seemingly narrow permissions can have broad operational effects (Kubernetes, n.d.-a).
+**By Wiki of Ohara Editorial · Published 2026-12-02T12:06:30-08:00**
 
-## Background and terminology
+![Authenticated identity flows through applicable bindings and role rules to an API authorization decision](../media/diagrams/kubernetes-rbac-feature.svg)
 
-The API server authenticates a request and passes identity information to authorization mechanisms. Kubernetes RBAC uses rules containing verbs, API groups, resources, and sometimes resource names or non-resource URLs. Verbs such as `get`, `list`, `watch`, `create`, `update`, `patch`, and `delete` name API operations rather than filesystem permissions. A rule allowing `get` on Secrets in a namespace is materially different from one allowing `get` on Pods. The effect of a grant also depends on what the holder can do with related resources (Kubernetes, n.d.-a).
+*Figure 1. Kubernetes RBAC evaluates API permissions after identity is established. Credit: Wiki of Ohara Editorial, original diagram. Provenance: interpretation of Kubernetes RBAC and authorization documentation, checked 2026-12-03; no cluster was tested.*
 
-RBAC defines four object kinds. A **Role** contains rules within one namespace. A **ClusterRole** contains rules usable at cluster scope and can also be bound within a namespace. A **RoleBinding** grants a Role or ClusterRole within one namespace. A **ClusterRoleBinding** grants a ClusterRole across the cluster. The distinction between a ClusterRole and ClusterRoleBinding is important: a broadly defined reusable role can still be limited to a namespace by a RoleBinding (Kubernetes, n.d.-a).
+Kubernetes role-based access control (RBAC) authorizes requests to the Kubernetes API. It describes allowed operations in Roles and ClusterRoles, then grants them to users, groups, or service accounts through bindings. RBAC does not authenticate the caller, filter Pod-to-Pod network traffic, or govern an application's internal data authorization (Kubernetes, n.d.-c). Those boundaries require separate controls.
 
-## Mechanism
+A permission is meaningful only with its verb, resource, API group, subject, and scope. `get` on a Deployment is not `patch` on it, and a namespace grant is not automatically a cluster-wide grant. Even an apparently small permission can have indirect consequences if it lets a user create workloads that use more powerful identities. The review therefore needs to follow the complete path from identity to effective API action.
 
-The authorization decision asks whether any applicable rule allows the authenticated subject's requested verb on the target resource or URL. RBAC permissions are additive: a subject can obtain the union of grants from several bindings. RBAC rules do not contain explicit denies. Removing one binding may therefore leave access through another. A service account is a Kubernetes identity used by workloads; binding a role to a service account grants API rights to processes that can use that account's credentials. Namespace names, subject names, and binding scope must all be reviewed (Kubernetes, n.d.-a).
+This article explains the four RBAC objects, rule evaluation, a fictional deployment controller, escalation paths, and practical checks. The example is design guidance and was not applied to a cluster. No `kubectl` command, service account token, or live authorization request was tested for this revision. Independent Kubernetes administration review remains pending.
 
-```mermaid
-flowchart TD
-  A["Authenticated subject"] --> B["Applicable bindings"]
-  B --> C["Role rules"]
-  C --> D["Requested verb and resource"]
-  D --> E["Allow or no matching grant"]
-```
+## Separate Identity, Rule, and Binding
 
-*Figure 1. Original editorial summary of a Kubernetes RBAC decision. Alt text: an authenticated subject receives rules through applicable bindings, which are compared with the requested verb and resource. Provenance: created from Kubernetes RBAC documentation; admission controls and other authorizers are omitted.*
+The API server authenticates a request before evaluating authorization. RBAC rules specify verbs, API groups, resources or subresources, and optionally resource names or non-resource URLs. Common verbs include `get`, `list`, `watch`, `create`, `update`, `patch`, and `delete`; their meaning is an API operation rather than a filesystem permission (Kubernetes, n.d.-c). A policy author should specify only operations the subject needs.
 
-The binding's namespace sets the scope for a RoleBinding. A ClusterRoleBinding applies cluster-wide. Some resources are namespaced, while nodes and namespaces themselves are cluster-scoped. A namespace Role cannot authorize a cluster-scoped request. API subresources also matter: permissions to read a Pod are not the same as permission to use an execution or log subresource. A carefully reviewed rule lists the exact API group, resource or subresource, and verbs needed by the workload. Wildcards can silently grow in effect when new resources or APIs are added (Kubernetes, n.d.-a).
+A Role holds rules inside one namespace. A ClusterRole can express rules for cluster-scoped resources or a reusable set of namespaced rules. A RoleBinding grants either a Role or a ClusterRole in the binding's namespace, while a ClusterRoleBinding grants a ClusterRole across the cluster (Kubernetes, n.d.-c). This is why a ClusterRole does not by itself imply a cluster-wide grant; the binding determines where its namespaced rules apply.
 
-Kubernetes includes default ClusterRoles and bindings that support normal cluster behavior. Administrators should understand them before editing them. The control plane can reconcile missing default permissions on startup unless reconciliation is disabled for an object. Custom grants are usually clearer than modifying defaults, because a custom role makes the intended application permission explicit. The built-in `cluster-admin` role is powerful and should be limited to identities that truly require full administrative control (Kubernetes, n.d.-a).
+Subjects include users, groups, and service accounts. A service account identifies a workload to the API, so a binding to that account can be exercised by a process holding its credential. Record its namespace as well as name. A similarly named service account in another namespace is a different subject, and a group membership may grant access that a direct user binding does not reveal.
 
-## Applications and worked example
+## Evaluate Effective Permissions and Scope
 
-Imagine a **hypothetical** deployment controller that needs to read Deployments and update them only in the `staging` namespace. A Role with `get`, `list`, and `patch` on Deployments in `staging`, bound to a dedicated service account through a RoleBinding, expresses that need. A ClusterRoleBinding to a broad administrative role would work functionally but would grant much more authority than the controller needs. The example describes design intent; no cluster change was applied for this article.
+RBAC rules are additive. If any applicable binding supplies a matching rule, RBAC can allow the request; its rules do not contain an explicit deny that overrides another grant (Kubernetes, n.d.-c). Removing one binding may leave the same permission through a group or another role. Review all applicable bindings rather than only the object most recently edited.
 
-Before deployment, test the intended API requests using `kubectl auth can-i` with the appropriate impersonated subject, namespace, verb, and resource, where the administrator is permitted to impersonate. Also test an operation that must be denied, such as patching a Deployment in `production` or reading Secrets. That negative test catches accidental grants through another binding. A `can-i` result reports the configured authorization decision for the tested request; it does not prove that an application cannot reach data through another API or credential.
+Namespace scope has practical limits. A RoleBinding in `staging` can bind a ClusterRole's namespaced resource rules for `staging`, but it cannot make a cluster-scoped resource such as a Node namespaced. A ClusterRoleBinding can grant broad cluster access. Examine API subresources too: reading a Pod and using its execution subresource are different permissions. Wildcards for verbs or resources can become broader as APIs are added (Kubernetes, n.d.-c).
 
-Review service-account token exposure as part of the same design. Giving a Pod a narrow Role is helpful, but a compromised Pod can still exercise every permission of its service account. A workload that does not use the Kubernetes API may not need an automatically mounted token. For higher-risk workloads, the team should inspect token mounting, namespace isolation, admission policy, and network reachability together. RBAC is an API permission boundary, not a complete workload sandbox.
+Kubernetes may use multiple authorizers. The configured chain and its ordering affect the final decision; admission controllers then evaluate or mutate objects after authorization (Kubernetes, n.d.-a). RBAC alone cannot tell an operator whether a Pod will pass admission or whether network policy blocks its traffic. Record the cluster version, authorizer configuration, and relevant admission policy when assessing a real permission set.
 
-## Failure modes, tradeoffs, and open questions
+![RoleBinding limits a reusable ClusterRole to one namespace while ClusterRoleBinding extends it across the cluster](../media/diagrams/kubernetes-rbac-scope.svg)
 
-The most common error is overbroad verbs or resources. `*` on resources or verbs is concise but hard to audit over time. Permissions to create or patch workload objects can indirectly grant access to service accounts, volumes, and node capabilities depending on admission controls and cluster configuration. A role that appears harmless when read as a list of API verbs may therefore enable privilege escalation. Kubernetes documents escalation restrictions for RBAC role and binding creation, but administrators must still reason about the overall cluster policy (Kubernetes, n.d.-a).
+*Figure 2. The binding determines the reach of namespaced rules. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial scope comparison based on Kubernetes RBAC documentation, checked 2026-12-03; cluster-scoped resource nuances are explained in text.*
 
-Another failure is relying on namespace boundaries while binding a ClusterRole cluster-wide. Group memberships may also be broader than expected, particularly with external identity providers. Record the real subject string and review bindings after identity changes. Do not assume that deletion of a user's direct RoleBinding removes group-based grants. Periodic access review should enumerate effective bindings for humans and service accounts, compare them with current duties, and remove obsolete grants.
+## Design a Narrow Deployment Controller Grant
 
-Finally, RBAC is one authorizer among possible Kubernetes authorization mechanisms. Admission controllers evaluate or mutate objects after authorization and can impose additional constraints; they do not turn a broad RBAC grant into a narrow one for every action. Document which layers are enforced in the actual cluster version. A reliable review records the Kubernetes version, API groups, authorizer configuration, and negative tests. The meaning of a permission can change as new APIs and controllers are installed, so review after upgrades (Kubernetes, n.d.-a, n.d.-b).
+Imagine a fictional controller that must inspect and patch Deployments only in `staging`. A dedicated service account and a `staging` Role with `get`, `list`, and `patch` on `apps` Deployments would express that intent. A RoleBinding would connect the account to the Role. A ClusterRoleBinding to `cluster-admin` would also make the operation possible, but would grant far more authority than the task requires.
 
-## Related articles
+Before rollout, an administrator can use `kubectl auth can-i` with the appropriate impersonated subject, verb, resource, and namespace, if that administrator is authorized to impersonate. Positive cases should cover the required read and patch actions. Negative cases should cover a production Deployment and Secrets access. A negative test catches an accidental grant through another binding; a positive test only shows the tested authorization request, not the controller's overall security.
+
+The workload's credential is part of the design. Kubernetes service account documentation describes how Pods can obtain account credentials and how token mounting is controlled (Kubernetes, n.d.-b). A process that does not need the API may not need an automatically mounted token. A compromised Pod can exercise whatever API authority its service account has, so the role's verbs and the Pod's token exposure should be reviewed together.
+
+## Find Escalation and Maintenance Hazards
+
+Broad `*` permissions are easy to write and hard to audit after new APIs appear. Create or patch privileges on Pods and controllers can indirectly reach volumes, secrets, service accounts, or node features, depending on admission policy and the cluster setup. Kubernetes includes escalation checks for creating or updating roles and bindings, but those checks do not replace a review of workload creation rights and effective permissions (Kubernetes, n.d.-c).
+
+Default ClusterRoles and bindings support normal operation. The API server can reconcile certain default permissions, so editing built-in objects may be surprising during upgrades. Custom application roles usually make the intended grant easier to inspect. Limit `cluster-admin` and other broad roles to identities with a documented need, then review who can impersonate those identities.
+
+Identity providers and controllers change over time. A user may retain access through a group after a direct binding is removed; a retired service account may remain referenced by a binding. Inventory subjects and role references periodically, then compare them with current duties and actual API use. Reassess grants after adding custom resources, upgrading the cluster, or changing admission controls because the practical effect of an existing verb can expand.
+
+![Access review checks requested action, all bindings, token exposure, and a negative test before accepting the grant](../media/diagrams/kubernetes-rbac-review.svg)
+
+*Figure 3. A useful review includes both permission paths and workload identity exposure. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original review checklist derived from Kubernetes RBAC and service account documentation, checked 2026-12-03; no access test is claimed.*
+
+## Verify the Decision on the Actual Cluster
+
+For a real change, collect the Kubernetes version, authorization modes, Role or ClusterRole manifest, binding, subject identity, target namespace, and expected requests. Check `kubectl auth can-i` for both allowed and denied cases, then observe the workload's actual API calls in an isolated environment. The test identity and namespace must match the deployed configuration. A command executed as the wrong user or in the wrong cluster is weak evidence.
+
+Review the service account's mounted token, admission controls, and workload permissions alongside RBAC. Audit logs can show which API operations were attempted and whether the authorization decision matched the design. Protect those logs because they may include sensitive identifiers. Document residual paths such as group grants, impersonation, and alternate credentials; RBAC cannot account for a credential outside the tested identity.
+
+This revision checked the Kubernetes documentation for RBAC, authorization, and service account management. Article structure, related links, JSON metadata, and original SVG XML were checked locally. The controller and its access tests are hypothetical, and no cluster command was run. Independent Kubernetes security review and version-specific verification remain open.
+
+## What's Next?
+
+Choose one workload and write down the exact API requests it needs: verb, API group, resource, subresource, and namespace. Build the narrowest role and binding that expresses those requests, then test required and forbidden operations under the workload's real identity in a safe cluster. Keep the resulting manifest and test context with the deployment record.
+
+Revisit the grant when the controller, API extensions, identity provider, or admission policy changes. A rule that was narrow at creation can become a wider operational capability over time. Effective permission review is a recurring task, not a one-time YAML inspection.
+
+## Related Articles
 
 - [Least privilege](least-privilege.md)
 - [Authorization models](authorization-models.md)
-- [Cloud and operations](../infrastructure/cloud-and-operations.md)
+- [Kubernetes admission control](kubernetes-admission-control.md)
 
-## References
+## Sources and References
 
-Kubernetes. (n.d.-a). *Using RBAC authorization*. Kubernetes Documentation. https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+Kubernetes. (n.d.-a). *Authorization*. Kubernetes Documentation. Retrieved December 3, 2026, from https://kubernetes.io/docs/reference/access-authn-authz/authorization/
 
-Kubernetes. (n.d.-b). *Authorization overview*. Kubernetes Documentation. https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+Kubernetes. (n.d.-b). *Managing service accounts*. Kubernetes Documentation. Retrieved December 3, 2026, from https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/
 
-## Editorial and verification record
+Kubernetes. (n.d.-c). *Using RBAC authorization*. Kubernetes Documentation. Retrieved December 3, 2026, from https://kubernetes.io/docs/reference/access-authn-authz/rbac/
 
-Official Kubernetes RBAC and authorization documentation were checked on 2026-12-02. The role example was reviewed conceptually; no cluster or `kubectl` command was run. The diagram is original. Effective grants require testing on the actual cluster and version. Independent technical review is pending.
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.
