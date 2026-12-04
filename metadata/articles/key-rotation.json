@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Cryptographic Key Rotation and Safe Retirement",
+  "meta_description": "Plan cryptographic key rotation around new writes, old ciphertext, readers, backup restores, provider-specific limits, and suspected compromise.",
+  "slug": "key-rotation",
+  "primary_keyword": "cryptographic key rotation",
+  "secondary_keywords": [
+    "key cryptoperiod",
+    "AWS KMS rotation",
+    "old ciphertext decryption",
+    "key retirement",
+    "compromised key response"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "cryptography",
+    "key management",
+    "rotation",
+    "KMS",
+    "encryption",
+    "recovery"
+  ],
+  "excerpt": "Key rotation changes material used for new cryptographic operations while old data may still need old keys. This article explains usage periods, staged cutover, a fictional export example, cloud KMS behavior, compromise response, and retirement checks. No key system was tested.",
+  "social_copy": "Switching new writes to a new key does not erase old ciphertext dependencies. Inventory readers and backups before retiring old material.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/key-rotation-feature.svg",
+      "description": "new writes and old reads"
+    },
+    {
+      "filename": "media/diagrams/key-rotation-transition.svg",
+      "description": "versioned cutover and retirement"
+    },
+    {
+      "filename": "media/diagrams/key-rotation-decision.svg",
+      "description": "routine, retained-data, and compromise paths"
+    }
+  ],
+  "publication_iso": "2026-11-29T05:36:16-08:00",
+  "publication_evidence": "Original publication Git commit e6ab9711e58ab460459f00d5feaf7ade4f59b23a author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1658,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "NIST SP 800-57 Part 1 Rev. 5 and AWS KMS rotation/manual rotation documentation checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No key or KMS operation executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent cryptography or key management review",
+    "No KMS, encryption, backup, or recovery test",
+    "Visual content not independently reviewed"
+  ]
+}
