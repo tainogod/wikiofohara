@@ -65,4 +65,8 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/certificate-revocation-paths.svg` | [Certificate revocation](../articles/certificate-revocation.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/certificate-revocation-timeline.svg` | [Certificate revocation](../articles/certificate-revocation.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
+| `diagrams/cisa-kev-feature.svg` | [CISA KEV Catalog](../articles/cisa-known-exploited-vulnerabilities-catalog.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/cisa-kev-asset-match.svg` | [CISA KEV Catalog](../articles/cisa-known-exploited-vulnerabilities-catalog.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/cisa-kev-evidence.svg` | [CISA KEV Catalog](../articles/cisa-known-exploited-vulnerabilities-catalog.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+
 For external images, record author, title, source URL, license, modifications, and attribution text before use. A citation does not by itself grant permission to reuse an image.
