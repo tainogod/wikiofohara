@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Prompt Engineering: Design, Evaluate, and Version",
+  "meta_description": "Design prompts with clear tasks, examples, evidence boundaries, output schemas, and evaluation cases. Learn to measure revisions and detect failures.",
+  "slug": "prompt-engineering",
+  "primary_keyword": "prompt engineering",
+  "secondary_keywords": [
+    "few-shot prompting",
+    "prompt evaluation",
+    "structured outputs",
+    "prompt versioning",
+    "evidence grounded answers"
+  ],
+  "category": "AI techniques",
+  "tags": [
+    "prompt engineering",
+    "few-shot learning",
+    "evaluation",
+    "structured outputs",
+    "RAG",
+    "prompt injection",
+    "AI applications"
+  ],
+  "excerpt": "Prompt engineering defines testable instructions, examples, evidence boundaries, and output behavior for an AI application. This article develops a fictional support-manual assistant, separates schema validity from factual support, and explains versioned evaluation on representative cases. No model or production endpoint was operated for the revision.",
+  "social_copy": "A prompt is a versioned application component. Define what success means, test ordinary and failure cases, and validate outputs and tool effects outside the model.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/prompt-engineering-feature.svg",
+      "description": "task contract, prompt input, and evaluation"
+    },
+    {
+      "filename": "media/diagrams/prompt-engineering-workflow.svg",
+      "description": "instruction and evidence assembly with host validation"
+    },
+    {
+      "filename": "media/diagrams/prompt-engineering-evidence.svg",
+      "description": "answer, evidence, and operational evaluation dimensions"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1617,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked OpenAI Prompt Engineering and Structured Outputs documentation and OWASP LLM01:2026 Prompt Injection. Article structure, links, JSON metadata, SVG XML, and repository checks performed locally. No model call, schema response, or comparative evaluation run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent prompt-design or security review",
+    "No live model, endpoint, schema, or evaluation test",
+    "No provider-specific behavior comparison",
+    "Visual content not independently reviewed"
+  ]
+}
