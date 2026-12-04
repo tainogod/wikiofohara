@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "MCP Authorization: Tokens, Scopes, and Trust Boundaries",
+  "meta_description": "Understand MCP HTTP authorization, resource-bound tokens, scope challenges, object-level permissions, and defensive tests for remote tool access.",
+  "slug": "mcp-authorization",
+  "primary_keyword": "MCP authorization",
+  "secondary_keywords": [
+    "MCP OAuth",
+    "MCP token audience",
+    "MCP scopes",
+    "MCP protected resource metadata",
+    "MCP access control"
+  ],
+  "category": "AI security",
+  "tags": [
+    "MCP",
+    "authorization",
+    "OAuth",
+    "access tokens",
+    "AI agents",
+    "security"
+  ],
+  "excerpt": "HTTP MCP authorization connects a client, token issuer, and protected server. This article explains discovery, resource-bound tokens, scope challenges, and the separate object-level policy required for a fictional ticket tool. It also describes concrete denial tests. No live authorization flow was executed.",
+  "social_copy": "A valid MCP token is not permission to read every object. Check issuer, audience, scope, and the target object before a tool runs.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/mcp-authorization-feature.svg",
+      "description": "client, issuer, and protected-resource roles"
+    },
+    {
+      "filename": "media/diagrams/mcp-authorization-flow.svg",
+      "description": "discovery, token issuance, and validation path"
+    },
+    {
+      "filename": "media/diagrams/mcp-authorization-decisions.svg",
+      "description": "denial matrix across token and object policy"
+    }
+  ],
+  "publication_iso": "2026-11-29T05:36:16-08:00",
+  "publication_evidence": "Original publication Git commit e6ab9711e58ab460459f00d5feaf7ade4f59b23a author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1733,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked MCP 2026-07-28 authorization and security documentation, RFC 8707, RFC 9728; verified RFC authors and dates. Article structure, links, repository checks, metadata, and SVG XML checked locally. No OAuth flow, token verifier, SDK, or endpoint tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent MCP security review",
+    "No live OAuth or SDK behavior tested",
+    "No visual content review"
+  ]
+}
