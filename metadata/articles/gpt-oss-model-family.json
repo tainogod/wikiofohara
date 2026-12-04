@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "gpt-oss Model Family: Checkpoints and Deployment",
+  "meta_description": "Compare gpt-oss 20b and 120b checkpoints, runtime and memory needs, publisher benchmarks, Harmony formatting, and tool security before local use.",
+  "slug": "gpt-oss-model-family",
+  "primary_keyword": "gpt-oss model family",
+  "secondary_keywords": [
+    "gpt-oss-20b",
+    "gpt-oss-120b",
+    "open-weight reasoning",
+    "Harmony format",
+    "local model serving"
+  ],
+  "category": "AI",
+  "tags": [
+    "gpt-oss",
+    "open weights",
+    "model evaluation",
+    "local AI",
+    "tool security",
+    "deployment"
+  ],
+  "excerpt": "The gpt-oss family includes two downloadable text reasoning checkpoints with different deployment costs. This article separates publisher specifications and scores from the runtime, prompt format, tool permissions, and local tests needed for an application. No checkpoint or serving stack was executed for this revision.",
+  "social_copy": "A gpt-oss checkpoint is only one part of a deployed assistant. Pin the artifact, preserve Harmony formatting, measure on your host, and authorize tools separately.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/gpt-oss-feature.svg",
+      "description": "checkpoint through runtime, tools, and application"
+    },
+    {
+      "filename": "media/diagrams/gpt-oss-boundaries.svg",
+      "description": "message format, tool authority, and data path boundaries"
+    },
+    {
+      "filename": "media/diagrams/gpt-oss-evaluation.svg",
+      "description": "artifact, environment, and evaluation evidence"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1492,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-03",
+  "technical_check": "OpenAI introducing gpt-oss, open-models page, and gpt-oss model card checked; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No model or serving stack executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent model-serving or security review",
+    "No model, conversion, memory, benchmark, or tool-authorization test",
+    "Publisher benchmark values not independently reproduced",
+    "Visual content not independently reviewed"
+  ]
+}
