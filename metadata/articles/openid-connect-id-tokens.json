@@ -1,0 +1,27 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "OpenID Connect ID Tokens: Validation and Trust Boundaries",
+  "meta_description": "Understand OpenID Connect ID tokens, issuer and audience checks, nonce binding, code-flow validation, and the separation from API access tokens.",
+  "slug": "openid-connect-id-tokens",
+  "primary_keyword": "OpenID Connect ID token validation",
+  "secondary_keywords": ["OIDC issuer", "ID token audience", "OIDC nonce", "authorization code flow", "access token distinction"],
+  "category": "Identity and access management",
+  "tags": ["OpenID Connect", "ID token", "OAuth 2.0", "JWT", "authentication", "authorization"],
+  "excerpt": "ID tokens convey an authentication assertion to a relying party. This article explains code-flow transaction binding, issuer and audience validation, the specification's signature nuance, and rejection of wrong-client or wrong-session tokens.",
+  "social_copy": "An ID token belongs to the client that requested login. Validate its issuer, audience, time, and transaction binding before creating a session; use the right credential for API access.",
+  "visuals": [
+    {"filename": "media/diagrams/openid-connect-id-tokens-feature.svg", "description": "provider, client, and API token recipients"},
+    {"filename": "media/diagrams/openid-connect-id-tokens-flow.svg", "description": "transaction binding and code-flow validation"},
+    {"filename": "media/diagrams/openid-connect-id-tokens-decisions.svg", "description": "fictional acceptance and rejection cases"}
+  ],
+  "publication_iso": "2026-11-30T00:10:36-08:00",
+  "publication_evidence": "Original publication Git commit 825e445fc0c45a92b46c1f10c2b100194fa5cec8 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1795,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked OpenID Connect Core 1.0 errata set 2 sections 2 and 3.1.3.7, OpenID Connect Discovery 1.0 errata set 2, and RFC 9700. Confirmed the code-flow TLS server validation option in section 3.1.3.7. Article structure, internal links, metadata, repository checks, and SVG XML checked locally. No provider tenant, token, code exchange, or live interoperability test operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": ["No independent protocol or security review", "No live provider interoperability or rejection-case test", "No provider-specific extension review", "Visual content not independently reviewed"]
+}

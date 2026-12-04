@@ -1,66 +1,87 @@
-# OpenID Connect ID tokens
+# OpenID Connect ID Tokens: Validate Identity Without Confusing API Access
 
-> **Last updated:** 2026-11-30 08:06 UTC
+*Learn what an ID token proves, how an application validates it, and where authentication ends before local authorization and API access begin.*
 
-> **Article status:** Researched draft · **Scope:** ID token meaning and validation by an OpenID Connect client · **Sources checked:** 2026-11-30 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-30T00:10:36-08:00**
 
-An **OpenID Connect (OIDC) ID token** is a signed statement from an identity provider, called the OpenID Provider, about an authentication event and the identity of a subject. A client, called the Relying Party, uses it to establish a session after validating the issuer, audience, signature, time claims, and flow-specific values. It is not a general-purpose API bearer token and should not be accepted by a resource server merely because it looks like a JSON Web Token (OpenID Foundation, 2023).
+![OpenID Provider sends an ID token to the relying party for login while a distinct access token is intended for an API](../media/diagrams/openid-connect-id-tokens-feature.svg)
 
-## Background and terminology
+*Figure 1. ID tokens and access tokens have different recipients and purposes. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of OpenID Connect Core and OAuth 2.0 Security Best Current Practice checked 2026-12-04; no live identity deployment is depicted.*
 
-OpenID Connect adds an identity layer to OAuth 2.0. OAuth access tokens authorize access to protected resources; ID tokens convey claims for the client that requested authentication. Both may appear in the same response, which invites confusion. The issuer, abbreviated iss, names the OpenID Provider. The subject, sub, is the identifier for the authenticated user at that issuer. The audience, aud, identifies the intended client. A reliable local account key normally includes both issuer and subject; the same sub string from a different issuer must not be assumed to name the same person (OpenID Foundation, 2023).
+An OpenID Connect (OIDC) ID token conveys assertions about a user's authentication to a client application, called the relying party. It is normally a JSON Web Token (JWT) issued by an OpenID Provider (OP). Its audience is the client, so an API must not accept it as proof of access merely because the token is signed and contains familiar claims (OpenID Foundation, 2023a).
 
-The ID token is usually a JWT, with a header and claims set protected by a signature. Its claims can include authentication time, nonce, authorized party, and information about how authentication occurred. An email claim may be useful for display or contact, but it is mutable and can have different verification semantics. It is a poor sole key for account binding. The client should use provider metadata and the provider's published keys through a configured trust relationship, rather than accept a token's untrusted header as an instruction to fetch an arbitrary key.
+The distinction matters in an internal wiki, developer portal, or GitHub-connected service. A login can yield both an ID token for the application and an OAuth access token for a protected API. If the application treats either token as interchangeable, it can accept a token issued for the wrong recipient or confuse authentication with permission to perform a task.
 
-## Mechanism
+This article covers ID token meaning and relying-party validation in the authorization-code flow, with related security considerations. It uses fictional identifiers and a proposed test plan; no provider tenant, token, or code exchange was operated for this revision. Flow-specific rules for implicit and hybrid responses require additional checks described in the OpenID Connect specification.
 
-In the authorization-code flow, the browser is sent to the provider. The user authenticates there, and the provider returns an authorization code to the client's redirect URI. The client exchanges that code at the token endpoint and receives an ID token, often with an access token. The client verifies that the response is bound to its initiated request through state and, where used, nonce and PKCE. State protects the authorization response correlation; PKCE protects the code exchange; neither replaces ID token validation (OpenID Foundation, 2023).
+## Identify the Token and Its Intended Recipient
 
-The client first constrains accepted algorithms and validates the signature against the configured issuer's keys. It checks iss for exact match with its configured issuer and ensures aud contains its own client identifier. If there are multiple audiences, the azp authorized-party claim needs appropriate validation. It checks exp and iat, with a narrowly justified clock tolerance. If a nonce was sent, the nonce claim must match the value held for that browser session. Flow-specific hash claims, when present and required, are verified according to the specification. A signature pass without the issuer and audience checks leaves room for token substitution between applications.
+OpenID Connect adds an identity layer to OAuth 2.0. The OP authenticates the user and issues an ID token to the client, while an access token is intended to authorize requests to a resource server under the applicable OAuth design. The ID token answers a narrow question: what authenticated subject did this configured issuer assert to this configured client? It does not decide whether the subject may administer a repository or call every API at that issuer (OpenID Foundation, 2023a).
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant B as Browser
-  participant P as Provider
-  C->>B: Start login with state and nonce
-  B->>P: Authenticate and authorize
-  P-->>C: Authorization code via browser
-  C->>P: Exchange code
-  P-->>C: ID token
-  C->>C: Validate issuer, audience, signature, time, nonce
-```
+The required ID token claims include `iss` for issuer, `sub` for subject, `aud` for audience, `exp` for expiration, and `iat` for issuance time. An application should identify an account by the issuer and subject together, because a subject value is unique within an issuer's namespace, not across all providers. A displayed email address can change, and an `email_verified` value has a particular provider meaning; neither is a safe universal replacement for the issuer-subject pair (OpenID Foundation, 2023a).
 
-*Figure 1. Simplified authorization-code login. Alt text: a client starts a login, a provider authenticates through the browser, returns a code, and the client exchanges it and validates an ID token. Provenance: original diagram based on OpenID Connect Core; transport details and PKCE messages are abbreviated.*
+The JWT form is a transport format, not a validation result. Decoding its header and payload makes claims readable but does not establish who issued them or whether the intended client was named. Likewise, a valid cryptographic signature alone does not prove that a token belongs to this login transaction. The application must enforce protocol context before creating its own session.
 
-## Applications and worked example
+## Bind the Code Flow to the Browser Session
 
-Imagine a GitHub-connected internal wiki at client ID wiki-prod and trusted issuer https://login.example.org. A returned token names iss=https://login.example.org, aud=wiki-prod, sub=248289761001, and an expiration five minutes in the future. The client also receives the expected nonce from its stored login transaction. These values are necessary checks, but the client must still validate the actual signature and algorithm using the provider's configured keys. If aud instead names wiki-staging, the production wiki rejects it even if the user, issuer, and signature appear legitimate. That is the key boundary: the token was issued for a different client.
+In the authorization-code flow, the client sends the browser to the OP and later receives a code at a registered redirect URI. The client exchanges the code with the OP's token endpoint and receives an ID token, often alongside an access token. This back-channel exchange limits direct browser exposure of tokens compared with front-channel token delivery (OpenID Foundation, 2023a). The client should retain the pending login transaction until all checks complete.
 
-After successful validation, the application may map the issuer-subject pair to a local account, apply its own authorization rules, and create a short-lived application session. A valid ID token does not itself grant administrator permissions, membership in a project, or access to every API named by the issuer. Those are separate decisions. If a deployment accepts several providers, keep their account namespaces distinct unless users explicitly link accounts through a controlled process.
+The authorization response must be correlated with the browser session that initiated it. A transaction-specific `state` value is one common correlation control, while Proof Key for Code Exchange (PKCE) binds the code to the client instance that began the flow. RFC 9700 discusses PKCE and cross-site request forgery protection; the exact combination depends on the client and implementation. Neither state nor PKCE proves the identity asserted inside the returned ID token (Lodderstedt et al., 2025).
 
-## Failure modes, tradeoffs, and open questions
+If the client sent a `nonce` in its authentication request, OpenID Connect requires the returned ID token to contain the same value. Store the expected value with the pending transaction and reject a missing or mismatched nonce. An application also needs to prevent inappropriate reuse of a completed transaction. The specification leaves exact nonce replay handling to the client, so a design should describe how long it retains completed values and how it handles parallel logins (OpenID Foundation, 2023a).
 
-Accepting any signed JWT can become a cross-client or cross-issuer confusion bug. Skipping audience validation is especially dangerous when several applications trust the same provider. Following a key URL supplied by the token rather than trusted provider metadata can turn validation into an attacker-controlled fetch. Caching provider keys requires a rotation plan; pinning a single key forever breaks when the issuer rotates, while unconstrained discovery can weaken the trust boundary.
+![Authorization code flow showing a browser-bound transaction, code exchange, and separate ID token validation before session creation](../media/diagrams/openid-connect-id-tokens-flow.svg)
 
-Clock skew must be handled narrowly. Permissive expiration tolerance extends replay time, while a server with an incorrect clock can reject valid logins. Browser and session handling matter as much as token parsing: a correct ID token attached to the wrong login transaction can still authenticate the wrong browser session if state or nonce handling is flawed. Logout and session revocation also have their own semantics; an ID token valid at issuance does not promise the account remains active indefinitely.
+*Figure 2. Transaction binding and ID token validation are consecutive controls. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original abstraction of OpenID Connect Core authorization-code flow and RFC 9700 security guidance; transport and provider-specific steps are omitted.*
 
-Organizations sometimes request many profile claims in the ID token to avoid another user-info request. That increases token size, privacy exposure in logs, and coupling to provider-specific mappings. Record only the claims needed for authentication, limit token logging, and separately document where permissions come from. A JWT decoder used for debugging merely reveals claims; it does not verify a signature or the surrounding protocol transaction.
+## Validate Claims Against Configured Provider Trust
 
-## Operational verification
+Begin with a configured issuer, client identifier, acceptable response algorithms, and provider metadata. OpenID Connect Discovery defines an issuer identifier and a `jwks_uri` for the provider's signing keys. Compare the ID token's `iss` exactly with the trusted issuer, and use keys associated with that issuer. Do not let an untrusted token header select an arbitrary remote key source or redefine which provider the application trusts (OpenID Foundation, 2023b).
 
-In a test tenant, run a normal authorization-code login, then exercise rejected cases: wrong audience, wrong issuer, expired token, unexpected algorithm, missing or mismatched nonce, and a token from a second valid client. Confirm that no application session is established and that logs record a reason without storing the full token. Test key rotation using the provider's documented method. Confirm the app uses issuer plus subject for identity mapping and that API authorization uses the correct access-token mechanism. These are a proposed test plan; no provider tenant or token exchange was operated for this article.
+The `aud` claim must contain the client's own registered `client_id`; reject a token that lists only a different client or contains untrusted additional audiences. If `azp` is present, apply the specification and extension rules for that authorized-party claim. Validate `exp` against the current time and use `iat` under a documented age policy. Where the client requested `auth_time` or an authentication context, verify those values for the intended policy rather than assuming the provider's login met it (OpenID Foundation, 2023a).
 
-## Related articles
+Signature handling has an important code-flow nuance. OpenID Connect Core permits TLS server validation to validate the issuer instead of checking the ID token signature when the token arrives directly from the token endpoint; it requires signature validation for other ID tokens. A deployment may choose to verify the signature anyway, but a blanket claim that every code-flow ID token must be signature-checked would misstate the specification. Any chosen path must still validate the issuer, audience, expiration, nonce when sent, and negotiated algorithm or encryption conditions (OpenID Foundation, 2023a).
 
+## Reject Wrong-Recipient and Wrong-Transaction Tokens
+
+Consider a fictional wiki client registered as `wiki-prod` with issuer `https://login.example.org`. A token naming that issuer and client, a subject, a current expiration, and the expected nonce can proceed to the remaining checks. If the same issuer signs a token for `wiki-staging`, the production wiki rejects it. A valid issuer and user do not make a different application's audience acceptable.
+
+Now consider a token for `wiki-prod` that arrives during another browser's pending login. Its signature, issuer, and audience might all be valid, but a nonce mismatch reveals that it does not belong to this transaction. The client must not attach the first user's identity to the second browser session. If a login uses several accepted providers, a token from the wrong configured issuer must also fail even when its `sub` happens to match a local value.
+
+Finally, suppose an API receives the wiki's ID token as a bearer credential. The API should reject it because the token was issued to the wiki client, not as an access grant for that API. The wiki may create its own session after validation and then apply local authorization rules for roles and repository operations. It should use the appropriate access-token mechanism for any API call, with the intended resource and scopes checked separately.
+
+![Decision table for issuer, audience, nonce, and token purpose showing which fictional tokens a wiki client accepts or rejects](../media/diagrams/openid-connect-id-tokens-decisions.svg)
+
+*Figure 3. A signed token can still fail the recipient or transaction checks. Credit: Wiki of Ohara Editorial, original diagram. Provenance: fictional cases derived from OpenID Connect Core validation rules; no actual token or provider was tested.*
+
+## Operate Validation and Test Failure Cases
+
+Use a maintained OIDC client library configured with the exact issuer, client ID, redirect URI, and expected flow. Review how it obtains and caches provider keys, handles key rotation, and restricts algorithms. Pinning one signing key indefinitely can break during normal provider rotation; accepting keys from untrusted locations can break the trust boundary. Record the effective configuration and the library version so a future rejection can be investigated.
+
+In a test tenant, attempt a normal login and deliberately supply wrong-issuer, wrong-audience, expired, unexpected-algorithm, and missing or mismatched-nonce cases. For each case, check that no application session is created and that logs identify a reason without persisting the full token. Also test parallel login transactions, a second registered client, and provider key rotation through the provider's documented method. These are proposed checks, not results claimed by this article.
+
+Keep clocks accurate and tolerate only a documented, narrow skew where an implementation allows it. Do not use a decoder's output as evidence of validation, and avoid logging ID tokens or profile claims unnecessarily. A successful login is a point-in-time authentication result; it does not promise that a user remains active, has a particular local role, or has not lost API access. Session lifetime, account disablement, and logout need their own operating rules.
+
+## What's Next?
+
+Inventory every client that accepts an ID token and record its issuer, client ID, flow, algorithm policy, nonce behavior, and session mapping. Confirm that the audience check names that client and that local identity keys retain the issuer-subject pair. Then exercise the rejection cases in a controlled provider tenant and capture the library version and observed results.
+
+Review nearby boundaries after the token is accepted: local authorization, access-token use, session renewal, logout, clock synchronization, and provider key rotation. The checks in this article were derived from primary specifications and inspected as documentation; no live interoperability test or independent technical review has been completed. Treat any provider-specific extension as a separate requirement to verify against that provider's current documentation.
+
+## Related Articles
+
+- [Public key infrastructure](public-key-infrastructure.md)
+- [NTP and secure time](ntp-and-secure-time.md)
 - [MCP authorization](mcp-authorization.md)
-- [Agent permission boundaries](agent-permission-boundaries.md)
-- [Topic index](../reference/topic-index.md)
 
-## References
+## Sources and References
 
-OpenID Foundation. (2023). *OpenID Connect Core 1.0 incorporating errata set 2*. https://openid.net/specs/openid-connect-core-1_0.html
+Lodderstedt, T., Bradley, J., Labunets, A., & Fett, D. (2025). *Best current practice for OAuth 2.0 security* (RFC 9700). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc9700.html
 
-## Editorial and verification record
+OpenID Foundation. (2023a). *OpenID Connect Core 1.0 incorporating errata set 2*. https://openid.net/specs/openid-connect-core-1_0.html
 
-OpenID Connect Core was checked on 2026-11-30. The example uses invented issuer and client identifiers and expresses validation logic rather than a test result. Figure 1 is original. Repository checks validate structure and internal links; protocol interoperability and independent technical review are pending.
+OpenID Foundation. (2023b). *OpenID Connect Discovery 1.0 incorporating errata set 2*. https://openid.net/specs/openid-connect-discovery-1_0.html
+
+## About the Author
+
+Wiki of Ohara Editorial maintains practitioner-focused technical reference articles. This revision synthesizes published OpenID and IETF specifications and records its verification limits. No individual author credential or independent reviewer is asserted.
