@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Prompt Injection: Trust Boundaries and Defensive Controls",
+  "meta_description": "Understand direct and indirect prompt injection, trace untrusted content into model decisions, and enforce retrieval and tool permissions before any action.",
+  "slug": "prompt-injection",
+  "primary_keyword": "prompt injection",
+  "secondary_keywords": [
+    "indirect prompt injection",
+    "direct prompt injection",
+    "retrieval trust boundary",
+    "AI tool authorization",
+    "prompt injection defenses"
+  ],
+  "category": "AI security",
+  "tags": [
+    "prompt injection",
+    "AI security",
+    "retrieval",
+    "agent tools",
+    "authorization",
+    "trust boundaries",
+    "OWASP"
+  ],
+  "excerpt": "Prompt injection promotes lower-trust content into apparent authority over an AI application. This article distinguishes direct and indirect entry points, follows a fictional document-assistant failure path, and places access, provenance, tool, approval, and regression checks at separate boundaries. It reports no live attack or model test.",
+  "social_copy": "A retrieved document can be relevant without having authority. Trace its path into the model, then enforce permissions before any tool call or external send.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/prompt-injection-feature.svg",
+      "description": "legitimate task versus lower-trust content and tool gate"
+    },
+    {
+      "filename": "media/diagrams/prompt-injection-path.svg",
+      "description": "source, retrieval, model, and execution path"
+    },
+    {
+      "filename": "media/diagrams/prompt-injection-controls.svg",
+      "description": "controls before context, before action, and after action"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Original publication Git commit 0c010a3c7110fe412edc75fdac800b73dd163606 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1728,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked NIST CSRC prompt injection glossary, OWASP LLM01:2026 Prompt Injection, and Greshake et al. original indirect-injection paper. Article structure, links, JSON metadata, SVG XML, and repository checks performed locally. No model, retrieval system, email tool, or adversarial test operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI security review",
+    "No live model, retrieval, tool-gate, or regression test",
+    "No measured attack or defense effectiveness",
+    "Visual content not independently reviewed"
+  ]
+}
