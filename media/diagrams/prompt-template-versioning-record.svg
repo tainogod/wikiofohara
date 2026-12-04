@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Keep a usable execution record">
+<title>Keep a usable execution record</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Keep a usable execution record</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Static template and dynamic inputs need distinct references</text>
+<rect x="90" y="230" width="430" height="340" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Static artifact</text>
+<text x="118" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">version ID or digest</text>
+<text x="118" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">instructions and examples</text>
+<text x="118" y="406" font-family="Arial,sans-serif" font-size="23" fill="#183047">variable contract</text>
+<rect x="585" y="230" width="430" height="340" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="613" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Dynamic call</text>
+<text x="613" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">user and retrieved input</text>
+<text x="613" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">protected source refs</text>
+<text x="613" y="406" font-family="Arial,sans-serif" font-size="23" fill="#183047">model and tool config</text>
+<rect x="1080" y="230" width="430" height="340" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="1108" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Observed output</text>
+<text x="1108" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">response and citations</text>
+<text x="1108" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">checks and reviewer state</text>
+<text x="1108" y="406" font-family="Arial,sans-serif" font-size="23" fill="#183047">date and release ID</text>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Protect private inputs instead of copying them into public logs.</text>
+</svg>

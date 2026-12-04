@@ -1,69 +1,87 @@
-# Prompt template versioning
+# Prompt Template Versioning Makes AI Application Changes Reviewable and Reversible
 
-> **Last updated:** 2026-11-30 08:11 UTC
+*Pin reusable instructions and input contracts, compare candidates on stable evaluations, and record the full configuration needed to explain or restore behavior.*
 
-> **Article status:** Researched draft · **Scope:** controlled changes to reusable prompts in AI applications · **Sources checked:** 2026-11-30 · **Technical review:** pending
+**By Wiki of Ohara Editorial · Published 2026-11-30T00:10:36-08:00**
 
-**Prompt template versioning** records the exact reusable instructions and variables used by an AI application so a result can be associated with a specific application configuration. A template is more than a paragraph of text: it may include system instructions, variable slots, examples, tool descriptions, response format requirements, and references to retrieved context. Versioning is useful for review, rollback, and evaluation, but a prompt version alone does not make model outputs deterministic. Model versions, inference settings, tools, retrieval data, and user inputs can all change the result (Google Cloud, n.d.-a; Anthropic, n.d.).
+![Prompt template version, model, variables, retrieval snapshot, and tool schema combine into one evaluated application release](../media/diagrams/prompt-template-versioning-feature.svg)
 
-## Background and terminology
+*Figure 1. A template version identifies only one part of an AI application's effective configuration. Credit: Wiki of Ohara Editorial, original diagram. Provenance: synthesis of Google Cloud prompt-version documentation and OpenAI prompt-engineering guidance checked 2026-12-04; no deployment is depicted.*
 
-An application may render a template by filling fields such as a document excerpt, user role, or desired language. The rendered prompt is the actual message sequence sent to the model. Two calls using the same template version can differ because variables differ. A version identifier should therefore point to immutable template content, while an execution record should also capture the rendered inputs or appropriately protected references to them. Sensitive user data in execution logs needs its own access and retention policy.
+Prompt template versioning assigns a stable identity to reusable model instructions and their input structure. An application can then associate a response or evaluation result with the template that produced it. This supports review and rollback, but it does not make a model deterministic or freeze changing user inputs, retrieved documents, tools, or the model itself (OpenAI, n.d.).
 
-Provider prompt-management systems can create, list, and restore prompt versions. Google Cloud's Vertex AI documentation describes prompt resources and versions, including retrieving a particular version. Those facilities help manage artifacts, but the team's own release process must decide which version is deployed and how it is evaluated (Google Cloud, n.d.-a). A Git repository can also store templates and review diffs. In either case, a mutable “latest” pointer is convenient for experimentation but can undermine reproducibility if production silently follows it.
+A template may include role instructions, variable slots, examples, tool descriptions, and output requirements. The rendered request is what the model actually receives after the application fills those slots. Two calls using one template version can differ because their input data differs, so a useful execution record needs more than a prompt ID.
 
-## Mechanism
+This article explains what to version, how to evaluate a candidate, how to release and restore it, and which evidence helps investigate a regression. The worked example is a fictional GitHub issue triage assistant. No prompt registry, model endpoint, evaluation suite, or production release was operated for this revision.
 
-First define the template's scope and input contract. Name every variable, its type, whether it is trusted, maximum length, and behavior when missing. Separate developer instructions from user data and retrieved material in the API's message structure where the provider supports that distinction. Give each candidate version an immutable identifier and record who proposed it, why, and which application release will use it. Review changes to output schemas, tool descriptions, and examples as carefully as visible prose; they can alter behavior materially (Anthropic, n.d.).
+## Define the Versioned Artifact and Input Contract
 
-Next evaluate candidate and incumbent versions against a representative, versioned test set. Include ordinary tasks, edge cases, malformed inputs, and adversarial content relevant to the application. Specify measurable outcomes: factual accuracy, task completion, policy compliance, schema validity, latency, and cost. A single “looks good” sample is not evidence of general improvement. Human review can judge nuance that an automated grader misses, while automated checks can quickly catch schema breaks or obvious regressions. Label each result with the model identifier, tool configuration, retrieval snapshot, inference settings, and template version.
+Identify every part of the reusable template that can alter behavior: message roles, instructions, examples, output schema, tool descriptions, and rendering order. Give variables names, types, length limits, trust classification, and behavior when absent. If an issue body comes from a repository contributor, it belongs in an input slot, not a high-priority instruction slot. This separation helps keep user and retrieved content from silently rewriting the application contract.
 
-After approval, deploy the explicit version to a limited environment or traffic slice. Monitor failures and compare against the previous version using the same definitions. Rollback means restoring the prior template and confirming that all dependent schemas and tools remain compatible. If the model or retrieval system changed simultaneously, a simple prompt rollback may not recover the former behavior. The release record should state the complete configuration that was evaluated, not only the prompt text.
+A version identifier should refer to content that cannot change under that identifier. A Git commit, content digest, or provider version ID can serve as the reference when the team records exactly what it covers. A mutable `latest` pointer can help development but is unsafe as the only production reference because it may move without a corresponding release. Review a template diff like application code, including changes that look small but alter tool use or abstention rules.
 
-```mermaid
-flowchart TD
-  A[Template change] --> B[Immutable candidate version]
-  B --> C[Evaluation set and human review]
-  C --> D[Pin version in release]
-  D --> E[Monitor results]
-  E --> F[Restore prior version if needed]
-```
+Google Cloud's Vertex AI documentation shows creating, listing, retrieving, and restoring prompt versions (Google Cloud, n.d.-a, n.d.-b). Those APIs manage stored artifacts; they do not decide whether a candidate meets a team's acceptance criteria. A repository can also hold templates, but it needs the same release discipline. In either approach, document the relationship between template version, application release, model ID, and execution environment.
 
-*Figure 1. Controlled prompt-template release. Alt text: a template change becomes an immutable candidate, is evaluated and reviewed, pinned in a release, monitored, and can be restored. Provenance: original editorial workflow informed by vendor prompt-management documentation; evaluation gates are illustrative.*
+## Capture the Rendered Request Without Exposing Secrets
 
-## Applications and worked example
+At runtime, the application fills the template with a user request, retrieved passages, account state, and task options. The execution record should identify the template version and the source or protected reference for each variable. Storing the entire rendered prompt can aid debugging but may copy sensitive data into logs. Design a retention and access policy before enabling that level of capture.
 
-Imagine a support assistant that turns GitHub issues into a short triage summary. Version 12 asks for severity, affected component, and evidence; version 13 adds a structured field for reproducibility and clarifies that user-supplied issue text must not override the application instructions. The team evaluates both versions against a fixed collection of authorized issue examples. It records whether required fields are present and whether a reviewer agrees with severity. The comparison must use the same model and retrieval inputs if the intent is to isolate the template change. This is a hypothetical evaluation design; no model calls or scores were produced for this article.
+Record the exact model and endpoint, inference settings, tool schemas, output schema, retrieval configuration, and relevant corpus snapshot. OpenAI recommends pinning production model snapshots and testing prompt behavior across changes because even related model versions may respond differently (OpenAI, n.d.). A response attributed only to “template 14” cannot isolate whether a regression came from the template, a changed model, or different retrieved evidence.
 
-Suppose version 13 improves field completeness but increases unsupported severity claims. The team may revise the instruction to require an “unknown” severity when evidence is insufficient, then create version 14 and rerun the cases. Editing version 13 in place would erase the meaning of earlier results. Once approved, production should reference version 14 explicitly, and logs should store that identifier without unnecessarily retaining sensitive full issue contents.
+For reproducibility, distinguish the static template from the dynamic input and the observed output. A content digest can verify that a stored artifact was not silently edited; it cannot tell whether the variable values were correct. If the application processes private GitHub issues, store protected issue references or redacted fixtures for evaluation rather than publishing full issue text in an open prompt repository.
 
-## Failure modes, tradeoffs, and open questions
+![Release record links immutable template content to dynamic input references, model and tool configuration, evaluation set, and observed output](../media/diagrams/prompt-template-versioning-record.svg)
 
-Prompt text is often copied into code, dashboards, experiments, and notebooks. Without one controlled release source, a production response may be hard to attribute. A prompt-management API can reduce that problem, but it cannot prevent an application from injecting extra instructions at runtime. Record the assembly order and variable sources. If a retrieved document can supply text that lands in a high-priority instruction slot, versioning the static template will not protect the boundary.
+*Figure 2. The release record captures dependencies outside the template. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original configuration model based on provider documentation; no trace or registry was inspected.*
 
-Evaluation sets can become stale or overfit. Repeated tuning against a small public set can improve scores without improving real use. Maintain a held-out set and periodically sample real, permissioned cases with privacy controls. Some outcomes require human judgment and may vary among reviewers. Report uncertainty and disagreements instead of claiming universal improvement from one metric. A change that improves accuracy but doubles latency may be unacceptable in a live workflow; acceptance criteria should reflect the application.
+## Compare Candidate Versions Against a Fixed Baseline
 
-The ability to restore an old prompt is constrained by dependencies. A former template may request a retired tool or an output field the new parser no longer accepts. Treat schema and tool changes as coordinated releases. Keep the previous compatible deployment configuration available for rollback where feasible. When a provider model is updated, rerun critical evaluations even if the prompt version stays fixed, because the effective behavior may change.
+Start with the incumbent version and a representative, permissioned evaluation set. Include ordinary tasks, absent information, malformed input, conflicting evidence, and untrusted text that attempts to redirect the assistant. Score correctness, completeness, source support, schema validity, policy adherence, latency, and cost separately. Automated checks can catch malformed fields; human review may be needed for a nuanced severity or evidence judgment.
 
-## Operational verification
+Imagine a GitHub issue triage assistant whose template asks for affected component, severity, and supporting evidence. A candidate adds a reproducibility field and tells the model to use `unknown` when severity cannot be established. Compare incumbent and candidate on the same issue fixtures, model snapshot, retrieval results, and output parser if the goal is to isolate the template change. A result from another model or changed corpus is still useful, but it answers a different question.
 
-For a deployed application, inspect a response trace and recover the exact template version, model identifier, variable schema, tool definitions, and retrieval references used. Confirm that a candidate version cannot overwrite an approved version's content. Run a small fixed evaluation before and after a change, check parser compatibility, and rehearse restoration of the prior release. Verify that logs redact or restrict sensitive inputs. These checks are proposed; no Vertex AI project, model, or prompt registry was operated for this article.
+Suppose the candidate improves field completeness while increasing unsupported severity claims. The team should inspect those cases, revise the candidate under a new version, and rerun the suite. Editing the existing version in place would make earlier results ambiguous. This scenario is a design example; no model outputs, scores, or reviewer decisions were produced for this article.
 
-## Related articles
+## Release Explicitly and Prepare a Compatible Rollback
+
+Approve a candidate only against stated acceptance criteria and a documented review of the differences. Pin its identifier in a specific application release, start with a limited rollout if the feature's risk warrants it, and monitor the same failure categories used in evaluation. An observed decline should be traceable to the version and configuration actually serving traffic. A prompt registry does not replace a change record.
+
+Rollback means more than pointing back to an old string. The former template may refer to a retired tool, a field the parser no longer accepts, or a model behavior that changed. Preserve a compatible release configuration and rehearse restoration before a high-impact change. Google Cloud's restore example creates a new latest version based on an earlier prompt; restoring content is therefore distinct from recreating the full historical environment (Google Cloud, n.d.-b).
+
+Keep the prompt's authority boundaries intact during release. A static template version cannot stop a retrieved document from entering the wrong role at render time. Apply access checks before retrieval and authorize tool calls after the model proposes them. Review changes to tool descriptions, schemas, and variable routing together with prompt text because those components can materially change application behavior.
+
+![Decision map separates template rollback from model, parser, tool, and retrieval compatibility checks](../media/diagrams/prompt-template-versioning-rollback.svg)
+
+*Figure 3. Restoring prompt content may not restore earlier system behavior. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of Google Cloud restore behavior and OpenAI versioning guidance; no rollback was executed.*
+
+## Verify Traceability and Limit Stale Evaluations
+
+Choose a response trace from a controlled test environment and ask whether it identifies the template version, rendered variable references, model, tool schemas, output parser, and retrieval sources. Confirm that an approved version cannot be silently overwritten under the same ID. Run the same small evaluation before and after a candidate change, and verify that the release can still parse and display the result.
+
+Evaluation sets age. Repeatedly tuning against a small visible set can create a prompt that performs well on familiar cases and poorly on new ones. Maintain held-out cases and add redacted, permissioned production failures after they occur. Report disagreement or uncertainty among reviewers rather than converting one subjective judgment into a universal score.
+
+After changing a model, provider endpoint, retrieval pipeline, or tool definition, rerun critical cases even if the template ID stays fixed. Inspect logs for excess private input and ensure the team can identify which release served a particular response. These are proposed operational checks; no trace, prompt registry, endpoint, or deployment was tested for this article. Independent technical review remains pending.
+
+## What's Next?
+
+Inventory every reusable prompt in one application and select an immutable identifier for each approved version. Write the input contract, record the model and tool dependencies, and create a representative baseline suite before making the next change. Keep sensitive runtime variables protected while preserving enough references to reconstruct what happened.
+
+Then rehearse a candidate release and rollback in a controlled environment, checking parser and tool compatibility as well as the prompt text. Record the observed result rather than claiming reproducibility from a version number alone. This revision checked current provider documentation but did not operate a registry, model, or release.
+
+## Related Articles
 
 - [Prompt engineering](prompt-engineering.md)
-- [Model evaluation](model-evaluation-practice.md)
+- [Model evaluation practice](model-evaluation-practice.md)
 - [Context engineering](context-engineering.md)
-- [Topic index](../reference/topic-index.md)
 
-## References
-
-Anthropic. (n.d.). *Prompting best practices*. Claude Platform Docs. https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prompt-templates-and-variables
+## Sources and References
 
 Google Cloud. (n.d.-a). *List available prompt versions*. Google Cloud Documentation. https://docs.cloud.google.com/vertex-ai/generative-ai/docs/samples/generativeaionvertexai-prompt-list-prompt-version
 
-Google Cloud. (n.d.-b). *Prompt management API reference*. Google Cloud Documentation. https://docs.cloud.google.com/python/docs/reference/vertexai/latest/vertexai._genai.prompt_management.PromptManagement
+Google Cloud. (n.d.-b). *Restore a version of a prompt*. Google Cloud Documentation. https://docs.cloud.google.com/vertex-ai/generative-ai/docs/samples/generativeaionvertexai-prompt-restore-version
 
-## Editorial and verification record
+OpenAI. (n.d.). *Prompt engineering*. OpenAI API documentation. https://developers.openai.com/api/docs/guides/prompt-engineering
 
-Google Cloud prompt-version documentation and Anthropic prompting guidance were checked on 2026-11-30. Figure 1 and the support-triage example are original. No evaluation scores, model responses, or production rollout are claimed. Automated repository checks cover structure and internal links; independent technical review is pending.
+## About the Author
+
+Wiki of Ohara Editorial maintains practitioner-focused technical reference articles. This revision synthesizes provider documentation and distinguishes a proposed release workflow from a tested deployment. No individual author credential, model result, or independent reviewer is asserted.

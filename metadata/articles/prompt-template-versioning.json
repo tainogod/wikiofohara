@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Prompt Template Versioning and Safe AI Releases",
+  "meta_description": "Version prompt templates with immutable IDs, input contracts, evaluation baselines, model and tool dependencies, and tested rollback for AI applications.",
+  "slug": "prompt-template-versioning",
+  "primary_keyword": "prompt template versioning",
+  "secondary_keywords": [
+    "prompt version ID",
+    "AI release evaluation",
+    "prompt rollback",
+    "rendered prompt trace",
+    "model configuration"
+  ],
+  "category": "AI engineering",
+  "tags": [
+    "prompt templates",
+    "version control",
+    "evaluation",
+    "model deployment",
+    "rollback",
+    "retrieval",
+    "AI governance"
+  ],
+  "excerpt": "A prompt version identifies reusable instructions but does not freeze dynamic inputs, models, tools, or retrieval. This article explains immutable template records, protected execution traces, baseline comparisons, explicit releases, rollback dependencies, and verification checks through a fictional GitHub issue triage assistant. No registry or model endpoint was operated.",
+  "social_copy": "Pin the prompt, model, tools, parser, and retrieval configuration together. A version number alone cannot explain or restore an AI application result.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/prompt-template-versioning-feature.svg",
+      "description": "template, environment, and evidence in one release"
+    },
+    {
+      "filename": "media/diagrams/prompt-template-versioning-record.svg",
+      "description": "static artifact, dynamic call, and observed output record"
+    },
+    {
+      "filename": "media/diagrams/prompt-template-versioning-rollback.svg",
+      "description": "template rollback and dependency compatibility"
+    }
+  ],
+  "publication_iso": "2026-11-30T00:10:36-08:00",
+  "publication_evidence": "Original publication Git commit 825e445fc0c45a92b46c1f10c2b100194fa5cec8 author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1600,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked Google Cloud Vertex AI prompt list and restore samples and OpenAI Prompt Engineering documentation. Article structure, links, JSON metadata, SVG XML, and repository checks performed locally. No prompt registry, model, endpoint, evaluation, or rollback operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI application review",
+    "No live prompt registry, model, evaluation, or rollback test",
+    "No sensitive-input retention assessment for a deployed product",
+    "Visual content not independently reviewed"
+  ]
+}
