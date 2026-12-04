@@ -1,67 +1,85 @@
-# Gemma 3 model family
+# Gemma 3 Models Require Variant-Specific Evaluation Before Local Deployment
 
-> **Last updated:** 2026-11-29 11:08 UTC · **Status:** Researched article · **Subject:** Open-weight language and vision models
+*Compare checkpoint size, modality, context limits, licensing, and publisher benchmarks without treating one family name as a single performance result.*
 
-**Gemma 3** is a family of open-weight models released by Google. The family spans small on-device models and larger instruction-tuned models. Google documents 1B, 4B, 12B, and 27B sizes; the 1B model is text-only, while larger members support image input in addition to text. “Open-weight” means the model parameters can be obtained under the applicable Gemma terms. It does not mean that all training data or development decisions are published (Google, 2025a, 2025b).
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-For an operator, the important choice is the particular checkpoint and task. A 1B text model on a laptop and a 27B vision-language model on a workstation have different memory, latency, and evaluation requirements. A model profile should therefore name its size, instruction-tuned or pretrained form, revision, precision or quantization, and serving runtime. See [self-hosted AI](self-hosted-ai.md) and [model quantization](model-quantization.md).
+![Gemma 3 variants branch by model size, text or image input, and context limit](../media/diagrams/gemma-3-feature.svg)
 
-## Technical design
+*Figure 1. Family membership does not make variants interchangeable. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial summary of the current Gemma 3 model card and technical report, checked 2026-12-03; no model was run.*
 
-Google describes Gemma 3 as a decoder transformer family with architecture changes intended to improve long-context efficiency. Its technical materials describe alternating local and global attention and a 128K-token context window for the larger models. Context capacity is a maximum input envelope, not a promise of reliable recall from every position. Long prompts also consume KV-cache memory and prefill time. The 1B model has a smaller context envelope; consult the exact model card before provisioning it (Google, 2025a, 2025b).
+Gemma 3 is Google's open-weight model family for text generation, with image input on the larger original variants. The original release includes 1B, 4B, 12B, and 27B parameter sizes, and the current family documentation also lists a 270M member. A profile of “Gemma 3” must identify which checkpoint is meant: sizes, modalities, context limits, and deployment costs differ. Open weights mean parameters are distributed under Gemma's applicable terms; the label does not imply that every training datum or development decision is public (Google DeepMind, n.d.; Gemma Team, 2025).
 
-The multimodal members process images through a vision encoder and feed visual representations into the language model. This enables visual question answering, but it does not make the system a validated image classifier for safety-critical use. Image resolution, preprocessing, prompt wording, and evaluation dataset affect results. An application should test its actual image pipeline, including orientation, text-heavy images, low contrast, and cropped inputs.
+A small text model on a laptop is a different operational choice from a larger vision-language model on a workstation. Instruction-tuned and pretrained checkpoints also serve different purposes and cannot share a benchmark label without qualification. Quantization, prompt format, runtime, and hardware further change observed behavior. A responsible model profile keeps publisher specifications separate from measurements made on the reader's own system.
 
-## Published evaluation and its limits
+This article describes the family, selection factors, evaluation method, deployment record, and security boundary. It uses Google's model card and technical report as primary sources. The published benchmark values cited below are Google's results, not independent tests or results reproduced here. No Gemma checkpoint, local server, image pipeline, or quantized build was run for this revision.
 
-Google's Gemma 3 model card reports the following results for **instruction-tuned** checkpoints. All listed text tests are zero-shot. They are publisher-reported and should be read with the card's evaluation notes (Google, n.d.).
+## Distinguish Family Members and Input Capabilities
 
-| Benchmark | 1B | 4B | 12B | 27B |
-| --- | ---: | ---: | ---: | ---: |
-| GPQA Diamond | 19.2 | 30.8 | 40.9 | 42.4 |
-| MMLU-Pro | 14.7 | 43.6 | 60.6 | 67.5 |
-| HumanEval | 41.5 | 71.3 | 85.4 | 87.8 |
+The current Gemma 3 model card lists a 32K-token input context for 1B and 270M and a 128K-token input context for 4B, 12B, and 27B (Google DeepMind, n.d.). The 4B, 12B, and 27B variants accept image input in addition to text, while the smaller variants are intended for text-oriented use. These are advertised input envelopes, not a guarantee of accurate retrieval from every position. Long prompts still cost memory and processing time in a particular runtime.
 
-![Bar chart of Google's zero-shot GPQA Diamond scores for Gemma 3 instruction-tuned models from 1B to 27B](../media/diagrams/gemma-3-gpqa.svg)
+The technical report describes architecture choices for longer context and multimodal processing, including local and global attention patterns in the larger models (Gemma Team, 2025). An image pipeline includes preprocessing before visual information reaches the language model. An operator should record the exact checkpoint, image handling, prompt format, and runtime version when testing visual tasks. “Supports images” does not establish reliability on small labels, rotated scans, or safety-critical classification.
 
-*Figure 1. Original chart based on the Gemma 3 model card. The four values are publisher-reported zero-shot GPQA Diamond results for instruction-tuned checkpoints (Google, n.d.).*
+Pretrained checkpoints continue next-token modeling, while instruction-tuned checkpoints are adapted to respond to instructions. The model card reports many benchmark results separately for those forms (Google DeepMind, n.d.). A third-party quantized package is another artifact: it may preserve useful behavior while changing memory use or output quality. Document the upstream checkpoint and packaging source rather than attributing every local result to the unmodified publisher model.
 
-For multimodal evaluation, the card reports MMMU validation scores of 48.8, 59.6, and 64.9 for the 4B, 12B, and 27B instruction-tuned models. The 1B text-only model does not have a directly comparable image score. These scores use different datasets and cannot be averaged into a single “quality” number.
+## Read Publisher Benchmarks Without Merging Tasks
 
-Google's release materials provide benchmark comparisons for instruction-following, multilingual performance, math, coding, and multimodal tasks (Google, 2025a, 2025b). The published results establish that the family was evaluated across these categories. They do not establish performance for a specific quantized build or private dataset. The model's 1B, 4B, 12B, and 27B members should never be collapsed into one “Gemma 3 score.” Benchmark tables also require attention to whether a result used the base or instruction-tuned checkpoint, few-shot prompting, a particular image input, or tool assistance.
+Google's model card reports zero-shot GPQA Diamond results of 19.2, 30.8, 40.9, and 42.4 for the 1B, 4B, 12B, and 27B instruction-tuned checkpoints, respectively (Google DeepMind, n.d.). The same card reports zero-shot MMLU-Pro values of 14.7, 43.6, 60.6, and 67.5 for those checkpoints. These are publisher-reported results under the card's evaluation setup. They are not scores for the 270M member, a quantized variant, or the user's own workload.
 
-A local evaluation should include at least three kinds of evidence. First, score representative examples with an explicit rubric and a held-out set. Second, inspect failures for unsupported claims and wrong citations, especially in retrieval-based applications. Third, measure operational behavior on target hardware: memory, prefill latency, generation throughput, and performance under concurrent users. The [model evaluation](model-evaluation-practice.md) article gives a repeatable protocol.
+The spread across tasks matters more than a single ranking. A model that performs well on general questions may still fail on a codebase's conventions, specialized terminology, or a scanned document. Model-card measurements do not specify the latency or memory consumption of a particular local quantization and runtime. Evaluate task accuracy and operational behavior separately. Do not average unlike benchmark scales into one “Gemma quality” number.
 
-## Deployment procedure
+For a local trial, create a held-out set of representative prompts with explicit expected behavior and review rules. Include normal inputs, ambiguous requests, long context, domain-specific vocabulary, and deliberately incomplete evidence. For image use, include the actual page quality, orientation, and text size the application will encounter. Record failures by type and compare the same set across candidate checkpoints. No such trial was performed for this article.
 
-For **LM Studio**, download a Gemma 3 model from the in-app catalogue, selecting the exact size and quantization that fits the host. Inspect the model card and license before use. Load the model, run a small prompt set, and record the model identifier shown by LM Studio. If another application needs the model, enable LM Studio's local server and verify its bind address before connecting a client (LM Studio, n.d.).
+![Published GPQA Diamond results are shown by instruction-tuned checkpoint with their source and limits](../media/diagrams/gemma-3-benchmark.svg)
 
-For **Ollama**, select an exact Gemma 3 tag from the Ollama library and run `ollama run <exact-tag>`. This command names the Ollama runtime, not Google AI Studio or the Gemini API. Pulling a model through a runtime adds another supply-chain dependency: pin the tag or digest where practical and record the runtime version. With any host, test a representative long prompt because default context settings may be lower than the model's published maximum.
+*Figure 2. Publisher-reported zero-shot GPQA Diamond values for four instruction-tuned checkpoints. Credit: Wiki of Ohara Editorial, original chart. Provenance: values transcribed from Google's current Gemma 3 model card, checked 2026-12-03; not independently reproduced and not comparable to a local quantized build.*
 
-## Security and governance
+## Choose a Checkpoint for the Actual Workload
 
-### Selecting a variant
+Start with the input and output requirements. A text-only classification or drafting task may justify testing a smaller checkpoint first; image questions require a documented multimodal variant. A larger parameter count often increases memory demand, but exact requirements depend on precision, quantization, context length, batch size, and serving implementation. Do not infer that a model fits a GPU from parameter count alone.
 
-For a text-only classification task on limited hardware, the 1B model is a candidate worth testing. It has lower memory demand but much lower publisher-reported GPQA and MMLU-Pro scores than the larger instruction-tuned variants. For document or image questions, the 4B, 12B, and 27B multimodal checkpoints need separate evaluation. The model-card table shows that the 12B model slightly exceeds the 27B on DocVQA in Google's reported setup, while the 27B is higher on several other tests. Size is therefore not a universal ranking across tasks.
+Long-context work deserves its own test. A 128K-token limit says the model accepts a long input under the published setup; it does not show that the model will find a buried exception or keep every fact straight. Test question positions, conflicting instructions, and citations across the intended document length. Measure prefill time and memory on the target host rather than treating the context number as a throughput claim.
 
-Test the image pipeline as a complete system. Resize rules, number of crops, document page selection, and OCR preprocessing can change what the model sees. If a workflow extracts figures from a PDF, compare the answer to the original page and preserve a page reference. A model that performs well on a public image benchmark can still fail on a scanned internal form or a chart with small labels. The appropriate acceptance test includes the actual document quality and language distribution.
+A vision workflow should evaluate the complete input path. Check image resizing, cropping, document-page selection, and whether the model can distinguish fine print from a visual pattern. Compare each answer to the original image or document, not merely to a text summary produced by another component. If the task is high stakes, use a separate human or deterministic verification method. Benchmark performance cannot substitute for that system-level evidence.
 
-### License and model identity
+## Govern Weights, Runtime, and Output Boundaries
 
-Google's Gemma models use Gemma-specific terms. The precise rights and obligations should be checked on the selected checkpoint before redistribution or commercial deployment. A file offered through Ollama or LM Studio is a packaging choice; it does not change the model's publisher or license. Record whether the checkpoint is pretrained or instruction-tuned and whether an adapter or quantization has been applied. Those distinctions are necessary to interpret a benchmark or investigate a failure.
+The model card links Gemma-specific terms of use; those terms should be checked for the selected checkpoint and intended redistribution or commercial use (Google DeepMind, n.d.). A model downloaded through a local serving catalog remains a Google model under its applicable terms. Record the artifact identifier, upstream source, revision or digest, quantization, and runtime version. That identity record makes later evaluations and incident investigations interpretable.
 
-Self-hosting can keep inference traffic on premises if every surrounding component is local. Confirm whether model search, download, update checks, logs, or analytics contact external services. The model's output should be treated as untrusted input to downstream code. Parse structured output, validate it against a schema, and authorize side effects outside the model. In a vision workflow, image metadata and embedded text can carry private information or instructions that the model may repeat or follow. Apply the same [prompt-injection](prompt-injection.md) controls to image-derived text as to retrieved webpages.
+Self-hosting can keep inference traffic local only if the surrounding components also remain local. Model discovery, downloads, update checks, logging, and analytics may use network services independently of inference. Verify the runtime's bind address and access controls before exposing a local server. Treat a model response as untrusted data when it feeds scripts, APIs, or administrative decisions. Validate structure and authorize side effects outside the model.
 
-## References
+Image and text inputs can contain instructions that the application did not intend to grant authority. A screenshot, document, or retrieved passage may ask the model to ignore policy or disclose data. Keep that material at the data trust level, and review downstream actions for prompt-injection risk. The model family's open weights do not remove application security duties, and a passing benchmark does not certify resistance to adversarial input.
 
-Google. (n.d.). *Gemma 3 model card*. Retrieved November 29, 2026, from https://gemma.ai/models/gemma-3/
+![A deployment record ties checkpoint identity to runtime, local evaluation, and downstream controls](../media/diagrams/gemma-3-deployment.svg)
 
-Google. (2025a, March 12). *Introducing Gemma 3: The developer guide*. Google for Developers Blog. https://developers.googleblog.com/en/introducing-gemma3/
+*Figure 3. A reproducible trial needs more than a family name. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial checklist grounded in the Gemma 3 model card and technical report, checked 2026-12-03; no local performance values are represented.*
 
-Google. (2025b). *Gemma explained: What's new in Gemma 3*. Google for Developers Blog. https://developers.googleblog.com/en/gemma-explained-whats-new-in-gemma-3/
+## Verify a Local Trial and Report Its Limits
 
-LM Studio. (n.d.). *LM Studio documentation*. Retrieved November 29, 2026, from https://lmstudio.ai/docs/app
+For a controlled trial, pin one exact checkpoint and runtime build, then record hardware, precision or quantization, context settings, and prompts. Run representative tasks and keep the model outputs with review notes. Measure memory, latency, and throughput from the target host if those properties matter. State the method and sample size; do not transfer a vendor benchmark to a local package as though it were measured there.
 
-## See also
+Compare at least one smaller and one larger candidate on the same held-out questions when resources permit. Inspect errors in long-context retrieval, image interpretation, citations, and refusal or safety behavior separately. An average score can hide a failure mode that matters to a practitioner. If a quantized variant changes the results, report that artifact rather than attributing the difference only to model size.
 
-[Self-hosted AI](self-hosted-ai.md) · [Model evaluation](model-evaluation-practice.md) · [Context windows](context-windows.md)
+For this revision, Google's current model card, Gemma 3 technical report, and linked terms entry were checked. Article structure, relative links, metadata, and SVG XML were checked locally. No checkpoint, image input, quantization, server, or performance benchmark was executed. Independent model-evaluation review remains pending, and all cited benchmark numbers remain publisher-reported.
+
+## What's Next?
+
+Choose one task and write down the input modality, context length, acceptable failure types, and hardware limits. Select the exact Gemma 3 checkpoint and packaging artifact that could meet those requirements. Record the terms and model identity before running a small held-out evaluation on the target environment.
+
+Keep publisher specifications beside, but separate from, your measured results. If the model fails, locate whether the cause is checkpoint choice, preprocessing, context handling, quantization, or application logic. That distinction will guide a useful change without treating “Gemma 3” as a single interchangeable model.
+
+## Related Articles
+
+- [Self-hosted AI](self-hosted-ai.md)
+- [Model quantization](model-quantization.md)
+- [Model evaluation practice](model-evaluation-practice.md)
+
+## Sources and References
+
+Gemma Team. (2025). *Gemma 3 technical report*. arXiv. https://arxiv.org/abs/2503.19786
+
+Google DeepMind. (n.d.). *Gemma 3 model card*. Gemma Documentation. Retrieved December 3, 2026, from https://gemma.ai/models/gemma-3/
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this article. No individual author, credential, or independent technical reviewer is attributed to this revision.

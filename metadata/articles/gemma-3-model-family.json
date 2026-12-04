@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Gemma 3 Model Family: Variants and Evaluation",
+  "meta_description": "Compare Gemma 3 checkpoint sizes, modalities, context limits, publisher benchmarks, licensing, and local evaluation before deploying a specific model.",
+  "slug": "gemma-3-model-family",
+  "primary_keyword": "Gemma 3 model family",
+  "secondary_keywords": [
+    "Gemma 3 270M",
+    "Gemma 3 4B",
+    "Gemma 3 27B",
+    "Gemma 3 benchmarks",
+    "Gemma 3 context window"
+  ],
+  "category": "AI",
+  "tags": [
+    "Gemma 3",
+    "open weights",
+    "model evaluation",
+    "local AI",
+    "vision language",
+    "deployment"
+  ],
+  "excerpt": "Gemma 3 spans text-only and multimodal checkpoints with different context limits and deployment needs. This article separates publisher specifications and benchmark results from the tests needed for a local workload. No model, image pipeline, or quantized runtime was executed for the revision.",
+  "social_copy": "Gemma 3 is a family, not one score. Name the checkpoint, tune state, context, quantization, and runtime before comparing results.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/gemma-3-feature.svg",
+      "description": "Gemma 3 sizes, input modes, and context limits"
+    },
+    {
+      "filename": "media/diagrams/gemma-3-benchmark.svg",
+      "description": "publisher-reported GPQA Diamond bar chart for 1B, 4B, 12B, 27B"
+    },
+    {
+      "filename": "media/diagrams/gemma-3-deployment.svg",
+      "description": "checkpoint and runtime trial record"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1587,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Current Google DeepMind Gemma 3 model card, Gemma model family listing, and Gemma 3 technical report checked; benchmark values transcribed from publisher card; article structure, relative links, repository checks, metadata, and SVG XML checked locally. No model run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent model-evaluation review",
+    "No checkpoint, quantized runtime, image pipeline, or benchmark executed",
+    "Publisher scores not independently reproduced",
+    "Visual content not independently reviewed"
+  ]
+}
