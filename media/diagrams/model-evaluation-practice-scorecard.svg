@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="A release scorecard has multiple dimensions">
+<title>A release scorecard has multiple dimensions</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">A release scorecard has multiple dimensions</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Each measure answers a different operational question</text>
+<rect x="90" y="235" width="690" height="235" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="118" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Task outcome</text>
+<text x="118" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">Correct result, support, abstention</text>
+<text x="118" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">Who judged it, and by what rubric?</text>
+<rect x="820" y="235" width="690" height="235" rx="22" fill="#f8dada" stroke="#183047" stroke-width="2"/>
+<text x="848" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Failure severity</text>
+<text x="848" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">Unauthorized action, unsafe output</text>
+<text x="848" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">Which error types block release?</text>
+<rect x="90" y="520" width="690" height="235" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="575" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Uncertainty</text>
+<text x="118" y="622" font-family="Arial,sans-serif" font-size="23" fill="#183047">Case count, sampling, slices</text>
+<text x="118" y="659" font-family="Arial,sans-serif" font-size="23" fill="#183047">How far can findings generalize?</text>
+<rect x="820" y="520" width="690" height="235" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="848" y="575" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Operating cost</text>
+<text x="848" y="622" font-family="Arial,sans-serif" font-size="23" fill="#183047">Latency, intervention, resources</text>
+<text x="848" y="659" font-family="Arial,sans-serif" font-size="23" fill="#183047">Can the system meet workload limits?</text>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Conceptual diagram; no measured data</text>
+</svg>

@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "AI Model Evaluation for Real Workloads",
+  "meta_description": "Design task-specific AI model evaluations with representative cases, scoring rubrics, uncertainty, release gates, and evidence for deployment decisions.",
+  "slug": "model-evaluation-practice",
+  "primary_keyword": "AI model evaluation",
+  "secondary_keywords": [
+    "model benchmark design",
+    "evaluation test set",
+    "AI scoring rubric",
+    "agent evaluation",
+    "model release gate"
+  ],
+  "category": "AI evaluation",
+  "tags": [
+    "AI evaluation",
+    "benchmarks",
+    "test sets",
+    "scoring",
+    "uncertainty",
+    "release gates",
+    "AI agents"
+  ],
+  "excerpt": "A model benchmark supports a decision only when its task, system boundary, data, metrics, and limits are explicit. This article explains case selection, component and end-to-end scoring, uncertainty, release evidence, and monitoring using a fictional manual assistant. It makes no claim of a live model test.",
+  "social_copy": "Evaluate the full AI workflow against real tasks. Freeze the configuration, protect the holdout, score consequential failures, and keep evidence for every release claim.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/model-evaluation-practice-feature.svg",
+      "description": "decision-to-release evaluation flow"
+    },
+    {
+      "filename": "media/diagrams/model-evaluation-practice-cases.svg",
+      "description": "distinct development, fresh holdout, and regression case pools"
+    },
+    {
+      "filename": "media/diagrams/model-evaluation-practice-scorecard.svg",
+      "description": "release scorecard dimensions for outcomes, risk, uncertainty, and operating costs"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1770,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked NIST AI RMF 1.0 Measure function, NIST AI 800-2 initial public draft January 2026, and scikit-learn 1.9.1 metrics documentation. Article structure, links, metadata, repository checks, and SVG XML checked locally. No model, dataset, scoring harness, or release gate was run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent evaluation-method review",
+    "No live model, dataset, grader, or release-gate test",
+    "NIST AI 800-2 cited as initial public draft, not final standard",
+    "Visual content not independently reviewed"
+  ]
+}
