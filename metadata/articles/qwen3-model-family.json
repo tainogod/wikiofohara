@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Qwen3 Model Family: Variants, Modes, and Deployment",
+  "meta_description": "Compare original Qwen3 dense and MoE checkpoints, thinking modes, model cards, licensing, runtime boundaries, and realistic evaluation for local deployment.",
+  "slug": "qwen3-model-family",
+  "primary_keyword": "Qwen3 model family",
+  "secondary_keywords": [
+    "Qwen3 dense models",
+    "Qwen3 MoE",
+    "Qwen3 thinking mode",
+    "Qwen3-30B-A3B",
+    "Qwen3 deployment"
+  ],
+  "category": "AI models",
+  "tags": [
+    "Qwen3",
+    "open-weight models",
+    "mixture of experts",
+    "thinking mode",
+    "model evaluation",
+    "self-hosted AI",
+    "licensing"
+  ],
+  "excerpt": "The original Qwen3 release offered dense and mixture-of-experts checkpoints with thinking and non-thinking behavior. This profile explains how to identify an exact artifact, preserve its chat template, compare modes, interpret publisher benchmarks, and keep tool permissions outside the model. No checkpoint was downloaded or tested.",
+  "social_copy": "Qwen3 is a family, not a reproducible model ID. Record the exact checkpoint, revision, template, mode, quantization, and runtime before comparing outputs or memory.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/qwen3-model-family-feature.svg",
+      "description": "dense, MoE, and mode choices in original family"
+    },
+    {
+      "filename": "media/diagrams/qwen3-model-family-modes.svg",
+      "description": "controlled thinking-mode comparison"
+    },
+    {
+      "filename": "media/diagrams/qwen3-model-family-boundaries.svg",
+      "description": "publisher, runtime, application, and tool boundaries"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-04",
+  "word_count": 1567,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-04",
+  "technical_check": "Checked Qwen Team April 2025 original Qwen3 release and official Qwen/Qwen3-30B-A3B model card, including architecture, modes, and license. Article structure, links, JSON metadata, SVG XML, and repository checks performed locally. No model artifact, runtime command, benchmark, or tool call tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent model or security review",
+    "No local load, benchmark, mode comparison, or hardware measurement",
+    "No exact deployment artifact or derivative license selected",
+    "Visual content not independently reviewed"
+  ]
+}

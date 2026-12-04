@@ -1,65 +1,85 @@
-# Qwen3 model family
+# Qwen3 Model Family Spans Dense and Mixture of Experts Deployments
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Open-weight language models
+*Compare the original Qwen3 checkpoints, thinking modes, model packaging, and evaluation requirements before selecting a local or hosted deployment.*
 
-**Qwen3** is a family of language models published by the Qwen team. Its release included dense models at several sizes and mixture-of-experts (MoE) models. Qwen describes “thinking” and “non-thinking” operating modes. The distinction is operational: the same user task can incur different latency and token cost depending on whether extended reasoning is enabled. A model name alone is insufficient to reproduce a result; record the revision, serving template, mode, quantization, and sampling settings (Qwen Team, 2025).
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-The family is relevant to teams that need a range of local deployment sizes, multilingual behavior, and tool-using applications. It should be compared with [gpt-oss](gpt-oss-model-family.md) and [Gemma 3](gemma-3-model-family.md) on the organization's own workload. An advertised benchmark from a model publisher is evidence about that test protocol, not a guarantee for a different language, repository, or hardware setup.
+![Original Qwen3 release splits into dense and mixture-of-experts checkpoints with selectable thinking and non-thinking behavior](../media/diagrams/qwen3-model-family-feature.svg)
 
-## Variants and architecture
+*Figure 1. Family name, architecture, and operating mode identify different choices. Credit: Wiki of Ohara Editorial, original diagram. Provenance: synthesis of the Qwen team's April 2025 release and Qwen3-30B-A3B model card checked 2026-12-04; no benchmark is visualized.*
 
-The original Qwen3 release gives the following configurations. “Context” is the publisher's stated model capability; a local runtime may configure a lower limit (Qwen Team, 2025).
+Qwen3 is an open-weight language-model family released by the Qwen team in April 2025. The original release included several dense checkpoints and two mixture-of-experts (MoE) checkpoints, along with thinking and non-thinking behavior in the same family (Qwen Team, 2025). These choices affect model storage, serving, latency, and task behavior, so “Qwen3” alone does not specify a reproducible system.
 
-| Checkpoint | Structure | Layers | Context |
-| --- | --- | ---: | ---: |
-| Qwen3-4B | Dense | 36 | 32K tokens |
-| Qwen3-8B | Dense | 36 | 128K tokens |
-| Qwen3-32B | Dense | 64 | 128K tokens |
-| Qwen3-30B-A3B | MoE, 128 experts / 8 active | 48 | 128K tokens |
-| Qwen3-235B-A22B | MoE, 128 experts / 8 active | 94 | 128K tokens |
+For a practitioner, the relevant choice is an exact checkpoint and runtime configuration matched to a workload. A small model may fit a constrained local environment, while a large MoE checkpoint may require a much larger memory and serving budget. Neither a parameter count nor a publisher benchmark establishes how a quantized build will perform on a particular repository, language, or device.
 
-Qwen's initial Qwen3 release included dense models at 0.6B, 1.7B, 4B, 8B, 14B, and 32B parameters, plus MoE variants Qwen3-30B-A3B and Qwen3-235B-A22B. In the MoE names, the first figure denotes approximate total parameters and the “A” figure denotes approximate activated parameters per token. Storage and memory planning must account for the full set of weights, even though a token traverses only selected experts. Smaller models have lower memory demand but may need a more constrained task, shorter context, or additional validation (Qwen Team, 2025).
+This profile focuses on the original Qwen3 release, sometimes labeled Qwen3-2504, and uses the publisher's 30B-A3B card as a concrete checkpoint example. Later Qwen3 derivatives can change context length, modes, or packaging and require their own card review. No checkpoint was downloaded, loaded, benchmarked, or independently evaluated for this revision.
 
-Model families evolve. The term “Qwen3” can refer to a later checkpoint or a specific release variant. A deployment inventory should include the full repository identifier and commit or revision, model license, tokenizer revision, and any adapter weights. Do not substitute a similarly named community quantization without recording its origin and hash.
+## Identify the Exact Checkpoint and Architecture
 
-## Reasoning modes and application design
+The initial family comprised dense models at approximately 0.6B, 1.7B, 4B, 8B, 14B, and 32B parameters, plus Qwen3-30B-A3B and Qwen3-235B-A22B MoE variants (Qwen Team, 2025). Dense models apply their stored layers to each token in the ordinary way, while an MoE routes tokens through selected experts. The “A3B” and “A22B” labels approximate activated parameters, not total stored weights. Memory planning must account for the full checkpoint and runtime overhead.
 
-Thinking mode makes the model spend output tokens on intermediate reasoning. Qwen documents a switch between thinking and non-thinking modes and recommends using its supported chat template. A server that strips the relevant control markers can change the effective operating mode. Non-thinking mode can be appropriate for deterministic extraction or simple classification, where lower latency is more valuable than extended deliberation. Thinking mode can help on tasks that require multi-step analysis, but the final answer still needs external verification when it controls a system or claims a factual result.
+An operator should record the repository name, exact revision or digest, tokenizer and chat-template revision, license, and any quantization or adapter. The model card for `Qwen/Qwen3-30B-A3B` identifies an Apache 2.0 license and the checkpoint's MoE configuration (Qwen Team, n.d.). A community conversion or a later instruct checkpoint should not be silently substituted for that repository. Similar names do not prove identical behavior or rights.
 
-For tool use, the model produces a proposed call. A host application must parse, validate, authorize, execute, and log it. The model's text does not itself possess authority to read a private file or send a message. Treat retrieved pages, repository files, and tool responses as data at a lower trust level than the application policy. See [tool calling](tool-calling.md) and [prompt injection](prompt-injection.md).
+Qwen3-30B-A3B's card states about 30.5 billion total parameters, 3.3 billion activated parameters, 128 experts, and eight selected experts (Qwen Team, n.d.). Those values describe its architecture, not a benchmark or hardware requirement. A selected context length and concurrent request count can add significant runtime memory beyond the weights. The [quantization article](model-quantization.md) explains why nominal bit width is only part of capacity planning.
 
-## Benchmark interpretation
+## Choose a Mode and Preserve the Chat Template
 
-The release publication presents its primary benchmark comparisons as plots. It does not supply a machine-readable table in the article for every plotted value. This entry therefore does not transcribe approximate pixel positions into precise scores. Its qualitative comparisons are attributed to Qwen's own evaluation and should be checked against the exact checkpoint's model card before procurement. The architecture table above is directly reported in the release text and is a more stable specification than a visually estimated benchmark value.
+The original Qwen3 release supports thinking and non-thinking modes. Qwen's 30B-A3B card documents `enable_thinking` in the tokenizer chat template and describes output handling for each mode (Qwen Team, n.d.). A runtime that changes the template or handles its markers differently may alter the effective mode. Record the exact template and serving implementation before comparing results.
 
-Qwen's release article plots comparisons across knowledge, mathematics, coding, and agent tasks and reports that Qwen3-235B-A22B is competitive with prominent reasoning models of its release period (Qwen Team, 2025). Those charts are **publisher-reported** and use model-specific configurations. A single plotted point cannot tell a buyer whether a 4-bit local build will perform the same way as the publisher's evaluation. The report also compares Qwen3-30B-A3B with QwQ-32B, but the activated-parameter ratio describes computation, not total memory or quality on every task.
+Thinking mode can allocate generated tokens to intermediate reasoning before a final answer, adding latency and output cost. Non-thinking mode can be useful for short extraction or classification where speed matters more than extended deliberation. These are deployment hypotheses, not universal quality rankings. A hard question may benefit from additional reasoning, but the final claim still needs external checks when it affects a security or operational decision.
 
-For a defensible comparison, create a test set with examples drawn from the actual application. Separate exact-answer questions, long-context retrieval, code edits, multilingual requests, tool decisions, and refusal cases. Use the same input and scoring rubric for every candidate. Record answer accuracy alongside token count, time to first token, throughput, and peak memory. Review errors by type; aggregate accuracy can hide a severe failure in a small but consequential subgroup.
+Suppose a local coding assistant is asked to classify issue reports and separately to investigate a multi-file bug. Test both tasks with the same checkpoint and template while varying only the selected mode. Record generated tokens, total latency, completion rate, and answer correctness under the same output budget. If the runtime cannot demonstrate that it selected the intended mode, the comparison is not interpretable.
 
-## Local deployment workflow
+![Mode test compares fixed checkpoint, template, task set, and output budget while varying only thinking behavior](../media/diagrams/qwen3-model-family-modes.svg)
 
-### Mode-sensitive testing
+*Figure 2. A mode comparison needs controlled conditions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original evaluation design based on the Qwen model card; no mode test or latency measurement was performed.*
 
-To compare thinking and non-thinking modes, define a fixed set of questions and run both modes with the same checkpoint, template, and maximum output budget. Record the total generated tokens, time to first token, total latency, answer correctness, and whether the model exhausted the budget before producing a final answer. A mode that improves a hard mathematics test may add cost without improving a short extraction task. If a serving runtime handles the mode marker incorrectly, the comparison is invalid; inspect the serialized prompt or a known vendor test to verify the selected mode.
+## Evaluate Publisher Claims Against the Intended Work
 
-For multilingual use, include native-speaker review of representative questions in the languages that matter to the product. Qwen's release claims support for many languages and dialects, but coverage and quality are not uniform. A translated benchmark can also miss errors in local terminology. The organization should test the exact model size it plans to deploy, not extrapolate from the flagship MoE model.
+The Qwen release reports publisher-run comparisons across mathematics, coding, general capabilities, and agent tasks (Qwen Team, 2025). Those charts describe the publisher's test conditions and should not be copied as precise local performance estimates. A plotted result for the flagship checkpoint cannot establish the quality of a smaller model or a third-party 4-bit conversion. Record whether a claim comes from a publisher, independent evaluator, or your own workload.
 
-### Supply chain and licensing
+Construct a held-out test set for the intended use: code edits, documentation questions, multilingual support, long-context retrieval, or tool proposals. Use the same cases and rubric for every model under comparison. Track answer accuracy, unsupported claims, refusal behavior, prompt-injection response, token count, time to first token, total latency, and peak memory. Review severe failure classes separately from an aggregate score.
 
-The original Qwen3 release states Apache 2.0 licensing for its released checkpoints. Verify the license on the exact repository and revision selected because later derivatives and third-party quantizations can carry different terms. Record checksum, publisher, conversion history, and model card. A model file is an executable input to a runtime in the broad sense that parsers and loaders process it; use maintained loaders and avoid untrusted serialization formats in sensitive environments. Keep local model access separate from application tool credentials.
+For multilingual work, include native-speaker or qualified domain review of the languages and terminology that matter. A family-level claim of broad language coverage does not guarantee that a selected small checkpoint handles specialized operational vocabulary. Likewise, a context-window value in a model card does not prove that a local server configured with a shorter window can use the full length. Test the actual endpoint and its serialized prompts.
 
-With **Ollama**, choose an exact Qwen3 tag from its model library, inspect the tag's description and size, and run `ollama run <exact-tag>`. The placeholder must be replaced with a tag that exists at the time of installation. With **LM Studio**, search the in-app model catalogue for the exact Qwen3 checkpoint and quantization, download it, load it, and run a local evaluation prompt. These are separate runtimes with different packaging and default templates. Verify their current model pages before using a command in production (Ollama, n.d.; LM Studio, n.d.).
+## Deploy Weights Without Granting Tool Authority
 
-Local model hosting does not remove application-level security obligations. Restrict the server listener, assess downloaded weights and model files, and make tool credentials available only to a policy-enforcing application layer. If a model is used to summarize sensitive material, document where prompts, outputs, and logs are stored.
+Acquire model files from the publisher's repository or a trusted distribution path, and record revision, license, format, and checksum. A converted or quantized artifact needs its own provenance, not just the base checkpoint's name. Use maintained parsers and loaders in the intended environment. The model card's Apache 2.0 label applies to the specified official checkpoint; verify the terms of any derivative or packaging separately (Qwen Team, n.d.).
 
-## References
+Serving choices include local frameworks and hosted APIs, each with different templates, limits, and data paths. Qwen's release documentation describes several serving approaches, including vLLM, SGLang, Ollama, and LM Studio (Qwen Team, 2025). The fact that a runtime can load a model does not establish that it implements the publisher's mode switch identically. Inspect the runtime's current documentation and a controlled output before using it for production comparisons.
 
-LM Studio. (n.d.). *LM Studio documentation*. Retrieved November 29, 2026, from https://lmstudio.ai/docs/app
+If Qwen3 is used with tools, the model proposes a call; it does not authorize one. The host application must parse arguments, check the user's rights, restrict destinations, execute the call, and record the result. Retrieved files and tool responses remain lower-trust data even when they appear near model instructions. An open-weight model does not remove the need for access controls, safe listeners, secret isolation, and [prompt-injection](prompt-injection.md) defenses.
 
-Ollama. (n.d.). *Ollama documentation*. Retrieved November 29, 2026, from https://docs.ollama.com/
+![Deployment boundary separates publisher weights, runtime and template, application policy, and external tools](../media/diagrams/qwen3-model-family-boundaries.svg)
+
+*Figure 3. Model packaging and tool permission are separate operational boundaries. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of Qwen documentation and repository security principles; no deployment was assessed.*
+
+## Record Reproducible Results and Known Limits
+
+Keep an experiment record with the checkpoint revision, tokenizer, chat template, selected mode, quantization, runtime version, device, context setting, sampling options, and test cases. Include the source and revision of any adapter. A result labeled only “Qwen3 30B” leaves too many variables unexplained. If two machines disagree, compare their prompt serialization and artifact identities before attributing the difference to hardware.
+
+Measure memory and latency at the expected context length and concurrency rather than quoting another user's device. For a local deployment, check listener exposure and whether the application sends prompts to any remote service. For a hosted endpoint, inspect provider data handling and version guarantees. Document limitations in the selected checkpoint's model card and independently validate performance on the organization's material.
+
+The 2025 release is a historical point in a changing family. Later cards may introduce specialized instruct or thinking checkpoints and different context support. Do not merge their specifications into the original release without naming the checkpoint. The claims in this article were checked against the Qwen release and official card, but no model artifact, runtime command, or output was tested here.
+
+## What's Next?
+
+Select one exact Qwen3 checkpoint and record its official card, license, revision, expected mode, and intended runtime. Estimate the hardware envelope, then test representative tasks with the real prompt template and output budget. Keep publisher claims separate from your observed results.
+
+Before adding tools or sensitive data, put a policy-enforcing application layer between the model and every external action. Test the selected model, mode, quantization, and runtime together after each change. Independent model, licensing, and security review remains pending for this revision.
+
+## Related Articles
+
+- [Model quantization](model-quantization.md)
+- [Model evaluation practice](model-evaluation-practice.md)
+- [Self-hosted AI](self-hosted-ai.md)
+
+## Sources and References
 
 Qwen Team. (2025, April 29). *Qwen3: Think deeper, act faster*. https://qwenlm.github.io/blog/qwen3/
 
-## See also
+Qwen Team. (n.d.). *Qwen3-30B-A3B model card*. Hugging Face. https://huggingface.co/Qwen/Qwen3-30B-A3B
 
-[Model evaluation](model-evaluation-practice.md) · [Self-hosted AI](self-hosted-ai.md) · [Model quantization](model-quantization.md)
+## About the Author
+
+Wiki of Ohara Editorial maintains practitioner-focused technical reference articles. This revision synthesizes the Qwen publisher's release and model card while distinguishing published specifications from local observations. No individual credential, benchmark result, or independent reviewer is asserted.

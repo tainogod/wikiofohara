@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Choose the exact Qwen3 variant">
+<title>Choose the exact Qwen3 variant</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Choose the exact Qwen3 variant</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Architecture and thinking mode are different deployment choices</text>
+<rect x="90" y="235" width="430" height="335" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Dense checkpoints</text>
+<text x="118" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">multiple model sizes</text>
+<text x="118" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">weights active per token</text>
+<text x="118" y="411" font-family="Arial,sans-serif" font-size="23" fill="#183047">fit to task and memory</text>
+<rect x="585" y="235" width="430" height="335" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="613" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">MoE checkpoints</text>
+<text x="613" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">30B-A3B and 235B-A22B</text>
+<text x="613" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">selected experts per token</text>
+<text x="613" y="411" font-family="Arial,sans-serif" font-size="23" fill="#183047">store all weights</text>
+<rect x="1080" y="235" width="430" height="335" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="1108" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Operating mode</text>
+<text x="1108" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">thinking or non-thinking</text>
+<text x="1108" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">template-sensitive</text>
+<text x="1108" y="411" font-family="Arial,sans-serif" font-size="23" fill="#183047">evaluate each task</text>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Original April 2025 family; later derivatives need separate model cards.</text>
+</svg>
