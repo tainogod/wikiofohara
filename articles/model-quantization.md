@@ -1,55 +1,89 @@
-# Model quantization
+# How Model Quantization Changes Memory, Speed, and Inference Quality
 
-> **Last updated:** 2026-11-29 08:34 UTC
+*Understand weight and activation precision, post-training conversion, capacity estimates, and the workload tests needed before deploying a quantized AI model.*
 
-> **Status:** Researched draft; independent review pending. **Source check:** 2026-11-28. **Scope:** Numerical precision reduction for model storage and inference.
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-**Quantization** maps numerical values used by a model to a smaller set of representable values. In large language models, it often reduces weight storage from a higher-precision floating-point representation to fewer bits per weight. This can reduce memory footprint and sometimes improve inference throughput, but results depend on the quantization method, kernels, hardware, and workload. Frantar et al. (2023) presented GPTQ as a post-training method for quantizing transformer weights using approximate second-order information.
+![High-precision model weights pass through a quantizer to a smaller artifact, then a runtime where quality, memory, and speed are measured](../media/diagrams/model-quantization-feature.svg)
 
-## Representation and error
+*Figure 1. Conversion creates a new artifact that needs its own deployment evaluation. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of Frantar et al. (2023), Hugging Face documentation, and torchao guidance; no benchmark is depicted.*
 
-A simple affine quantizer maps a real value `x` to an integer `q = clamp(round(x/s) + z, qmin, qmax)`, where `s` is scale and `z` is zero point. Approximate reconstruction is `x̂ = s(q − z)`. The difference `x − x̂` is quantization error. The scale can be chosen for an entire tensor or for smaller groups. Smaller groups preserve local numerical range better but need more metadata and may complicate kernels.
+Model quantization represents numerical model values with fewer or differently allocated bits. For language models, a common goal is to store weights more compactly so a checkpoint fits in available memory. Reduced storage does not by itself establish faster inference or acceptable answer quality; those outcomes depend on the algorithm, runtime kernel, hardware, and workload (Hugging Face, n.d.).
 
-```mermaid
-flowchart LR
-  A[Trained higher-precision weights] --> B[Calibration or error estimation]
-  B --> C[Quantized values plus scales]
-  C --> D[Compatible inference kernel]
-  D --> E[Quality and latency evaluation]
-```
+Four-bit can conceal different formats. A checkpoint may have four-bit weight groups while embeddings, normalization tensors, scales, activations, and the key/value cache use other representations. The file may be small yet require substantial runtime memory for context and concurrent requests. A deployment decision needs measurements of the exact converted artifact, not only its nominal bit width (Hugging Face, n.d.).
 
-*Figure 1. Original post-training quantization workflow. Specific methods differ in how they estimate and compensate for error.*
+This article explains the numerical mapping, distinguishes post-training quantization from quantization-aware training, and works through a capacity estimate. It then shows how to compare a converted model with its source checkpoint under matched conditions. The 20-billion-parameter example is hypothetical arithmetic rather than a hardware test. No model was converted, loaded, or benchmarked for this revision.
 
-Post-training quantization modifies an already trained checkpoint. Quantization-aware training exposes the training process to approximated low-precision effects so the model can adapt. Weight-only quantization and weight-plus-activation quantization affect different parts of the execution path. A nominal “4-bit model” may still contain higher-precision embeddings, normalization layers, scales, activations, and key/value cache. Memory savings therefore cannot be inferred by multiplying total file size by `4/16` without examining the format.
+## Represent Weights With Scales and Limited Codes
 
-GPTQ processes weights to reduce the effect of quantization error on layer outputs under its calibration assumptions. The authors reported quantizing very large models to three or four bits per weight with small degradation in their evaluated settings and speedups on particular GPUs (Frantar et al., 2023). Those results are method and hardware specific. A deployment should measure its own quality and end-to-end latency, including tokenization, prefill, decoding, batching, and memory pressure.
+A basic affine quantizer maps a real value `x` to an integer code `q = clamp(round(x / s) + z, qmin, qmax)`. Here `s` is a positive scale, `z` is a zero point, and the bounds define the available integer codes. Reconstruction uses `x̂ = s(q − z)`, so `x − x̂` is one way to express quantization error. This simple formula explains the information loss, but production formats may use symmetric codes, nonuniform mappings, or other packing schemes. It should not be mistaken for the exact implementation of every four-bit model.
 
-## Failure and evaluation
+Scale selection sets the range that the codes can represent. One scale for a large tensor is compact but can let a few extreme values reduce effective resolution for the rest. Per-channel or grouped scales can better match local ranges, at the cost of extra metadata and potentially more complicated kernels. Rounding and clipping both introduce error, and a small average weight error does not guarantee a small change in a decisive output token. Quantization method and grouping are therefore part of the artifact identity, not optional filename decoration (Frantar et al., 2023).
 
-### Worked capacity estimate
+Weight-only methods store low-precision weights while leaving activations in a higher compute precision; a kernel reconstructs or otherwise handles weights during multiplication. Weight-and-activation methods lower both and can use low-precision arithmetic directly when the hardware supports it. Hugging Face documentation distinguishes these paths and notes that a weight-only method can save memory without always increasing speed. Whether reading fewer bytes outweighs conversion work depends on prefill, decoding, batching, and the target device (Hugging Face, n.d.).
 
-Suppose a checkpoint has 20 billion parameters and all weights are stored at 16 bits. A naive weight-only estimate is 40 billion bytes, or about 37.3 GiB. Four bits per weight would suggest 10 billion bytes, or about 9.3 GiB, before scales, zero points, unquantized tensors, cache, and runtime buffers. This is an illustration of arithmetic, not a promise that an actual 20B model will fit in 10 GiB. The exact file format and architecture determine the real memory footprint. The [gpt-oss](gpt-oss-model-family.md) card, for example, reports a 12.8 GiB checkpoint for its nominal 20B member, reflecting a specific mixed-format release rather than the naive four-bit estimate.
+## Choose a Conversion Method for the Intended Runtime
 
-### Deployment comparison
+Post-training quantization converts a trained checkpoint without repeating the full training process. Some methods use calibration examples or error estimates to select a representation, while simpler ones round values directly. GPTQ, for example, uses an approximate second-order error-compensation approach for transformer weights and reported three- and four-bit results under its own models and evaluation conditions (Frantar et al., 2023). Its paper does not establish that every model or task tolerates the same bit width.
 
-Prepare a held-out set with the application's normal questions and difficult cases. Run the original checkpoint and each quantized candidate through the same serving runtime and prompt template. Measure exact-answer accuracy, unsupported claims, tool-call correctness, time to first token, output throughput, and peak memory at intended concurrency. If a four-bit build gives lower latency but changes an access-control decision in an agent workflow, the aggregate speed gain does not justify deployment. Keep the model revision and quantization recipe in the release record so a reported failure can be reproduced.
+Quantization-aware training exposes a model to approximated low-precision effects during training or fine-tuning so it can adapt before the final conversion. torchao describes fake quantization for that purpose and distinguishes it from post-training conversion to a lower-bit representation (PyTorch, n.d.). Training access, compute budget, and artifact requirements may make one route more practical than another. A method label alone cannot establish which pipeline produced a downloaded checkpoint.
 
-Some tasks and layers are more sensitive to precision reduction than aggregate benchmark scores reveal. Evaluate rare tokens, long contexts, numerical reasoning, code, multilingual inputs, and safety behaviors when those matter to the product. Record the base checkpoint, quantizer version, calibration set, bit width, group size, kernel, hardware, and exact benchmark. Compare against an unquantized baseline with the same prompts and decoding configuration.
+The deployment format must also match the serving runtime. Hugging Face Transformers supports several quantization configurations, while llama.cpp documents `llama-quantize` for converting a GGUF model to a selected scheme (Hugging Face, n.d.; llama.cpp contributors, n.d.). The format and quantizer may change which tensors remain at higher precision and which kernels run on a given CPU or GPU. Check supported architecture, tokenizer, chat template, and any multimodal components before comparing results. A successful conversion command is only the start of validation.
 
-Quantization can make a model fit on a device while leaving no room for the context cache or concurrent requests. Conversely, low precision is not automatically faster if the device lacks efficient kernels or repeatedly dequantizes values. Test peak memory under the maximum intended context and concurrency, not only on a short single-request example. Related subjects include [transformer architecture](transformer-architecture.md), [low-rank adaptation](low-rank-adaptation.md), and [AI infrastructure](../infrastructure/ai-systems.md).
+![Method comparison showing post-training conversion, quantization-aware training, and runtime compatibility checks](../media/diagrams/model-quantization-methods.svg)
 
-### Numerical sensitivity
+*Figure 2. Conversion paths differ in required work and still converge on runtime validation. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original comparison based on the GPTQ paper, torchao QAT guidance, and llama.cpp documentation; no method is ranked.*
 
-Quantization error is not distributed uniformly across a network. A small error in a layer that influences a decisive token can matter more than a larger average error elsewhere. Calibration examples should resemble the intended workload, including long contexts and specialized vocabulary. Compare the same base model under multiple bit widths before declaring a format acceptable. A file-size reduction is a storage result; a quality result requires task evaluation, and a speed result requires a runtime measurement on the target device.
+## Calculate Capacity Without Promising a Fit
 
-### Conversion and artifact integrity
+Suppose a hypothetical dense checkpoint contains 20 billion parameters and every weight occupies 16 bits. Multiplying parameters by two bytes gives 40 billion bytes, about 37.25 GiB, for weights alone. Four bits per weight gives a theoretical 10 billion bytes, about 9.31 GiB, before scales, zero points, unquantized tensors, padding, metadata, and runtime allocations. These numbers are unit conversions, not predictions of an actual model file or device footprint. They do not include memory for activations or the key/value cache.
 
-A quantized artifact should have a traceable origin. Record the source checkpoint revision, converter and version, quantization method, calibration data category, output format, and hash. Validate that the converted model still uses the intended tokenizer and chat template. A filename such as `model-q4` is insufficient: several four-bit methods can use different group sizes, outlier handling, and kernels. When sharing an artifact, publish its license and conversion recipe where permitted. A later benchmark should name that artifact exactly, because the original full-precision model's score does not establish the converted model's score.
+Consider a local assistant whose model file fits within device memory but whose long documents create a large context cache. Short single-request tests may succeed while realistic concurrent requests exceed capacity or cause paging. Test the longest intended context, expected number of users, and both prefill and decoding phases. Record time to first token, sustained output rate, and failures at the workload boundary. A speed claim requires those actual observations on the intended device.
 
-## References
+The arithmetic in this example was checked with byte-to-GiB conversion, using 2³⁰ bytes per GiB. It assumes dense weights and uniform precision solely to make the calculation transparent. It says nothing about quality, runtime kernel efficiency, or whether a specific 20-billion-parameter architecture fits in any particular GPU. Those questions need an identified checkpoint and measured run.
 
-Frantar, E., Ashkboos, S., Hoefler, T., & Alistarh, D. (2023). *GPTQ: Accurate post-training quantization for generative pre-trained transformers*. International Conference on Learning Representations. https://arxiv.org/abs/2210.17323
+## Measure Quality and Performance Under Matched Conditions
 
-## Verification record
+Run the source checkpoint and each quantized candidate with the same task set, prompt template, tokenizer, tool policy, decoding settings, and serving conditions where possible. Report any difference the runtime cannot hold constant. Evaluate correctness, unsupported claims, tool-call validity, and abstention when those matter to the application. Use a held-out workload that includes rare tokens, long context, code, numerical tasks, and languages relevant to users. An average score can conceal a regression in a high-risk slice.
 
-Paper title, authors, method description, and publication venue were checked against the primary preprint page. The equations and diagram describe a general quantization workflow and are original synthesis. No hardware benchmark was reproduced. Independent review remains pending.
+Latency has more than one component. Prompt prefill and token-by-token decoding can stress different parts of a device, and batching can change the balance between memory traffic and computation. Hugging Face notes that weight-only methods can benefit memory-bound generation yet pay dequantization costs, whereas weight-and-activation methods require compatible low-precision arithmetic (Hugging Face, n.d.). Measure time to first token, throughput, peak memory, and error rate at expected concurrency. State the hardware, runtime version, and kernel path with the numbers.
+
+Quantization may alter behavior in ways a generic benchmark misses. A small change in token probabilities can affect a code patch, numerical answer, or access-control decision more than a broad language score suggests. Compare failure examples and task-specific metrics with the source model, then decide whether the capacity benefit justifies observed regressions. Frantar et al. (2023) reported results for GPTQ under specified models and tasks; those published measurements are evidence about their experiments, not about an untested deployment here.
+
+![Decision table connecting measured memory, task quality, runtime speed, and artifact provenance to deployment questions](../media/diagrams/model-quantization-decision.svg)
+
+*Figure 3. Storage, behavior, speed, and provenance require separate evidence. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial decision aid derived from the cited primary sources; no measured values or pass thresholds are implied.*
+
+## Preserve Artifact Identity Through Release
+
+A converted checkpoint is a new artifact. Record its parent revision, conversion tool and version, recipe, output format, file digest, tokenizer, and applicable license. A name such as `model-q4` does not distinguish group size, outlier handling, or kernel expectations. The [model artifact integrity](model-artifact-integrity.md) entry explains why source identity and digest verification matter independently of model quality. A benchmark report should name the converted file exactly.
+
+Validate that the target runtime loads the intended artifact and applies the correct prompt format. For a multimodal model, check whether an auxiliary projector or encoder requires separate conversion; llama.cpp documents that the language-model portion and multimodal components may follow different paths (llama.cpp contributors, n.d.). A successful load still leaves functional and performance questions open. Keep a rollback artifact and deployment record so a regression can be tied to a particular conversion.
+
+Finally, rerun relevant tests after changing the quantizer, kernel, context length, runtime, or hardware. Such changes can alter memory and speed even when the model name and nominal bit width stay the same. Preserve previous measurements and their conditions for honest comparison. This article checked the arithmetic and source documentation; it did not run a converter, load a model, or reproduce a benchmark.
+
+## What's Next?
+
+For an actual deployment, first identify the source checkpoint and the memory limit of the intended device. Choose a supported conversion scheme, capture the recipe and digest, and measure file size and peak memory at realistic context and concurrency. Then compare task quality and latency with the source model under matched settings. A smaller file is useful only if the complete application still meets its requirements.
+
+Keep the quantized candidate's test record with the artifact and review any task-specific regressions before release. Recheck after runtime or hardware changes, and state which published findings belong to the original paper rather than your own system. Independent technical review remains pending for this article. No deployment conclusion should be inferred from its illustrative capacity calculation.
+
+## Related Articles
+
+- [Model artifact integrity](model-artifact-integrity.md)
+- [Transformer architecture](transformer-architecture.md)
+- [Model evaluation practice](model-evaluation-practice.md)
+
+## Sources and References
+
+Frantar, E., Ashkboos, S., Hoefler, T., & Alistarh, D. (2023). GPTQ: Accurate post-training quantization for generative pre-trained transformers. *International Conference on Learning Representations*. https://arxiv.org/abs/2210.17323
+
+Hugging Face. (n.d.). *Quantization concepts*. https://huggingface.co/docs/transformers/quantization/concept_guide
+
+llama.cpp contributors. (n.d.). *Quantize the GGUF*. https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md
+
+PyTorch. (n.d.). *Quantization-aware training*. https://docs.pytorch.org/ao/stable/workflows/qat.html
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft for the wiki. No individual author credential, independent model-systems review, or live hardware benchmark is claimed.

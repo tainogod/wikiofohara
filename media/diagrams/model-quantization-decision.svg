@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Four claims need four kinds of evidence">
+<title>Four claims need four kinds of evidence</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Four claims need four kinds of evidence</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Do not infer deployment quality from a small file</text>
+<rect x="90" y="220" width="690" height="240" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="275" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Storage</text>
+<text x="118" y="322" font-family="Arial,sans-serif" font-size="23" fill="#183047">Artifact bytes and format</text>
+<text x="118" y="359" font-family="Arial,sans-serif" font-size="23" fill="#183047">What was converted?</text>
+<rect x="820" y="220" width="690" height="240" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="848" y="275" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Memory</text>
+<text x="848" y="322" font-family="Arial,sans-serif" font-size="23" fill="#183047">Peak use at target context</text>
+<text x="848" y="359" font-family="Arial,sans-serif" font-size="23" fill="#183047">Does it fit under load?</text>
+<rect x="90" y="510" width="690" height="240" rx="22" fill="#f8dada" stroke="#183047" stroke-width="2"/>
+<text x="118" y="565" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Behavior</text>
+<text x="118" y="612" font-family="Arial,sans-serif" font-size="23" fill="#183047">Task failures and quality slices</text>
+<text x="118" y="649" font-family="Arial,sans-serif" font-size="23" fill="#183047">What changed from source?</text>
+<rect x="820" y="510" width="690" height="240" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="848" y="565" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Speed</text>
+<text x="848" y="612" font-family="Arial,sans-serif" font-size="23" fill="#183047">Prefill, decode, concurrency</text>
+<text x="848" y="649" font-family="Arial,sans-serif" font-size="23" fill="#183047">Is it faster here?</text>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Conceptual diagram; no measured data</text>
+</svg>
