@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Windows Service Security: Rights and Runtime Identity",
+  "meta_description": "Separate Windows service object rights from runtime identity, executable protection, service SIDs, network access, and lifecycle verification.",
+  "slug": "windows-service-security",
+  "primary_keyword": "Windows service security",
+  "secondary_keywords": [
+    "service object ACL",
+    "service logon account",
+    "service SID",
+    "SERVICE_CHANGE_CONFIG",
+    "service hardening"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "Windows",
+    "services",
+    "access control",
+    "least privilege",
+    "service identity",
+    "endpoint security"
+  ],
+  "excerpt": "Windows service security has two major boundaries: the rights to manage the service object and the rights held by its running process. Executable and configuration permissions add another path. This article explains these relationships and a lifecycle review method; no live host was tested.",
+  "social_copy": "Who can reconfigure a service and what its process can access are different questions. Check the service DACL, loaded code path, logon token, and remote grants together.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/windows-service-security-feature.svg",
+      "description": "service management and runtime paths"
+    },
+    {
+      "filename": "media/diagrams/windows-service-security-boundaries.svg",
+      "description": "service object code and token boundaries"
+    },
+    {
+      "filename": "media/diagrams/windows-service-security-review.svg",
+      "description": "service lifecycle review"
+    }
+  ],
+  "publication_iso": "2026-12-01T12:07:27-08:00",
+  "publication_evidence": "Original publication Git commit 0fe641e81d5d3280fea4d49497ea14e9ece38351 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1769,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Microsoft Learn primary service rights, service logon account, service user account, and service SID documentation. Article structure, internal links, metadata JSON, SVG XML, and repository checks performed locally. No Windows service or host test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent Windows service-security review",
+    "No live service, token, ACL, or lifecycle test",
+    "Visual content not independently reviewed"
+  ]
+}
