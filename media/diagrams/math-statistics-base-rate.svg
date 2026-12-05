@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Base-rate arithmetic</title>
+<desc id="desc">Hypothetical 100,000-event detector. Incidents 100 total, True alerts 90 detected, Ordinary 99,900 total, False alerts 999 flagged</desc>
+<rect width="1600" height="900" fill="#111629"/>
+<text x="90" y="160" font-family="Arial,sans-serif" font-size="65" fill="#ffffff">Base-rate arithmetic</text>
+<text x="90" y="225" font-family="Arial,sans-serif" font-size="32" fill="#cbd8ef">Hypothetical 100,000-event detector</text>
+<rect x="90" y="340" width="335" height="250" rx="22" fill="#293d65" stroke="#a9a7f5" stroke-width="3"/>
+<text x="115" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Incidents</text>
+<text x="115" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e0e8f5">100 total</text>
+<path d="M 430 465 L 455 465" stroke="#a9a7f5" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="465" y="340" width="335" height="250" rx="22" fill="#293d65" stroke="#a9a7f5" stroke-width="3"/>
+<text x="490" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">True alerts</text>
+<text x="490" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e0e8f5">90 detected</text>
+<path d="M 805 465 L 830 465" stroke="#a9a7f5" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="840" y="340" width="335" height="250" rx="22" fill="#293d65" stroke="#a9a7f5" stroke-width="3"/>
+<text x="865" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Ordinary</text>
+<text x="865" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e0e8f5">99,900 total</text>
+<path d="M 1180 465 L 1205 465" stroke="#a9a7f5" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1215" y="340" width="335" height="250" rx="22" fill="#293d65" stroke="#a9a7f5" stroke-width="3"/>
+<text x="1240" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">False alerts</text>
+<text x="1240" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e0e8f5">999 flagged</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#a9a7f5"/></marker></defs>
+<text x="90" y="760" font-family="Arial,sans-serif" font-size="24" fill="#b4c2d8">Original editorial teaching diagram • examples are illustrative</text></svg>

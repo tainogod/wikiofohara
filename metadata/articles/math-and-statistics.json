@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Math and Statistics for AI and Security Evaluation",
+  "meta_description": "Understand vectors, optimization, base rates, calibration, sampling, and distribution shift when evaluating AI systems and security detection claims.",
+  "slug": "math-and-statistics",
+  "primary_keyword": "math and statistics for AI",
+  "secondary_keywords": [
+    "AI model evaluation",
+    "security base rate",
+    "probability calibration",
+    "vector similarity",
+    "distribution shift"
+  ],
+  "category": "AI and security foundations",
+  "tags": [
+    "mathematics",
+    "statistics",
+    "AI evaluation",
+    "security metrics",
+    "probability",
+    "embeddings",
+    "calibration"
+  ],
+  "excerpt": "Mathematics helps practitioners inspect AI and security claims rather than accept a headline percentage. This guide explains vector similarity, optimization objectives, base rates, calibration, sampling uncertainty, and distribution shift. Its worked alert example is explicitly hypothetical and its arithmetic is checked, while model training and deployment measurement remain outside scope.",
+  "social_copy": "A detector can catch 90% of incidents and still produce an alert queue dominated by false positives. Ask for prevalence, denominator, labels, and uncertainty.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/math-statistics-feature.svg",
+      "description": "five mathematical lenses"
+    },
+    {
+      "filename": "media/diagrams/math-statistics-evaluation.svg",
+      "description": "training and held-out evaluation separation"
+    },
+    {
+      "filename": "media/diagrams/math-statistics-base-rate.svg",
+      "description": "hypothetical alert counts"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of science/math-and-statistics.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1785,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI RMF 1.0, NIST/SEMATECH statistics handbook, and scikit-learn model-evaluation and calibration documentation. Independently calculated hypothetical precision as 90/(90+999)=0.08264462809917356 using Python. Structure, links, SVG XML, metadata, and repository checks performed locally. No live model training or detector evaluation.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent statistics or visual review",
+    "No live model or detector evaluation",
+    "No real-world prevalence or calibration measurement"
+  ]
+}
