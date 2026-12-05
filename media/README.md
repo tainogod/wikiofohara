@@ -1,36 +1,3 @@
-Warning: truncated output (original token count: 15247)
-Total output lines: 263
-
-Warning: truncated output (original token count: 15258)
-Total output lines: 262
-
-Warning: truncated output (original token count: 15245)
-Total output lines: 261
-
-Warning: truncated output (original token count: 15228)
-Total output lines: 259
-
-Warning: truncated output (original token count: 15227)
-Total output lines: 256
-
-Warning: truncated output (original token count: 15246)
-Total output lines: 255
-
-Warning: truncated output (original token count: 17321)
-Total output lines: 291
-
-Warning: truncated output (original token count: 16242)
-Total output lines: 274
-
-Warning: truncated output (original token count: 16224)
-Total output lines: 272
-
-Warning: truncated output (original token count: 16233)
-Total output lines: 271
-
-Warning: truncated output (original token count: 16063)
-Total output lines: 265
-
 # Media library
 
 > **Last updated:** 2026-11-29 08:34 UTC
@@ -154,7 +121,9 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/dast-coverage.svg` | [Dynamic application security testing](../articles/dynamic-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/dast-findings.svg` | [Dynamic application security testing](../articles/dynamic-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
-| `diagrams/email-authentication-feature.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md…247 tokens truncated…6-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/email-authentication-feature.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/email-authentication-alignment.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/email-authentication-diagnosis.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/low-rank-adaptation-deployment.svg` | [Low-rank adaptation](../articles/low-rank-adaptation.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
 For external images, record author, title, source URL, license, modifications, and attribution text before use. A citation does not by itself grant permission to reuse an image.
@@ -260,3 +229,6 @@ For external images, record author, title, source URL, license, modifications, a
 | diagrams/threat-modeling-with-stride-feature.svg | [Article](../articles/threat-modeling-with-stride.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/threat-modeling-with-stride-questions.svg | [Article](../articles/threat-modeling-with-stride.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/threat-modeling-with-stride-decisions.svg | [Article](../articles/threat-modeling-with-stride.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/tls-1-3-handshake-feature.svg | [Article](../articles/tls-1-3-handshake.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/tls-1-3-handshake-keys.svg | [Article](../articles/tls-1-3-handshake.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/tls-1-3-handshake-modes.svg | [Article](../articles/tls-1-3-handshake.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |

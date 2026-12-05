@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "TLS 1.3 Handshake: Messages, Keys, and Identity",
+  "meta_description": "Follow the TLS 1.3 full handshake, key derivation, certificate identity checks, resumption, and early-data limits using the current RFC 9846 specification.",
+  "slug": "tls-1-3-handshake",
+  "primary_keyword": "TLS 1.3 handshake",
+  "secondary_keywords": [
+    "TLS key schedule",
+    "ClientHello ServerHello",
+    "certificate identity verification",
+    "TLS resumption",
+    "0-RTT replay"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "TLS 1.3",
+    "network security",
+    "cryptography",
+    "certificates",
+    "key exchange",
+    "0-RTT",
+    "RFC 9846"
+  ],
+  "excerpt": "The TLS 1.3 full handshake negotiates parameters, derives separate traffic secrets, and authenticates the server before ordinary protected application traffic. This article follows the message order and identity checks in current RFC 9846, then explains resumption and early-data exceptions. No live TLS connection or certificate test was performed.",
+  "social_copy": "TLS 1.3 encryption is only part of the story. Trace the key exchange, verify the intended service identity, and treat resumption and 0-RTT as separate paths.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/tls-1-3-handshake-feature.svg",
+      "description": "simplified full handshake message flow"
+    },
+    {
+      "filename": "media/diagrams/tls-1-3-handshake-keys.svg",
+      "description": "phase and direction traffic secrets"
+    },
+    {
+      "filename": "media/diagrams/tls-1-3-handshake-modes.svg",
+      "description": "full resumption and early-data paths"
+    }
+  ],
+  "publication_iso": "2026-12-02T00:06:53-08:00",
+  "publication_evidence": "Original publication Git commit 4cb67d64497227cd2a86cd9a7addd20eaa22e5df author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1684,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked RFC 9846 current TLS 1.3 specification and obsolescence of RFC 8446, RFC 9525 service identity, and RFC 9325 TLS operational guidance. Local article structure, related links, metadata JSON, SVG XML, and repository checks performed. No TLS handshake, certificate, or 0-RTT test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent TLS protocol review",
+    "No live packet trace or wrong-name/untrusted-issuer certificate test",
+    "No resumption or early-data replay test",
+    "Visual content not independently reviewed"
+  ]
+}
