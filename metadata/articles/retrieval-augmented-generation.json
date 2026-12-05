@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Retrieval Augmented Generation: Evidence to Answers",
+  "meta_description": "Understand how RAG indexes sources, retrieves authorized passages, generates grounded answers, and tests stale data, unsupported citations, and injection.",
+  "slug": "retrieval-augmented-generation",
+  "primary_keyword": "retrieval augmented generation",
+  "secondary_keywords": [
+    "RAG architecture",
+    "dense passage retrieval",
+    "hybrid search",
+    "RAG evaluation",
+    "RAG citation grounding"
+  ],
+  "category": "AI retrieval",
+  "tags": [
+    "RAG",
+    "retrieval",
+    "generation",
+    "dense search",
+    "hybrid search",
+    "citations",
+    "AI security"
+  ],
+  "excerpt": "Retrieval-augmented generation gives a language model external passages at query time. This article traces the source-to-answer workflow, compares lexical and dense retrieval, and works through a fictional stale-policy failure. It separates retrieval accuracy from answer grounding and documents authorization, freshness, and prompt-injection checks needed before deployment.",
+  "social_copy": "RAG adds relevant passages, but a fluent answer can still use stale, unauthorized, or hostile text. Trace each claim back to the source revision and test retrieval separately from generation.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/retrieval-augmented-generation-feature.svg",
+      "description": "source-to-answer workflow"
+    },
+    {
+      "filename": "media/diagrams/retrieval-augmented-generation-retrieval.svg",
+      "description": "lexical and dense candidate paths with authorization"
+    },
+    {
+      "filename": "media/diagrams/retrieval-augmented-generation-failures.svg",
+      "description": "four distinct failure stages"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1784,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Lewis et al. 2020 NeurIPS paper for RAG-Sequence and RAG-Token formulations; Karpukhin et al. 2020 ACL Anthology paper for dense passage retrieval and separate retrieval evaluation; current Microsoft Learn Foundry IQ hybrid-query documentation for lexical/vector fusion. Article structure, links, JSON, SVG XML, and repository checks performed locally. No retrieval system operated or benchmark reproduced.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent information-retrieval or AI-security review",
+    "No live indexing, permission, citation, or prompt-injection test",
+    "No benchmark or latency measurements",
+    "Visual content not independently reviewed"
+  ]
+}

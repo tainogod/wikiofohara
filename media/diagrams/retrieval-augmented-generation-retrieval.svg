@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Relevance has several signals">
+<title>Relevance has several signals</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Relevance has several signals</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Exact terms and semantic matches still need permission checks</text>
+<rect x="90" y="235" width="410" height="330" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Lexical search</text>
+<text x="118" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">identifiers and terms</text>
+<text x="118" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">ranked candidates</text>
+<rect x="585" y="235" width="410" height="330" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="613" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Dense search</text>
+<text x="613" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">query embedding</text>
+<text x="613" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">semantic candidates</text>
+<rect x="1080" y="235" width="410" height="330" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="1108" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Selection</text>
+<text x="1108" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">permission + status</text>
+<text x="1108" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">rerank and dedupe</text>
+<path d="M500 400 L575 400" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M995 400 L1070 400" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Search designs vary; no ranking score or measured recall is represented.</text>
+</svg>
