@@ -63,6 +63,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [AI deployment checklist](../security/ai-deployment-checklist.md) — checklist
 - [Threat modeling](../security/threat-modeling.md) — subject article
 
+- [GitHub CodeQL code scanning](../articles/github-codeql-code-scanning.md) — security tool profile
+
 ## Information technology and infrastructure
 
 - [Self-hosted AI](../articles/self-hosted-ai.md) — article

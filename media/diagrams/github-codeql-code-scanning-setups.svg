@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Three CodeQL setup paths">
+<title>Three CodeQL setup paths</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<text x="80" y="110" font-family="Arial" font-size="47" font-weight="bold" fill="#183047">Three CodeQL setup paths</text>
+<text x="80" y="160" font-family="Arial" font-size="24" fill="#496477">Choose based on build and configuration needs</text>
+<rect x="80" y="255" width="430" height="335" rx="20" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="102" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Default</text>
+<text x="102" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">automatic choices</text>
+<text x="102" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">inspect scan status</text>
+<text x="102" y="365" dy="90" font-family="Arial" font-size="22" fill="#183047">verify file coverage</text>
+<rect x="585" y="255" width="430" height="335" rx="20" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="607" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Advanced</text>
+<text x="607" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">versioned workflow</text>
+<text x="607" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">custom build steps</text>
+<text x="607" y="365" dy="90" font-family="Arial" font-size="22" fill="#183047">query packs</text>
+<rect x="1090" y="255" width="430" height="335" rx="20" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="1112" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">External CLI</text>
+<text x="1112" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">CI-owned execution</text>
+<text x="1112" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">database + queries</text>
+<text x="1112" y="365" dy="90" font-family="Arial" font-size="22" fill="#183047">upload results</text>
+<text x="80" y="840" font-family="Arial" font-size="20" fill="#496477">Deployment path does not itself prove complete extraction.</text>
+</svg>

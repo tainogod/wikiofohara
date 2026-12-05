@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "GitHub CodeQL Code Scanning: Setup, Queries, and Alerts",
+  "meta_description": "Learn how GitHub CodeQL extracts source, runs queries, and reports alerts, with setup choices, language coverage, limits, and practical verification steps.",
+  "slug": "github-codeql-code-scanning",
+  "primary_keyword": "GitHub CodeQL code scanning",
+  "secondary_keywords": [
+    "CodeQL setup",
+    "CodeQL database",
+    "CodeQL query suite",
+    "CodeQL alerts",
+    "CodeQL coverage"
+  ],
+  "category": "security tools",
+  "tags": [
+    "GitHub",
+    "CodeQL",
+    "code scanning",
+    "SAST",
+    "application security",
+    "developer security",
+    "CI"
+  ],
+  "excerpt": "CodeQL turns supported source into queryable databases and GitHub code scanning alerts. This profile explains the pipeline, default and advanced setup, language and build coverage, query suites, triage limits, and checks needed before using alert counts as security evidence.",
+  "social_copy": "A green CodeQL workflow does not prove complete coverage. Inspect extracted languages and files, query suites, failed analyses, and alert context before making a release decision.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/github-codeql-code-scanning-feature.svg",
+      "description": "source to alert pipeline"
+    },
+    {
+      "filename": "media/diagrams/github-codeql-code-scanning-setups.svg",
+      "description": "deployment paths"
+    },
+    {
+      "filename": "media/diagrams/github-codeql-code-scanning-triage.svg",
+      "description": "alert review stages"
+    }
+  ],
+  "publication_iso": "2026-12-05T12:17:11-08:00",
+  "publication_evidence": "First publication timestamp set for this new article at commit preparation; verify GitHub main commit before recording as published.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1653,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked official GitHub CodeQL concepts and default setup documentation. Article structure, internal links, SVG XML, metadata, and repository checks performed locally. No CodeQL database created or scan run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent CodeQL query or extraction review",
+    "No local scan or benchmark",
+    "No measured file coverage or false-positive rate",
+    "Visual content not independently reviewed"
+  ]
+}

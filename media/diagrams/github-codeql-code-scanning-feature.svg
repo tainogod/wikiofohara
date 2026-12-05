@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="CodeQL: source to reviewable alert">
+<title>CodeQL: source to reviewable alert</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<text x="80" y="110" font-family="Arial" font-size="47" font-weight="bold" fill="#183047">CodeQL: source to reviewable alert</text>
+<text x="80" y="160" font-family="Arial" font-size="24" fill="#496477">Each stage affects what the final result can mean</text>
+<rect x="80" y="255" width="330" height="335" rx="20" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="102" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Repository</text>
+<text x="102" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">supported language</text>
+<text x="102" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">selected source</text>
+<rect x="465" y="255" width="330" height="335" rx="20" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="487" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Database</text>
+<text x="487" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">extract code</text>
+<text x="487" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">capture build scope</text>
+<rect x="850" y="255" width="330" height="335" rx="20" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="872" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Queries</text>
+<text x="872" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">run selected suite</text>
+<text x="872" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">model data flow</text>
+<rect x="1235" y="255" width="285" height="335" rx="20" fill="#eadffc" stroke="#183047" stroke-width="2"/>
+<text x="1257" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Alert</text>
+<text x="1257" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">inspect path</text>
+<text x="1257" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">triage context</text>
+<text x="80" y="840" font-family="Arial" font-size="20" fill="#496477">No CodeQL scan was run for this article.</text>
+</svg>
