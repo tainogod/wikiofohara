@@ -1,59 +1,87 @@
-# AI foundations
+# AI Foundations Connect Models, Data, Decisions, and Operating Controls
 
-> **Last updated:** 2026-11-29 11:08 UTC
+*Distinguish the learned model from the deployed system, then trace training, inference, evidence, authorization, and measurement through one practical application.*
 
-Artificial intelligence is a broad field of systems that perform tasks involving perception, language, prediction, planning, or decisions. Machine learning is one approach: learn patterns from data instead of writing every rule by hand.
+**By Wiki of Ohara Editorial · Published 2026-11-28T21:37:09-08:00**
 
-The term describes both a research field and deployed software. A model is one component of an AI system. The deployed system also includes data collection, preprocessing, prompts, interfaces, access controls, operators, and a way to measure outcomes. This distinction matters because a capable model can be used in an unreliable application, and a narrow model can be useful when the task and operating conditions are well defined (National Institute of Standards and Technology [NIST], 2023).
+![A deployed AI system connects data and model to application policy, user task, monitoring, and correction](../media/diagrams/ai-foundations-feature.svg)
 
-- **Training** adjusts model parameters using data and an objective.
-- **Inference** uses a trained model on new input.
-- **Supervised learning** learns from examples with target answers.
-- **Self-supervised learning** creates learning signals from the data itself.
-- **Generative AI** produces text, images, audio, code, or other content.
-- A **model** is a parameterized function; an **AI system** also includes prompts, data, tools, interfaces, policies, and operators.
+*Figure 1. The model is one component of an AI system with data, policy, and operational feedback. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of Tabassi (2023) and Lewis et al. (2020); no system was deployed.*
 
-Models can be useful without guaranteeing truth. Their behavior depends on training, input context, and the surrounding system. Evaluate the whole system against its task and failure costs.
+Artificial intelligence (AI) describes systems that produce predictions, recommendations, decisions, or generated content for defined objectives. The term spans explicit rules, statistical learning, and applications that combine both. A model is a learned or specified computational component, while a deployed AI system also includes input handling, interfaces, policies, operators, and feedback. NIST treats AI systems as engineered systems whose outputs can influence real or virtual environments (Tabassi, 2023).
 
-## Major approaches
+The distinction matters to a GitHub and security practitioner. A capable language model can still answer from an obsolete document, receive data it should not see, or produce a change that fails tests. A narrow classifier can be valuable when its task, population, and error consequences are clear. Product quality depends on the full path from data and request to action and review, not a model label or benchmark alone.
 
-**Symbolic AI** represents facts and rules explicitly. A rules engine can apply a known policy with traceable decisions, but maintaining a large rule base is difficult when the world is uncertain or constantly changing. **Statistical machine learning** fits a model to examples and estimates patterns that were not written as individual rules. Decision trees and linear models remain useful for tabular prediction. Deep neural networks use layered learned representations and dominate many language, image, and speech tasks. Modern systems often combine approaches: a language model may interpret a request, while deterministic code enforces permissions and business rules.
+This article introduces major approaches, explains training and inference, traces a document-answering example, and defines operational checks for a deployed system. It focuses on practical boundaries rather than cataloging every AI research field. The NIST framework and primary model research were checked; no model was trained, evaluated, or placed in production for this revision. All examples and diagrams are conceptual.
 
-Learning methods differ in the signal available. In supervised learning, examples include a target label or value. In self-supervised learning, the training task is derived from the data, such as predicting masked or next tokens. Reinforcement learning uses feedback about actions and outcomes. These methods are not interchangeable labels for a product. A deployed model can pass through several training stages; the [language-model training pipeline](../articles/ai-training-pipeline.md) describes one such sequence.
+## Compare Rules, Statistical Learning, and Generative Models
 
-## Models, data, and generalization
+Symbolic systems represent facts, relationships, or decision rules explicitly. A rule can express a known eligibility condition and expose which condition led to a result. Its maintenance burden rises when exceptions multiply or inputs are uncertain. Statistical machine learning instead estimates a function from examples and an objective; its decisions may generalize to cases not written as individual rules, but the fitted relationship depends on training data and evaluation.
 
-Training minimizes an objective on observed data. The model then runs **inference** on new input. A system is useful when performance generalizes to inputs that matter in its intended environment. Training accuracy alone cannot establish that. Data can be unrepresentative, labels can be inconsistent, and conditions can change after deployment. A model trained on one organization's network traffic may fail on another organization's infrastructure even when its architecture is unchanged.
+Linear models and decision trees remain useful for structured prediction. Deep neural networks learn layered representations and can process language, images, or audio. The Transformer is one architecture built around attention, not a synonym for all AI (Vaswani et al., 2017). A generative model produces a sequence or other artifact based on its learned parameters and current input; fluency alone does not certify truth, permission, or task completion.
 
-For a generative model, a fluent output is not a calibrated truth claim. A language model predicts tokens under its learned distribution and current context; it does not automatically query a current source. Retrieval, tools, and human review can provide evidence and correction, but each adds failure paths. The [context engineering](../articles/context-engineering.md) and [model evaluation](../articles/model-evaluation-practice.md) articles explain how to test the full system.
+Deployed applications often combine these methods. A language model may interpret a user request, while deterministic code checks a schema, account authorization, or payment threshold. A retrieval system may locate source material before generation, and a human may review a consequential output. The architectural question is where each decision is made and what evidence supports it, not whether every stage is labeled “AI.”
 
-## From research result to deployed system
+## Separate Training Signals From Runtime Inference
 
-```mermaid
-flowchart LR
-  D[Data and provenance] --> M[Trained model]
-  U[User task] --> A[Application and policy]
-  M --> A
-  A --> E[Evaluation and monitoring]
-  E --> C[Correction or rollback]
-```
+Training adjusts parameters using examples and an objective. Supervised learning uses target labels or values; self-supervised learning derives a target from the data itself, such as predicting missing or next tokens. Reinforcement learning uses feedback linked to actions and outcomes. One deployed model may have passed through several stages, so these terms describe learning signals rather than mutually exclusive product categories. The [training pipeline](../articles/ai-training-pipeline.md) covers one detailed language-model sequence.
 
-*Figure 1. A deployed AI system includes more than the learned model. Data, policy, measurement, and correction determine whether its behavior remains useful.*
+Inference applies a trained model to a new input under a particular configuration. The output can change with prompts, sampling settings, context, preprocessing, or tool results without any new weight training. A team comparing two outputs should record the checkpoint and these runtime conditions. Otherwise a difference attributed to “the new model” may come from a different retrieval corpus or prompt template.
 
-Start with a concrete user task and a non-AI baseline. A support team that wants to route tickets can first measure its current manual or rules-based process. Define the acceptable error rate, latency, privacy boundary, and cost of a misroute. Build a representative held-out set with ordinary and difficult cases. Compare candidate systems on the same cases, including their abstention behavior. A more complex model is justified only if it improves the result that matters to users and operators.
+Generalization is the central test. Low training error does not prove the model works on the people, documents, devices, or events it will encounter later. Data may omit rare cases, encode inconsistent labels, or drift after deployment. NIST emphasizes that measurements of accuracy and robustness should use realistic test sets and account for different consequences of errors (Tabassi, 2023).
 
-Deployment adds authentication, versioning, logs, monitoring, rollback, and a response to changed conditions. The model's published benchmark and context length are inputs to the decision, not a substitute for local evidence. NIST's AI Risk Management Framework organizes governance, mapping, measurement, and management as connected functions. The [AI threat modeling](../articles/ai-threat-modeling.md) article shows how to map risks across data, model, retrieval, and tools.
+![Training fits parameters from data and objectives, while inference uses a fixed checkpoint with current input and context](../media/diagrams/ai-foundations-training.svg)
 
-## Worked example: document question answering
+*Figure 2. Training and inference have different inputs and verification records. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual explanation informed by Vaswani et al. (2017) and Tabassi (2023); no training run is shown.*
 
-An employee asks, “When is the expense report due?” A language model may know a general policy pattern, but the answer must come from the employer's current policy. A retrieval system finds a passage that the employee is allowed to read, preserves its revision and location, and passes it to the model. The model drafts an answer with a citation. The application verifies that the citation identifies a real passage and that the user has access. If the policy is absent or conflicting, a useful response states the limit of the evidence. This example shows why model choice, data provenance, authorization, and evaluation are separate design decisions (Lewis et al., 2020).
+## Trace a Source-Grounded Question Through the System
 
-## References
+Imagine an employee asks when an expense report is due. A language model might produce a plausible general answer, but the employer's current policy is the relevant authority. A retrieval component should locate the policy passage the employee is permitted to read, identify its revision, and supply it as evidence. The model can draft a response, while the application checks that the citation points to a real passage that supports the claim. This scenario is hypothetical and was not executed.
 
-Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). *Retrieval-augmented generation for knowledge-intensive NLP tasks*. Advances in Neural Information Processing Systems, 33. https://arxiv.org/abs/2005.11401
+Retrieval-augmented generation (RAG) combines generation with external memory or retrieved passages; Lewis and colleagues (2020) studied one early formulation. Retrieval can address knowledge freshness only if ingestion, ranking, and source identity work. The correct passage may be absent, obsolete, or inaccessible to the user. A system should represent those cases honestly rather than treating a nearby vector or plausible text as a verified answer.
 
-National Institute of Standards and Technology. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)*. https://doi.org/10.6028/NIST.AI.100-1
+Authorization remains an application responsibility. A model prompt that says “do not reveal private policies” is not a reliable substitute for filtering at retrieval and checking current source permissions. Preserve document identity and revision through the citation path. If two policies conflict or no authoritative passage is available, the response should state that limitation or route the question for review. The system design must make such a result possible.
 
-**Practice:** Define one prediction task. Identify input, desired output, data source, success measure, and consequence of a wrong answer.
+## Evaluate the Full Application Against Its Task
 
-[← Index](../README.md) · [Machine learning →](machine-learning.md)
+Begin with a non-AI baseline, such as the current manual routing or search process. Define the expected user benefit and the cost of a wrong result. For document answers, measure supported claims, correct citations, appropriate abstention, latency, and human correction time. A generic knowledge benchmark may help shortlist models but cannot decide whether this particular policy assistant works for its users.
+
+Use representative held-out cases with ordinary, difficult, ambiguous, and out-of-scope inputs. Include revised documents and requests from users with different access rights. Keep the test set separate from prompt tuning and record the model, prompt, corpus, and policy versions. NIST's AI Risk Management Framework organizes governance, context mapping, measurement, and management as connected activities over the lifecycle (Tabassi, 2023).
+
+Watch for changes after release. A policy may be revised, a retrieval index may lag its source, or a new user group may use the application differently from the evaluation sample. Monitor corrections and incidents under appropriate privacy rules, then rerun relevant cases after a model, data, or permission change. The [AI evaluation](evaluation.md) article details release gates and error-category reporting.
+
+![A source-grounded answer is checked for current source revision, user access, claim support, and post-release correction](../media/diagrams/ai-foundations-evidence.svg)
+
+*Figure 3. A plausible answer needs source and permission checks before it becomes a supported response. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original workflow informed by Lewis et al. (2020) and Tabassi (2023); no accuracy result is depicted.*
+
+## Map Security and Responsibility Across the Lifecycle
+
+Input data and training data can contain errors or malicious material. At inference, prompts, retrieved pages, and tool outputs can influence model behavior. The model may also be allowed to call tools that change systems. Map each boundary and name which component enforces permissions. A single “AI safety” setting cannot replace source access control, validation, or ordinary software security.
+
+Assign owners to the data, checkpoint, retrieval index, application policy, and monitoring process. Record how each can be updated, rolled back, or disabled when evidence changes. A high-performing model can still be unsuitable if no one can explain which data it saw or stop a faulty action path. NIST describes AI risk as tied to the system's social and technical context, not only an isolated algorithm (Tabassi, 2023).
+
+Use [machine learning](machine-learning.md) for more on data-driven methods and [AI threat modeling](../articles/ai-threat-modeling.md) for adversarial paths across the system. The foundational principle is to keep claims proportional to evidence: a test of model output does not prove the tool action was authorized, and a permission check does not prove the answer was factually supported. Review the complete workflow and retain uncertainty where it remains.
+
+## What's Next?
+
+Choose one AI use case and draw the path from input and data source through model, application decision, and user-visible result. Name the baseline, the failure costs, and the controls that enforce access and validate output. Build a small held-out set that includes missing evidence and denied access, not only easy successes.
+
+Then record the model and source versions and test the complete workflow in a controlled environment. This article checked its primary sources and wiki links but did not run that experiment. Independent technical review, measured results, and a deployed-system assessment remain open work.
+
+## Related Articles
+
+- [Machine learning](machine-learning.md) — data-driven training and generalization.
+- [AI evaluation](evaluation.md) — task-specific evidence and release decisions.
+- [AI threat modeling](../articles/ai-threat-modeling.md) — adversarial paths across AI components.
+
+## Sources and References
+
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). *Retrieval-augmented generation for knowledge-intensive NLP tasks.* Advances in Neural Information Processing Systems, 33. https://arxiv.org/abs/2005.11401
+
+Tabassi, E. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)* (NIST AI 100-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). *Attention is all you need.* Advances in Neural Information Processing Systems, 30. https://papers.nips.cc/paper/7181-attention-is-all-you-need
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from the cited primary research and NIST framework. No individual author, credential, or independent reviewer is asserted. Independent technical review remains pending.

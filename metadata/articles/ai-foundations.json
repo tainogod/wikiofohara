@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "AI Foundations: Models, Data, Systems, and Evidence",
+  "meta_description": "Understand AI models within deployed systems, distinguish training from inference, and trace source evidence, authorization, evaluation, and risk.",
+  "slug": "ai-foundations",
+  "primary_keyword": "AI foundations",
+  "secondary_keywords": [
+    "AI system",
+    "machine learning",
+    "training and inference",
+    "retrieval augmented generation",
+    "AI evaluation"
+  ],
+  "category": "AI",
+  "tags": [
+    "AI",
+    "models",
+    "training",
+    "inference",
+    "RAG",
+    "security",
+    "evaluation"
+  ],
+  "excerpt": "AI includes rules, learned models, and applications that combine them. This article distinguishes the model from the deployed system, explains training and inference, traces a source-grounded policy answer, and identifies evaluation and security responsibilities. The example is hypothetical; no model was trained, deployed, or measured.",
+  "social_copy": "An AI model is one part of a deployed system. Trace data, inference, authorization, source support, and correction before judging the system by a benchmark or fluent output.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ai-foundations-feature.svg",
+      "description": "AI system components"
+    },
+    {
+      "filename": "media/diagrams/ai-foundations-training.svg",
+      "description": "training and inference distinction"
+    },
+    {
+      "filename": "media/diagrams/ai-foundations-evidence.svg",
+      "description": "source-grounded answer checks"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Original publication Git commit 0c010a3c7110fe412edc75fdac800b73dd163606 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1706,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI RMF 1.0, Vaswani et al. Transformer paper, and Lewis et al. RAG primary paper. Article structure, local links, metadata JSON, SVG XML, and repository checks performed locally. No model training, inference test, deployment, or evaluation executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI technical review",
+    "No measured model or deployed-system results",
+    "Visual content not independently reviewed"
+  ]
+}
