@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Training Data Poisoning: Evidence and Defenses",
+  "meta_description": "Trace poisoned data from source through dataset and training, separate inclusion from measured model effects, and preserve lineage for investigation.",
+  "slug": "training-data-poisoning",
+  "primary_keyword": "training data poisoning",
+  "secondary_keywords": [
+    "AI data integrity",
+    "dataset poisoning",
+    "model backdoor evidence",
+    "training lineage",
+    "adversarial machine learning"
+  ],
+  "category": "AI security",
+  "tags": [
+    "data poisoning",
+    "AI security",
+    "training",
+    "dataset lineage",
+    "model evaluation",
+    "adversarial ML",
+    "backdoors"
+  ],
+  "excerpt": "Training data poisoning attempts to change learned behavior through altered examples or labels. This article distinguishes source compromise, dataset inclusion, and measured model effect, then outlines lineage and targeted evaluation controls. The published web-scale attack research is described as a demonstration; no real training pipeline was tested.",
+  "social_copy": "A suspicious source edit is not yet a poisoned model. Trace the exact dataset snapshot, training run, and controlled behavioral effect before making an impact claim.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/training-data-poisoning-feature.svg",
+      "description": "source to evaluation poisoning pathway"
+    },
+    {
+      "filename": "media/diagrams/training-data-poisoning-evidence.svg",
+      "description": "source inclusion effect evidence ladder"
+    },
+    {
+      "filename": "media/diagrams/training-data-poisoning-controls.svg",
+      "description": "defensive lineage review evaluation recovery"
+    }
+  ],
+  "publication_iso": "2026-11-29T05:36:16-08:00",
+  "publication_evidence": "Original publication Git commit e6ab9711e58ab460459f00d5feaf7ade4f59b23a author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1744,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI 100-2 E2025 final, Carlini et al. 2023 arXiv primary research, and OWASP LLM04:2025 data and model poisoning guidance. Local article structure, related links, metadata JSON, SVG XML, and repository checks performed. No dataset, model, training, or canary evaluation executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent adversarial-ML review",
+    "No dataset lineage audit or training-run comparison",
+    "No canary or target-behavior evaluation",
+    "Visual content not independently reviewed"
+  ]
+}
