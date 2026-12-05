@@ -37,8 +37,8 @@
       "description": "model selection evidence and security gates"
     }
   ],
-  "publication_iso": "2026-12-05T04:11:30-08:00",
-  "publication_evidence": "First publication in new GitHub main commit; commit SHA and author timestamp recorded in publication log",
+  "publication_iso": "2026-12-05T04:12:21-08:00",
+  "publication_evidence": "First publication on GitHub main at commit c27dfe4b518313b6d81d7dbd46e6a37b57105a51; Git author and committer timestamp 2026-12-05T04:12:21-08:00",
   "revision_date_pacific": "2026-12-05",
   "word_count": 1800,
   "reading_time_minutes": 8,

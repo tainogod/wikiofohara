@@ -2,7 +2,7 @@
 
 *Trace the original reasoning checkpoints and 0528 update, compare published specifications, and evaluate practical strengths, limitations, licensing, and security boundaries.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-05T04:11:30-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-05T04:12:21-08:00**
 
 ![Family tree distinguishes V3 Base, R1 Zero, R1, six original distilled models, and the later R1 0528 release](../media/diagrams/deepseek-r1-model-family-feature.svg)
 
