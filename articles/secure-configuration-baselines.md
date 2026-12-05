@@ -1,64 +1,87 @@
-# Secure configuration baselines
+# Secure Configuration Baselines Turn Approved Settings Into Testable System State
 
-> **Last updated:** 2026-12-02 08:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Defining, approving, deploying, and monitoring security-relevant system configuration · **Sources checked:** 2026-12-02 · **Technical review:** pending
+*Define role-specific configurations, compare effective settings with approved versions, and investigate drift without confusing compliance evidence with proof of security.*
 
-A **secure configuration baseline** is the documented, approved state against which a system's security-relevant settings can be compared. It may cover software versions, enabled services, accounts, network exposure, logging, cryptographic options, and administrative settings. The baseline is specific to a system role and operating context: a database server, developer laptop, and public reverse proxy should not be expected to have identical configurations. NIST treats baseline configuration as part of security-focused configuration management and links it to controlled change and ongoing monitoring (National Institute of Standards and Technology [NIST], 2019).
+**By Wiki of Ohara Editorial · Published 2026-12-02T00:06:53-08:00**
 
-## Background and terminology
+![A role-specific baseline moves through approval, deployment, observation, investigation, and revision](../media/diagrams/secure-configuration-baselines-feature.svg)
 
-An inventory tells an operator what systems exist. A baseline states the approved configuration for a class of systems. A benchmark or hardening guide offers candidate settings, often for a particular product and version. A local baseline selects and tailors those settings for the organization's actual workload, dependencies, risk tolerance, and support obligations. A deviation or exception is an explicitly recorded departure, with an owner, reason, compensating measures, and review date. Calling an unreviewed set of defaults a baseline gives it more authority than it has earned (NIST, 2019).
+*Figure 1. A secure baseline is a controlled lifecycle, not a static checklist. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of Johnson et al. (2011, updated 2019) and Joint Task Force (2020); no measured system state is shown.*
 
-Configuration drift is the difference between an approved state and an observed state. Some drift is accidental, such as a manual edit lost outside infrastructure-as-code. Some is authorized, such as an emergency change whose paperwork follows later. Some is malicious. A drift alert should therefore start an investigation, not automatically prove an attack. Effective management links the observed setting to its owning system, approved baseline version, recent changes, and operational effect.
+A secure configuration baseline records the approved security-relevant state of a system or system class. It may specify services, network exposure, access controls, audit settings, software versions, and operational procedures. The defining feature is approval and change control, not simply that a file of recommended settings exists. NIST describes a baseline configuration as formally reviewed specifications used as a basis for later builds and changes (National Institute of Standards and Technology [NIST], n.d.).
 
-## Mechanism
+For a practitioner, the hard part is deciding which configuration is authoritative and whether a check observes the state actually in effect. A deployment manifest can say that a port is closed while a later override opens it. An endpoint scanner can read one policy file while the running service loads another. A useful baseline therefore connects a system role, approved version, deployment mechanism, observation method, exception record, and accountable owner.
 
-Begin with a scoped asset class and a set of security objectives. Identify settings that affect those objectives, including management access, protocol exposure, logging, and recovery. Choose an authoritative source for each setting: an operating-system policy, declarative deployment file, cloud policy, or approved configuration management record. Test the proposed baseline against a representative workload. Document necessary exceptions and obtain approval from the accountable owner. NIST emphasizes developing and documenting baseline configurations, controlling changes, and monitoring them over time (NIST, 2019).
+This article distinguishes baselines from benchmarks and inventories, explains the approval and drift cycle, and walks through an illustrative web-server example. It then examines weak evidence, unsafe automatic repairs, and the records needed for operational use. The sources were checked for this revision; the example and diagrams were not exercised against live infrastructure.
 
-```mermaid
-flowchart TD
-  A["Define system role"] --> B["Approve baseline"]
-  B --> C["Deploy settings"]
-  C --> D["Observe state"]
-  D --> E["Investigate drift"]
-  E --> B
-```
+## Distinguish an Approved Baseline From Adjacent Records
 
-*Figure 1. Original editorial baseline lifecycle. Alt text: a system role leads to an approved baseline, deployment, observation, and drift investigation that feeds a revised approval. Provenance: created for this article using the lifecycle in NIST SP 800-128; no external image is reused.*
+An asset inventory answers which systems and components exist. A product hardening benchmark offers candidate settings for a named platform and version. A secure baseline selects and tailors such settings for a particular role, workload, architecture, and support obligation. Copying a benchmark without testing application dependencies can make a service unavailable while giving the copied document undeserved authority.
 
-The comparison must know what it is comparing. A policy may require an SSH setting, but a service might load configuration from multiple files with precedence rules. A scanner reading only one file could report the intended setting while the effective process state differs. For cloud resources, a desired template might be overridden after deployment. For containers, the image configuration and runtime flags both matter. Baseline checks should capture the actual effective state where feasible, or clearly label a check as inspection of desired configuration only.
+The baseline should state its scope and exclusions explicitly. A public reverse proxy may need inbound web traffic that a database server should reject; a developer workstation has different interactive access needs from either. One universal checklist is unlikely to describe all three accurately. NIST SP 800-53 Revision 5, control CM-2, calls for a current baseline configuration and review when components are installed or upgraded (Joint Task Force, 2020).
 
-Version the baseline. Record the product and operating-system versions it targets, the approval date, the owner, the evidence for each important control, and how exceptions are tracked. When software changes, evaluate whether the old setting still exists or has a new meaning. A baseline inherited from an earlier product version can silently become ineffective. The same issue appears when a copied benchmark is applied without checking the workload's service needs and recovery path.
+Version and ownership make the document actionable. Record the system class, applicable product versions, approved settings, rationale, owner, date of approval, deployment source, and evidence collection method. Retain earlier versions so a change can be compared or rolled back. An exception is a documented departure with a reason, owner, scope, compensating measures where needed, and a review date; it is not an undocumented edit relabeled after discovery.
 
-## Applications and worked example
+## Establish the Baseline Through Review and Controlled Deployment
 
-Imagine a **hypothetical** Linux web server role. The team decides that remote administration uses key-based access, the web service has only its required listening ports, time synchronization and audit logging are enabled, and a service account has no unnecessary write access to the application package. They test these settings on a staging host that runs the same application version. One application dependency requires an outbound connection, so the team records that exception and limits its destination. The approved role definition and deployment configuration become the baseline.
+Start with an actual system role and threat-relevant settings. Identify administrative paths, network listeners, service accounts, logging, cryptographic options, and recovery settings that affect the role. Map each requirement to the component that enforces it and the operator who can change it. NIST's security-focused configuration management guidance treats configuration decisions, change control, and monitoring as connected activities (Johnson et al., 2011, updated 2019).
 
-During a later check, one host reports an additional listening port. The operator first confirms that the scanner sees the live listener, then checks the change record and process owner. If a maintenance change created it, the team either closes it or updates the baseline through review. If it is unexplained, the operator handles it as a security investigation. The detection is valuable because it identifies a difference; its cause is established only by further evidence. This scenario illustrates a workflow and was not executed against a live host.
+Review the proposed settings on a representative workload before approval. A restrictive service account may block an application update; a logging rule may produce more data than the retention pipeline can handle. Capture the test environment, expected effect, observed result, and unresolved differences. Approval should refer to the tested baseline version and its exceptions, so a later operator knows which state was accepted.
 
-A useful drift record includes asset ID, baseline version, setting name, expected and observed values, observation time, collection method, exception ID if any, and disposition. Avoid recording secrets in plaintext as “expected values.” For a credential setting, a check may verify that a credential exists in an approved secret manager and that a service references it, without copying the secret into a report. Baseline compliance and sensitive-data handling should reinforce each other.
+Deploy through a controlled path such as an operating-system policy, infrastructure-as-code repository, configuration manager, or cloud policy. The repository or policy document is the desired state, but the running system may differ after a manual change, boot-time script, or higher-precedence override. Record which source wins when multiple sources set the same option. This is why a baseline check needs both the approved value and a trustworthy observation of the effective value.
 
-## Failure modes, tradeoffs, and open questions
+![A setting passes from reviewed specification to deployment source and effective process state, with precedence checked](../media/diagrams/secure-configuration-baselines-state.svg)
 
-A very strict baseline can break a needed service, prompting undocumented exceptions. A vague baseline cannot be tested. The middle ground is a role-specific, testable configuration with a controlled exception process. Prioritize settings with clear risk reduction and measurable evidence. One size does not fit every deployment, and a benchmark's recommended value may require tailoring. NIST's security-focused approach integrates configuration decisions with operational change management for that reason (NIST, 2019).
+*Figure 2. Desired configuration and effective state are separate evidence. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial interpretation of NIST CM-2 and SP 800-128; no specific operating system or scanner is represented.*
 
-Drift monitoring can also miss short-lived changes. A daily scan may not see a process that ran for minutes, while an event stream may see it but generate substantial noise. Combine periodic state checks with change events, deployment records, and logs according to the system's risk. An automated remediation loop can quickly restore a known setting, but it can also undo a legitimate emergency repair or create an outage. Put guardrails around what may be repaired automatically, retain an audit trail, and test rollback.
+## Investigate Drift on an Illustrative Web Server
 
-Passing a baseline check is not proof of safety. The baseline may omit a threat, the evidence may be stale, or a vulnerability may exist even with approved settings. Conversely, a controlled exception does not necessarily mean the system is exposed beyond acceptable risk. Review outcomes alongside patch status, identity permissions, network reachability, and incident evidence. Revisit the baseline when the architecture, threat environment, vendor guidance, or operating system changes.
+Consider a fictional Linux web-server role. Its approved baseline permits inbound web traffic and a restricted administration path, requires audit logging, and assigns the application a service account without unnecessary package-write access. A staging deployment checks that the application still starts and its expected network paths work. A documented outbound dependency becomes a scoped exception rather than an unexplained hole in the policy.
 
-## Related articles
+A later check finds an additional listener on one production host. First establish what was observed: a running process and bound socket provide different evidence from a static configuration file. Then compare the host's role and baseline version, inspect the recent change record, and identify the process owner. If a legitimate maintenance operation opened the port, close it when complete or seek an approved baseline change; if the cause is unknown, investigate as a potential security event.
 
-- [Infrastructure as code review](infrastructure-as-code-review.md)
-- [Patch management](patch-management.md)
-- [Attack surface inventory](attack-surface-inventory.md)
+A useful drift record contains the asset identifier, setting, expected and observed values, baseline version, collection time and method, applicable exception, owner, and disposition. The record should avoid copying passwords or private keys as expected values. A credential-related control might check whether the approved secret reference and access policy are present without storing the secret itself. This example describes an investigation pattern, not an executed test or a reported incident.
 
-## References
+## Recognize Weak Evidence and Risky Automatic Repairs
 
-National Institute of Standards and Technology. (2019). *Guide for security-focused configuration management of information systems* (SP 800-128, Update 1). https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+A scanner that reads a deployment template may verify intent but not the running state. Conversely, a point-in-time live check may miss a short-lived unauthorized change between scans. Compare configuration files, effective service settings, deployment events, and relevant logs according to the risk and the data each source can actually prove. Neither a green dashboard nor a successful deployment establishes that every required setting was continuously in force.
 
-National Institute of Standards and Technology. (n.d.). *Baseline configuration*. Computer Security Resource Center Glossary. https://csrc.nist.gov/glossary/term/baseline_configuration
+Automatic remediation needs its own boundary. Restoring a known value can reduce drift duration, but an unconditional repair loop can reverse a legitimate emergency change or interrupt service. Define which settings may be repaired automatically, when an exception pauses the repair, how the action is logged, and how an operator rolls it back. More disruptive changes should require review or staged rollout rather than a silent rewrite of production state.
 
-## Editorial and verification record
+A strict baseline can also fail by being too broad or too stale. Software upgrades may remove an option, change its default, or alter configuration precedence; an old check may still report compliance. NIST CM-2's update triggers make system changes relevant to baseline maintenance (Joint Task Force, 2020). Passing the baseline check remains narrower than proving a system safe: patch status, identity privileges, network reachability, and newly discovered threats require separate assessment.
 
-NIST SP 800-128 and the NIST glossary were checked on 2026-12-02. The example and diagram are original and hypothetical. No baseline scanner or remediation system was run. The procedure distinguishes desired configuration from observed effective state; a particular platform needs its own validation method. Independent technical review is pending.
+![Evidence ladder separates approved intent, deployed configuration, observed effective state, and investigated deviation](../media/diagrams/secure-configuration-baselines-evidence.svg)
+
+*Figure 3. Evidence supports progressively stronger, still limited claims about a setting. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual interpretation of NIST security-focused configuration management; this is not a measured compliance scale.*
+
+## Operate Versioned Baselines With Exceptions and Feedback
+
+Assign a baseline owner for each system role and review proposed changes with the service owner. Store the approved version beside its deployment and rollback instructions, and record the product versions it covers. If a component is installed or upgraded, test whether the baseline still addresses its exposed paths and controls. The change record should show who approved the revision and what evidence supported it.
+
+Connect drift alerts to the workflow that can resolve them. An operator should be able to distinguish an unauthorized change, an expired exception, an outdated check, and an approved deployment that has not yet been reconciled. Close the record only after confirming the effective state or obtaining a reviewed exception. Count repeat drift by cause as well as by asset so the team can repair the deployment process rather than repeatedly correcting the same symptom.
+
+Baseline management also depends on neighboring controls. Attack surface inventory identifies assets and exposed services that need role assignment; infrastructure as code review examines proposed deployment changes. Patch management addresses vulnerable software that approved configuration alone cannot fix. Use these records together when deciding whether a system is ready for production or requires investigation.
+
+## What's Next?
+
+Select one system role and identify the current approved configuration, owner, version, and collection method for its most important security settings. Test a representative deployment, record legitimate exceptions, and compare a live system's effective state with the approved values. Preserve the evidence for each claim, including any setting that could only be checked in a template.
+
+Then exercise a controlled change and rollback, and verify that drift monitoring distinguishes the approved change from an unexplained one. Revisit the baseline when the software, architecture, or threat picture changes. This revision was checked against primary NIST sources and repository validation, but no live infrastructure test or independent technical review was performed.
+
+## Related Articles
+
+- [Attack surface inventory](attack-surface-inventory.md) — determining which systems and exposures need baselines.
+- [Infrastructure as code review](infrastructure-as-code-review.md) — reviewing the source of deployment changes.
+- [Patch management](patch-management.md) — updating vulnerable software beyond configuration controls.
+
+## Sources and References
+
+Johnson, L., Dempsey, K., Ross, R., Gupta, S., & Bailey, D. (2011; updated 2019). *Guide for security-focused configuration management of information systems* (NIST Special Publication 800-128). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-128
+
+Joint Task Force. (2020). *Security and privacy controls for information systems and organizations* (NIST Special Publication 800-53, Revision 5; including published updates). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-53r5
+
+National Institute of Standards and Technology. (n.d.). *Baseline configuration.* Computer Security Resource Center Glossary. https://csrc.nist.gov/glossary/term/baseline_configuration
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from the cited primary standards. No individual author, professional credential, or independent reviewer is asserted. Independent technical review remains pending.

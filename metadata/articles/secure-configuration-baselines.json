@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Secure Configuration Baselines and Drift",
+  "meta_description": "Build role-specific secure configuration baselines, verify effective system state, manage exceptions, and investigate drift with evidence and change control.",
+  "slug": "secure-configuration-baselines",
+  "primary_keyword": "secure configuration baseline",
+  "secondary_keywords": [
+    "baseline configuration",
+    "configuration drift",
+    "security hardening",
+    "effective system state",
+    "configuration change control"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "configuration management",
+    "security hardening",
+    "drift",
+    "NIST",
+    "change control",
+    "system security"
+  ],
+  "excerpt": "A secure baseline is an approved, versioned description of a system role rather than a copied checklist. This article explains how to test proposed settings, distinguish desired from effective state, investigate drift, and manage exceptions. Its web-server scenario is illustrative; no live deployment or automatic remediation was tested.",
+  "social_copy": "An approved configuration file is not proof of effective state. Version the baseline, observe the running system, investigate drift, and review exceptions.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/secure-configuration-baselines-feature.svg",
+      "description": "approved baseline lifecycle"
+    },
+    {
+      "filename": "media/diagrams/secure-configuration-baselines-state.svg",
+      "description": "desired and effective state comparison"
+    },
+    {
+      "filename": "media/diagrams/secure-configuration-baselines-evidence.svg",
+      "description": "evidence types and limits"
+    }
+  ],
+  "publication_iso": "2026-12-02T00:06:53-08:00",
+  "publication_evidence": "Original publication Git commit 4cb67d64497227cd2a86cd9a7addd20eaa22e5df author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1723,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked official NIST SP 800-128 publication (August 2011, errata October 2019), NIST glossary baseline definition, and NIST SP 800-53 Revision 5 CM-2. Local article structure, internal links, metadata JSON, SVG XML, and repository checks performed. No live configuration scan, change, or remediation performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent configuration-management review",
+    "No live system or scanner tested",
+    "No automatic remediation or rollback exercise",
+    "Visual content not independently reviewed"
+  ]
+}
