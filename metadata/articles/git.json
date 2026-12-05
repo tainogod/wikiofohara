@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Git: Staging, Branches, Commits, and Security Updates",
+  "meta_description": "Learn Git staging and branch commits with a tested local workflow, inspect both diff views, and check security advisories against the actual build.",
+  "slug": "git",
+  "primary_keyword": "Git tool guide",
+  "secondary_keywords": [
+    "git staging area",
+    "git diff cached",
+    "git branch",
+    "git commit",
+    "Git security advisory"
+  ],
+  "category": "Tools",
+  "tags": [
+    "Git",
+    "version control",
+    "staging",
+    "commits",
+    "security advisories",
+    "development"
+  ],
+  "excerpt": "Git records repository snapshots through a working tree, index, and commit history. This profile explains installation and licensing, a locally tested branch workflow, staged-diff troubleshooting, and a documented security advisory. The Linux example was run on Git 2.56.1; independent review and Windows retesting remain pending.",
+  "social_copy": "A Git commit contains the staged snapshot, not every edit visible in the working tree. Inspect both diff views and match security advisories to the actual installed build.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/git-feature.svg",
+      "description": "Git working tree index and commit"
+    },
+    {
+      "filename": "media/diagrams/git-diffs.svg",
+      "description": "unstaged and staged comparisons"
+    },
+    {
+      "filename": "media/diagrams/git-advisory-check.svg",
+      "description": "build and advisory applicability"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:50:28-08:00",
+  "publication_evidence": "Original publication Git commit f96f1ad33050d4ed980c074680d6b2d8bc1288b8 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1793,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Git Project add/diff manuals, COPYING, downloads, and GHSA-8h77-4q3w-gfgv. Executed the local branch/staging/commit example on Linux with git version 2.56.1; observed expected diff, clean final status, final commit subject. Article structure, internal links, metadata JSON, SVG XML, and repository checks performed locally. Previous Windows PowerShell result documented in legacy page was not rerun.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent Git/security review",
+    "No Windows PowerShell retest or remote push",
+    "No binary provenance or vulnerability inspection",
+    "Visual content not independently reviewed"
+  ]
+}

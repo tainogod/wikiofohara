@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Apply a Git advisory to the build">
+<title>Apply a Git advisory to the build</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Apply a Git advisory to the build</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Version, provider, and environment all affect applicability</text>
+<rect x="90" y="225" width="430" height="390" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="280" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Installed Git</text>
+<text x="118" y="327" font-family="Arial,sans-serif" font-size="23" fill="#183047">version and path</text>
+<text x="118" y="364" font-family="Arial,sans-serif" font-size="23" fill="#183047">package provider</text>
+<rect x="585" y="225" width="430" height="390" rx="22" fill="#f8dada" stroke="#183047" stroke-width="2"/>
+<text x="613" y="280" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Advisory</text>
+<text x="613" y="327" font-family="Arial,sans-serif" font-size="23" fill="#183047">affected releases</text>
+<text x="613" y="364" font-family="Arial,sans-serif" font-size="23" fill="#183047">conditions and fixes</text>
+<rect x="1080" y="225" width="430" height="390" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="1108" y="280" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Decision</text>
+<text x="1108" y="327" font-family="Arial,sans-serif" font-size="23" fill="#183047">provider bulletin</text>
+<text x="1108" y="364" font-family="Arial,sans-serif" font-size="23" fill="#183047">upgrade or mitigation</text>
+<path d="M520 420 L580 420" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1015 420 L1075 420" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">No vulnerability exploitation or binary inspection is depicted.</text>
+</svg>
