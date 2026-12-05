@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Investigate change before retraining">
+<title>Investigate change before retraining</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Investigate change before retraining</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Link data, artifact, outcomes, and rollback evidence</text>
+<rect x="90" y="225" width="430" height="390" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="280" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Input</text>
+<text x="118" y="327" font-family="Arial,sans-serif" font-size="23" fill="#183047">schema and drift</text>
+<text x="118" y="364" font-family="Arial,sans-serif" font-size="23" fill="#183047">new populations</text>
+<rect x="585" y="225" width="430" height="390" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="613" y="280" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Outcome</text>
+<text x="613" y="327" font-family="Arial,sans-serif" font-size="23" fill="#183047">delayed labels</text>
+<text x="613" y="364" font-family="Arial,sans-serif" font-size="23" fill="#183047">error classes</text>
+<rect x="1080" y="225" width="430" height="390" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="1108" y="280" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Decision</text>
+<text x="1108" y="327" font-family="Arial,sans-serif" font-size="23" fill="#183047">compare baseline</text>
+<text x="1108" y="364" font-family="Arial,sans-serif" font-size="23" fill="#183047">update or roll back</text>
+<path d="M520 420 L580 420" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1015 420 L1075 420" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Proposed monitoring workflow; no measured drift is depicted.</text>
+</svg>

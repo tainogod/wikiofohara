@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Machine Learning: Data Splits and Generalization",
+  "meta_description": "Define a machine-learning task, prevent leakage through careful data splits, compare a baseline, choose error-aware metrics, and monitor drift.",
+  "slug": "machine-learning",
+  "primary_keyword": "machine learning",
+  "secondary_keywords": [
+    "data leakage",
+    "generalization",
+    "training split",
+    "model baseline",
+    "model drift"
+  ],
+  "category": "AI",
+  "tags": [
+    "machine learning",
+    "data",
+    "evaluation",
+    "training",
+    "generalization",
+    "monitoring"
+  ],
+  "excerpt": "Machine learning is useful when a model generalizes from permitted data to the future cases that matter. This article connects task definition, leakage-resistant splits, baselines, error-aware metrics, and drift monitoring to a hypothetical ticket-routing workflow. No dataset, model, score, or production routing system was tested.",
+  "social_copy": "A training score is not a deployment result. Define the decision, split before preprocessing, compare a simple baseline, and monitor the errors that matter.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/machine-learning-feature.svg",
+      "description": "task-to-monitoring model lifecycle"
+    },
+    {
+      "filename": "media/diagrams/machine-learning-splits.svg",
+      "description": "training development held-out separation"
+    },
+    {
+      "filename": "media/diagrams/machine-learning-monitor.svg",
+      "description": "drift and update investigation"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Original publication Git commit 0c010a3c7110fe412edc75fdac800b73dd163606 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1664,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI RMF 1.0 and scikit-learn project guidance on leakage and preprocessing. Article structure, local links, metadata JSON, SVG XML, and repository checks performed locally. No dataset, model training, classifier evaluation, or drift test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent machine-learning technical review",
+    "No observed model, data split, or deployment result",
+    "Visual content not independently reviewed"
+  ]
+}
