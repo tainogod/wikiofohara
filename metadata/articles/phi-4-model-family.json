@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Phi-4 Models: History, Specifications, Branches, and Limits",
+  "meta_description": "Compare Microsoft Phi-4, mini, multimodal, and reasoning variants by published specifications, technical strengths, limits, and deployment evidence.",
+  "slug": "phi-4-model-family",
+  "primary_keyword": "Phi-4 model family",
+  "secondary_keywords": [
+    "Phi-4",
+    "Phi-4 mini",
+    "Phi-4 multimodal",
+    "Phi-4 reasoning",
+    "Phi-4 specifications"
+  ],
+  "category": "AI models",
+  "tags": [
+    "Phi-4",
+    "Microsoft",
+    "model families",
+    "reasoning models",
+    "multimodal AI",
+    "AI security",
+    "model evaluation"
+  ],
+  "excerpt": "Phi-4 is a family of related but distinct checkpoints. This profile traces its original 14B text model and later mini, multimodal, and reasoning branches, separates published specifications from local evidence, and explains the checks needed before deploying any one artifact.",
+  "social_copy": "Phi-4 is a family, not one model setting. Compare the original 14B text checkpoint with mini, multimodal, and reasoning branches using each artifact\u2019s own card and local tests.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/phi-4-model-family-feature.svg",
+      "description": "checkpoint lineage"
+    },
+    {
+      "filename": "media/diagrams/phi-4-model-family-variants.svg",
+      "description": "publisher specification comparison"
+    },
+    {
+      "filename": "media/diagrams/phi-4-model-family-evaluation.svg",
+      "description": "local selection gates"
+    }
+  ],
+  "publication_iso": "2026-12-05T12:10:35-08:00",
+  "publication_evidence": "First publication timestamp set for this new article at commit preparation; verify GitHub main commit before recording as published.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1715,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Phi-4 technical report and official Microsoft model cards for original, mini, multimodal, and reasoning branches. Confirmed reported parameter and context specifications. Article structure, internal links, SVG XML, metadata, and repository checks performed locally. No model loaded or benchmarked.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent model architecture or training review",
+    "No local model load, task benchmark, or hardware measurement",
+    "Publisher benchmark claims not independently reproduced",
+    "Visual content not independently reviewed"
+  ]
+}

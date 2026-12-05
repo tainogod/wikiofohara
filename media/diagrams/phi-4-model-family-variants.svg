@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Specifications belong to each artifact">
+<title>Specifications belong to each artifact</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<text x="80" y="110" font-family="Arial" font-size="48" font-weight="bold" fill="#183047">Specifications belong to each artifact</text>
+<text x="80" y="160" font-family="Arial" font-size="24" fill="#496477">Do not transfer limits or capabilities by family name</text>
+<rect x="80" y="245" width="340" height="315" rx="20" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="102" y="297" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Original</text>
+<text x="102" y="350" font-family="Arial" font-size="23" fill="#183047">14B dense</text>
+<text x="102" y="390" font-family="Arial" font-size="23" fill="#183047">text → text</text>
+<text x="102" y="430" font-family="Arial" font-size="23" fill="#183047">16K context</text>
+<rect x="450" y="245" width="340" height="315" rx="20" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="472" y="297" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Mini instruct</text>
+<text x="472" y="350" font-family="Arial" font-size="23" fill="#183047">small text model</text>
+<text x="472" y="390" font-family="Arial" font-size="23" fill="#183047">text → text</text>
+<text x="472" y="430" font-family="Arial" font-size="23" fill="#183047">128K context</text>
+<rect x="820" y="245" width="340" height="315" rx="20" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="842" y="297" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Multimodal</text>
+<text x="842" y="350" font-family="Arial" font-size="23" fill="#183047">image + audio + text</text>
+<text x="842" y="390" font-family="Arial" font-size="23" fill="#183047">text output</text>
+<text x="842" y="430" font-family="Arial" font-size="23" fill="#183047">128K context</text>
+<rect x="1190" y="245" width="330" height="315" rx="20" fill="#eadffc" stroke="#183047" stroke-width="2"/>
+<text x="1212" y="297" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Reasoning</text>
+<text x="1212" y="350" font-family="Arial" font-size="23" fill="#183047">14B tuned</text>
+<text x="1212" y="390" font-family="Arial" font-size="23" fill="#183047">reasoning format</text>
+<text x="1212" y="430" font-family="Arial" font-size="23" fill="#183047">32K context</text>
+<text x="80" y="838" font-family="Arial" font-size="20" fill="#496477">No local memory, accuracy, or latency measurement is depicted.</text>
+</svg>

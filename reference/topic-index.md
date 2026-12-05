@@ -33,6 +33,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [gpt-oss](../articles/gpt-oss-model-family.md) — model profile
 - [Qwen3](../articles/qwen3-model-family.md) — model profile
 - [Gemma 3](../articles/gemma-3-model-family.md) — model profile
+- [Phi-4](../articles/phi-4-model-family.md) — model profile
 - [Transformer architecture](../articles/transformer-architecture.md) — article
 - [Low-rank adaptation](../articles/low-rank-adaptation.md) — article
 - [Model quantization](../articles/model-quantization.md) — article

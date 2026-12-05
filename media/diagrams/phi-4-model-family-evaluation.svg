@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Select with local evidence">
+<title>Select with local evidence</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<text x="80" y="110" font-family="Arial" font-size="48" font-weight="bold" fill="#183047">Select with local evidence</text>
+<text x="80" y="160" font-family="Arial" font-size="24" fill="#496477">Checkpoint identity and application controls both matter</text>
+<rect x="80" y="240" width="340" height="345" rx="20" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="102" y="292" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Pin artifact</text>
+<text x="102" y="345" font-family="Arial" font-size="23" fill="#183047">model ID + revision</text>
+<text x="102" y="385" font-family="Arial" font-size="23" fill="#183047">license + tokenizer</text>
+<text x="102" y="425" font-family="Arial" font-size="23" fill="#183047">runtime + template</text>
+<rect x="450" y="240" width="340" height="345" rx="20" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="472" y="292" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Test task</text>
+<text x="472" y="345" font-family="Arial" font-size="23" fill="#183047">representative cases</text>
+<text x="472" y="385" font-family="Arial" font-size="23" fill="#183047">failure categories</text>
+<text x="472" y="425" font-family="Arial" font-size="23" fill="#183047">human correction</text>
+<rect x="820" y="240" width="340" height="345" rx="20" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="842" y="292" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Measure service</text>
+<text x="842" y="345" font-family="Arial" font-size="23" fill="#183047">latency + memory</text>
+<text x="842" y="385" font-family="Arial" font-size="23" fill="#183047">concurrency</text>
+<text x="842" y="425" font-family="Arial" font-size="23" fill="#183047">hardware setting</text>
+<rect x="1190" y="240" width="330" height="345" rx="20" fill="#eadffc" stroke="#183047" stroke-width="2"/>
+<text x="1212" y="292" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Check controls</text>
+<text x="1212" y="345" font-family="Arial" font-size="23" fill="#183047">retrieval access</text>
+<text x="1212" y="385" font-family="Arial" font-size="23" fill="#183047">tool permission</text>
+<text x="1212" y="425" font-family="Arial" font-size="23" fill="#183047">source support</text>
+<text x="80" y="838" font-family="Arial" font-size="20" fill="#496477">This is an evaluation design, not a report of completed tests.</text>
+</svg>

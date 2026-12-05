@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Phi-4 is a family of distinct checkpoints">
+<title>Phi-4 is a family of distinct checkpoints</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<text x="80" y="110" font-family="Arial" font-size="48" font-weight="bold" fill="#183047">Phi-4 is a family of distinct checkpoints</text>
+<text x="80" y="160" font-family="Arial" font-size="24" fill="#496477">Lineage and branches, not interchangeable runtime settings</text>
+<rect x="80" y="245" width="360" height="310" rx="20" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="102" y="297" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Original Phi-4</text>
+<text x="102" y="350" font-family="Arial" font-size="23" fill="#183047">14B dense text</text>
+<text x="102" y="390" font-family="Arial" font-size="23" fill="#183047">Dec 2024 · 16K context</text>
+<rect x="465" y="245" width="320" height="310" rx="20" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="487" y="297" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Mini</text>
+<text x="487" y="350" font-family="Arial" font-size="23" fill="#183047">smaller text branch</text>
+<text x="487" y="390" font-family="Arial" font-size="23" fill="#183047">128K context</text>
+<rect x="810" y="245" width="320" height="310" rx="20" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="832" y="297" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Multimodal</text>
+<text x="832" y="350" font-family="Arial" font-size="23" fill="#183047">text, image, audio in</text>
+<text x="832" y="390" font-family="Arial" font-size="23" fill="#183047">text out · 128K</text>
+<rect x="1155" y="245" width="360" height="310" rx="20" fill="#eadffc" stroke="#183047" stroke-width="2"/>
+<text x="1177" y="297" font-family="Arial" font-size="29" font-weight="bold" fill="#183047">Reasoning</text>
+<text x="1177" y="350" font-family="Arial" font-size="23" fill="#183047">14B tuned from Phi-4</text>
+<text x="1177" y="390" font-family="Arial" font-size="23" fill="#183047">32K context</text>
+<text x="80" y="838" font-family="Arial" font-size="20" fill="#496477">Specifications are publisher-reported; verify exact checkpoint and revision.</text>
+</svg>
