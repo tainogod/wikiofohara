@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 15245)
+Total output lines: 261
+
 Warning: truncated output (original token count: 15228)
 Total output lines: 259
 
@@ -145,12 +148,7 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/dast-coverage.svg` | [Dynamic application security testing](../articles/dynamic-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/dast-findings.svg` | [Dynamic application security testing](../articles/dynamic-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
-| `diagrams/email-authentication-feature.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/email-authentication-alignment.svg` | [Email…228 tokens truncated…orporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/linux-file-permissions-acl.svg` | [Linux file permissions](../articles/linux-file-permissions.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/linux-file-permissions-diagnosis.svg` | [Linux file permissions](../articles/linux-file-permissions.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-
-| `diagrams/llmster-feature.svg` | [llmster](../articles/llmster.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/email-authentication-feature.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent…245 tokens truncated…| SVG XML parsed locally; independent visual review pending |
 | `diagrams/llmster-provenance.svg` | [llmster](../articles/llmster.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/llmster-readiness.svg` | [llmster](../articles/llmster.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
@@ -256,3 +254,6 @@ For external images, record author, title, source URL, license, modifications, a
 | diagrams/slsa-provenance-feature.svg | [Article](../articles/slsa-provenance.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/slsa-provenance-boundary.svg | [Article](../articles/slsa-provenance.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/slsa-provenance-gates.svg | [Article](../articles/slsa-provenance.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/software-bill-of-materials-feature.svg | [Article](../articles/software-bill-of-materials.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/software-bill-of-materials-generation.svg | [Article](../articles/software-bill-of-materials.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/software-bill-of-materials-triage.svg | [Article](../articles/software-bill-of-materials.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |

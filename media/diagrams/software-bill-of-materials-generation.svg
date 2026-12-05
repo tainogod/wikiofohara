@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Multiple discovery views">
+<title>Multiple discovery views</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Multiple discovery views</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Final release contents may differ from source manifests and lockfiles</text>
+<rect x="85" y="250" width="410" height="320" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="113" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Build inputs</text>
+<text x="113" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">manifest / lockfile</text>
+<text x="113" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">resolved versions</text>
+<rect x="595" y="250" width="410" height="320" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="623" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Shipped artifact</text>
+<text x="623" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">binary / image</text>
+<text x="623" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">vendored content</text>
+<rect x="1105" y="250" width="410" height="320" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="1133" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">SBOM checks</text>
+<text x="1133" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">schema validation</text>
+<text x="1133" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">component verification</text>
+<path d="M495 410 L585 410" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1005 410 L1095 410" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Record generation point, tool version, artifact identity, and unresolved coverage gaps.</text>
+</svg>

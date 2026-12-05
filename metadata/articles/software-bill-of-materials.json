@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Software Bill of Materials for Release Triage",
+  "meta_description": "Create and check a release-specific SBOM, distinguish schema validity from component coverage, and use advisory matches to guide product investigation.",
+  "slug": "software-bill-of-materials",
+  "primary_keyword": "software bill of materials",
+  "secondary_keywords": [
+    "SBOM validation",
+    "CycloneDX 1.7",
+    "SPDX 3.0",
+    "component inventory",
+    "vulnerability triage"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "SBOM",
+    "software supply chain",
+    "CycloneDX",
+    "SPDX",
+    "component inventory",
+    "vulnerability management"
+  ],
+  "excerpt": "A software bill of materials links a product release to an inventory of components and relationships. This article explains generation points, format validation, factual coverage, and cautious advisory triage. Its example is fictional, and no generator, package, image, or advisory tool was operated for this revision.",
+  "social_copy": "An SBOM is a release-specific component inventory, not proof of safety. Bind it to shipped bytes, check coverage, and investigate advisory matches in product context.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/software-bill-of-materials-feature.svg",
+      "description": "release to inventory and triage"
+    },
+    {
+      "filename": "media/diagrams/software-bill-of-materials-generation.svg",
+      "description": "build versus shipped artifact discovery"
+    },
+    {
+      "filename": "media/diagrams/software-bill-of-materials-triage.svg",
+      "description": "advisory investigation stages"
+    }
+  ],
+  "publication_iso": "2026-11-29T05:36:16-08:00",
+  "publication_evidence": "Original publication Git commit e6ab9711e58ab460459f00d5feaf7ade4f59b23a author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1689,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NTIA 2021 minimum elements, CISA 2025 minimum elements, CycloneDX 1.7 JSON reference, and SPDX specifications. Local article structure, related links, metadata JSON, SVG XML, and repository checks performed. No SBOM generator, parser, package, image, or advisory matching tool operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent software-supply-chain review",
+    "No live SBOM generation, schema validation with a product tool, or coverage sampling",
+    "No real advisory match or product reachability assessment",
+    "Visual content not independently reviewed"
+  ]
+}
