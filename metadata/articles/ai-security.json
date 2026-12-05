@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "AI Security: Data, Retrieval, Models, and Agent Actions",
+  "meta_description": "Map AI security boundaries across data, model artifacts, retrieval, prompts, tools, evaluation, and operations with evidence for actual effects.",
+  "slug": "ai-security",
+  "primary_keyword": "AI security",
+  "secondary_keywords": [
+    "AI threat modeling",
+    "prompt injection",
+    "RAG security",
+    "agent tool security",
+    "model supply chain"
+  ],
+  "category": "AI security",
+  "tags": [
+    "AI security",
+    "prompt injection",
+    "RAG",
+    "agents",
+    "model provenance",
+    "security evaluation"
+  ],
+  "excerpt": "AI security depends on the complete application, not a model endpoint alone. This overview maps data and artifact provenance, retrieval access, prompt and tool boundaries, attack-path testing, and operational evidence while separating answer quality from confidentiality and action failures.",
+  "social_copy": "Protect the whole AI application: data and model artifacts, retrieval, prompts, tool authority, and observed effects. A fluent answer is not a security result.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ai-security-feature.svg",
+      "description": "AI system trust boundary"
+    },
+    {
+      "filename": "media/diagrams/ai-security-surfaces.svg",
+      "description": "data and artifact provenance surfaces"
+    },
+    {
+      "filename": "media/diagrams/ai-security-evidence.svg",
+      "description": "proposal to effect observations"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of security/ai-security.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1598,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI 600-1, OWASP LLM01:2026, and OWASP ASI02:2026 primary guidance. Article structure, relative links, SVG XML, metadata, and repository checks performed locally. No live model, agent, retrieval index, or security-control test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI security or visual review",
+    "No live model, agent, retrieval, tool, or policy test",
+    "No measured attack resistance or detection result"
+  ]
+}
