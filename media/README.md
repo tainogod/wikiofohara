@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 15227)
+Total output lines: 256
+
 Warning: truncated output (original token count: 15246)
 Total output lines: 255
 
@@ -140,10 +143,7 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/dast-findings.svg` | [Dynamic application security testing](../articles/dynamic-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
 | `diagrams/email-authentication-feature.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/email-authentication-alignment.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party …246 tokens truncated… `diagrams/kubernetes-rbac-scope.svg` | [Kubernetes RBAC](../articles/kubernetes-rbac.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/kubernetes-rbac-review.svg` | [Kubernetes RBAC](../articles/kubernetes-rbac.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-
-| `diagrams/least-privilege-feature.svg` | [Least privilege](../articles/least-privilege.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/email-authentication-alignment.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original W…227 tokens truncated…endent visual review pending |
 | `diagrams/least-privilege-example.svg` | [Least privilege](../articles/least-privilege.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/least-privilege-review.svg` | [Least privilege](../articles/least-privilege.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
@@ -251,3 +251,6 @@ For external images, record author, title, source URL, license, modifications, a
 | diagrams/security-log-normalization-feature.svg | [Article](../articles/security-log-normalization.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/security-log-normalization-mapping.svg | [Article](../articles/security-log-normalization.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/security-log-normalization-validation.svg | [Article](../articles/security-log-normalization.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/self-hosted-ai-feature.svg | [Article](../articles/self-hosted-ai.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/self-hosted-ai-capacity.svg | [Article](../articles/self-hosted-ai.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/self-hosted-ai-decision.svg | [Article](../articles/self-hosted-ai.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |

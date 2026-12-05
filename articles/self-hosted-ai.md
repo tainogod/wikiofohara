@@ -1,63 +1,93 @@
-# Self-hosted AI
+# Self-Hosted AI Requires Model Evaluation, Capacity Planning, and Service Security
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** AI infrastructure
+*Understand where inference actually runs, size memory and concurrency against a real workload, and protect model artifacts, endpoints, data, and tools.*
 
-**Self-hosted AI** means the organization operates an inference service on hardware it controls or rents, instead of sending every inference request to a model provider's hosted endpoint. The phrase covers a laptop running one model, a workstation shared by a team, and a GPU cluster behind an internal API. Those arrangements have different failure modes. The technical boundary is where prompts, model weights, intermediate data, logs, and tool executions actually run. A local desktop interface that calls a remote model is not local inference.
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-Self-hosting is often chosen for control over data flow, predictable capacity, offline operation, or the ability to customize open weights. It transfers deployment work to the operator. Someone must select and license the model, size the hardware, secure the listener, test quality, patch the runtime, monitor failures, and retain records. The [Ollama](ollama.md), [LM Studio](lm-studio.md), and [llmster](llmster.md) articles describe three practical interfaces.
+![Self-hosted AI architecture separates clients, a policy gateway, inference runtime, model artifacts, and protected tools](../media/diagrams/self-hosted-ai-feature.svg)
 
-## System architecture
+*Figure 1. Operating a model locally still requires explicit boundaries around identity, data, and actions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of vLLM (n.d.-a, n.d.-b) and NIST (2024); no deployment is depicted.*
 
-```mermaid
-flowchart LR
-  U[User or application] --> G[Authentication and policy gateway]
-  G --> R[Inference runtime]
-  R --> W[Model weights]
-  R --> K[KV cache]
-  G --> L[Operational logs]
-  G --> T[Authorized tools]
-```
+Self-hosted AI means an organization operates the inference runtime on a computer it controls or rents. A laptop process, an internal GPU workstation, and a cluster behind an API all qualify, but their availability and exposure differ. The defining boundary is where model weights and request processing run, not where the chat window appears. A desktop interface that forwards prompts to a provider's remote endpoint is still using remote inference.
 
-*Figure 1. A local model still needs an application policy boundary. The gateway, rather than the model, controls identity, data access, and side effects.*
+Self-hosting can support offline work, controlled data routing, model customization, or capacity reserved for a specific workload. It also moves model selection, licensing, hardware sizing, endpoint protection, updates, and incident handling to the operator. The model may produce useful text while the surrounding service leaks prompts or allows unauthorized calls. The architecture must be evaluated as an application and infrastructure service, not merely as a downloaded checkpoint.
 
-The runtime loads weights and computes tokens. A tokenizer and chat template transform messages into the format expected by the checkpoint. The KV cache stores attention state during generation; it grows with active requests and context length. A gateway handles authentication, rate limits, tenancy, and any permitted tool calls. Some desktop products combine several components, but the responsibilities remain distinct. Treat a model server's OpenAI-compatible API as a protocol surface, not as proof of equal behavior with OpenAI-hosted models.
+This article follows the model artifact through runtime deployment, capacity testing, endpoint security, and ongoing evaluation. It uses vLLM and Hugging Face documentation to ground concrete deployment risks, while distinguishing general design guidance from verified local tests. No inference server, downloaded model, GPU, or network isolation test was operated for this revision.
 
-## Capacity planning
+## Define the Hosting Boundary and Select an Artifact
 
-Start with the exact checkpoint file size and supported precision. The memory budget must include weights, runtime overhead, KV cache, concurrent requests, and operating-system headroom. Four-bit quantization can reduce weight storage, but quality and speed depend on the quantization method and hardware. A model that barely loads at idle may fail under a long prompt or a second user. Measure both prefill time, which grows with input processing, and generation throughput, which determines response time after the first token. See [model quantization](model-quantization.md) and [inference performance](inference-performance.md).
+Map every component that handles request data: client, gateway, runtime, tokenizer, model weights, cache, logs, retrieval store, and optional tools. A local model can still call a remote embedding service or send telemetry through a surrounding application. Determine where prompts, retrieved documents, responses, and operational logs travel before claiming an offline or data-resident workflow. The NIST Generative AI Profile frames deployment as a system-level risk-management problem rather than a model-only decision (National Institute of Standards and Technology [NIST], 2024).
 
-Capacity is a service-level question. Define an expected request mix: input length, output length, peak concurrency, latency target, and availability target. Test that mix on the intended host. A benchmark of a single short prompt is insufficient for an internal service where multiple users submit documents at once. Hardware selection should follow those measurements rather than parameter count alone.
+Record the exact model repository, checkpoint revision, tokenizer and chat template, license, runtime version, and file hashes. A model family name alone is insufficient because branches, fine-tunes, quantizations, and templates can change behavior. Review the model card for intended uses and known limitations, then test the actual artifact on the organization's tasks. Preserve a known-good copy and a rollback procedure so an update does not silently change the service's answers.
 
-## Data handling and security
+Treat a downloaded checkpoint as a supply-chain artifact. Hugging Face warns that pickle-based model files can carry code-execution risk and offers scanning, while its Transformers documentation notes that loading custom model code requires explicit trust and recommends pinning a revision (Hugging Face, n.d.-a, n.d.-b). Scanning is useful but not a guarantee of safety. Prefer formats and loading paths appropriate to the runtime, verify provenance, and review code that will execute under the server's privileges.
 
-Map each data path. Prompts may enter through a web UI, command-line client, IDE extension, or API. Outputs may appear in logs or tracing systems. Model downloads, update checks, crash reports, and cloud integrations may contact external services. “Local” is therefore a property to verify, not a privacy label. Bind a server to loopback by default; when other hosts must connect, require authentication and encrypted transport at a gateway. Limit tool credentials to a separate process that checks the user's authority (NIST, 2024).
+## Size Weights, Cache, Context, and Concurrent Requests
 
-Downloaded models are supply-chain artifacts. Record repository, revision, publisher, license, hash, runtime, and quantization. Review model cards for training limitations and prohibited uses. A model's willingness to follow instructions is not a security control. An application that lets a model read arbitrary retrieved text and then send mail remains exposed to [prompt injection](prompt-injection.md), even when inference is fully offline.
+The memory budget includes weights, runtime overhead, working buffers, and key-value cache for active requests. Longer contexts and more simultaneous users can increase the cache requirement even when the weight file is unchanged. Quantization may reduce weight storage, but its quality and throughput effects depend on method, model, and hardware. A model that fits for one short prompt can fail when a second user submits a long document.
 
-## Evaluation and operations
+Define a workload before choosing hardware: typical and worst-case input length, output length, peak concurrency, latency objective, and availability requirement. Measure prefill latency and generation throughput separately, as they affect user experience differently. Include restart behavior and load recovery, not just a single warmed-up benchmark. If a model is split across GPUs, assess interconnect and failure behavior instead of assuming extra cards produce proportional speed.
 
-### Build-versus-host decision
+A runtime setting can change capacity substantially. vLLM documents a device-memory-utilization setting and cache-related options, but an assigned memory fraction does not establish service capacity by itself (vLLM, n.d.-c). Test the chosen checkpoint and request mix on the intended host, then record actual peak memory and latency. The [model quantization](model-quantization.md) and [inference performance](inference-performance.md) articles address these tradeoffs in more detail; no performance numbers are claimed here.
 
-An organization should compare self-hosting with a hosted endpoint using the same workload. Include hardware purchase or rental, idle capacity, power, storage, operations time, model updates, security review, and the cost of failed or retried tasks. A local system may be cheaper for sustained high-volume use and more expensive for sporadic requests. The privacy decision also depends on contract terms and data routing, not only on whether the model runs in the same building. Document the required data boundary before selecting a vendor or runtime.
+![Memory budget visual separates model weights, runtime overhead, active request cache, and operational headroom](../media/diagrams/self-hosted-ai-capacity.svg)
 
-### A pilot acceptance test
+*Figure 2. A weight file is only one part of the serving memory budget. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual diagram informed by vLLM engine arguments; widths do not represent measured memory proportions.*
 
-Run one known-good checkpoint on one target host. Confirm the downloaded artifact and license, then test an ordinary prompt, a long prompt, and simultaneous requests. Measure accuracy on a held-out task set, time to first token, throughput, peak memory, and service recovery after restart. Inspect network connections during an offline test if isolation is a requirement. Next, connect one client through an authenticated gateway and verify that an unauthorized user cannot call the endpoint or retrieve another user's logs. Only then expand the corpus or attach tools.
+## Protect the Endpoint, Data Paths, and Tool Authority
 
-Keep a configuration record with model hash, runtime version, listener address, logging settings, context limit, and update procedure. This record turns a local demonstration into an operable service. Without it, an operator cannot explain why a later answer differs or whether an incident involved the same model build.
+Place identity and authorization at a boundary that covers every exposed endpoint. A model server's API key setting may not protect its full HTTP surface: current vLLM documentation warns that its key applies to selected path prefixes and leaves other endpoints unauthenticated (vLLM, n.d.-a, n.d.-b). An internal network is not a substitute for checking reachable routes. Restrict the listener, use an authenticated gateway where appropriate, encrypt transport across trust boundaries, and test denied access to sensitive endpoints.
 
-Prepare a held-out test set before selecting a model. Include the organization's actual languages, document formats, codebase tasks, and failure cases. Compare candidates with identical prompts and a documented scoring rubric. Record answer quality, citations, refusal behavior, latency, memory, and cost per completed task. Pin revisions and rerun the test after any change to weights, runtime, template, retrieval pipeline, or tool permissions. Add logs that let an operator reconstruct which model and configuration handled a request without recording unnecessary secrets.
+Examine each data copy. Prompts may be stored in a web interface, tracing service, reverse-proxy log, crash report, or retrieval cache. Document retention, access controls, and deletion for each component, including operational logs. An offline claim should be tested across model downloads, update checks, embeddings, document parsing, and extensions; the mere presence of local weights does not establish it.
 
-An operator also needs rollback. Keep a known-good checkpoint and configuration, document the startup process, and test recovery after a host restart. If data residency or offline operation motivates the project, verify that the complete path, including embeddings and document parsing, stays within the intended boundary.
+A model should not directly own broad tool credentials. Give a separate application layer the authority to decide whether a user may read a document, run code, or call an external service. Retrieved text and tool outputs are lower-trust inputs that can contain instructions; local inference does not remove prompt-injection risk. The [prompt injection](prompt-injection.md) article covers this failure mode, while NIST's profile provides a broader governance frame (NIST, 2024).
 
-## References
+## Compare a Local Pilot With a Hosted Alternative
 
-National Institute of Standards and Technology. (2024). *Artificial intelligence risk management framework: Generative artificial intelligence profile* (NIST AI 600-1). https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf
+Consider a fictional team building a private documentation assistant. One option runs a pinned checkpoint behind an internal gateway; another sends requests to a provider-hosted endpoint under a data-processing agreement. The team should compare both on the same held-out questions, document corpus, retrieval configuration, and scoring rubric. It should also record operational cost, including idle capacity, power or rental, maintenance time, model updates, and failures.
 
-Ollama. (n.d.). *Quickstart*. Retrieved November 29, 2026, from https://docs.ollama.com/quickstart
+A fair evaluation asks whether answers are correct and useful, whether sources are attributable, and how the model handles unknowns and restricted data. Record latency at expected concurrency rather than only a single-user demonstration. If a smaller local model misses critical answers, a stricter data boundary may still justify it for some tasks, but that tradeoff must be explicit. Neither a family benchmark nor a generic token-per-second claim substitutes for the team's workload test.
 
-LM Studio. (n.d.). *LM Studio, llmster, and lms*. Retrieved November 29, 2026, from https://lmstudio.ai/docs/app/basics/lmstudio-vs-llmster-vs-lms
+The team should also simulate service recovery. Keep a known-good model and configuration, restart the host, verify that the gateway rejects an unauthorized user, and test a request after rollback. Review logs to ensure prompts and credentials are not exposed outside policy. This example is an acceptance-test design; no such pilot was run for the wiki, and no cost or performance result is asserted.
 
-## See also
+![Pilot decision matrix shows quality, data boundary, capacity, and operations as separate evidence requirements](../media/diagrams/self-hosted-ai-decision.svg)
 
-[Ollama](ollama.md) · [LM Studio](lm-studio.md) · [Model evaluation](model-evaluation-practice.md)
+*Figure 3. Hosting choice requires evidence across task quality, data flow, capacity, and operations. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original decision framework informed by NIST (2024) and vLLM serving documentation; no comparative measurement is shown.*
+
+## Maintain Reproducibility and Respond to Change
+
+Keep a deployment record with artifact hash, license, runtime revision, template, quantization, context limit, gateway policy, and update procedure. Associate each request or evaluation run with a model and configuration identifier while avoiding unnecessary retention of sensitive prompts. When answers change, this record helps distinguish a model revision from a retrieval or application change. Without it, a rollback or incident review may not be reproducible.
+
+Monitor health, error rate, queueing, memory pressure, and access denials in the context of expected demand. A longer context window, new document parser, or additional tool can alter both capacity and the data boundary. Re-evaluate task quality and authorization after any change to weights, runtime, retrieval, or tools. Protect the service logs themselves because they may contain prompts, document excerpts, or traces of privileged actions.
+
+Plan for model and runtime vulnerabilities as ordinary maintenance work. Track upstream security notices, test updates against the pinned workload, and retain a rollback path. A service can be healthy yet insecure if an administrative endpoint is reachable or an imported model executes unexpected code. Conversely, a restricted endpoint can still produce incorrect answers; operational security and model quality require separate evidence.
+
+## What's Next?
+
+Select one candidate checkpoint and document its origin, license, revision, loading path, and expected workload. Trace all prompt and output paths, then design a small held-out task set with explicit pass criteria. Measure the intended request mix on the intended host before deciding that the model is adequate or the hardware is sufficient.
+
+Run denied-access, restart, rollback, and data-flow tests before exposing the service to other users or attaching tools. Record commands, versions, environment, and observed results so the next reviewer can reproduce the assessment. This revision checked primary documentation and repository structure, but no live deployment or independent technical review was performed.
+
+## Related Articles
+
+- [Model quantization](model-quantization.md) — memory and quality tradeoffs in model artifacts.
+- [Inference performance](inference-performance.md) — throughput, latency, and concurrency measurement.
+- [Prompt injection](prompt-injection.md) — untrusted content influencing model-connected applications.
+
+## Sources and References
+
+Hugging Face. (n.d.-a). *Pickle scanning.* Hugging Face Hub documentation. https://huggingface.co/docs/hub/security-pickle
+
+Hugging Face. (n.d.-b). *Loading models.* Transformers documentation. https://huggingface.co/docs/transformers/en/models
+
+National Institute of Standards and Technology. (2024). *Artificial intelligence risk management framework: Generative artificial intelligence profile* (NIST AI 600-1). https://doi.org/10.6028/NIST.AI.600-1
+
+vLLM. (n.d.-a). *OpenAI-compatible server.* vLLM documentation. https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/
+
+vLLM. (n.d.-b). *Security.* vLLM documentation. https://docs.vllm.ai/en/stable/usage/security/
+
+vLLM. (n.d.-c). *Engine arguments.* vLLM documentation. https://docs.vllm.ai/en/stable/configuration/engine_args/
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from the cited primary standard and product documentation. No individual author, professional credential, or independent reviewer is asserted. Independent technical review remains pending.

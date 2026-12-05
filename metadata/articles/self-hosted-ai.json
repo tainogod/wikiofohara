@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Self-Hosted AI: Capacity, Security, and Evaluation",
+  "meta_description": "Assess self-hosted AI through model provenance, memory and concurrency tests, endpoint and data controls, task quality, rollback, and operational evidence.",
+  "slug": "self-hosted-ai",
+  "primary_keyword": "self-hosted AI",
+  "secondary_keywords": [
+    "local AI inference",
+    "model serving security",
+    "AI capacity planning",
+    "model artifact provenance",
+    "vLLM endpoint security"
+  ],
+  "category": "AI",
+  "tags": [
+    "self-hosted AI",
+    "model serving",
+    "inference",
+    "AI security",
+    "capacity",
+    "model evaluation",
+    "vLLM"
+  ],
+  "excerpt": "Self-hosted AI puts model serving under an organization\u2019s operational control. This article explains the boundaries around model artifacts, request data, gateway authorization, memory, concurrency, evaluation, and rollback. It draws on current primary documentation; no model server or GPU benchmark was run for this revision.",
+  "social_copy": "Self-hosting AI changes who operates the model. Trace every data path, pin the artifact, size memory under concurrency, protect every endpoint, and test the actual task.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/self-hosted-ai-feature.svg",
+      "description": "self-hosted AI system boundary"
+    },
+    {
+      "filename": "media/diagrams/self-hosted-ai-capacity.svg",
+      "description": "serving memory components"
+    },
+    {
+      "filename": "media/diagrams/self-hosted-ai-decision.svg",
+      "description": "hosting decision evidence"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1763,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked primary NIST AI 600-1, Hugging Face model loading and pickle scanning, and current vLLM serving, security, and engine argument documentation. Article structure, internal links, metadata JSON, SVG XML, and repository checks performed. No live model, GPU, endpoint, or network test operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI serving or security review",
+    "No model quality, latency, memory, concurrent request, or cost measurement",
+    "No live endpoint authorization, data routing, offline, rollback, or tool test",
+    "Visual content not independently reviewed"
+  ]
+}
