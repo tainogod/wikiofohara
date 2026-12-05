@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Personal agent permission boundary">
+<title>Personal agent permission boundary</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<text x="80" y="110" font-family="Arial" font-size="46" font-weight="bold" fill="#183047">Personal agent permission boundary</text>
+<text x="80" y="160" font-family="Arial" font-size="24" fill="#496477">A proposal becomes an action only after an independent policy decision</text>
+<rect x="80" y="255" width="330" height="335" rx="20" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="103" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">User task</text>
+<text x="103" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">meeting notes</text>
+<text x="103" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">draft reply</text>
+<rect x="465" y="255" width="330" height="335" rx="20" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="488" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Agent proposal</text>
+<text x="488" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">read file</text>
+<text x="488" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">create draft</text>
+<rect x="850" y="255" width="330" height="335" rx="20" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="873" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Policy broker</text>
+<text x="873" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">scope + identity</text>
+<text x="873" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">approval + expiry</text>
+<rect x="1235" y="255" width="285" height="335" rx="20" fill="#eadffc" stroke="#183047" stroke-width="2"/>
+<text x="1258" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Tool</text>
+<text x="1258" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">file or app</text>
+<text x="1258" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">action</text>
+<text x="80" y="840" font-family="Arial" font-size="20" fill="#496477">Conceptual architecture; product controls must be verified separately.</text>
+</svg>

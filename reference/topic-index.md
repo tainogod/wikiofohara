@@ -21,6 +21,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Prompt engineering](../articles/prompt-engineering.md) — article
 - [Prompt template versioning](../articles/prompt-template-versioning.md) — researched article
 - [Personal agent data boundaries](../articles/personal-agent-data-boundaries.md) — researched article
+- [Personal agent local permissions](../articles/personal-agent-local-permissions.md) — researched article
 - [Training a language model](../articles/ai-training-pipeline.md) — article
 - [Synthetic data for model training](../articles/synthetic-training-data.md) — researched article
 - [Training data poisoning](../articles/training-data-poisoning.md) — researched article

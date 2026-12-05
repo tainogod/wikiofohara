@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Personal AI Agent Permissions for Local Files and Actions",
+  "meta_description": "Scope personal AI agent access to files, apps, credentials, and services with per-action policy checks, approvals, expiry, and practical boundary tests.",
+  "slug": "personal-agent-local-permissions",
+  "primary_keyword": "personal AI agent permissions",
+  "secondary_keywords": [
+    "local agent file permissions",
+    "AI agent least privilege",
+    "agent approval",
+    "agent credential scope",
+    "personal agent security"
+  ],
+  "category": "AI agents",
+  "tags": [
+    "personal agents",
+    "agentic AI",
+    "permissions",
+    "AI security",
+    "least privilege",
+    "local files",
+    "approval"
+  ],
+  "excerpt": "Personal AI agents can read files and act across applications, but each task needs a bounded grant. This article explains local file scopes, cross-application credentials, approval design, delegation, session expiry, and tests that observe effective enforcement rather than a model\u2019s stated intentions.",
+  "social_copy": "A personal agent\u2019s prompt is not its permission boundary. Scope each file, app, credential, and state-changing action through host policy and inspect the final call before approval.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/personal-agent-local-permissions-feature.svg",
+      "description": "agent policy boundary"
+    },
+    {
+      "filename": "media/diagrams/personal-agent-local-permissions-matrix.svg",
+      "description": "illustrative task capability matrix"
+    },
+    {
+      "filename": "media/diagrams/personal-agent-local-permissions-gates.svg",
+      "description": "consequential action authorization sequence"
+    }
+  ],
+  "publication_iso": "2026-12-05T12:14:18-08:00",
+  "publication_evidence": "First publication timestamp set for this new article at commit preparation; verify GitHub main commit before recording as published.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1663,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked OWASP ASI02, ASI03, and LLM03:2026 primary guidance. Article structure, internal links, SVG XML, metadata, and repository checks performed locally. No personal agent installed or security-tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent security or UX review",
+    "No product-specific permission implementation test",
+    "No operating-system sandbox or credential-broker validation",
+    "Visual content not independently reviewed"
+  ]
+}
