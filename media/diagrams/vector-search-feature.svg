@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Vector search returns candidates">
+<title>Vector search returns candidates</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Vector search returns candidates</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Identity and permission checks still govern the answer</text>
+<rect x="90" y="235" width="285" height="340" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Question</text>
+<text x="118" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">user intent</text>
+<text x="118" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">current principal</text>
+<rect x="405" y="235" width="285" height="340" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="433" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Embedding</text>
+<text x="433" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">model version</text>
+<text x="433" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">distance rule</text>
+<rect x="720" y="235" width="285" height="340" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="748" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Index</text>
+<text x="748" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">nearest vectors</text>
+<text x="748" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">candidate IDs</text>
+<rect x="1035" y="235" width="475" height="340" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="1063" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Source resolution</text>
+<text x="1063" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">current revision and policy</text>
+<text x="1063" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">evidence for a response</text>
+<path d="M375 405 L400 405" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M690 405 L715 405" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1005 405 L1030 405" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Conceptual flow only; similarity is not authorization or truth.</text>
+</svg>

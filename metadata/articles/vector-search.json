@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Vector Search: Indexes, Recall, and Access Controls",
+  "meta_description": "Learn how vector search ranks embeddings, compares exact and approximate indexes, measures filtered recall, and checks permissions and source freshness.",
+  "slug": "vector-search",
+  "primary_keyword": "vector search",
+  "secondary_keywords": [
+    "approximate nearest neighbor",
+    "HNSW",
+    "vector index",
+    "filtered recall",
+    "embedding retrieval"
+  ],
+  "category": "AI",
+  "tags": [
+    "vector search",
+    "embeddings",
+    "retrieval",
+    "HNSW",
+    "Faiss",
+    "pgvector",
+    "AI security"
+  ],
+  "excerpt": "Vector search proposes nearby records but cannot establish relevance, permission, or source currency on its own. This article compares exact and approximate indexes, describes hybrid retrieval and filtered evaluation, and sets boundaries for authorized source resolution. Its diagrams are conceptual; no live index or query was tested.",
+  "social_copy": "A near vector is a candidate, not an answer. Compare approximate retrieval against an exact baseline under real filters, then recheck the source and access policy before citing it.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/vector-search-feature.svg",
+      "description": "candidate retrieval and source authorization"
+    },
+    {
+      "filename": "media/diagrams/vector-search-indexes.svg",
+      "description": "exact and approximate index comparison"
+    },
+    {
+      "filename": "media/diagrams/vector-search-boundaries.svg",
+      "description": "permission and freshness checks"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1699,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Johnson et al. 2017 and Malkov and Yashunin 2020 primary papers, pgvector implementation README, and OWASP GenAI LLM08 guidance. Article structure, related links, metadata JSON, SVG XML, and repository checks performed locally. No live retrieval, benchmark, or access-control test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent retrieval or security review",
+    "No live recall, latency, freshness, or authorization test",
+    "Visual content not independently reviewed"
+  ]
+}
