@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Choose a checkpoint with evidence">
+<title>Choose a checkpoint with evidence</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Choose a checkpoint with evidence</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Evaluate the exact weights inside the intended application</text>
+<rect x="80" y="235" width="320" height="325" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="108" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Identity</text>
+<text x="108" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">repository + hash</text>
+<text x="108" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">license lineage</text>
+<rect x="455" y="235" width="320" height="325" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="483" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Runtime</text>
+<text x="483" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">precision + memory</text>
+<text x="483" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">context + latency</text>
+<rect x="830" y="235" width="320" height="325" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="858" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Task tests</text>
+<text x="858" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">code + reasoning</text>
+<text x="858" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">failure cases</text>
+<rect x="1205" y="235" width="320" height="325" rx="22" fill="#f8dada" stroke="#183047" stroke-width="2"/>
+<text x="1233" y="290" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Boundaries</text>
+<text x="1233" y="337" font-family="Arial,sans-serif" font-size="23" fill="#183047">tool permissions</text>
+<text x="1233" y="374" font-family="Arial,sans-serif" font-size="23" fill="#183047">untrusted input</text>
+<path d="M400 395 L450 395" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M775 395 L825 395" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1150 395 L1200 395" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Decision framework; no benchmark or hardware measurements are shown.</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="DeepSeek-R1 checkpoint lineage">
+<title>DeepSeek-R1 checkpoint lineage</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">DeepSeek-R1 checkpoint lineage</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">The published branches do not share one deployment profile</text>
+<rect x="80" y="230" width="315" height="330" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="108" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">V3-Base</text>
+<text x="108" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">pretrained MoE</text>
+<text x="108" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">671B total</text>
+<rect x="435" y="230" width="315" height="330" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="463" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">R1-Zero</text>
+<text x="463" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">RL without SFT</text>
+<text x="463" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">research branch</text>
+<rect x="790" y="230" width="315" height="330" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="818" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">R1</text>
+<text x="818" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">cold start + RL</text>
+<text x="818" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">six distillations</text>
+<rect x="1145" y="230" width="370" height="330" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="1173" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">R1-0528</text>
+<text x="1173" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">refreshed full model</text>
+<text x="1173" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">Qwen3-8B derivative</text>
+<path d="M395 390 L430 390" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M750 390 L785 390" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1105 390 L1140 390" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Conceptual lineage; chronology and released branches from DeepSeek primary sources.</text>
+</svg>

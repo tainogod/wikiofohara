@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "DeepSeek-R1: Models, Specs, Branches, and Limits",
+  "meta_description": "Explore DeepSeek-R1 history, model branches, published specs, strengths, weaknesses, licenses, and practical tests for coding and security agents.",
+  "slug": "deepseek-r1-model-family",
+  "primary_keyword": "DeepSeek R1 model family",
+  "secondary_keywords": [
+    "DeepSeek R1 Zero",
+    "DeepSeek R1 0528",
+    "DeepSeek R1 distill",
+    "DeepSeek R1 architecture",
+    "DeepSeek R1 model specifications"
+  ],
+  "category": "AI models",
+  "tags": [
+    "DeepSeek",
+    "R1",
+    "reasoning models",
+    "mixture of experts",
+    "distillation",
+    "AI security",
+    "model evaluation"
+  ],
+  "excerpt": "DeepSeek-R1 spans the original R1-Zero and R1 checkpoints, six dense distillations, and the later 0528 refresh. This profile traces their history and architecture, reports publisher specifications, and explains how tokenizer, licensing, hardware, and security boundaries change across branches. Benchmark claims are separated from independent deployment evidence.",
+  "social_copy": "DeepSeek-R1 is a family, not one interchangeable model: R1-Zero, R1, six original distillations, and 0528 differ in training, architecture, tokenizer, and deployment requirements.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/deepseek-r1-model-family-feature.svg",
+      "description": "released checkpoint lineage"
+    },
+    {
+      "filename": "media/diagrams/deepseek-r1-model-family-specs.svg",
+      "description": "full MoE versus dense derivative specifications"
+    },
+    {
+      "filename": "media/diagrams/deepseek-r1-model-family-decision.svg",
+      "description": "model selection evidence and security gates"
+    }
+  ],
+  "publication_iso": "2026-12-05T04:11:30-08:00",
+  "publication_evidence": "First publication in new GitHub main commit; commit SHA and author timestamp recorded in publication log",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1800,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked DeepSeek-V3 and DeepSeek-R1 primary papers, original DeepSeek-R1 repository, original release announcement, and publisher R1-0528 model card. Confirmed original 671B/37B/128K specification, six named dense distillations, and version-specific system-prompt guidance. Article structure, internal links, metadata, SVG XML, and repository checks performed locally. No model downloaded, loaded, benchmarked, or independently reviewed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent model architecture or training review",
+    "No local load, hardware sizing, task benchmark, or agent security test",
+    "Publisher benchmark results not independently reproduced",
+    "Visual content not independently reviewed"
+  ]
+}
