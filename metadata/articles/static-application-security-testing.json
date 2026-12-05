@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Static Application Security Testing and Triage",
+  "meta_description": "Understand SAST data-flow findings, verify scan coverage, review source-to-sink paths, and record fixes without treating alerts as proof of exploitability.",
+  "slug": "static-application-security-testing",
+  "primary_keyword": "static application security testing",
+  "secondary_keywords": [
+    "SAST coverage",
+    "CodeQL data flow",
+    "source-to-sink analysis",
+    "code scanning triage",
+    "false positives"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "SAST",
+    "CodeQL",
+    "code scanning",
+    "secure development",
+    "data flow",
+    "triage",
+    "application security"
+  ],
+  "excerpt": "Static application security testing finds suspicious code patterns and data paths in a defined repository snapshot. This article explains how to check scanner coverage, review a source-to-sink alert, distinguish severity from risk, and verify a fix. Its SQL example is hypothetical; no scanner or application was run.",
+  "social_copy": "A SAST alert is a lead. Check what code was analyzed, inspect the full data path and runtime context, document the review, and verify the fix at the right commit.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/static-application-security-testing-feature.svg",
+      "description": "static analysis workflow"
+    },
+    {
+      "filename": "media/diagrams/static-application-security-testing-flow.svg",
+      "description": "untrusted source to sensitive sink"
+    },
+    {
+      "filename": "media/diagrams/static-application-security-testing-evidence.svg",
+      "description": "coverage and finding evidence stages"
+    }
+  ],
+  "publication_iso": "2026-12-02T00:06:53-08:00",
+  "publication_evidence": "Original publication Git commit 4cb67d64497227cd2a86cd9a7addd20eaa22e5df author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1775,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST SP 800-218 SSDF and current GitHub CodeQL, default setup, and pull-request triage documentation. Local article structure, related links, metadata JSON, SVG XML, and repository checks performed. No scanner, codebase, or vulnerability test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent application-security review",
+    "No live CodeQL or other SAST scan, rule coverage test, or alert triage",
+    "No vulnerable service or fix verification",
+    "Visual content not independently reviewed"
+  ]
+}

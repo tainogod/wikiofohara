@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 15258)
+Total output lines: 262
+
 Warning: truncated output (original token count: 15245)
 Total output lines: 261
 
@@ -148,12 +151,7 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/dast-coverage.svg` | [Dynamic application security testing](../articles/dynamic-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/dast-findings.svg` | [Dynamic application security testing](../articles/dynamic-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
-| `diagrams/email-authentication-feature.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent…245 tokens truncated…| SVG XML parsed locally; independent visual review pending |
-| `diagrams/llmster-provenance.svg` | [llmster](../articles/llmster.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/llmster-readiness.svg` | [llmster](../articles/llmster.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-
-| `diagrams/lm-studio-feature.svg` | [LM Studio](../articles/lm-studio.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/lm-studio-evaluation.svg` | [LM Studio](../articles/lm-studio.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/email-authentication-feature.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; n…258 tokens truncated…al Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/lm-studio-readiness.svg` | [LM Studio](../articles/lm-studio.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
 | `diagrams/low-rank-adaptation-feature.svg` | [Low-rank adaptation](../articles/low-rank-adaptation.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
@@ -257,3 +255,6 @@ For external images, record author, title, source URL, license, modifications, a
 | diagrams/software-bill-of-materials-feature.svg | [Article](../articles/software-bill-of-materials.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/software-bill-of-materials-generation.svg | [Article](../articles/software-bill-of-materials.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/software-bill-of-materials-triage.svg | [Article](../articles/software-bill-of-materials.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/static-application-security-testing-feature.svg | [Article](../articles/static-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/static-application-security-testing-flow.svg | [Article](../articles/static-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/static-application-security-testing-evidence.svg | [Article](../articles/static-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
