@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Security Log Normalization and Event Meaning",
+  "meta_description": "Map security events to a shared schema without losing source meaning. Preserve originals, timestamps, mapping versions, uncertainty, and controlled replay.",
+  "slug": "security-log-normalization",
+  "primary_keyword": "security log normalization",
+  "secondary_keywords": [
+    "event schema mapping",
+    "log provenance",
+    "event timestamps",
+    "ECS event fields",
+    "parser validation"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "security logs",
+    "normalization",
+    "SIEM",
+    "ECS",
+    "GitHub audit",
+    "incident response",
+    "event mapping"
+  ],
+  "excerpt": "Security log normalization makes different event sources searchable together, but a common field can hide a source-specific meaning. This article explains versioned mappings, time and outcome semantics, original-record preservation, and validation against representative samples. Its repository-access case is hypothetical; no live pipeline was tested.",
+  "social_copy": "A normalized log is only as useful as its mapping. Preserve the original event, source viewpoint, timestamps, mapping version, and uncertainty before correlating events.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/security-log-normalization-feature.svg",
+      "description": "source events and shared model with originals"
+    },
+    {
+      "filename": "media/diagrams/security-log-normalization-mapping.svg",
+      "description": "source event and mapping provenance"
+    },
+    {
+      "filename": "media/diagrams/security-log-normalization-validation.svg",
+      "description": "semantic validation dimensions"
+    }
+  ],
+  "publication_iso": "2026-12-01T00:07:49-08:00",
+  "publication_evidence": "Original publication Git commit a6a4474bd6c625796fcbd6d714075a8ed2f18868 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1728,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked official NIST SP 800-92 publication, current Elastic ECS event field reference, and GitHub organization audit event documentation. Local article structure, internal links, metadata JSON, SVG XML, and repository checks performed. No live log, parser, or SIEM operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent log engineering review",
+    "No source-specific parser or live ingestion test",
+    "No clock-quality, retention, or replay test against a real pipeline",
+    "Visual content not independently reviewed"
+  ]
+}
