@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Threat Modeling: Attack Paths, Boundaries, and Controls",
+  "meta_description": "Build a threat model from current assets and data flows, specify attacker-controlled paths, prioritize harm, and test controls with recorded evidence.",
+  "slug": "security-threat-modeling",
+  "primary_keyword": "threat modeling",
+  "secondary_keywords": [
+    "data flow diagram",
+    "trust boundary",
+    "threat scenario",
+    "risk prioritization",
+    "control verification"
+  ],
+  "category": "security design",
+  "tags": [
+    "threat modeling",
+    "security architecture",
+    "risk assessment",
+    "trust boundaries",
+    "AI security",
+    "controls"
+  ],
+  "excerpt": "Threat modeling links a current system design to plausible attacker-controlled paths and measurable control decisions. This guide uses a document assistant to show how to map trust boundaries, write testable scenarios, prioritize by impact, verify defenses, and preserve residual risk.",
+  "social_copy": "A threat label is not a scenario. Name the controlled input, trust boundary, asset, possible effect, and testable control; revisit it when architecture changes.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/security-threat-modeling-feature.svg",
+      "description": "attacker control to asset path"
+    },
+    {
+      "filename": "media/diagrams/security-threat-modeling-scenario.svg",
+      "description": "testable scenario anatomy"
+    },
+    {
+      "filename": "media/diagrams/security-threat-modeling-control.svg",
+      "description": "control evidence and residual risk"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of security/threat-modeling.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1587,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST SP 800-30 Rev. 1 and OWASP Threat Modeling Cheat Sheet primary guidance. Article structure, relative links, SVG XML, metadata, and repository checks performed locally. No live system, attack simulation, or control test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent application threat-model or visual review",
+    "No live scenario, agent, application, or control test",
+    "No measured risk reduction"
+  ]
+}
