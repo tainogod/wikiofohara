@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Passkeys and WebAuthn: Registration, Sign-In, and Recovery",
+  "meta_description": "Understand WebAuthn registration, signed challenges, domain binding, synced passkeys, recovery, fallback risks, and practical deployment tests.",
+  "slug": "passkeys-and-webauthn",
+  "primary_keyword": "passkeys and WebAuthn",
+  "secondary_keywords": [
+    "WebAuthn registration",
+    "WebAuthn authentication",
+    "passkey phishing resistance",
+    "synced passkeys",
+    "passkey recovery"
+  ],
+  "category": "identity",
+  "tags": [
+    "passkeys",
+    "WebAuthn",
+    "authentication",
+    "phishing resistance",
+    "public key",
+    "identity",
+    "account recovery"
+  ],
+  "excerpt": "Passkeys replace reusable passwords with public-key credentials scoped to a relying party. This article follows WebAuthn registration and assertion verification, explains domain binding and synced credentials, and examines recovery and fallback paths that determine practical account security.",
+  "social_copy": "Passkeys resist ordinary phishing through domain-bound public-key credentials, but recovery, fallback, and session controls still matter. Review the entire account access path.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/passkeys-and-webauthn-feature.svg",
+      "description": "domain bound sign-in"
+    },
+    {
+      "filename": "media/diagrams/passkeys-and-webauthn-ceremonies.svg",
+      "description": "registration and authentication comparison"
+    },
+    {
+      "filename": "media/diagrams/passkeys-and-webauthn-recovery.svg",
+      "description": "account access paths"
+    }
+  ],
+  "publication_iso": "2026-12-05T12:20:15-08:00",
+  "publication_evidence": "First publication timestamp set for this new article at commit preparation; verify GitHub main commit before recording as published.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1642,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked W3C WebAuthn Level 3 specification and NIST SP 800-63B. Article structure, internal links, SVG XML, metadata, and repository checks performed locally. No browser or authenticator test run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent protocol or implementation review",
+    "No browser or authenticator interoperability test",
+    "No measured phishing resistance for a particular deployment",
+    "Visual content not independently reviewed"
+  ]
+}

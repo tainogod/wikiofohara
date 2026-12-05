@@ -65,6 +65,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 - [GitHub CodeQL code scanning](../articles/github-codeql-code-scanning.md) — security tool profile
 
+- [Passkeys and WebAuthn](../articles/passkeys-and-webauthn.md) — identity reference
+
 ## Information technology and infrastructure
 
 - [Self-hosted AI](../articles/self-hosted-ai.md) — article
