@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Zero Trust Architecture: Decisions and Enforcement",
+  "meta_description": "Understand zero trust architecture through NIST policy components, resource access decisions, enforcement paths, signal freshness, and concrete verification.",
+  "slug": "zero-trust-architecture",
+  "primary_keyword": "zero trust architecture",
+  "secondary_keywords": [
+    "NIST SP 800-207",
+    "policy enforcement point",
+    "policy engine",
+    "resource access",
+    "zero trust verification"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "zero trust",
+    "NIST",
+    "access control",
+    "identity",
+    "policy",
+    "architecture"
+  ],
+  "excerpt": "Zero trust architecture makes access a scoped decision for a subject and resource, independent of network location. This article follows NIST policy components, a hypothetical production deployment, alternate paths, signal failure, and a verification plan. No live deployment or policy test was completed.",
+  "social_copy": "A zero trust claim needs a named resource, policy decision, enforcement point, and tested access paths. A protected login alone does not show that direct APIs obey the same rule.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/zero-trust-architecture-feature.svg",
+      "description": "resource access decision"
+    },
+    {
+      "filename": "media/diagrams/zero-trust-architecture-components.svg",
+      "description": "NIST policy and enforcement components"
+    },
+    {
+      "filename": "media/diagrams/zero-trust-architecture-paths.svg",
+      "description": "normal alternate and fallback routes"
+    }
+  ],
+  "publication_iso": "2026-12-01T00:07:49-08:00",
+  "publication_evidence": "Original publication Git commit a6a4474bd6c625796fcbd6d714075a8ed2f18868 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1670,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST SP 800-207 primary publication, including logical policy decision and enforcement components. Article structure, local links, metadata JSON, SVG XML, and repository checks performed locally. No live access-policy test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent architecture or security review",
+    "No live policy, signal-outage, or API bypass test",
+    "Visual content not independently reviewed"
+  ]
+}
