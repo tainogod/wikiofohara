@@ -1,60 +1,85 @@
-# Transformer architecture
+# Transformer Architecture Uses Attention to Build Position-Aware Sequence Representations
 
-> **Last updated:** 2026-11-29 08:34 UTC
+*Examine the original encoder–decoder design, scaled dot-product attention, causal masking, and the engineering limits behind modern model families.*
 
-> **Status:** Researched draft; independent review pending. **Source check:** 2026-11-28. **Scope:** Sequence models and the original encoder–decoder Transformer.
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-A **Transformer** is a neural network architecture that processes a sequence through attention and position-aware representations. Vaswani et al. (2017) introduced it for machine translation, replacing the recurrent computation common in earlier encoder–decoder systems. The name now describes a family of architectures, including encoder-only and decoder-only variants. A Transformer is an architecture, while a large language model is a trained system that may use that architecture.
+![Input tokens enter position-aware encoder layers while earlier output tokens enter masked decoder layers and cross-attention](../media/diagrams/transformer-architecture-feature.svg)
 
-## Architecture and data flow
+*Figure 1. The original Transformer combines encoder self-attention with masked decoder self-attention and cross-attention. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual redraw from Vaswani et al. (2017), omitting repeated layers and normalization detail.*
 
-The original design has an encoder and a decoder. The encoder maps input token representations to contextual states. The decoder generates output tokens while attending both to its earlier output positions and to the encoder states. Each layer combines multi-head attention, a position-wise feed-forward network, residual connections, and normalization. Input embeddings receive positional information because attention alone has no inherent sequence order (Vaswani et al., 2017).
+A Transformer is a neural network architecture that represents sequence elements through attention and position-aware computations. Vaswani and colleagues introduced the original encoder–decoder design for machine translation in 2017, replacing sequence-aligned recurrence with stacked attention and feed-forward layers (Vaswani et al., 2017). Later models retain some components while changing the training objective, masking, and which stacks they use. An architecture name alone does not specify a checkpoint's size, dataset, context behavior, or safety properties.
 
-```mermaid
-flowchart LR
-  A[Input tokens] --> B[Embeddings plus position]
-  B --> C[Encoder self-attention]
-  C --> D[Encoder states]
-  E[Earlier output tokens] --> F[Masked decoder self-attention]
-  F --> G[Cross-attention]
-  D --> G
-  G --> H[Next-token distribution]
-```
+The original design matters because its three attention relationships answer different questions. Encoder self-attention lets input positions incorporate information from other input positions. Masked decoder self-attention conditions an output position only on earlier output positions, while cross-attention lets the decoder consult encoder states. Confusing these paths can lead to wrong claims about what a model sees during generation or what a particular variant can do.
 
-*Figure 1. Original schematic of the encoder–decoder data path. Each labeled block stands for repeated layers and omits feed-forward and normalization operations for legibility.*
+This article follows tokens through embeddings, position information, attention, and the encoder and decoder stacks. It then compares encoder-only and decoder-only descendants and discusses capacity and application security limits. The cited primary papers were checked; no model was trained, timed, or inspected at runtime for this revision.
 
-An attention head forms queries, keys, and values through learned linear projections of its inputs. For a query matrix Q, key matrix K, value matrix V, and key width dₖ, scaled dot-product attention is `softmax(QKᵀ / √dₖ)V`. The dot products measure compatibility, the scale moderates large logits, softmax produces weights, and the weighted sum mixes value vectors. Multiple heads learn distinct projections; their outputs are concatenated and projected again. These mathematical operations explain how one token representation can incorporate information from other positions, but an attention weight is not, by itself, a validated explanation of a model's decision.
+## Follow Tokens Through the Original Encoder and Decoder
 
-The decoder's causal mask prevents a position from attending to future output tokens during training. Cross-attention is different: decoder queries attend to encoder keys and values. An encoder-only model can build bidirectional representations for classification or extraction. A decoder-only model can predict a continuation conditioned on preceding tokens. BERT is an example of an encoder-based pretraining approach (Devlin et al., 2019); the original Transformer paper itself evaluated an encoder–decoder translation system.
+The encoder receives input tokens transformed into vector embeddings with position information. Each encoder layer applies multi-head self-attention and a position-wise feed-forward network, with residual connections and normalization in the original design (Vaswani et al., 2017). The result is a contextual representation for each input position. A token representation can incorporate information from distant positions within the allowed attention pattern.
 
-## Why it mattered
+The decoder receives earlier output tokens and generates a next-token distribution. Its masked self-attention prevents a position from reading later output tokens during training. A separate cross-attention sublayer uses decoder queries with keys and values from the encoder representation. This permits output generation to depend on the source sequence without giving the decoder future output text.
 
-Self-attention lets positions within a training sequence interact without a recurrent dependency chain across time steps. This supports parallel computation during training. It does not make all costs disappear: full attention constructs relationships among pairs of sequence positions, so time and attention-state memory grow approximately quadratically with sequence length for a conventional implementation. Autoregressive generation still emits tokens sequentially because each next token depends on the prefix. Runtime depends on architecture, sequence length, hardware, batching, and kernel implementation, so an architecture label alone does not predict latency.
+Position information is necessary because attention by itself does not encode sequence order. The original paper added sinusoidal positional encodings to embeddings and also examined learned alternatives (Vaswani et al., 2017). Later systems use other position schemes, so a reader should consult a particular model's architecture documentation before assuming the original encoding remains in use. The architecture's blocks are reusable design choices, not a fixed recipe for every model called a Transformer.
 
-Vaswani et al. (2017) reported translation results on specified WMT 2014 tasks. Those measurements demonstrate the architecture under the paper's training setup; they do not establish a universal advantage for every task, language, or deployment. Model quality also depends on training data, objective, optimization, evaluation, and adaptation.
+## Compute Scaled Dot-Product and Multi-Head Attention
 
-## Engineering and security implications
+An attention head forms queries, keys, and values through learned projections of its inputs. It scores compatibility with `QKᵀ`, scales the scores by `√dₖ`, applies softmax, and uses those weights to combine value vectors: `softmax(QKᵀ / √dₖ)V` (Vaswani et al., 2017). The scale limits the growth of dot-product magnitude as key width increases. The output is a weighted representation, not a retrieved document or a symbolic proof.
 
-Tokenization sets the input units and affects sequence length. Positional design affects how order is represented. Attention masks must match the task; a missing causal mask during training can leak future tokens into predictions. Production systems must account for model weights, attention-state memory, key/value caches, and maximum supported context. A long advertised context is useful only if the model performs reliably across it.
+Multi-head attention repeats the operation with different learned projections, concatenates the head outputs, and projects them again. In encoder self-attention, all three inputs derive from the encoder sequence. In decoder cross-attention, queries derive from decoder states while keys and values derive from encoder states. A causal mask changes which earlier decoder positions are eligible before softmax. These distinctions explain why an encoder output and an autoregressive prefix play different roles.
 
-For security, the Transformer does not inherently distinguish trusted instructions from untrusted retrieved text. Application boundaries and permissions remain outside the attention mechanism. See [prompt injection](prompt-injection.md), [retrieval-augmented generation](retrieval-augmented-generation.md), and [AI infrastructure](../infrastructure/ai-systems.md).
+Consider the fictional source sentence “The server denied the request.” An encoder head might weight “denied” when representing “request,” but an attention weight alone does not establish a human-interpretable reason for a prediction. Other layers, heads, residual paths, and learned parameters also contribute. This example illustrates information flow; no head weight was calculated or model explanation validated for the article.
 
-### From architecture to capacity
+![Attention mechanism shows query-key scoring, scaling and masking, softmax weights, and value mixing](../media/diagrams/transformer-architecture-attention.svg)
 
-Consider a decoder model serving two simultaneous requests. Each request has its own sequence of key and value states for prior tokens, even though the model weights are shared. A larger context or more users can therefore raise memory demand without changing the checkpoint size. Attention variants, grouped-query mechanisms, and cache precision affect this cost. A claim that a checkpoint “fits” on a device should be tested at the intended context length and concurrency. See [context windows](context-windows.md) and [inference performance](inference-performance.md).
+*Figure 2. Scaled dot-product attention combines values using query–key compatibility, with optional masking. Credit: Wiki of Ohara Editorial, original diagram. Provenance: simplified from the equation in Vaswani et al. (2017); no numerical weights are shown.*
 
-Architecture also affects how a model is adapted or served. A low-rank adapter targets particular matrices, so the mapping of attention and feed-forward layers matters. A quantization format needs compatible kernels. A mixture-of-experts model has total and active parameter counts that describe different constraints. These engineering distinctions are more useful than treating parameter count as a universal measure of intelligence. The original transformer paper introduced attention-based sequence modeling; later model families make different design choices and require their own model cards for precise specifications.
+## Distinguish Encoder, Decoder, and Combined Model Families
 
-Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). *BERT: Pre-training of deep bidirectional transformers for language understanding*. Proceedings of NAACL-HLT 2019. https://doi.org/10.48550/arXiv.1810.04805
+An encoder-only model uses bidirectional representations for tasks such as classification or extraction. BERT is a prominent example: its original paper describes pretraining deep bidirectional Transformer representations from unlabeled text and adapting them to language-understanding tasks (Devlin et al., 2019). Such a model is not automatically a next-token chat generator. Its capabilities depend on its objective, head, training, and application context.
 
-### Reading an architecture claim
+A decoder-only model uses causal attention to generate a continuation from a prefix. It can be trained on next-token prediction without an encoder cross-attention path. The original Transformer's decoder already contained causal self-attention, but its translation setup also used encoder states; a decoder-only language model omits that cross-attention dependency. A combined encoder–decoder model retains separate input encoding and output generation, often for sequence-to-sequence tasks.
 
-A model card may state parameter count, attention style, context length, and active expert count. Each answers a different question. Parameter count approximates storage for a given precision; context length bounds a sequence; attention design affects computation; active expert count describes part of the work per token. None alone predicts answer quality. Compare architectures only after specifying training data, post-training, evaluation protocol, and serving configuration. A smaller model with better data or task adaptation can outperform a larger one on a narrow test.
+These labels are broad. A model may use grouped-query attention, sparse or sliding-window patterns, a mixture of experts, different position encodings, or multimodal input adapters. A profile should identify the actual checkpoint and architecture version rather than infer specifications from the word “Transformer.” Parameter count, active expert count, context length, and training corpus answer different engineering questions and cannot be collapsed into one quality ranking.
 
-## References
+## Account for Training Parallelism and Serving Costs
 
-Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). *Attention is all you need*. Advances in Neural Information Processing Systems, 30. https://arxiv.org/abs/1706.03762
+Self-attention removes the sequential recurrence across input positions that constrained earlier recurrent sequence models. This supports parallel computation over positions during training, a motivation and result emphasized by the original Transformer paper (Vaswani et al., 2017). Conventional full attention still scores many position pairs, so attention work and intermediate storage can grow roughly quadratically with sequence length. Implementations and attention variants can change memory behavior, so a deployment claim needs a specified kernel and workload.
 
-## Verification record
+Autoregressive generation remains sequential across newly produced tokens because each next token depends on the prior prefix. A serving system may cache keys and values for previous positions to avoid recomputing them, but the cache grows with active requests and context. A checkpoint that fits at idle may not fit at the intended sequence length and concurrency. Measure prefill, generation, memory, and quality on the actual hardware and request mix.
 
-The source abstracts, bibliographic data, and architecture descriptions were checked against the original papers. The diagram and explanation are original to this wiki. No benchmark was reproduced. Independent technical review remains pending.
+Architecture alone does not establish the original paper's translation results for a different model or dataset. Vaswani et al. reported results for named machine-translation tasks and a defined training setup; those observations do not prove a universal advantage for every workload. Likewise, a longer advertised context does not guarantee accurate use of every position. Compare models with held-out task data, matched prompts, clear metrics, and documented inference configuration.
+
+![Serving diagram separates fixed model weights from request-specific key-value caches and output steps](../media/diagrams/transformer-architecture-serving.svg)
+
+*Figure 3. Weights are shared, while active generation requests retain their own sequence state. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual inference model derived from causal attention mechanics; widths are not memory measurements.*
+
+## Connect Architecture to Application and Security Decisions
+
+Tokenization, position handling, and attention masks affect the effective input seen by a model. A missing causal mask in a training setup can leak future output tokens into predictions, while a mismatched chat template can make a deployed checkpoint behave differently from its evaluation. Record the tokenizer, checkpoint, template, context setting, and runtime when comparing results. A model family name is insufficient for reproducing a claim.
+
+The Transformer has no built-in distinction between trusted instructions and untrusted retrieved text. Attention can represent relationships among tokens, but application policy must decide which data may influence an answer and which actor may call a tool. The [prompt injection](prompt-injection.md) article covers attempted instruction redirection, while [retrieval-augmented generation](retrieval-augmented-generation.md) explains how external documents enter a model's context. These are application boundaries, not properties guaranteed by attention weights.
+
+For capacity planning, [context windows](context-windows.md) explains input limits and truncation, and [inference performance](inference-performance.md) addresses latency and throughput measurements. Review a model card and implementation for the exact variant before estimating resources or security exposure. An architectural diagram is a useful starting point, but only an identified checkpoint and measured deployment can support operational claims.
+
+## What's Next?
+
+Choose one model and locate its primary architecture description. Identify whether it uses encoder, decoder, or combined stacks; how it represents position; what attention mask it applies; and whether its reported context and parameter counts refer to the exact checkpoint you plan to use. Record uncertainties rather than filling gaps from a generic Transformer overview.
+
+Then test a small task set at the intended context length and concurrency, preserving model and runtime versions. Compare the measured result with the architecture claim and investigate any mismatch. This revision checked the cited research and repository structure, but no benchmark, model trace, or independent technical review was performed.
+
+## Related Articles
+
+- [Prompt injection](prompt-injection.md) — application trust boundaries around model input.
+- [Retrieval-augmented generation](retrieval-augmented-generation.md) — external documents entering model context.
+- [Inference performance](inference-performance.md) — measuring latency, throughput, and memory behavior.
+
+## Sources and References
+
+Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). *BERT: Pre-training of deep bidirectional transformers for language understanding.* In *Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies* (pp. 4171–4186). Association for Computational Linguistics. https://doi.org/10.18653/v1/N19-1423
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). *Attention is all you need.* In *Advances in Neural Information Processing Systems* (Vol. 30). https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft using the cited primary research papers. No individual author, credential, or independent reviewer is asserted. Independent technical review remains pending.

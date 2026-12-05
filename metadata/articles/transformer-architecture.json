@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Transformer Architecture: Attention and Model Families",
+  "meta_description": "Understand the original Transformer encoder and decoder, scaled attention, masks, positional information, and the limits of architecture claims in serving.",
+  "slug": "transformer-architecture",
+  "primary_keyword": "transformer architecture",
+  "secondary_keywords": [
+    "scaled dot-product attention",
+    "encoder decoder transformer",
+    "causal mask",
+    "multi-head attention",
+    "transformer inference"
+  ],
+  "category": "AI",
+  "tags": [
+    "transformers",
+    "attention",
+    "model architecture",
+    "BERT",
+    "inference",
+    "encoder",
+    "decoder"
+  ],
+  "excerpt": "The original Transformer combines position-aware encoder and decoder stacks with distinct self-attention and cross-attention paths. This article explains scaled dot-product attention, causal masking, later architecture families, and serving limits. Its diagrams are conceptual; no model was trained, traced, or benchmarked for this revision.",
+  "social_copy": "A Transformer is an architecture, not a model specification. Separate encoder, decoder, attention mask, position scheme, checkpoint, and serving measurements before comparing systems.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/transformer-architecture-feature.svg",
+      "description": "original encoder decoder architecture"
+    },
+    {
+      "filename": "media/diagrams/transformer-architecture-attention.svg",
+      "description": "scaled dot-product attention stages"
+    },
+    {
+      "filename": "media/diagrams/transformer-architecture-serving.svg",
+      "description": "shared weights and separate request caches"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1678,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Vaswani et al. 2017 NeurIPS primary paper and Devlin et al. 2019 ACL Anthology primary paper. Article structure, related links, metadata JSON, SVG XML, and repository checks performed locally. No model, attention trace, training, or benchmark executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent model architecture review",
+    "No numerical attention calculation or model trace",
+    "No training, context-length, memory, latency, or throughput test",
+    "Visual content not independently reviewed"
+  ]
+}
