@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Roles Across AI Systems and Cybersecurity Teams",
+  "meta_description": "Map product, data, model, application, platform, operations, and security responsibilities to evidence and handoffs across an AI service lifecycle.",
+  "slug": "roles",
+  "primary_keyword": "AI and cybersecurity roles",
+  "secondary_keywords": [
+    "AI engineer responsibilities",
+    "AI security specialist",
+    "platform engineering roles",
+    "NICE cybersecurity work roles",
+    "AI system ownership"
+  ],
+  "category": "careers and learning",
+  "tags": [
+    "AI",
+    "cybersecurity",
+    "careers",
+    "roles",
+    "governance",
+    "engineering",
+    "operations"
+  ],
+  "excerpt": "Job titles vary, but AI and cybersecurity work can be mapped to decisions, artifacts, and accountable owners. This guide follows product, data, model, application, platform, research, and security roles through an illustrative document assistant. It shows how handoffs and evidence make a shared system reviewable without inventing a universal staffing model.",
+  "social_copy": "An AI service needs owners for data, model evaluation, tool authorization, deployment, and response. Map the work and evidence before relying on job titles.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/roles-feature.svg",
+      "description": "AI service responsibility map"
+    },
+    {
+      "filename": "media/diagrams/roles-handoff.svg",
+      "description": "artifact handoffs across roles"
+    },
+    {
+      "filename": "media/diagrams/roles-security.svg",
+      "description": "security finding evidence path"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of careers/roles.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1799,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI RMF 1.0, NIST NICE Framework Components v2.2.0 announcement, and U.S. BLS occupational description. Structure, relative links, SVG XML, metadata, and repository checks performed locally. No employer staffing plan, system, or incident tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent workforce or visual review",
+    "No employer staffing plan or real AI service assessed",
+    "No measured career outcome"
+  ]
+}

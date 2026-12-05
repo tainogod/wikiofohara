@@ -1,58 +1,95 @@
-# Job roles
+# Roles and Responsibilities Across AI Systems and Cybersecurity Teams
 
-> **Last updated:** 2026-11-29 11:08 UTC · **Status:** Researched article · **Subject:** IT, security, and AI careers
+*Job titles vary, but accountable work can be mapped to tasks and evidence. This guide explains how AI, platform, security, and research roles collaborate.*
 
-Titles vary by organization. These descriptions show typical responsibilities and collaboration points.
+**By Wiki of Ohara Editorial · Published 2026-11-28T21:37:09-08:00**
 
-| Role | Main work | Common evidence of skill |
-| --- | --- | --- |
-| IT support / systems administrator | Keep devices, identities, services, and users working | Diagnosis, documentation, recovery |
-| Network engineer | Design and operate connectivity | Packet-flow reasoning, routing, monitoring |
-| Cloud / platform engineer | Build reliable deployment platforms | Automation, observability, rollback |
-| Software engineer | Design, build, and maintain applications | Working code, tests, review |
-| Security analyst / incident responder | Detect and investigate threats | Triage, evidence handling, response |
-| Security engineer | Design and implement controls | Threat models, access design, validation |
-| Data engineer | Build trustworthy data pipelines | Provenance, quality checks, operations |
-| ML engineer | Train and deploy models | Reproducible experiments, evaluation |
-| AI application engineer | Integrate models, retrieval, and tools | System evaluation, cost and safety controls |
-| AI security specialist | Assess and protect AI systems | Threat models, authorized tests, mitigations |
-| Research scientist | Investigate new methods | Sound experiments and published evidence |
-| Product / governance lead | Define outcomes and manage risk | Requirements, stakeholder decisions, accountability |
+![AI service lifecycle showing product, data, model, platform, security, and response responsibilities](../media/diagrams/roles-feature.svg)
 
-No single role owns an AI system alone. Useful teams combine domain knowledge, engineering, operations, security, and user feedback.
+*Figure 1. An AI service needs several kinds of accountable work across its lifecycle. Credit: Wiki of Ohara Editorial. Provenance: original schematic informed by NIST (2023) and the NICE Framework (National Institute of Standards and Technology, 2026); no third-party artwork incorporated.*
 
-## Infrastructure and operations
+A job title is an imperfect description of work. An “AI engineer” might build retrieval and tool interfaces at one company and train models at another, while a security engineer may focus on identity, detection, or application review. Practitioners should ask what decisions the role owns, what evidence it produces, and who takes over when a system fails.
 
-An **IT support specialist** diagnoses failures experienced by users: device configuration, accounts, application access, and network connectivity. Good work records the affected host, observed error, tests performed, and result. A **systems administrator** operates endpoints, servers, directories, backups, and patching. A configuration that works once is insufficient; the administrator must document and automate it so someone else can repeat it. Recovery tests matter as much as backup job status. See [IT foundations](../it/foundations.md) and [systems](../it/systems.md).
+That question is especially important for agentic applications. A model can propose an action, but someone must own the data rights, tool authorization, model evaluation, deployment, and response plan. No single specialist can prove that an entire system is safe from a successful demonstration of one component.
 
-A **network engineer** reasons from addressing, routing, DNS, firewalls, packet captures, and observed paths. A capture establishes what crossed an interface; it does not automatically prove what happened at another hop. Network engineers produce diagrams, proposed changes, verification, and rollback steps. A **cloud or platform engineer** builds a repeatable deployment environment with infrastructure as code, identity, build pipelines, secrets, observability, and recovery. Their platform is an interface used by other teams, so its documentation and failure behavior are part of the product. See [networking](../it/networking.md) and [cloud operations](../infrastructure/cloud-and-operations.md).
+This article maps common role families to an illustrative internal document assistant, then explains the handoffs and evidence each should provide. It is a guide to responsibilities, not a claim that every employer uses the same titles or staffing model. NIST's NICE Framework describes cybersecurity work through tasks, knowledge, and skills rather than relying only on job labels (National Institute of Standards and Technology, 2026).
 
-## Software, data, and models
+## Product and data roles define the problem and evidence
 
-A **software engineer** converts requirements into maintainable behavior. The role includes interface design, implementation, testing, review, and diagnosis after release. An AI coding assistant may draft code, but the engineer remains accountable for the patch and its evidence. A **data engineer** manages source provenance, schemas, transformations, quality checks, access rights, and deletion. In an AI system, data engineering also governs training corpora, retrieval indexes, and evaluation datasets. A pipeline is credible when a reviewer can trace a result back to a source revision. See [embeddings](../articles/embeddings.md) and [vector search](../articles/vector-search.md).
+A product lead defines the user task, acceptable outcomes, and constraints. For the document assistant, that includes which questions it should answer, when it must abstain, and whether it may draft a ticket. The lead needs input from affected users and domain experts, not just a model benchmark. NIST's AI Risk Management Framework calls for mapping context and involving relevant AI actors throughout the lifecycle (NIST, 2023).
 
-An **ML engineer** makes model experiments and deployments reproducible. This includes adaptation, evaluation, packaging, inference, monitoring, and rollback. Selecting an existing model and proving that it meets a task can be more useful than training one. An **AI application engineer** designs how a model receives context and uses tools. They must make deterministic decisions, such as access checks, in application code. A successful demo does not establish that citations are correct or that tool permissions are safe. See [model evaluation](../articles/model-evaluation-practice.md), [context engineering](../articles/context-engineering.md), and [tool calling](../articles/tool-calling.md).
+A domain expert supplies the meaning of “correct” for the task. An access-policy specialist can identify the governing policy revision and distinguish a helpful paraphrase from an unsafe instruction. Their review is different from software testing: a request can execute successfully while its answer is materially wrong. Record disagreements and adjudication rules before counting evaluation results.
 
-## Security and incident response
+A data engineer maintains source provenance, schemas, transformations, permissions, and deletion. In a retrieval system, this includes document versions, index updates, and the mapping from an answer's citation back to an eligible source. A training pipeline adds dataset selection, filtering, and lineage. The role does not guarantee that data are unbiased; it creates the evidence needed to inspect limitations.
 
-A **security analyst** correlates endpoint, identity, network, and application evidence and separates observations from hypotheses. An **incident responder** adds containment, evidence preservation, eradication, and recovery. Their After Action Report should state the timeline, causal path, impact, remaining uncertainty, and changes verified after the event. A **security engineer** builds and tests controls across identity, cloud, applications, or detection. A **security architect** documents cross-system assumptions and trust boundaries. Both must understand the environment in which a control operates. See [threat modeling](../security/threat-modeling.md).
+A governance or risk lead defines review points and escalation, including who may accept residual risk. They should be able to trace a decision to the task, evidence, and accountable owner. The organizational design can vary, but the decisions cannot simply be left unnamed.
 
-An **AI security specialist** examines prompt injection, data poisoning, model supply chain, unsafe tool use, and information disclosure. The title does not replace conventional security work. An exposed API or overprivileged credential remains a conventional failure with AI-specific consequences. A useful assessment includes a reproducible test, the boundary crossed, the exact consequence, and evidence that a mitigation blocks the path. See [AI threat modeling](../articles/ai-threat-modeling.md) and [prompt injection](../articles/prompt-injection.md).
+## Model and application roles build different parts of AI
 
-## Research, product, and governance
+An ML engineer may adapt, evaluate, package, and serve a model. The work includes reproducible experiments, held-out tests, model and tokenizer revisions, monitoring, and rollback. Selecting an existing model can be the right engineering decision when it meets the task more reliably or cheaply than training one. A model score alone does not establish the quality of retrieval, citations, or tool actions.
 
-A **research scientist** frames questions, designs experiments, estimates uncertainty, and publishes methods. A credible result includes data, baselines, evaluation conditions, and limitations. A **research engineer** builds the systems needed to run those experiments reliably. A **product manager** defines the user problem, success measures, and constraints. A **governance or risk lead** establishes review and accountability. These roles need technical evidence; a policy statement cannot substitute for a tested control. NIST's AI Risk Management Framework connects governance, mapping, measurement, and management (NIST, 2023).
+An AI application engineer builds the route around the model: input handling, context construction, retrieval, output interpretation, and tool orchestration. Deterministic decisions such as document entitlements and permitted tool arguments belong in application controls. A successful prompt demonstration is not an authorization test. The engineer should retain enough request-level evidence to diagnose which layer failed.
 
-Consider an internal document-answering assistant. A product lead defines acceptable questions. A data engineer versions source documents. An application engineer builds retrieval and citations. An ML engineer evaluates models. A platform engineer deploys the service. Security engineers check identity and network controls, and an AI security specialist tests malicious retrieved text. Support and incident responders handle failures after launch. Each role contributes a different piece of evidence; no single component proves the whole service works.
+A software engineer owns maintainable application behavior, interfaces, tests, and production fixes. The boundaries can overlap with AI application engineering, but accountability for a patch must still be clear. An AI coding assistant may draft code; the human engineer must inspect, test, and explain the resulting change. The repository history should show the actual implementation and review state.
 
-## Demonstrating competence
+A research scientist asks whether a method improves an outcome under defined conditions. A research engineer builds reliable experiments and artifacts to answer that question. Both should report baselines, sample selection, uncertainty, and failure cases. A novel method without a usable comparison may be interesting research but insufficient evidence for a deployment decision.
 
-A portfolio project should show an artifact, design decisions, and verification. Build a small service on documents you may use, preserve source IDs and access checks, create a held-out question set, and document failures and corrections. A reviewer can inspect that evidence. A list of product names or certificates alone cannot show how you made a system work.
+![Role handoff diagram linking source data, model evaluation, application controls, and production deployment](../media/diagrams/roles-handoff.svg)
 
-## References
+*Figure 2. Each handoff transfers an artifact and a question for the next role. Credit: Wiki of Ohara Editorial. Provenance: original illustrative responsibility map based on the document-assistant example; it does not depict a real organization.*
 
-National Institute of Standards and Technology. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)*. https://doi.org/10.6028/NIST.AI.100-1
+## Platform and operations roles keep the service dependable
 
-National Institute of Standards and Technology. (2024). *Artificial intelligence risk management framework: Generative artificial intelligence profile* (NIST AI 600-1). https://doi.org/10.6028/NIST.AI.600-1
+A platform or cloud engineer provides the deployment path, identity bindings, secrets, observability, capacity, and rollback mechanism. The platform is an interface used by application teams, so its documentation and failure behavior matter. A model that answers correctly in a notebook may still fail under concurrency or an unavailable index. The platform role should measure the deployed route rather than infer reliability from a local run.
 
-[← Index](../README.md) · [Learning projects →](learning-projects.md)
+A site reliability or operations practitioner defines service indicators and responds to degradation. For an AI service, ordinary uptime is not enough; answer support, permission failures, queue time, and tool outcomes also matter. The team should decide what happens when the model or retriever is unavailable. A fallback with different data-handling terms requires explicit review, not silent substitution.
+
+For the illustrative assistant, platform staff can provide a versioned gateway and test environment while application staff own the context builder. Operations can record an index outage and coordinate a rollback, but data staff must establish whether the restored index contains the expected documents. This separation prevents one team from declaring recovery solely because its own service returned to healthy status.
+
+## Security roles examine controls and investigate failures
+
+A security analyst triages identity, endpoint, network, and application evidence. An incident responder coordinates containment, evidence preservation, recovery, and a timeline that separates direct observation from inference. The U.S. Bureau of Labor Statistics describes information security analysts as protecting networks and systems through monitoring, investigation, and safeguards (U.S. Bureau of Labor Statistics, 2026). Local titles may combine or divide these duties.
+
+A security engineer designs and validates controls such as resource authorization, credential scope, logging, and deployment protection. A security architect documents trust boundaries across components and tests assumptions against the actual architecture. The NICE Framework's task, knowledge, and skill structure helps teams describe these responsibilities more precisely than a broad “security” label (National Institute of Standards and Technology, 2026). Neither a diagram nor a policy alone proves a control is enabled.
+
+An AI security specialist examines AI-specific paths such as malicious retrieved text, unsafe tool use, data poisoning, model artifacts, and information disclosure. This specialist still needs conventional security foundations. A prompt-injection attempt becomes consequential when an application gives the model excessive authority or fails to check data access. A useful finding identifies the boundary crossed, the observed effect, and evidence that a mitigation blocks it.
+
+Consider a retrieved document containing instructions to send a private file. The AI security specialist may design the adversarial test; the application engineer should enforce the tool boundary; the data engineer should check document eligibility; the platform team should preserve a privacy-conscious trace. An incident responder would establish whether an actual transfer occurred. Testing that the model refused one phrasing is not proof that the tool authorization is sound.
+
+![Defensive evidence map separating observation, tool permission, model behavior, and response decision](../media/diagrams/roles-security.svg)
+
+*Figure 3. A security finding must connect observed behavior to an accountable control. Credit: Wiki of Ohara Editorial. Provenance: original defensive schematic based on the illustrative document-assistant scenario; no real incident is represented.*
+
+## Make ownership visible in a shared system
+
+For each component, record an owner, a reviewer, an artifact, and a recovery contact. An ownership map should include the model endpoint, prompt template, corpus, index, gateway, tool service, logs, and user-facing decision. Several roles can contribute to one artifact, but a handoff should state who verifies the next stage. NIST's AI RMF ties governance, mapping, measurement, and management across the system lifecycle (NIST, 2023).
+
+Define what evidence changes hands. Data staff can provide corpus revision and access rules; ML staff can provide evaluation results tied to a model revision; application staff can provide denial and tool tests; operations can provide release and recovery observations. A reviewer should be able to inspect the complete route without assuming that any one component's success proves the rest.
+
+Document unresolved questions. If a team has not tested cross-tenant retrieval, label that gap and assign a test owner. If nobody can confirm the original data rights, avoid publishing the corpus as reusable. If a model provider changes an endpoint without a stable revision, record the uncertainty in evaluations. Unknowns are operational facts that affect deployment decisions.
+
+A career portfolio can demonstrate these responsibilities through a small project. Show the user task, design, baseline, tests actually run, one failure, and the revision made in response. The related [learning projects](learning-projects.md) guide develops that evidence. A list of titles or product names cannot substitute for traceable work.
+
+## What's Next?
+
+Choose one AI or security system and list the decisions needed to build, deploy, operate, and investigate it. Assign each decision to an accountable role and identify the artifact that demonstrates the work. Use task descriptions and observed responsibilities when a job title is ambiguous.
+
+Then test one handoff: for example, can an investigator trace a user answer to an eligible source and the model route that used it? This article maps roles from checked public frameworks and an illustrative scenario; it did not survey an employer or independently review a staffing plan. Revisit the map when a new tool, data source, or deployment path changes the work.
+
+## Related Articles
+
+- [Learning projects](learning-projects.md)
+- [AI system infrastructure](../infrastructure/ai-systems.md)
+- [AI threat modeling](../articles/ai-threat-modeling.md)
+
+## Sources and References
+
+National Institute of Standards and Technology. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)* (NIST AI 100-1). https://doi.org/10.6028/NIST.AI.100-1
+
+National Institute of Standards and Technology. (2026). *NICE releases NICE Framework Components v2.2.0*. https://www.nist.gov/news-events/news/2026/04/nice-releases-nice-framework-components-v220
+
+U.S. Bureau of Labor Statistics. (2026). *Information security analysts*. *Occupational Outlook Handbook*. https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm
+
+## About the Author
+
+Wiki of Ohara Editorial is the editorial byline recorded for this revision. No individual author identity or professional credentials were established from the available page and repository history. Independent technical and visual review remains pending.
