@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "AI Deployment Checklist: Evidence, Tools, and Recovery",
+  "meta_description": "Review an AI application with task scope, data and tool boundaries, held-out tests, monitoring, and verified rollback evidence before release.",
+  "slug": "ai-deployment-checklist",
+  "primary_keyword": "AI deployment checklist",
+  "secondary_keywords": [
+    "AI release review",
+    "agent tool security",
+    "AI evaluation evidence",
+    "AI rollback",
+    "generative AI risk management"
+  ],
+  "category": "AI security",
+  "tags": [
+    "AI deployment",
+    "AI security",
+    "agents",
+    "evaluation",
+    "release management",
+    "risk management"
+  ],
+  "excerpt": "A model benchmark cannot certify a deployed AI application. This release method ties task scope, data access, tool authorization, held-out evaluation, operations, and recovery to named owners and repeatable evidence, then records the gaps that remain before sign-off.",
+  "social_copy": "An AI release checklist should contain evidence, not aspirational checkmarks. Pin the configuration, test data and tool boundaries, observe failures, and verify rollback.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ai-deployment-checklist-feature.svg",
+      "description": "AI release evidence gates"
+    },
+    {
+      "filename": "media/diagrams/ai-deployment-checklist-evidence.svg",
+      "description": "control to test mapping"
+    },
+    {
+      "filename": "media/diagrams/ai-deployment-checklist-recovery.svg",
+      "description": "versioned deployment and rollback lifecycle"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of security/ai-deployment-checklist.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1540,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI 600-1 and OWASP ASI02:2026 primary guidance. Article structure, relative links, SVG XML, metadata, and repository checks performed locally. No live application, agent, tool, or rollback test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI deployment or security review",
+    "No live application, agent, tool, penetration, or recovery test",
+    "Visual content not independently reviewed"
+  ]
+}
