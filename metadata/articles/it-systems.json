@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Operating Systems: Processes, Services, and Recoverable State",
+  "meta_description": "Understand process identity, host permissions, containers, cgroups, persistence, service diagnosis, and change verification across operating systems.",
+  "slug": "it-systems",
+  "primary_keyword": "operating systems and services",
+  "secondary_keywords": [
+    "process identity",
+    "service diagnosis",
+    "Linux namespaces",
+    "cgroups",
+    "persistent state"
+  ],
+  "category": "IT systems",
+  "tags": [
+    "operating systems",
+    "processes",
+    "services",
+    "containers",
+    "permissions",
+    "recovery"
+  ],
+  "excerpt": "Operating systems mediate the resources and identities used by application processes. This guide distinguishes a running service from a completed user task, compares VM and Linux container boundaries, and explains how persistent state, evidence, and controlled changes support reliable recovery.",
+  "social_copy": "A running process does not prove a service works. Map its identity, files, dependencies, limits, and stored state, then verify a real task after each change.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/it-systems-feature.svg",
+      "description": "process and resource mediation"
+    },
+    {
+      "filename": "media/diagrams/it-systems-isolation.svg",
+      "description": "VM namespace and cgroup comparison"
+    },
+    {
+      "filename": "media/diagrams/it-systems-diagnosis.svg",
+      "description": "worker task diagnostic path"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of it/systems.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1640,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST SP 800-53 Rev. 5, NIST SP 800-61 Rev. 3, Linux namespaces(7), and Linux kernel cgroup v2 documentation. Article structure, relative links, SVG XML, metadata, and repository checks performed locally. No host, container, restore, or service test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent operating-system or security review",
+    "No live service, container, backup restore, or host command test",
+    "Visual content not independently reviewed"
+  ]
+}

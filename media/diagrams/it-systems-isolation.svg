@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Isolation and limits serve different purposes">
+<title>Isolation and limits serve different purposes</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<text x="80" y="110" font-family="Arial" font-size="46" font-weight="bold" fill="#183047">Isolation and limits serve different purposes</text>
+<text x="80" y="160" font-family="Arial" font-size="24" fill="#496477">A VM, namespace, and cgroup are not interchangeable controls</text>
+<rect x="80" y="255" width="430" height="335" rx="20" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="102" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Virtual machine</text>
+<text x="102" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">guest kernel</text>
+<text x="102" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">virtual hardware</text>
+<text x="102" y="365" dy="90" font-family="Arial" font-size="22" fill="#183047">separate patch scope</text>
+<rect x="585" y="255" width="430" height="335" rx="20" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="607" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Namespace</text>
+<text x="607" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">isolated resource view</text>
+<text x="607" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">process + mount + net</text>
+<text x="607" y="365" dy="90" font-family="Arial" font-size="22" fill="#183047">shared host kernel</text>
+<rect x="1090" y="255" width="430" height="335" rx="20" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="1112" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Cgroup</text>
+<text x="1112" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">CPU + memory control</text>
+<text x="1112" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">resource accounting</text>
+<text x="1112" y="365" dy="90" font-family="Arial" font-size="22" fill="#183047">shared host kernel</text>
+<text x="80" y="840" font-family="Arial" font-size="20" fill="#496477">Linux details follow cited primary documentation; no isolation test is shown.</text>
+</svg>
