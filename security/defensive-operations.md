@@ -1,54 +1,85 @@
-# Defensive security operations
+# Defensive Security Operations Turn Signals Into Verified Response Decisions
 
-> **Last updated:** 2026-11-29 11:08 UTC
+*Build a practical detection and response cycle that preserves evidence, tests hypotheses, limits harm, restores service, and improves future coverage.*
 
-Security operations detect, investigate, contain, and recover from suspicious activity. Good operations depend on knowing normal behavior and having a tested response process.
+**By Wiki of Ohara Editorial · Published 2026-11-28T21:37:09-08:00**
 
-## Working cycle
+![Security operations connect telemetry, triage, containment, recovery, and improvement with an evidence record](../media/diagrams/defensive-operations-feature.svg)
 
-1. **Prepare:** inventory assets, assign owners, define escalation, and preserve backups.
-2. **Observe:** collect useful identity, endpoint, application, network, and cloud events.
-3. **Triage:** verify the alert, affected assets, timing, and possible impact.
-4. **Contain:** limit further harm while preserving evidence.
-5. **Recover:** remove the cause, restore service, and watch for recurrence.
-6. **Learn:** document the timeline, gaps, and corrective actions.
+*Figure 1. An alert enters a decision process rather than proving compromise by itself. Credit: Wiki of Ohara Editorial, original diagram. Provenance: synthesis of Nelson et al. (2025) and Joint Task Force (2020); no incident was investigated.*
 
-An alert is a lead, not proof of compromise. Preserve original records and note time zones. Prefer documented, authorized procedures over improvising changes to production systems.
+Defensive security operations detect, investigate, contain, and recover from suspicious activity. The work depends on knowing which assets and identities matter, what normal activity looks like, and who may authorize a response. An alert is a lead that deserves examination, not a final finding. The value of a detection program is measured in decisions and outcomes, not simply in the number of generated alerts.
 
-**Practice:** Write a one-page response plan for a lost administrator credential: who to call, what to disable, what logs to preserve, and how to verify recovery.
+A lost administrator credential illustrates the operational chain. Responders must determine which systems accepted it, what sessions remain active, whether the account performed unexpected actions, and which dependent automation will fail if it is disabled. Hasty revocation can contain abuse but also interrupt production. Doing nothing while gathering perfect evidence can allow harm to continue. The response lead must record the evidence and tradeoff at each step.
 
-## Detection and triage
+This article follows a defensive cycle from preparation through telemetry, triage, containment, recovery, and learning. The credential example is an exercise scenario, not a documented breach. NIST's incident-response and control publications were checked for the principles used below. No detection rule, credential, endpoint, or recovery procedure was tested in this revision.
 
-Defensive operations turn telemetry into decisions. Collect events from identities, endpoints, networks, applications, and cloud control planes with synchronized time and enough context to identify the affected asset. An alert is a lead, not proof of compromise. Triage asks what happened, which account and host were involved, whether the behavior is expected, and what evidence would disprove the initial hypothesis. Keep the original event and the analyst's interpretation separate.
+## Prepare Owners, Assets, and Response Authority
 
-Detection rules need maintenance. A rule that fires on every administrator login may overwhelm responders; a rule that fires only on a known malicious hash may miss a modified tool. Test on representative benign and adversarial activity, record false positives and false negatives, and revise when infrastructure changes. Retention must balance investigative need with privacy and cost.
+Name the systems, data, accounts, and dependencies that require protection. Keep an inventory with owners, software versions, logging sources, and recovery contacts. A responder cannot judge the consequence of disabling an account without knowing which services use it. NIST SP 800-61 Rev. 3 places incident response within ongoing cybersecurity risk management, rather than treating it as a procedure invented after an alert (Nelson et al., 2025).
 
-## Incident response and recovery
+Define decision authority before an incident. Identify who can isolate a host, revoke a token, suspend an account, preserve records, notify affected parties, and restore service. Give the response lead an escalation route when the cost of containment is uncertain. A runbook should describe the evidence needed for each decision while leaving room to adapt to the actual incident.
 
-NIST SP 800-61 Rev. 3 frames incident response within wider cybersecurity risk management. Prepare roles, communications, evidence handling, and recovery procedures before an event (NIST, 2025). During a suspected credential compromise, identify the account and active sessions, preserve relevant logs, revoke or rotate credentials according to the response plan, and look for actions taken with those credentials. Avoid changing many systems at once before collecting evidence unless containment urgency justifies it. Document each action and time.
+Practice with a bounded exercise. For a lost administrator credential, map the accepting systems, revocation points, session lifetime, backup administrator route, and logs that would reveal use. Perform the exercise in a safe environment and record observations, not imagined times. A written plan is useful, but an exercised plan provides stronger evidence about dependencies and gaps.
 
-Recovery is more than restarting a service. Confirm that unauthorized access is closed, affected data is known, systems are restored from trusted state, and monitoring catches recurrence. An After Action Report should provide a timeline, impact, causal path, controls that failed, remaining uncertainty, and assigned improvements. A statement that “AI caused the breach” is too vague if the actual failure was an overprivileged tool credential or missing authorization check.
+## Collect Telemetry That Can Support a Hypothesis
 
-## Worked exercise
+Collect identity, endpoint, application, network, and cloud-control-plane events where they help answer a specific question. Preserve timestamps with zones, asset and account identifiers, outcomes, and request or session identifiers. Minimize unnecessary personal data and define retention according to investigative need. NIST SP 800-53 Rev. 5 includes audit and incident-response controls that organizations tailor to their systems (Joint Task Force, 2020).
 
-For a lost administrator credential, map every system that accepts it. Decide who can disable the account, which sessions and tokens must be revoked, which logs must be preserved, and how service accounts or automation may be affected. Run the exercise in a test environment. Record the time needed to identify the scope and restore legitimate access. If an AI assistant helps summarize logs, verify its citations against original events and keep raw evidence available to investigators.
+Detection starts with an observable hypothesis. If the concern is an administrator account used from an unexpected device, specify the identity source, device field, normal exceptions, and evidence that would confirm or weaken the concern. A rule based only on a known malicious hash may miss a changed file, while a rule for every administrator login may overwhelm analysts. Test the rule against representative benign events and authorized simulations before treating its alert volume as useful coverage.
 
-## Evidence handling and uncertainty
+Keep raw event records separate from analyst interpretation. A login followed by a data export may indicate compromise, planned work, or automated maintenance. Compare the session, device, change record, account owner, and destination. Normalize clock differences before building a timeline, and label uncertainty when a source is missing. Correlation is a lead to investigate, not proof of cause.
 
-An alert may combine observations from several clocks and systems. Normalize times, preserve the original event, and note any clock offset. An analyst should avoid turning a correlation into a causal claim without supporting evidence. A login followed by a data export may indicate compromise, authorized work, or an automated process; check account ownership, device, session, and change records. Record what evidence is missing and how that limits the conclusion.
+![A detection hypothesis maps required event fields to triage questions and evidence limits](../media/diagrams/defensive-operations-triage.svg)
 
-Containment decisions have costs. Disabling a shared service credential may stop an attacker and also interrupt production. The response lead should know which systems depend on it and have an alternative credential or recovery plan where practical. After containment, verify that the affected path is closed. A retrospective report should distinguish initial hypothesis, confirmed finding, and later correction so readers can reconstruct the decision sequence.
+*Figure 2. A useful alert preserves the observation and the analyst's interpretation separately. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial triage model informed by NIST SP 800-61 Rev. 3; no detection result is shown.*
 
-## Detection engineering loop
+## Triage and Contain Without Erasing the Case
 
-A detection begins with a hypothesis about observable attacker behavior. Identify the data source, event fields, expected normal activity, and a test case that should trigger it. Run the rule on historical data to estimate alert volume. Review false positives with the operators who own the system, then test an authorized simulation of the behavior. After deployment, track whether alerts are investigated, dismissed, or missed. A rule that generates thousands of unreviewed alerts creates the appearance of coverage without an effective response path.
+Triage asks what happened, when, to which assets and accounts, and what evidence would disprove the initial suspicion. Confirm whether the behavior matches a known change or user task. Scope adjacent systems before declaring an incident isolated. Record the current hypothesis, source records, confidence limits, and next discriminating test.
 
-When an incident is closed, update detections and response procedures using the actual failure sequence. Preserve the original events and the analysis that led to the conclusion. This makes later reassessment possible if new evidence appears. For AI-enabled systems, include model, prompt, index, and tool versions in the incident record; otherwise an unusual output may be impossible to reproduce.
+Containment decisions have operational costs. Disabling a shared credential may stop unauthorized access while breaking production jobs. Isolating a host may preserve a volatile state or disrupt a critical service, depending on the environment. The response lead should choose an action based on observed risk, authorized authority, and a recovery path. Nelson and colleagues (2025) connect response and recovery to preparation and organizational risk decisions.
 
-## References
+Preserve original logs and relevant state before making broad changes when time permits. If immediate containment is necessary, record why waiting would have increased harm and what evidence may be lost. Change one controllable boundary at a time where practical: revoke a token, stop a specific tool, or restrict a route. Then verify that the suspected path is closed rather than assuming the command worked.
 
-National Institute of Standards and Technology. (2025). *Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile* (SP 800-61 Rev. 3). https://doi.org/10.6028/NIST.SP.800-61r3
+## Recover the Service and Test for Recurrence
 
-National Institute of Standards and Technology. (2020). *Security and privacy controls for information systems and organizations* (SP 800-53 Rev. 5). https://doi.org/10.6028/NIST.SP.800-53r5
+Recovery is more than restarting a process. Determine whether affected systems can be trusted, which data may have changed, and whether the original entry path remains open. Restore software and data from a known state where needed, validate integrity, and confirm a representative user task. Monitor the previously suspicious behavior after service resumes.
 
-[← Index](../README.md) · [Threat modeling →](threat-modeling.md)
+For a compromised credential, inventory active sessions and tokens as well as the password or key itself. Rotation of one secret may leave an issued session active, while disabling an account can interrupt service automation. Check downstream systems and alternative access paths. Document which token types were revoked, which actions were observed, and what remains uncertain.
+
+An after-action record should separate the early hypothesis from confirmed findings. Include an evidence-linked timeline, affected architecture, actual impact, containment decisions, recovery checks, and assigned improvements. If an AI agent was involved, record the model, prompt, retrieval, and tool versions as context, but identify the concrete authorization or access failure. A broad statement that “AI caused the incident” does not explain the control that failed.
+
+![A recovery decision connects closed access paths, trusted state, user task tests, and recurrence monitoring](../media/diagrams/defensive-operations-recovery.svg)
+
+*Figure 3. Recovery is verified against service and security outcomes. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial response sequence based on Nelson et al. (2025); no restoration result is depicted.*
+
+## Feed Findings Back Into Detection and Preparation
+
+Review which signals appeared, which were missed, and whether responders could act on them. A rule that generated thousands of unreviewed alerts created workload, not necessarily detection. Update its logic, owner, or data source based on a measured false-positive and missed-case review. Record the test case and rule revision so the next change can be compared fairly.
+
+Improve inventory and runbooks using the actual dependency chain found during response. If a shared credential interrupted several services, assign an owner and plan for a narrower identity. If logs lacked a session ID or source revision, improve the pipeline and retention policy. Changes should have a verification step, not only an assigned ticket.
+
+AI assistants can help organize evidence or propose leads, but their summaries must link back to original records. A model-generated conclusion can be wrong, incomplete, or influenced by malicious content in a log or ticket. Keep raw evidence available to investigators and enforce tool permissions outside the model. This article did not evaluate an AI-assisted security workflow or claim measured incident-response improvement.
+
+## What's Next?
+
+Choose one high-value identity or service and run a tabletop exercise for suspicious use. Identify the event sources, authority to contain, preservation steps, dependent systems, and recovery check. Record the actual gaps and assign owners with dates rather than filling a checklist with assumed results.
+
+Then test one detection and one recovery path in an authorized environment. This revision checked the cited primary guidance, article structure, links, metadata, and diagrams. No real incident, simulation, containment, credential revocation, or independent operations review was performed.
+
+## Related Articles
+
+- [Incident evidence preservation](../articles/incident-evidence-preservation.md) — protect original records and custody.
+- [Incident timeline reconstruction](../articles/incident-timeline-reconstruction.md) — align events and uncertainty.
+- [Endpoint detection and response](../articles/endpoint-detection-and-response.md) — host telemetry and response actions.
+
+## Sources and References
+
+Joint Task Force. (2020). *Security and privacy controls for information systems and organizations* (NIST SP 800-53 Rev. 5). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-53r5
+
+Nelson, A., Rekhi, S., Souppaya, M., & Scarfone, K. (2025). *Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile* (NIST SP 800-61 Rev. 3). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-61r3
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched revision from the cited NIST primary publications. No individual author, credential, or independent reviewer is asserted. Independent incident-response review remains pending.

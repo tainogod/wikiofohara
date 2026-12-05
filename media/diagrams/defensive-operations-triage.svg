@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Separate observation from interpretation">
+<title>Separate observation from interpretation</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<text x="80" y="110" font-family="Arial" font-size="45" font-weight="bold" fill="#183047">Separate observation from interpretation</text>
+<text x="80" y="160" font-family="Arial" font-size="24" fill="#496477">Use event fields to test a specific hypothesis</text>
+<rect x="80" y="255" width="330" height="335" rx="20" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="102" y="310" font-family="Arial" font-size="27" font-weight="bold" fill="#183047">Signal</text>
+<text x="102" y="365" dy="0" font-family="Arial" font-size="21" fill="#183047">source + time</text>
+<text x="102" y="365" dy="45" font-family="Arial" font-size="21" fill="#183047">account + asset</text>
+<rect x="465" y="255" width="330" height="335" rx="20" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="487" y="310" font-family="Arial" font-size="27" font-weight="bold" fill="#183047">Context</text>
+<text x="487" y="365" dy="0" font-family="Arial" font-size="21" fill="#183047">normal activity</text>
+<text x="487" y="365" dy="45" font-family="Arial" font-size="21" fill="#183047">recent change</text>
+<rect x="850" y="255" width="330" height="335" rx="20" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="872" y="310" font-family="Arial" font-size="27" font-weight="bold" fill="#183047">Test</text>
+<text x="872" y="365" dy="0" font-family="Arial" font-size="21" fill="#183047">confirm or refute</text>
+<text x="872" y="365" dy="45" font-family="Arial" font-size="21" fill="#183047">scope nearby</text>
+<rect x="1235" y="255" width="285" height="335" rx="20" fill="#eadffc" stroke="#183047" stroke-width="2"/>
+<text x="1257" y="310" font-family="Arial" font-size="27" font-weight="bold" fill="#183047">Finding</text>
+<text x="1257" y="365" dy="0" font-family="Arial" font-size="21" fill="#183047">evidence link</text>
+<text x="1257" y="365" dy="45" font-family="Arial" font-size="21" fill="#183047">uncertainty</text>
+<text x="80" y="840" font-family="Arial" font-size="20" fill="#496477">No detection rule or alert outcome is depicted.</text>
+</svg>

@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Defensive Security Operations: Triage, Response, Recovery",
+  "meta_description": "Build a security operations cycle that preserves evidence, tests alert hypotheses, manages containment costs, verifies recovery, and improves detections.",
+  "slug": "defensive-operations",
+  "primary_keyword": "defensive security operations",
+  "secondary_keywords": [
+    "security operations triage",
+    "incident containment",
+    "detection engineering",
+    "incident recovery",
+    "security telemetry"
+  ],
+  "category": "security operations",
+  "tags": [
+    "security operations",
+    "incident response",
+    "detection",
+    "triage",
+    "containment",
+    "recovery"
+  ],
+  "excerpt": "Defensive operations turn security telemetry into decisions and verified outcomes. This guide follows preparation, detection, triage, containment, recovery, and learning, using an illustrative lost-credential scenario to show how responders preserve evidence and document uncertainty.",
+  "social_copy": "An alert is a lead, not a finding. Preserve original events, test the hypothesis, weigh containment costs, verify recovery, and feed the result back into detections.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/defensive-operations-feature.svg",
+      "description": "security operations decision cycle"
+    },
+    {
+      "filename": "media/diagrams/defensive-operations-triage.svg",
+      "description": "observation to finding path"
+    },
+    {
+      "filename": "media/diagrams/defensive-operations-recovery.svg",
+      "description": "containment and recovery checks"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of security/defensive-operations.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1547,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST SP 800-61 Rev. 3 and NIST SP 800-53 Rev. 5 primary publications. Article structure, relative links, SVG XML, metadata, and repository checks performed locally. No real incident, detection rule, simulation, credential, or recovery test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent incident-response or visual review",
+    "No live detection, containment, revocation, or restoration test",
+    "No measured alert quality or response time"
+  ]
+}
