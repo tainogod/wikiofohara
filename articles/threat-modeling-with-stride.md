@@ -1,63 +1,87 @@
-# Threat modeling with STRIDE
+# STRIDE Threat Modeling Turns System Diagrams Into Testable Security Questions
 
-> **Last updated:** 2026-12-02 08:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Applying STRIDE categories to a system data-flow model · **Sources checked:** 2026-12-02 · **Technical review:** pending
+*Apply six threat categories to actual data flows and trust boundaries, then assign controls, evidence, owners, and residual-risk decisions.*
 
-**STRIDE** is a set of six threat categories used to ask systematic questions about a system design: spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege. In a design review, a team draws the system's components, data stores, flows, actors, and trust boundaries, then examines how each element might fail under those categories. STRIDE is a prompt for investigation, not a claim that every hypothetical threat is feasible or equally important. It is most useful when paired with an accurate description of the architecture and the assets at stake (Microsoft, n.d.-a, n.d.-b).
+**By Wiki of Ohara Editorial · Published 2026-12-02T00:06:53-08:00**
 
-## Background and terminology
+![Actors, services, stores, and trust boundaries lead to concrete STRIDE scenarios and validation tasks](../media/diagrams/threat-modeling-with-stride-feature.svg)
 
-A threat model is a structured account of what needs protection, how a system works, who or what can interact with it, and what might go wrong. A data-flow diagram (DFD) is a practical starting point because it makes entry points and trust crossings visible. A trust boundary marks a change in the authority or assurance applied to an actor or data item. Crossing a boundary is not inherently a vulnerability; it is a place where authentication, validation, authorization, or other controls need to be explicit. Microsoft's threat modeling guidance uses DFDs and STRIDE to generate questions about a design (Microsoft, n.d.-a).
+*Figure 1. STRIDE organizes questions about a modeled system and its trust crossings. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of Microsoft (n.d.-a, n.d.-b); no real system was assessed.*
 
-The six names have distinct meanings. **Spoofing** concerns pretending to be another identity. **Tampering** concerns unauthorized alteration of data or code. **Repudiation** concerns inability to establish responsibility for an action. **Information disclosure** concerns exposure to an unauthorized party. **Denial of service** concerns loss or degradation of availability. **Elevation of privilege** concerns gaining authority beyond what was granted. One scenario can fit more than one category; the labels organize analysis rather than partitioning reality perfectly (Microsoft, n.d.-b).
+STRIDE is a threat-modeling prompt built from six categories: spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege. A team applies these categories to a system design to find plausible ways an asset or security property could be harmed. The categories do not prove a threat is feasible, rank its risk, or guarantee that every important failure has been found. Their value comes from making design questions systematic and reviewable (Microsoft, n.d.-a).
 
-## Mechanism
+A useful model starts with how the system actually exchanges data and authority. A browser, API, database, identity provider, queue, and administrative pipeline may all have different trust levels and owners. A line across a trust boundary is not automatically a vulnerability, but it is where the review should make authentication, validation, authorization, and monitoring assumptions explicit. Omitting a flow from the drawing can hide an entire class of questions.
 
-Define the review boundary first. Record the system purpose, sensitive assets, users, external dependencies, and assumptions. Draw the significant flows, including administrative paths and background jobs, not only the happy-path user request. Identify where identity or trust changes: browser to API, API to database, service to third-party provider, and developer pipeline to production. For each flow and component, ask the six STRIDE questions and write concrete scenarios. “Tampering is possible” is too vague; “a client alters an account ID in a request and the API updates another user's record” is testable (Microsoft, n.d.-a).
+This article explains the six categories, a data-flow review method, and a fictional issue-tracking application. It connects scenario statements to controls and tests, then considers where the method can mislead. Microsoft’s current primary guidance was checked, but no real architecture, threat-modeling tool, or defensive control was independently tested for this revision.
 
-```mermaid
-flowchart TD
-  A["Actor and assets"] --> B["Data-flow model"]
-  B --> C["Trust boundaries"]
-  C --> D["STRIDE scenarios"]
-  D --> E["Controls and validation"]
-```
+## Model Assets, Actors, Flows, and Trust Boundaries
 
-*Figure 1. Original editorial STRIDE workflow. Alt text: identify actors and assets, map data flow, mark trust boundaries, generate STRIDE scenarios, then validate controls. Provenance: created for this article using Microsoft's threat modeling guidance; no external visual is reused.*
+Define the system purpose and review boundary before listing threats. Identify protected data, privileged functions, availability needs, users, service identities, and external dependencies. Draw significant data flows, including background workers, administrative interfaces, and the deployment pipeline rather than only the normal user request. Microsoft describes the threat-modeling cycle as diagramming the design, identifying threats, planning mitigations, and validating them (Microsoft, n.d.-b).
 
-Each scenario should name the entry point, prerequisite, target asset, possible consequence, existing control, and evidence needed to decide whether the control works. Assign an owner and a disposition. A plausible severe scenario may require redesign; a low-impact scenario may be accepted with a documented rationale. The categories do not supply a risk score by themselves. Likelihood, exposure, impact, and uncertainty must be assessed in the actual deployment context. A diagram that has not been updated after an architecture change can generate a confident but irrelevant analysis.
+A data-flow diagram can show external entities, processes, data stores, and the paths between them. Mark where a request enters a service, where identity changes, and where a component gains broader authority. Microsoft’s architecture guidance identifies trust boundaries, protocols, and assets as useful elements in a security-focused DFD (Microsoft, n.d.-c). The diagram should be simple enough for the team to challenge but detailed enough to expose the relevant crossings.
 
-## Applications and worked example
+Write assumptions beside the model. If an identity provider signs a token, identify who verifies it and which claims the API trusts. If a worker reads a queue, identify who can publish messages and whether the worker uses stronger credentials than the publisher. A diagram that labels a box “trusted” without naming the trust decision can conceal the very control the review should examine.
 
-Consider a **hypothetical** issue-tracking service with a browser, an API, a database, and a background notification worker. The browser sends an authenticated request to update an issue. The API reads the current record, writes a change, and queues a notification. A trust boundary exists between the browser and API because the browser controls request content. Another exists between the API and database because the service account has broader database rights than the user. The example is for reasoning; no application was tested.
+## Apply the Six Categories to Concrete Interactions
 
-For spoofing, ask whether a stolen session or forged service identity could be accepted. For tampering, ask whether changing the issue ID in the request can update a record outside the user's project. For repudiation, ask whether the audit record ties a change to a verified actor and includes an unambiguous timestamp. For information disclosure, ask whether an error response or notification reveals a private issue title. For denial of service, ask whether a user can enqueue enough notifications to exhaust the worker. For elevation of privilege, ask whether an ordinary project member can invoke an administrative API action (Microsoft, n.d.-b).
+Spoofing asks whether one actor can impersonate another. Tampering asks whether data, code, or a message can be altered without authorization. Repudiation asks whether the system can reliably attribute an action later. Information disclosure asks whether data reaches someone who should not see it. Denial of service concerns loss or degradation of availability; elevation of privilege concerns authority beyond the actor’s grant (Microsoft, n.d.-a).
 
-The next step is to connect each question to a control and a test. The issue ID scenario needs object-level authorization at the API, not merely a disabled button in the browser. The notification scenario needs quota or queue controls appropriate to the workload. The audit scenario needs reliable event attribution and retention. A review should record whether each control was observed, specified but unimplemented, or unknown. Unknown is an honest status and can become a work item.
+Apply each question to an interaction, not just to a list of components. At a browser-to-API boundary, ask how the API establishes the caller’s identity and whether it rechecks permission for the requested object. At an API-to-database boundary, ask whether malformed input can alter stored records or whether the database credential grants more authority than needed. At an API-to-queue boundary, ask whether untrusted callers can cause unbounded work.
 
-STRIDE can also be used for an AI-enabled application, but the model must include retrieval indexes, tool servers, prompt and tool-output flows, and human approval boundaries. “The model” is not one trusted component if it reads untrusted content and can call tools. The same information-disclosure and elevation-of-privilege questions apply, while prompt injection supplies a domain-specific route across a trust boundary. This extension is an analytical use of STRIDE, not a claim that the original category list fully captures every AI failure mode.
+One scenario may fit several categories. A forged administrative message can involve spoofing, tampering, and elevation of privilege at the same time. The categories organize a discussion; they need not form a mutually exclusive taxonomy. Microsoft's Threat Modeling Tool can generate candidate threats from diagram elements, but its guidance expects a reviewer to add context and choose relevant mitigations (Microsoft, n.d.-a).
 
-## Failure modes, tradeoffs, and open questions
+![Six STRIDE categories are applied to one trust crossing, producing explicit questions rather than automatic risk scores](../media/diagrams/threat-modeling-with-stride-questions.svg)
 
-A common failure is to list category names without concrete attack paths. Another is to model only components the review team owns, omitting an external identity provider or CI pipeline that changes the security posture. A third is to treat a checklist as proof of completeness. STRIDE helps coverage, but reviewers still need domain knowledge, architecture evidence, and attention to system-specific incentives and misuse. Some failures are operational or social rather than neatly represented as a DFD edge.
+*Figure 2. The same interaction can raise several distinct security questions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original application of Microsoft’s STRIDE definitions to a conceptual trust crossing; no risk rating is implied.*
 
-Threat models age. New APIs, integrations, roles, and data classifications can invalidate assumptions. Link the model to design changes and revisit high-risk flows when they change. Do not turn every theoretical possibility into a blocking requirement; prioritize with the system owner and record why. A useful model is a decision aid that lets a team test controls and explain residual risk, not an indefinitely growing inventory of unlabeled concerns.
+## Analyze a Fictional Issue-Tracking Service
 
-## Related articles
+Consider a fictional service with a browser, API, database, and notification worker. A user sends an authenticated request to change an issue. The API reads the current record, writes an update, and queues a notification. The browser-to-API crossing matters because the user controls request content; the worker-to-database crossing matters because service credentials may have broader rights than the user.
 
-- [AI threat modeling](ai-threat-modeling.md)
-- [Attack surface inventory](attack-surface-inventory.md)
-- [Threat modeling overview](../security/threat-modeling.md)
+For spoofing, ask whether a stolen or forged session is accepted. For tampering, ask whether changing an issue identifier modifies another project’s record. For repudiation, ask whether the audit trail ties each update to a verified actor and an unambiguous time. For disclosure, ask whether an error or notification reveals a private issue title; for denial of service, ask whether one caller can saturate the queue; for elevation of privilege, ask whether an ordinary member can call an administrative update path.
 
-## References
+Turn each question into a control claim and an evidence plan. The issue-identifier scenario calls for object-level authorization at the API, not merely a hidden browser button. The queue scenario calls for workload-appropriate limits and monitoring, while the audit scenario needs reliable attribution and retention. Record whether each control is implemented and tested, planned but untested, or unknown. This example is a reasoning exercise, not a report of a tested application or discovered vulnerability.
 
-Microsoft. (n.d.-a). *Getting started with the Microsoft Threat Modeling Tool*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-getting-started
+## Prioritize Scenarios Without Treating STRIDE as a Score
 
-Microsoft. (n.d.-b). *Threats in the Microsoft Threat Modeling Tool*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+A threat statement should name an entry point, prerequisite, affected asset, possible consequence, existing control, and owner. “Tampering may occur” gives a team little to verify; “a user changes an issue ID and the API updates another tenant’s record” is a falsifiable claim. Estimate impact and likelihood using the actual deployment, exposure, and defensive evidence. A STRIDE label alone does not supply either quantity.
 
-Microsoft. (n.d.-c). *Threat modeling for drivers*. Microsoft Learn. https://learn.microsoft.com/en-us/windows-hardware/drivers/driversecurity/threat-modeling-for-drivers
+A common failure is to model only components the review team owns. External identity services, third-party APIs, build workflows, and recovery paths can change the system’s security properties. Another failure is to accept every generated threat as real without checking whether the modeled flow exists. Review with service owners and operators who understand these interfaces, and mark uncertain architecture facts as open questions.
 
-## Editorial and verification record
+Threat models age as systems gain roles, data stores, tools, and integrations. Link the model to design changes and revisit the highest-risk trust crossings when those changes occur. Do not expand every theoretical scenario into a blocking requirement; document accepted risk and its rationale. A concise model tied to validation work is more useful than an unowned catalog of category names.
 
-The Microsoft primary documentation was checked on 2026-12-02 for STRIDE terms and DFD workflow. The hypothetical issue-tracker scenarios were reasoned through but not executed. The figure is original. No real system's controls were independently tested. Technical review remains pending; risk rankings must be established for a particular system rather than inferred from a category name.
+![Disposition visual separates proposed scenario, control evidence, validation status, and residual-risk owner](../media/diagrams/threat-modeling-with-stride-decisions.svg)
+
+*Figure 3. A scenario becomes operational when someone owns a control and its verification. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial workflow derived from Microsoft’s threat-modeling cycle; no control effectiveness is measured.*
+
+## Extend the Model to AI-Enabled Applications Carefully
+
+An AI application may add retrieval indexes, prompt assembly, model endpoints, tool servers, and human approval steps to the system diagram. Treat retrieved documents and tool outputs as lower-trust inputs, even if the model runs on a trusted host. If generated text can initiate actions, draw the separate authority boundary at the tool gateway. A model’s response is not itself an authorization decision.
+
+STRIDE can frame questions about these flows. Spoofing may concern a forged tool identity; information disclosure may concern a retrieved private document included in an answer; elevation of privilege may concern a model-mediated action that bypasses the user’s rights. Prompt injection is a domain-specific route by which lower-trust content tries to influence behavior. The [AI threat modeling](ai-threat-modeling.md) article goes further into these AI-specific mechanisms.
+
+Keep the model connected to deployment evidence. [Attack surface inventory](attack-surface-inventory.md) can reveal overlooked endpoints, while the [threat modeling overview](../security/threat-modeling.md) explains broader methods and review cadence. Revisit scenarios after a new tool permission, retrieval source, identity integration, or workflow changes. STRIDE is a useful organizing method, but system-specific knowledge and testing determine whether the proposed controls work.
+
+## What's Next?
+
+Choose one service workflow and draw the actors, data stores, processes, flows, and trust boundaries that actually handle it. Apply all six categories to the most consequential crossings, then write two or three concrete scenarios with prerequisites and affected assets. Mark architecture assumptions that still need an owner’s confirmation.
+
+For each scenario, name a control and a test or observation that could validate it. Record the owner, disposition, and residual uncertainty, then revisit the diagram when the design changes. This article was checked against Microsoft’s guidance and repository structure, but no real system, tool output, or independent technical review was completed.
+
+## Related Articles
+
+- [AI threat modeling](ai-threat-modeling.md) — applying boundary analysis to model and tool flows.
+- [Attack surface inventory](attack-surface-inventory.md) — finding exposed paths a model may omit.
+- [Threat modeling overview](../security/threat-modeling.md) — the broader design-review practice.
+
+## Sources and References
+
+Microsoft. (n.d.-a). *Getting started with the Microsoft Threat Modeling Tool.* Microsoft Learn. https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-getting-started
+
+Microsoft. (n.d.-b). *Microsoft threat modeling tools.* Microsoft Learn. https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool
+
+Microsoft. (n.d.-c). *Create architecture design diagrams.* Azure Well-Architected Framework. https://learn.microsoft.com/azure/well-architected/architect-role/design-diagrams
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from the cited primary Microsoft guidance. No individual author, professional credential, or independent reviewer is asserted. Independent technical review remains pending.

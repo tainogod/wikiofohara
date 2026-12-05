@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "STRIDE Threat Modeling for System Design",
+  "meta_description": "Apply STRIDE categories to real data flows and trust boundaries, write concrete scenarios, assign controls and owners, and validate residual risk.",
+  "slug": "threat-modeling-with-stride",
+  "primary_keyword": "STRIDE threat modeling",
+  "secondary_keywords": [
+    "data flow diagram",
+    "trust boundary",
+    "spoofing and tampering",
+    "threat scenario",
+    "AI threat modeling"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "STRIDE",
+    "threat modeling",
+    "design review",
+    "trust boundaries",
+    "AI security",
+    "application security"
+  ],
+  "excerpt": "STRIDE supplies six categories for questioning a system design, but category names alone are not threat findings. This article shows how to model data flows, analyze a fictional issue tracker, assign controls and evidence, and extend the method to AI applications. No real system or tool was assessed.",
+  "social_copy": "STRIDE works best when tied to a real data-flow diagram. Write concrete scenarios at trust boundaries, name the control owner, and test the assumptions.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/threat-modeling-with-stride-feature.svg",
+      "description": "diagram to control validation"
+    },
+    {
+      "filename": "media/diagrams/threat-modeling-with-stride-questions.svg",
+      "description": "six STRIDE category prompts"
+    },
+    {
+      "filename": "media/diagrams/threat-modeling-with-stride-decisions.svg",
+      "description": "scenario disposition evidence"
+    }
+  ],
+  "publication_iso": "2026-12-02T00:06:53-08:00",
+  "publication_evidence": "Original publication Git commit 4cb67d64497227cd2a86cd9a7addd20eaa22e5df author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1656,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked current Microsoft Threat Modeling Tool getting started, Microsoft threat modeling tools, and Azure architecture design diagram guidance. Local article structure, related links, metadata JSON, SVG XML, and repository checks performed. No real architecture, tool, or defensive control tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent threat-modeling review",
+    "No real system DFD or STRIDE workshop",
+    "No control validation or risk-ranking exercise",
+    "Visual content not independently reviewed"
+  ]
+}
