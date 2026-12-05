@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Controlled deployment</title>
+<desc id="desc">Version all interdependent artifacts. Stages: Review Config and identity, Pin Code, model, index, Promote Run route tests, Restore Rollback with data</desc>
+<rect width="1600" height="900" fill="#071a28"/>
+<text x="90" y="160" font-family="Arial,sans-serif" font-size="65" fill="#ffffff">Controlled deployment</text>
+<text x="90" y="225" font-family="Arial,sans-serif" font-size="32" fill="#b8d8eb">Version all interdependent artifacts</text>
+<rect x="90" y="340" width="335" height="250" rx="22" fill="#204854" stroke="#e9b55d" stroke-width="3"/>
+<text x="115" y="420" font-family="Arial,sans-serif" font-size="39" font-weight="bold" fill="#ffffff">Review</text>
+<text x="115" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e0edf2">Config and identity</text>
+<path d="M 430 465 L 455 465" stroke="#e9b55d" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="465" y="340" width="335" height="250" rx="22" fill="#204854" stroke="#e9b55d" stroke-width="3"/>
+<text x="490" y="420" font-family="Arial,sans-serif" font-size="39" font-weight="bold" fill="#ffffff">Pin</text>
+<text x="490" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e0edf2">Code, model, index</text>
+<path d="M 805 465 L 830 465" stroke="#e9b55d" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="840" y="340" width="335" height="250" rx="22" fill="#204854" stroke="#e9b55d" stroke-width="3"/>
+<text x="865" y="420" font-family="Arial,sans-serif" font-size="39" font-weight="bold" fill="#ffffff">Promote</text>
+<text x="865" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e0edf2">Run route tests</text>
+<path d="M 1180 465 L 1205 465" stroke="#e9b55d" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1215" y="340" width="335" height="250" rx="22" fill="#204854" stroke="#e9b55d" stroke-width="3"/>
+<text x="1240" y="420" font-family="Arial,sans-serif" font-size="39" font-weight="bold" fill="#ffffff">Restore</text>
+<text x="1240" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e0edf2">Rollback with data</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#e9b55d"/></marker></defs>
+<text x="90" y="760" font-family="Arial,sans-serif" font-size="24" fill="#a7c5d8">Conceptual operations map • original editorial diagram • no measured values</text></svg>

@@ -1,51 +1,97 @@
-# Cloud and operations
+# Operating Cloud Services for Reliable and Secure AI Applications
 
-> **Last updated:** 2026-11-29 11:08 UTC
+*Cloud operations connect service ownership, identity, deployment, recovery, and cost. This guide uses an AI workload to show how those decisions become testable.*
 
-Cloud services provide computing, storage, networking, and managed applications through provider APIs. The provider operates part of the stack; customers still make decisions about identity, access, data, application configuration, and monitoring.
+**By Wiki of Ohara Editorial · Published 2026-11-28T21:37:09-08:00**
 
-| Component | Purpose | Operational question |
-| --- | --- | --- |
-| Compute | Run code | What restarts it after failure? |
-| Object storage | Store files | Who can read or delete objects? |
-| Database | Query records | How is it backed up and restored? |
-| Load balancer | Distribute requests | What is the health check? |
-| Queue | Buffer work | What happens on retry or duplicate delivery? |
+![Cloud AI service architecture showing gateway, model serving, data stores, and operational controls](../media/diagrams/cloud-operations-feature.svg)
 
-Define a service owner, recovery target, and signals for errors, latency, traffic, and saturation. Document deployment and rollback. **Infrastructure as code** stores configuration in version control; review changes because it can deploy mistakes consistently.
+*Figure 1. A cloud AI service has data, compute, identity, and recovery dependencies. Credit: Wiki of Ohara Editorial. Provenance: original schematic informed by Mell and Grance (2011) and Amazon Web Services (n.d.-a); no third-party artwork incorporated.*
 
-## Service models and responsibility
+Cloud computing gives teams on-demand access to pooled computing resources through provider interfaces. NIST distinguishes infrastructure, platform, and software service models, each shifting some operating work between provider and customer (Mell & Grance, 2011). The application owner still has to identify who can use the service, where data moves, and how it recovers.
 
-Cloud computing provides on-demand access to shared computing resources through service models such as infrastructure, platform, and software as a service (Mell & Grance, 2011). The operator's responsibilities differ. In an infrastructure service, the customer commonly manages the guest operating system, application, and data while the provider manages underlying facilities. A managed database removes some operating tasks but does not remove the customer's duties for access, schema, backup settings, and data handling. Document the actual contract and service configuration rather than relying on a generic “shared responsibility” slogan.
+A cloud AI workload makes these questions concrete. Its gateway, model endpoint, vector index, object store, queue, logs, and secrets may be separate services with different permissions and failure modes. A working demonstration on one virtual machine does not establish tenant isolation, reliable deployment, or recoverability at team scale.
 
-## Build a repeatable platform
+This article covers service responsibility, reproducible deployment, observability, security and data boundaries, and recovery economics. The example is an illustrative document-answering service; it has not been deployed or benchmarked for this article. The related [AI system infrastructure](ai-systems.md) article explains the model request path in more detail.
 
-Infrastructure as code records networks, compute, storage, identity, and service settings in reviewable files. Use a change process that shows the proposed difference before applying it. Protect state files and deployment credentials because they can expose secrets or grant broad access. Separate development and production identities, and restrict who can change network routes or service permissions. Version the application and its configuration together where possible. A rollback plan must include data migrations, not only an older container image.
+## Match service models to actual responsibilities
 
-## Reliability and observability
+Infrastructure as a service generally exposes compute, storage, and networking resources, leaving guest software and application configuration to the customer. Platform services manage more of the runtime, while software services expose an application to users. These names describe broad service models, not a complete security contract. Read the exact service terms and configuration because a managed service can still leave access, data, and recovery decisions to the customer.
 
-Define what users need: availability, response time, and data durability. Monitor representative requests, not just whether a machine is running. Logs, metrics, and traces answer different questions. Logs record events, metrics show trends and saturation, and traces connect a request across components. Set retention and access according to the sensitivity of the data. Test backup restoration and failure of a dependency. A service that works only while one administrator remembers a manual repair step is difficult to operate.
+A responsibility map should list each component, its provider control, customer control, owner, evidence, and failure contact. For an AI service, include model weights, serving runtime, prompt logs, retrieval index, encryption keys, backups, and tool credentials. A provider may patch its managed database engine while the customer controls database identities and retention settings. Amazon Web Services describes this division as security of the cloud versus security in the cloud, with details varying by service (Amazon Web Services, n.d.-a).
 
-## Security boundaries
+The map also needs boundaries beyond the primary account. A hosted model API may receive prompts in a different region; a monitoring exporter may send traces to a third party; backups may use a separate account. Track those flows before describing data residency or deletion. A region setting on the database alone cannot prove where every copy or derived embedding resides.
 
-Cloud identity controls who may read data, deploy code, or administer resources. Network rules constrain connectivity but do not prove a caller's identity. Apply authorization at the resource and use narrow service credentials. Record where data is stored and sent, including model inference endpoints. A self-hosted AI service on a cloud GPU is still a cloud deployment with model, log, storage, and tool data paths to secure. See [self-hosted AI](../articles/self-hosted-ai.md) and [AI system infrastructure](ai-systems.md).
+For the illustrative document assistant, the team owns gateway authorization, document entitlements, application configuration, and the decision to invoke tools. A cloud provider may operate the physical host or a managed model endpoint. The team should record the precise model route and provider's data-handling terms rather than assuming all endpoints handle prompts alike. This gives a reviewer a specific boundary to test.
 
-## Deployment example
+## Deploy repeatably without propagating mistakes
 
-A team deploys a document-answering service to a cloud VM. Its model server, vector index, gateway, and logging sink may reside in different services. Draw the data path for each user request and identify which provider receives prompt text. Use a dedicated service identity for the model gateway and another for index maintenance. Test a denied user, a long request, a model failure, and restore from backup. Record the cost of an idle GPU as well as active inference. A deployment that works for one engineer from a terminal has not yet established access control, availability, or cost at team scale.
+Infrastructure as code represents desired networks, compute, storage, and permissions in versioned files. Review a proposed change before applying it, keep deployment identities narrow, and protect state files because they may disclose resource details or secrets. Repeatability is useful only when the reviewed definition matches the deployed environment. Drift detection should compare actual resources with the approved configuration.
 
-## Data lifecycle and regional placement
+A deployment includes application version, configuration, model revision, retrieval index, and tool schema. Rolling back an image may not roll back a database migration or an incompatible index format. Record which combinations are supported and define a rollback path that addresses data as well as code. For a managed service, verify whether the provider supports the required version pin and rollback operation.
 
-A service can store data in more places than its primary database. Prompts may pass through gateways and logs; backups may reside in another region; a support tool may export records. Map these routes before making a data-residency claim. Set retention and deletion for source files, derived indexes, logs, caches, and backups. Verify the provider's configuration and contract for the exact service used. A geographic label on one resource does not establish the location of every dependency.
+Separate production from experimental identities. An engineer testing a prompt should not automatically gain permission to change production network rules or delete a corpus. The deployment pipeline can assume a narrow role, while a second approval controls high-impact permission or data changes. Repository review is a checkpoint, not a runtime authorization control.
 
-## Cost and failure exercise
+An illustrative release might update both the model gateway and the index. First record the old artifact versions, then test a representative question, a denied user, a long document, and an unavailable model endpoint. Promote only after the exact routed service passes the criteria agreed by its owner. Those steps describe a release exercise; no such exercise was performed for this revision.
 
-Estimate a workload using typical and peak requests, storage growth, egress, and idle compute. A dedicated GPU can dominate costs when traffic is intermittent. Test a dependency outage: what does the application show, which requests are retried, and can a repeated request cause a duplicate side effect? Run a restore drill from backup and measure actual recovery time. Document who has authority to invoke rollback. These exercises reveal operational requirements that are easy to miss in a successful first deployment.
+![Deployment control diagram showing reviewed configuration, versioned artifacts, promotion, and rollback evidence](../media/diagrams/cloud-operations-deployment.svg)
 
-## References
+*Figure 2. Release evidence must cover configuration, application, index, and rollback path. Credit: Wiki of Ohara Editorial. Provenance: original operational design diagram based on the deployment analysis in this article; no measured release is represented.*
 
-Mell, P., & Grance, T. (2011). *The NIST definition of cloud computing* (SP 800-145). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-145
+## Observe user outcomes as well as resource health
 
-National Institute of Standards and Technology. (2020). *Security and privacy controls for information systems and organizations* (SP 800-53 Rev. 5). https://doi.org/10.6028/NIST.SP.800-53r5
+A healthy virtual machine does not prove a healthy application. Define what a user needs, such as successful authorized answers within an agreed latency, then monitor that outcome and its dependencies. Resource metrics show saturation, logs capture discrete events, and traces connect a request across services. Correlate them with a request identifier while limiting sensitive content retention.
 
-[← Index](../README.md) · [AI systems →](ai-systems.md)
+For an AI service, record the model route, index revision, tool decisions, error classes, queue time, and end-to-end latency. Review answer quality and citation support separately from uptime. A model server can return HTTP success while the retriever supplies stale or unauthorized material. Monitoring therefore needs both operational signals and sampled task evaluations.
+
+Choose alerts that lead to an action. A rising queue duration might require capacity or rate control; a burst of denied tool calls might indicate a prompt-injection attempt or a policy change. Alerting on every transient metric without an owner creates noise. Keep escalation contacts and runbooks close to the service definition so responders know which team can act.
+
+Failure isolation depends on known dependencies. If the model endpoint fails, decide whether the application can return a clear unavailable status, use an approved fallback, or queue work. If the document index fails, a grounded-answer service should not silently generate unsupported answers. Test these behaviors in the deployed route and record what happened rather than assuming that a retry library handles every case.
+
+## Secure identities, data paths, and derived stores
+
+Cloud identity grants the ability to deploy, read data, rotate keys, or invoke services. Use separate human and workload identities, with permissions scoped to the action and resource. Network controls limit paths but do not replace resource authorization. Review both direct access to source documents and indirect access through retrieval and model context.
+
+An index or embedding store is a derived copy of potentially sensitive data. Apply tenant and document permissions before retrieval results reach the model, and define deletion for the index, cache, logs, and backups. A request trace may itself contain private prompts or source snippets. Keep only what is needed for diagnosis under an explicit retention and access policy.
+
+Map the full data path for a prompt: client, gateway, context builder, model endpoint, response store, telemetry exporter, and support channel. For each hop, note region, encryption, retention, and operator access. Provider documentation can establish available controls; only an inspection of the actual configuration can establish that they are enabled. No environment configuration was inspected for this article.
+
+For an agent with external tools, a model-generated request is a proposal, not authority. The tool service should check the caller's permission, target, and arguments before changing files or sending information. A cloud service role with broad access can turn a prompt-injection mistake into a larger incident. See [self-hosted AI](../articles/self-hosted-ai.md) for deployment boundaries and [RAG security](../articles/rag-security.md) for retrieval-specific controls.
+
+![Cloud data lifecycle diagram showing source data, derived index, prompts, logs, backup, and deletion obligations](../media/diagrams/cloud-operations-data.svg)
+
+*Figure 3. Data residency and deletion claims must include derived and operational copies. Credit: Wiki of Ohara Editorial. Provenance: original lifecycle schematic based on the data-path analysis in this article; no provider configuration was inspected.*
+
+## Test recovery, capacity, and operating cost
+
+Set a recovery time objective for service restoration and a recovery point objective for acceptable data loss. These are targets, not proof of recovery. A backup is useful only if its files, permissions, dependencies, and procedures permit restoration within the target. AWS's reliability guidance explicitly calls for recovery testing rather than trusting backup creation alone (Amazon Web Services, n.d.-b).
+
+Test a dependency outage and a restore drill through the application. Record who initiated recovery, the artifact versions used, elapsed time, lost data, and any manual steps. A retry after a timeout can create a duplicate ticket or file change if the original operation succeeded but its response was lost. Design idempotency or reconciliation for consequential actions.
+
+Capacity planning should include typical and peak demand, storage growth, network egress, and idle resources. A dedicated accelerator may remain costly when request traffic is intermittent; a hosted endpoint shifts some fixed cost into per-use charges but adds provider limits. Compare cost per successfully completed task at an acceptable quality threshold. This article provides no measured prices or utilization result.
+
+Finally, review the operating plan when an application gains a new model, region, tool, or data source. Each change can alter ownership, permissions, failure modes, and recovery scope. The team should update the responsibility map and runbook as part of the release, not months after it. That practice makes cloud operations inspectable rather than dependent on one administrator's memory.
+
+## What's Next?
+
+Choose one real workload and draw its services, identities, data stores, model routes, and external dependencies. Assign an owner and recovery target to each critical component. Review the provider's exact service responsibility and data-handling documentation alongside the deployed configuration.
+
+Then perform one permission-denial test, one dependency-failure test, and one restore exercise, retaining the actual results. This article has not performed those tests, so its examples remain design guidance. Use the observations to revise the architecture, cost estimate, and runbook before claiming an operational target is met.
+
+## Related Articles
+
+- [AI system infrastructure](ai-systems.md)
+- [Self-hosted AI](../articles/self-hosted-ai.md)
+- [RAG security](../articles/rag-security.md)
+
+## Sources and References
+
+Amazon Web Services. (n.d.-a). *Shared responsibility model*. https://aws.amazon.com/compliance/shared-responsibility-model/
+
+Amazon Web Services. (n.d.-b). *Back up data*. In *AWS Well-Architected Framework*. https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09.html
+
+Mell, P., & Grance, T. (2011). *The NIST definition of cloud computing* (NIST SP 800-145). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-145
+
+## About the Author
+
+Wiki of Ohara Editorial is the editorial byline recorded for this revision. No individual author identity or professional credentials were established from the available page and repository history. Independent technical and visual review remains pending.

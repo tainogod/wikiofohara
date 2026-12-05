@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Cloud Operations for Secure AI Applications",
+  "meta_description": "Map cloud service ownership, versioned deployment, identity, data copies, observability, recovery, and cost for a practical AI application workload.",
+  "slug": "cloud-and-operations",
+  "primary_keyword": "cloud operations for AI",
+  "secondary_keywords": [
+    "cloud AI deployment",
+    "cloud shared responsibility",
+    "AI service recovery",
+    "cloud data lifecycle",
+    "cloud observability"
+  ],
+  "category": "cloud operations",
+  "tags": [
+    "cloud",
+    "AI infrastructure",
+    "operations",
+    "reliability",
+    "identity",
+    "data lifecycle",
+    "recovery"
+  ],
+  "excerpt": "Cloud AI applications depend on more than a model endpoint. This guide maps provider and customer responsibilities, versioned deployment, observability, identity and data paths, recovery exercises, and operating cost using an illustrative document assistant. It separates recommended tests from results actually observed in a deployed environment.",
+  "social_copy": "A cloud AI service needs an ownership map, versioned release, data path, and tested recovery. Draw the whole workload before claiming reliability or residency.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/cloud-operations-feature.svg",
+      "description": "cloud AI service boundaries"
+    },
+    {
+      "filename": "media/diagrams/cloud-operations-deployment.svg",
+      "description": "versioned deployment controls"
+    },
+    {
+      "filename": "media/diagrams/cloud-operations-data.svg",
+      "description": "data lifecycle across copies"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of infrastructure/cloud-and-operations.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1810,
+  "reading_time_minutes": 9,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST SP 800-145 and AWS official shared responsibility and Well-Architected backup guidance. Structure, relative links, SVG XML, metadata, and repository checks performed locally. No live cloud configuration, denial, dependency, backup, or cost test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent cloud operations or visual review",
+    "No live cloud configuration or recovery test",
+    "No measured reliability, cost, or performance result"
+  ]
+}
