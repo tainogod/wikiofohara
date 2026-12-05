@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Review prevention and impact separately">
+<title>Review prevention and impact separately</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<text x="80" y="110" font-family="Arial" font-size="47" font-weight="bold" fill="#183047">Review prevention and impact separately</text>
+<text x="80" y="160" font-family="Arial" font-size="24" fill="#496477">A safe query and a narrow database role answer different questions</text>
+<rect x="80" y="255" width="330" height="335" rx="20" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="102" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Construct</text>
+<text x="102" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">fixed statement</text>
+<text x="102" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">bound values</text>
+<rect x="465" y="255" width="330" height="335" rx="20" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="487" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Choose</text>
+<text x="487" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">allowed columns</text>
+<text x="487" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">allowed sort</text>
+<rect x="850" y="255" width="330" height="335" rx="20" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="872" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Authorize</text>
+<text x="872" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">least privilege</text>
+<text x="872" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">row access</text>
+<rect x="1235" y="255" width="285" height="335" rx="20" fill="#eadffc" stroke="#183047" stroke-width="2"/>
+<text x="1257" y="310" font-family="Arial" font-size="28" font-weight="bold" fill="#183047">Test</text>
+<text x="1257" y="365" dy="0" font-family="Arial" font-size="22" fill="#183047">unusual data</text>
+<text x="1257" y="365" dy="45" font-family="Arial" font-size="22" fill="#183047">denied choices</text>
+<text x="80" y="840" font-family="Arial" font-size="20" fill="#496477">No security test or effectiveness rate is depicted.</text>
+</svg>

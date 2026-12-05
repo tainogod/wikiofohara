@@ -67,6 +67,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 - [Passkeys and WebAuthn](../articles/passkeys-and-webauthn.md) — identity reference
 
+- [SQL injection prevention](../articles/sql-injection-prevention.md) — web security reference
+
 ## Information technology and infrastructure
 
 - [Self-hosted AI](../articles/self-hosted-ai.md) — article

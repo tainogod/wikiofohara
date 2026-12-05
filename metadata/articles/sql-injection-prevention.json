@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "SQL Injection Prevention: Parameters, Identifiers, and Tests",
+  "meta_description": "Prevent SQL injection with bound values, fixed identifier choices, least-privilege database roles, and targeted code and application tests.",
+  "slug": "sql-injection-prevention",
+  "primary_keyword": "SQL injection prevention",
+  "secondary_keywords": [
+    "parameterized queries",
+    "SQL bind variables",
+    "dynamic SQL identifiers",
+    "database least privilege",
+    "SQL injection testing"
+  ],
+  "category": "web security",
+  "tags": [
+    "SQL injection",
+    "application security",
+    "database",
+    "parameter binding",
+    "web security",
+    "secure coding"
+  ],
+  "excerpt": "SQL injection begins when untrusted input changes query syntax. This article explains parameter binding, safe choices for dynamic identifiers, stored procedure and ORM pitfalls, least-privilege database roles, and practical tests that separate query safety from application authorization.",
+  "social_copy": "Keep untrusted values out of SQL syntax. Bind data parameters, select identifiers from fixed choices, limit database rights, and test the actual query path.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/sql-injection-prevention-feature.svg",
+      "description": "query structure and value boundary"
+    },
+    {
+      "filename": "media/diagrams/sql-injection-prevention-choices.svg",
+      "description": "value and identifier controls"
+    },
+    {
+      "filename": "media/diagrams/sql-injection-prevention-review.svg",
+      "description": "prevention and impact review"
+    }
+  ],
+  "publication_iso": "2026-12-05T12:23:02-08:00",
+  "publication_evidence": "First publication timestamp set for this new article at commit preparation; verify GitHub main commit before recording as published.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1510,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked OWASP SQL Injection Prevention Cheat Sheet. Article structure, internal links, SVG XML, metadata, and repository checks performed locally. No database or application query run.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent application code or database review",
+    "No implementation test",
+    "No measured detection or prevention result",
+    "Visual content not independently reviewed"
+  ]
+}
