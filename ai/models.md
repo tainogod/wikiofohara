@@ -1,60 +1,93 @@
-# AI model families
+# AI Model Families Differ in Architecture, Inputs, and Deployment Cost
 
-> **Last updated:** 2026-11-29 11:08 UTC
+*Compare dense and expert-routed models, modality support, exact checkpoints, and publisher-reported results before testing a candidate on the target workload.*
 
-Different model families solve different problems. A model name does not describe the full application or prove suitability.
+**By Wiki of Ohara Editorial · Published 2026-11-28T21:37:09-08:00**
 
-| Family | Typical use | Limitation to check |
+![A task and its input modality lead to candidate model families, exact checkpoints, runtime settings, and local evaluation](../media/diagrams/ai-model-families-feature.svg)
+
+*Figure 1. Model selection starts with task and deployment constraints rather than a family name. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of OpenAI (2025), Qwen Team (2025), and Google (n.d.); no comparison was run.*
+
+An AI model family groups related architectures or checkpoints, but a family name is not a complete technical specification. A particular variant has weights, tokenizer, training stage, modality support, context setting, and license. The surrounding runtime adds quantization, batching, templates, and tool access. The application adds retrieval, policy, and evaluation. Selection requires these details because two deployments with the same family label may behave differently.
+
+Different families also address different tasks. Linear and tree models can be effective for structured prediction; embedding models encode items for similarity search; language models generate or score token sequences; diffusion models generate media; and multimodal models accept more than one input type. These labels overlap in applications. An assistant may combine an embedding model, a generative model, a reranker, and ordinary code that enforces permissions.
+
+This article explains architecture and task fit, compares three documented open-weight families, reads publisher benchmarks cautiously, and identifies an operational model inventory. It does not rank the families by overall quality. The named specifications below come from publisher model cards checked for this revision; no checkpoint was downloaded, run, or benchmarked. The diagrams are conceptual rather than performance plots.
+
+## Match Family and Modality to the Actual Task
+
+For tabular classification or regression, a simple linear or tree baseline may offer adequate performance with lower serving complexity. For semantic retrieval, an embedding model creates vectors that can rank related passages; similarity still needs relevance and access checks. For text or code generation, a language model can draft an output, but fluent generation does not guarantee factual support or executable correctness. Model selection should begin with the output contract and cost of failure.
+
+Media tasks add preprocessing and rights questions. A vision-language model may accept a chart image, but the application may resize or crop it before inference. An audio model may transcribe speech but omit an important name or number. A text-only model cannot be credited with image understanding because a user interface displays an image next to its answer. Evaluate the exact modality path and preserve the source asset when its details matter.
+
+A published context-window size describes input capacity under documented settings, not reliable use of every token. Long-document questions should test retrieval, truncation, position sensitivity, and citation support. A model that handles a synthetic long prompt may still miss a policy clause buried in a real document. The [context windows](../articles/context-windows.md) article treats those tests in more detail.
+
+## Distinguish Dense Computation From Expert Routing
+
+A dense model applies its parameterized blocks to each token under its architecture. A mixture-of-experts (MoE) model routes a token through selected expert subnetworks, so total parameter count and active parameters per token describe different quantities. Active count does not equal total storage or memory need: the available experts and other weights still have to be managed by the runtime. Hardware capacity also depends on precision, cache, context, and concurrency.
+
+OpenAI's gpt-oss card describes two text-only MoE variants. It lists 116.8 billion total and about 5.1 billion active parameters for gpt-oss-120b, and 20.9 billion total and about 3.6 billion active parameters for gpt-oss-20b (OpenAI, 2025). Those are publisher specifications for those releases, not measured resource use on this wiki's infrastructure. The same card describes reasoning effort and tool-use settings that can affect task results.
+
+Qwen's April 2025 Qwen3 release includes both dense models and two MoE models, including Qwen3-30B-A3B and Qwen3-235B-A22B (Qwen Team, 2025). The suffixes indicate approximate total and activated parameter scales in the publisher's naming. The post-trained and base checkpoints have different intended behavior, and Qwen documents thinking-mode settings. A useful comparison must name the exact artifact and template, not just “Qwen3.”
+
+![Dense execution and expert routing use different parameter paths while both require checkpoint and runtime context](../media/diagrams/ai-model-families-architecture.svg)
+
+*Figure 2. Total and active parameter counts answer different capacity questions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual comparison based on OpenAI (2025) and Qwen Team (2025); no memory or speed measurement is shown.*
+
+## Read Named Model Profiles With Exact Variant Details
+
+The wiki has separate profiles for [gpt-oss](../articles/gpt-oss-model-family.md), [Qwen3](../articles/qwen3-model-family.md), and [Gemma 3](../articles/gemma-3-model-family.md). They cover version-specific details beyond this decision guide. The table preserves a few publisher-described distinctions without treating a benchmark or download format as universal quality evidence.
+
+| Family | Publisher-described variants | Boundary to check |
 | --- | --- | --- |
-| Linear and tree models | Tabular prediction | Data quality and distribution shift |
-| Neural networks | Images, speech, language | Data and compute needs |
-| Embedding models | Similarity and retrieval | Similarity is not truth |
-| Language models | Generate text and code | Confident errors and prompt sensitivity |
-| Diffusion models | Generate images and other media | Control and provenance |
-| Multimodal models | Combine text, image, audio, or video | Uneven capability across modalities |
+| gpt-oss | 20b and 120b text-only MoE releases | Active versus total parameters; reasoning and tool settings |
+| Qwen3 | Dense and MoE checkpoints, including 30B-A3B and 235B-A22B | Base versus post-trained variant; thinking mode and template |
+| Gemma 3 | 1B, 4B, 12B, and 27B sizes | Text versus image support and size-specific results |
 
-Choose candidates using task, error tolerance, latency, cost, privacy boundary, and deployment constraints. Compare them on the same representative evaluation set. Measure the whole application, including retrieval and tools.
+Google's Gemma 3 model card reports results by size and checkpoint type rather than one score for the whole family (Google, n.d.). Check each variant's documented input modalities before designing an image workflow. A smaller checkpoint may satisfy a constrained extraction task, while a larger one can be justified only by better target-task results after cost and latency are included. The table is a route to the specific profiles, not a procurement recommendation.
 
-## Named model profiles
+Open weights describe access to checkpoint artifacts, not identical license terms or unrestricted use. Read the official model card and license for the exact artifact. A community quantization, fine-tuned branch, or runtime conversion can retain the family name while changing numerical behavior or safety characteristics. Record both the original publisher and the conversion lineage when a derived artifact is deployed.
 
-The following articles identify specific checkpoints, architecture, deployment constraints, and the conditions under which the publisher reported benchmark results:
+## Interpret Benchmarks Without Erasing Test Conditions
 
-| Model family | Deployment form | Details to compare |
-| --- | --- | --- |
-| [OpenAI gpt-oss](../articles/gpt-oss-model-family.md) | Downloadable open weights | 20b and 120b variants, active parameters, context, checkpoint size, reported MMLU, GPQA, AIME, and SWE-bench results |
-| [Qwen3](../articles/qwen3-model-family.md) | Downloadable open weights | Dense and mixture-of-experts variants, thinking mode, exact checkpoint and template |
-| [Gemma 3](../articles/gemma-3-model-family.md) | Downloadable open weights | 1B to 27B sizes, text or image input, context and local hardware requirements |
+A benchmark result needs the exact checkpoint, prompt template, sampling or reasoning setting, tool availability, scoring harness, and date. OpenAI's model card shows results under distinct tool conditions; Google's card separates sizes and training stages (OpenAI, 2025; Google, n.d.). These are publisher-reported tests. They can help shortlist candidates, but they are not measurements of another organization's documents, codebase, or access policy.
 
-The [model evaluation](../articles/model-evaluation-practice.md) article describes how to compare these candidates on a held-out task set. Report tool use, prompt template, quantization, and reasoning setting with every benchmark. A number without its test protocol is unsuitable for procurement or a technical recommendation.
+Benchmark names indicate different tasks. Academic question sets, expert science questions, coding harnesses, and image understanding tests sample different abilities. None alone measures citation accuracy, long-document reliability, prompt-injection resistance, or maintenance burden. An apparently superior aggregate number can conceal failures on the cases that matter most to the application.
 
-## Hosting and runtime choices
+Build a local held-out suite with representative and difficult tasks, plus unacceptable error classes. Keep retrieval corpus, tool permissions, and evaluation conditions equivalent unless the experiment deliberately changes one of them. Measure latency, memory, throughput, and human correction time on the intended hardware. The [model evaluation practice](../articles/model-evaluation-practice.md) article explains a fuller comparison protocol.
 
-[Ollama](../articles/ollama.md) is a model manager and local runtime that can also connect to cloud models. [LM Studio](../articles/lm-studio.md) is a desktop environment for local models. [llmster](../articles/llmster.md) is LM Studio's headless daemon, controlled through the `lms` CLI. The [self-hosted AI](../articles/self-hosted-ai.md) article covers capacity, data paths, security, and operations. These are runtime choices, not model families; a checkpoint can behave differently when its tokenizer, quantization, template, or context configuration changes.
+![A model comparison retains checkpoint, prompt, tools, task set, and runtime details beside each reported result](../media/diagrams/ai-model-families-evidence.svg)
 
-## Architecture and task fit
+*Figure 3. A score is interpretable only with its configuration and test set. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original evaluation checklist informed by the cited model cards; no score was reproduced.*
 
-A **dense** model uses its parameterized layers for each token. A **mixture-of-experts** model routes token computation through selected expert subnetworks; its total parameter count and active parameter count describe different constraints. All weights may still need to be available in storage or memory. A **multimodal** model may accept image, audio, or video inputs, but capability can vary sharply by modality and preprocessing. A **text-only** model cannot be assumed to understand a screenshot because an application displays one next to its answer.
+## Inventory Checkpoints, Conversions, and Runtime Changes
 
-The task determines useful comparisons. A small model can be adequate for classification or extraction with a constrained schema. A large reasoning model may help on unfamiliar code repair, but it may cost more, respond more slowly, or require tools. For document question answering, retrieval quality and citation checks can matter more than moving to a larger base model. For an agent, tool-call accuracy and authorization design matter alongside language ability. Start with the [model evaluation](../articles/model-evaluation-practice.md) protocol and include a non-model baseline when one exists.
+For every deployment, record publisher, full model ID, revision or hash, license, modality, tokenizer, context setting, chat template, quantization, and serving runtime. Include the evaluation report and rollback artifact. A successful model load proves the files were accepted by the runtime, not that behavior matches the publisher's card. Recheck the target task after a template, kernel, precision, or model update.
 
-## Reading benchmarks
+Separate the model from its manager. Ollama, LM Studio, or another server may package and serve a checkpoint, while the checkpoint family defines weights and architecture. Runtime configuration still affects throughput, context handling, data paths, and security. A deployment comparison that changes both model and serving stack should report both changes rather than attributing every result to the model family.
 
-A score must identify the exact checkpoint, revision, task, prompt or few-shot setting, tool availability, and scoring method. In OpenAI's gpt-oss model card, AIME scores differ with and without tools. Google's Gemma 3 card reports separate results for each model size and for instruction-tuned versus pretrained checkpoints. These are publisher-reported measurements on specific tests. They are useful for screening candidates, while a held-out local task set determines whether the candidate works for this wiki's audience or an organization's application.
+The practical choice is conditional. Start with a task, error tolerance, privacy boundary, and hardware budget; then compare a simple baseline and a small set of exact candidate artifacts. Escalate size or complexity only when measured gains justify the operational cost. This article's family details were source checked, but no local hardware, quality, or security evaluation was completed.
 
-Benchmark names also describe different capabilities. MMLU-style tests sample academic questions; GPQA Diamond is a difficult expert-question set; HumanEval tests code generation under its harness. None measures every aspect of safety, factual grounding, multilingual performance, or software maintenance. A model's context-window size is a capacity specification, not a long-document accuracy result. The [context windows](../articles/context-windows.md) article describes position and truncation tests.
+## What's Next?
 
-## Model inventory and change control
+Pick one workload and list its input modalities, expected output, unacceptable errors, latency target, and data boundary. Use the linked model profiles to shortlist exact checkpoints, then record their licenses and serving requirements. Test all candidates on the same held-out tasks and intended hardware.
 
-For each deployed model, record publisher, full model ID, revision or hash, license, modality, context setting, tokenizer, chat template, quantization, runtime, and evaluation report. A download from a community quantization repository may use the same family name as an official checkpoint while changing precision or packaging. Keep the original model card and conversion details. After a model or runtime update, rerun the same task suite and preserve a rollback path. A successful load does not establish equivalent behavior.
+Preserve the full configuration and inspect failures before choosing a deployment. Publisher cards can support specifications and reported benchmark conditions, but only local evidence can establish suitability for the target application. Independent model-card review and hands-on comparison remain pending for this revision.
 
-## References
+## Related Articles
 
-Google. (n.d.). *Gemma 3 model card*. Retrieved November 29, 2026, from https://gemma.ai/models/gemma-3/
+- [gpt-oss model family](../articles/gpt-oss-model-family.md) — exact MoE releases and reported tests.
+- [Qwen3 model family](../articles/qwen3-model-family.md) — dense and expert-routed variants.
+- [Gemma 3 model family](../articles/gemma-3-model-family.md) — size and modality distinctions.
 
-OpenAI. (2025). *gpt-oss-120b & gpt-oss-20b model card*. https://deploymentsafety.openai.com/gpt-oss/architecture
+## Sources and References
 
-Qwen Team. (2025, April 29). *Qwen3: Think deeper, act faster*. https://qwenlm.github.io/blog/qwen3/
+Google. (n.d.). *Gemma 3 model card.* Gemma Documentation. https://gemma.ai/models/gemma-3/
 
-**Parameters** are learned weights. A **context window** is the input capacity of a model call. A **token** is a model input or output unit, often smaller than a word. None alone predicts quality.
+OpenAI. (2025, August 5). *gpt-oss-120b & gpt-oss-20b model card.* OpenAI Deployment Safety Hub. https://deploymentsafety.openai.com/gpt-oss
 
-[← Index](../README.md) · [Evaluation →](evaluation.md)
+Qwen Team. (2025, April 29). *Qwen3: Think deeper, act faster.* https://qwenlm.github.io/blog/qwen3/
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from the cited publisher model cards. No individual author, credential, or independent reviewer is asserted. Independent technical review remains pending.

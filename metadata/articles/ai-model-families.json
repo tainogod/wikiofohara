@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "AI Model Families: Architecture, Variants, and Fit",
+  "meta_description": "Compare AI model families by task, modality, dense or expert-routed architecture, exact checkpoint, benchmark conditions, and deployment cost.",
+  "slug": "ai-model-families",
+  "primary_keyword": "AI model families",
+  "secondary_keywords": [
+    "dense models",
+    "mixture of experts",
+    "gpt-oss",
+    "Qwen3",
+    "Gemma 3"
+  ],
+  "category": "AI",
+  "tags": [
+    "models",
+    "architecture",
+    "MoE",
+    "gpt-oss",
+    "Qwen3",
+    "Gemma",
+    "evaluation"
+  ],
+  "excerpt": "A model family name does not specify a deployable system. This guide contrasts dense and expert-routed variants, text and multimodal inputs, publisher specifications, benchmark conditions, and runtime lineage. It links exact gpt-oss, Qwen3, and Gemma 3 profiles while requiring local task evaluation before deployment. No checkpoint was run.",
+  "social_copy": "Compare exact model artifacts, not family labels. Record modality, active and total parameters, template, runtime, tools, and the held-out task conditions behind each result.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ai-model-families-feature.svg",
+      "description": "task to exact model selection"
+    },
+    {
+      "filename": "media/diagrams/ai-model-families-architecture.svg",
+      "description": "dense and MoE distinction"
+    },
+    {
+      "filename": "media/diagrams/ai-model-families-evidence.svg",
+      "description": "benchmark configuration and deployment record"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Original publication Git commit 0c010a3c7110fe412edc75fdac800b73dd163606 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1632,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked official OpenAI gpt-oss model card, Qwen3 release post, and Gemma 3 model card. Article structure, local links, metadata JSON, SVG XML, and repository checks performed locally. No model download, benchmark, hardware test, or independent model-card review.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent model architecture or benchmark review",
+    "No local checkpoint, quality, cost, or hardware evaluation",
+    "Visual content not independently reviewed"
+  ]
+}
