@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "CPython: Virtual Environments, Tests, and Security",
+  "meta_description": "Identify the CPython interpreter, create a virtual environment, run a tested JSON configuration check, and assess a security release by platform and build.",
+  "slug": "python",
+  "primary_keyword": "CPython tool guide",
+  "secondary_keywords": [
+    "Python virtual environment",
+    "unittest",
+    "JSON validation",
+    "Python security release",
+    "interpreter path"
+  ],
+  "category": "Tools",
+  "tags": [
+    "Python",
+    "CPython",
+    "venv",
+    "unittest",
+    "configuration",
+    "security"
+  ],
+  "excerpt": "CPython runs local code through an identified interpreter and environment. This profile explains licensing, a tested standard-library JSON validator, environment troubleshooting, and a scoped security advisory. The Linux example ran on CPython 3.12.16; no Windows retest, vulnerability reproduction, or independent review was completed.",
+  "social_copy": "A passing Python test is tied to one interpreter, environment, and set of inputs. Record those details, and match security advisories to the actual platform and provider build.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/python-feature.svg",
+      "description": "interpreter environment and test"
+    },
+    {
+      "filename": "media/diagrams/python-validation.svg",
+      "description": "JSON timeout validation stages"
+    },
+    {
+      "filename": "media/diagrams/python-security.svg",
+      "description": "advisory applicability"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:50:28-08:00",
+  "publication_evidence": "Original publication Git commit f96f1ad33050d4ed980c074680d6b2d8bc1288b8 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1786,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Python official license, venv, unittest, 3.14.8 release, and Python Security Response Team CVE-2026-19672 announcement. On Linux CPython 3.12.16 created venv without pip, ran two tests with OK. Initial unittest absolute-path-as-module invocation failed with ModuleNotFoundError; corrected to module name from containing directory. Article structure, internal links, metadata JSON, SVG XML, and repository checks performed locally. Previous Windows PowerShell result not rerun.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent Python/security review",
+    "No Windows PowerShell retest or broad input evaluation",
+    "No vulnerability reproduction or binary provenance inspection",
+    "Visual content not independently reviewed"
+  ]
+}
