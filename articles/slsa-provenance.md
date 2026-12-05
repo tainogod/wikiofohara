@@ -1,66 +1,89 @@
-# SLSA provenance
+# SLSA Build Provenance Connects Artifacts to Verifiable Builder Claims
 
-> **Last updated:** 2026-12-03 08:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Structure and interpretation of SLSA build provenance attestations · **Sources checked:** 2026-12-03 · **Technical review:** pending
+*Read the attestation structure, bind its subject digest to the artifact, and apply a release policy that checks builder and source expectations.*
 
-**SLSA provenance** is a structured attestation about how one or more software artifacts were built. It names the artifact subject, describes the build definition, and identifies the builder and run details. Its purpose is to let a consumer evaluate whether an artifact came from an expected build process. The document is evidence, not a self-validating certificate of safety. A verifier must authenticate the attestation, bind its subject to the exact artifact under consideration, and compare its claims with a policy (SLSA, n.d.-a, n.d.-b).
+**By Wiki of Ohara Editorial · Published 2026-12-03T00:06:21-08:00**
 
-## Background and terminology
+![Build inputs enter a builder that produces both an artifact and a provenance statement checked by a consumer](../media/diagrams/slsa-provenance-feature.svg)
 
-Supply-chain Levels for Software Artifacts (SLSA) defines build levels and a provenance predicate. The provenance is commonly carried in an in-toto statement. The statement's `subject` identifies output artifacts by name and digest. The `predicateType` identifies the SLSA provenance schema, while the `predicate` contains `buildDefinition` and `runDetails`. In SLSA version 1.2, the predicate type remains `https://slsa.dev/provenance/v1`; the version in the documentation URL is not the predicate type to place in the attestation (SLSA, n.d.-a).
+*Figure 1. Provenance connects a produced artifact to claims about its build. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of SLSA (n.d.-a, n.d.-b); this is not a tested build.*
 
-The **build definition** describes what was requested: a build type, external parameters, optional internal parameters, and resolved dependencies. The **run details** identify the builder and may record execution metadata and byproducts. The distinction is practical. A consumer may need to verify that external parameters, such as a source repository and branch, match its release policy. It also needs to trust the builder to have reported those parameters faithfully. A field is only as meaningful as the build type that defines it (SLSA, n.d.-a).
+SLSA build provenance is an attestation describing how a particular software artifact was produced. It identifies the output by digest and records a build definition and details of the builder's execution. A consumer can compare these claims with an expected build process before accepting a package or image. The attestation is evidence to evaluate, not a certificate that the code is benign or the artifact safe to deploy (SLSA, n.d.-a, n.d.-b).
 
-## Mechanism
+The distinction between a document that parses and a build that can be trusted matters in a release pipeline. Someone could write a plausible provenance file for an arbitrary package, or sign a statement for an artifact built from the wrong repository. Authentication, exact artifact binding, and policy checks answer different questions. A verifier needs all three, plus an understanding of what the claimed builder actually guarantees.
 
-A trusted build platform receives a build request, obtains inputs, executes the build, and emits an attestation for the produced artifact. The statement records subject digests and the SLSA predicate. A consumer retrieves the artifact and statement, verifies the statement's authenticity, checks the exact subject digest, and evaluates the predicate. SLSA's verification guidance emphasizes expectations about the builder and build process; accepting any syntactically correct statement would not establish provenance (SLSA, n.d.-a, n.d.-b).
+This article focuses on the SLSA version 1.2 build-provenance predicate and its use in an artifact admission decision. It separates field meaning, builder trust, policy verification, and common failure modes. The release example is hypothetical; no package, signature, attestation, or build service was operated for this revision.
 
-```mermaid
-flowchart TD
-  A["Build inputs"] --> B["Trusted builder"]
-  B --> C["Artifact and digest"]
-  B --> D["Provenance statement"]
-  C --> E["Consumer verification"]
-  D --> E
-```
+## Read the Statement and Predicate Without Losing Field Meaning
 
-*Figure 1. Original editorial build-provenance relationship. Alt text: build inputs enter a builder, which produces both an artifact digest and a provenance statement that the consumer checks together. Provenance: created from SLSA version 1.2; no external image is reused.*
+SLSA provenance is commonly expressed as a predicate inside an in-toto statement. The statement's `subject` names one or more produced artifacts and their cryptographic digests, while `predicateType` identifies the predicate schema. For SLSA version 1.2 documentation, the predicate type is still `https://slsa.dev/provenance/v1`, not a URI ending in `v1.2` (SLSA, n.d.-a). A parser should use the declared schema and reject an unexpected predicate type rather than infer it from a documentation link.
 
-The verifier should check at least the statement type and predicate type, expected signer or build service identity, subject digest, build type, source revision, external parameters, and builder ID. It should reject an unexpected builder or an attestation for a different artifact even if the signature is valid. It should also understand the build type's semantics before judging parameters. A key signed by an approved organization can still attest an unapproved repository or workflow. Authenticity and authorization answer different questions (SLSA, n.d.-b).
+The predicate contains `buildDefinition` and `runDetails`. The build definition records `buildType`, external parameters, and, when known, resolved dependencies; its build type explains how to interpret those parameters. Run details identify the builder and may contain execution metadata or byproducts. A generic field name is not enough to authorize a release when the build type gives it a platform-specific meaning (SLSA, n.d.-a).
 
-`resolvedDependencies` can improve traceability by naming inputs and digests, but the completeness guarantee depends on the build level and platform. A verifier should not assume that every transitive download appears in every attestation. Similarly, `runDetails.metadata` may aid investigation, but timestamps alone do not prove that a build was isolated from another tenant. SLSA assigns meaning to builder identity and level requirements; the consumer must know which guarantees the particular builder claims and has actually established (SLSA, n.d.-a, n.d.-c).
+External parameters are especially important because they represent inputs to the build interface that a caller may choose. A release policy might require one repository, an approved tag, and a particular workflow configuration. Resolved dependencies can clarify which immutable revision was fetched, but SLSA describes their completeness as best effort even at higher build levels (SLSA, n.d.-a). Do not treat an omitted dependency as proof that it was never used.
 
-## Applications and worked example
+## Distinguish Builder Identity From Build Level Guarantees
 
-Consider a **hypothetical** release policy for a command-line tool. The organization permits artifacts built from a protected release tag in one source repository by a designated hosted builder. A candidate package has a SHA-256 digest and an associated SLSA attestation. The verifier checks the signature, confirms the attested subject digest equals the downloaded package, reads the build type and external parameters, and compares the source revision and builder ID with the policy. A valid signature with a different source repository must fail the release decision.
+The builder ID denotes the build platform that is expected to run the build and report provenance faithfully. Trust in that ID depends on the platform's security boundary and on authenticated evidence that it emitted the statement. A valid signature by an unapproved signer does not make the build acceptable. Nor does an approved identity make every requested source, parameter, or output acceptable.
 
-A useful negative-test set includes a package whose bytes changed after attestation, a statement signed by an untrusted key, a permitted builder with a different source revision, and an unexpected external parameter that influences the build. The system should report which condition failed without leaking secrets from the provenance. These are test cases for an implementation, not results from this article. No artifact or attestation was downloaded or verified here.
+SLSA's version 1.2 build track distinguishes increasing levels. Build L1 requires provenance; Build L2 adds signed provenance generated by a hosted platform; Build L3 adds hardened build-platform requirements (SLSA, n.d.-c). A statement using the provenance format does not automatically establish L2 or L3. The consumer should identify the actual platform assessment and supported level rather than derive it from a field's presence.
 
-The same format can describe container images, libraries, or other build outputs, but the release verifier must know which digest represents the deployed object. For an OCI image, that may be an image manifest or index digest; the related container image provenance article covers deployment binding. This entry focuses on the SLSA statement's structure and the policy decision over its fields. The two articles answer different questions: what a provenance predicate means, and how to apply origin evidence to a container deployment.
+The build platform's isolation and generation controls determine how much confidence a consumer can place in the reported build. A tenant-controlled build step may be able to influence its own outputs, while a protected control plane can constrain which metadata it signs. SLSA's requirements discuss provenance completeness, authenticity, and accuracy as distinct properties (SLSA, n.d.-d). Record the platform and level assertion as a reviewable claim, not as a conclusion from a JSON schema validator.
 
-## Failure modes, tradeoffs, and open questions
+![Trust-boundary visual separates caller-controlled external parameters from protected builder identity and output digest](../media/diagrams/slsa-provenance-boundary.svg)
 
-A forged or self-asserted provenance file can look convincing. Without an authenticated builder identity and protected build process, the fields may be merely claims supplied by whoever controlled the build. A verifier that checks only the signature but not the subject digest can approve the wrong artifact. A verifier that checks only the digest but not the source or builder can accept a malicious but correctly identified build. These are separate controls, and each should have a negative test (SLSA, n.d.-b).
+*Figure 2. The caller's choices and the builder's trusted reporting role are separate. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original interpretation of SLSA version 1.2 build-provenance and build requirements; no platform assessment is implied.*
 
-SLSA provenance also does not prove the source code is benign, dependencies are vulnerability-free, or a production deployment has not been altered. It narrows uncertainty about how an artifact was produced when the builder and policy are trustworthy. Source review, dependency analysis, reproducible-build comparison where available, deployment admission checks, and runtime monitoring address other risks. An attestation can be valuable even at a lower build level, provided the consumer does not claim guarantees beyond that level.
+## Verify a Hypothetical Command-Line Release
 
-Finally, versioning deserves care. The documentation can evolve while the major predicate type remains stable. Parse according to the applicable schema and allow only compatibility that the specification supports. Record the SLSA specification version, verifier version, policy version, attestation identity, and artifact digest with the release. If a later investigation changes the trusted-builder policy, those records allow the organization to identify which past artifacts need review.
+Imagine a fictional command-line tool whose release policy permits one source repository and a protected release tag through a designated hosted builder. A candidate archive has a computed SHA-256 digest and an accompanying provenance statement. The verifier authenticates the statement, confirms that its `subject` digest matches those exact archive bytes, and checks the predicate type and builder identity. It then interprets the build type and compares the source and external parameters with the approved policy (SLSA, n.d.-b).
 
-## Related articles
+A negative test should change the downloaded archive after the statement was issued. The subject-digest check must reject it even if the provenance signature still verifies. A second test uses an authentic statement from the permitted builder but for another repository or release revision; the policy must reject that too. These cases isolate artifact binding from authorization rather than treating any signed statement as sufficient.
 
-- [Container image provenance](container-image-provenance.md)
-- [Software bill of materials](software-bill-of-materials.md)
-- [Dependency pinning](dependency-pinning.md)
+The verifier should also record which digest represents the object actually deployed. A container release may involve an image manifest or index whose digest differs from a tarball or an individual layer. The [container image provenance](container-image-provenance.md) article examines that deployment binding. The examples here specify desired checks, not results from a real release pipeline, and no archive was downloaded or hashed for this article.
 
-## References
+## Recognize Claims That Provenance Cannot Establish
 
-SLSA. (n.d.-a). *Build: Provenance (version 1.2)*. https://slsa.dev/spec/v1.2/build-provenance
+Provenance can improve confidence about an artifact's origin and build route when its builder is trusted and the consumer enforces policy. It does not establish that source code lacks a backdoor, that dependencies are vulnerability-free, or that deployment preserved the checked bytes. A software bill of materials answers a different question about component inventory, and even a complete inventory does not prove safety. Treat each evidence type according to the uncertainty it actually narrows.
 
-SLSA. (n.d.-b). *Build: Verifying artifacts (version 1.2)*. https://slsa.dev/spec/v1.2/verifying-artifacts
+A verifier that checks only a signature can accept the wrong artifact; one that checks only the artifact digest can accept a correctly identified but unauthorized build. A permissive policy that accepts any builder under a broad organization identity may also miss an unapproved workflow. Test each condition separately and keep rejected attestations for controlled diagnosis where policy allows. Avoid logging secrets or sensitive external parameters indiscriminately.
 
-SLSA. (n.d.-c). *Build track basics (version 1.2)*. https://slsa.dev/spec/v1.2/build-track-basics
+Schema and policy versions matter during later investigation. The published SLSA documentation can advance while the major predicate URI remains stable, and a verifier's interpretation can change with its parser. Store the specification version used, verifier version, policy revision, attestation identity, and artifact digest with the release decision. If builder trust changes, these records help identify which past releases need review (SLSA, n.d.-a, n.d.-b).
 
-## Editorial and verification record
+![Verification gates check statement authenticity, exact subject digest, builder identity, and release policy separately](../media/diagrams/slsa-provenance-gates.svg)
 
-SLSA version 1.2 provenance, verification, and build-track documentation were checked on 2026-12-03. The figure and package scenario are original. No build, signature, or attestation was technically verified. The article distinguishes format validity from a trusted builder and release-policy decision. Independent technical review is pending.
+*Figure 3. Each gate supports a distinct part of the release decision. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual interpretation of SLSA version 1.2 artifact-verification guidance; no verifier was run.*
+
+## Make the Release Decision Auditable
+
+Define an admission policy before accepting provenance. Specify expected predicate type, builder IDs, build types, source locations, protected revisions or tags, and permitted external parameters. Document how source references are resolved to immutable revisions. A signed statement should be rejected if a required field is absent, uninterpretable, or inconsistent with the artifact and policy.
+
+Create a small fixture set that includes both permitted and rejected cases. Include altered bytes, an untrusted signer, an unexpected builder, an unauthorized source, a mismatched revision, and an unsupported predicate version. Record the exact verifier command, implementation version, trust roots, and outcome for each fixture. Such results would provide stronger evidence than visual inspection of a statement; none were produced in this revision.
+
+Preserve the decision evidence with the release record, including the artifact digest, provenance, policy version, verifier result, and any approved exception. Keep the provenance's native fields accessible so a later reviewer can reevaluate the decision under changed trust rules. Pair this check with source review, dependency analysis, and deployment controls. Provenance is most useful when a consumer can explain both why a particular artifact was accepted and what remains unproven.
+
+## What's Next?
+
+Select one release artifact and identify the digest of the exact bytes consumers receive. Define the expected source, builder, build type, and parameters before inspecting an attestation. Confirm that the provenance format and authentication path can support those checks, and document any field whose semantics remain ambiguous.
+
+Then run a verifier against an authorized fixture set with at least one accepted and several deliberately rejected cases. Keep the output and policy revision with the release decision. This article was source-checked and structurally validated, but no build, signature, digest, or independent technical review was performed for this revision.
+
+## Related Articles
+
+- [Container image provenance](container-image-provenance.md) — binding origin evidence to a deployed image digest.
+- [Software bill of materials](software-bill-of-materials.md) — inventorying components rather than proving build origin.
+- [Dependency pinning](dependency-pinning.md) — constraining which dependency revisions enter a build.
+
+## Sources and References
+
+SLSA. (n.d.-a). *Build: Provenance (version 1.2).* https://slsa.dev/spec/v1.2/build-provenance
+
+SLSA. (n.d.-b). *Build: Verifying artifacts (version 1.2).* https://slsa.dev/spec/v1.2/verifying-artifacts
+
+SLSA. (n.d.-c). *Build: Track basics (version 1.2).* https://slsa.dev/spec/v1.2/build-track-basics
+
+SLSA. (n.d.-d). *Build: Requirements for producing artifacts (version 1.2).* https://slsa.dev/spec/v1.2/build-requirements
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from the cited primary SLSA specification. No individual author, qualification, or independent reviewer is asserted. Independent technical review remains pending.

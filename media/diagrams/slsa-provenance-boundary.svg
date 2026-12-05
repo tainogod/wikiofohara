@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Caller choices and builder claims">
+<title>Caller choices and builder claims</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Caller choices and builder claims</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">External parameters cross into a build platform that reports its execution</text>
+<rect x="100" y="250" width="400" height="320" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="128" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Caller input</text>
+<text x="128" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">repository and tag</text>
+<text x="128" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">external parameters</text>
+<rect x="610" y="250" width="400" height="320" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="638" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Trusted builder</text>
+<text x="638" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">builder identity</text>
+<text x="638" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">isolation and reporting</text>
+<rect x="1120" y="250" width="400" height="320" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="1148" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Statement</text>
+<text x="1148" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">build definition</text>
+<text x="1148" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">run details / subject</text>
+<path d="M500 410 L600 410" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1010 410 L1110 410" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Trust in the builder and authorization of caller-selected inputs are separate checks.</text>
+</svg>

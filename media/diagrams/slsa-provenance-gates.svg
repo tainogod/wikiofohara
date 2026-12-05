@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Four gates for a release decision">
+<title>Four gates for a release decision</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Four gates for a release decision</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Each gate rules out a distinct mismatch; none proves source code is safe</text>
+<rect x="85" y="250" width="330" height="320" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="113" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Authenticity</text>
+<text x="113" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">trusted signer</text>
+<text x="113" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">builder identity</text>
+<rect x="465" y="250" width="330" height="320" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="493" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Artifact binding</text>
+<text x="493" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">subject digest</text>
+<text x="493" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">actual bytes</text>
+<rect x="845" y="250" width="330" height="320" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="873" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Build meaning</text>
+<text x="873" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">predicate type</text>
+<text x="873" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">buildType semantics</text>
+<rect x="1225" y="250" width="290" height="320" rx="22" fill="#f8dada" stroke="#183047" stroke-width="2"/>
+<text x="1253" y="305" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Policy</text>
+<text x="1253" y="352" font-family="Arial,sans-serif" font-size="23" fill="#183047">approved source</text>
+<text x="1253" y="389" font-family="Arial,sans-serif" font-size="23" fill="#183047">external parameters</text>
+<path d="M415 410 L455 410" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M795 410 L835 410" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1175 410 L1215 410" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Reject absent or unsupported evidence before admitting the artifact.</text>
+</svg>

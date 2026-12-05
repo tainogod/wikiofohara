@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "SLSA Build Provenance and Release Verification",
+  "meta_description": "Interpret SLSA 1.2 build provenance, authenticate builder claims, bind the exact artifact digest, and apply source and parameter policy before release.",
+  "slug": "slsa-provenance",
+  "primary_keyword": "SLSA provenance",
+  "secondary_keywords": [
+    "build provenance",
+    "SLSA build levels",
+    "artifact attestation",
+    "subject digest verification",
+    "software supply chain"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "SLSA",
+    "provenance",
+    "software supply chain",
+    "attestation",
+    "build security",
+    "release verification"
+  ],
+  "excerpt": "SLSA build provenance records how an artifact was produced, but the statement must be authenticated and checked against exact artifact bytes and release policy. This article explains the version 1.2 predicate, builder trust, external parameters, build levels, and negative tests. No live build or verifier was run.",
+  "social_copy": "A valid provenance document is only one piece of a release decision. Check the trusted builder, exact artifact digest, build type, source revision, and external parameters.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/slsa-provenance-feature.svg",
+      "description": "artifact and statement from build"
+    },
+    {
+      "filename": "media/diagrams/slsa-provenance-boundary.svg",
+      "description": "caller and builder trust boundary"
+    },
+    {
+      "filename": "media/diagrams/slsa-provenance-gates.svg",
+      "description": "four release verification gates"
+    }
+  ],
+  "publication_iso": "2026-12-03T00:06:21-08:00",
+  "publication_evidence": "Original publication Git commit d6946fd16fe573a4d9c2dc028462103ebdbef6aa author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1705,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked SLSA version 1.2 approved build provenance, artifact verification, track basics, and build requirements. Article structure, related links, metadata JSON, SVG XML, and repository checks performed locally. No artifact, hash, signature, build, or verifier executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent software-supply-chain review",
+    "No live artifact digest, signature, builder, or negative-policy tests",
+    "No assessment of a specific build platform SLSA level",
+    "Visual content not independently reviewed"
+  ]
+}

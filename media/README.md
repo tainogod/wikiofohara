@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 15228)
+Total output lines: 259
+
 Warning: truncated output (original token count: 15227)
 Total output lines: 256
 
@@ -143,11 +146,7 @@ Each image or chart needs an editable source when possible, descriptive alt text
 | `diagrams/dast-findings.svg` | [Dynamic application security testing](../articles/dynamic-application-security-testing.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
 | `diagrams/email-authentication-feature.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/email-authentication-alignment.svg` | [Email authentication](../articles/email-authentication-spf-dkim-dmarc.md) | Original W…227 tokens truncated…endent visual review pending |
-| `diagrams/least-privilege-example.svg` | [Least privilege](../articles/least-privilege.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-| `diagrams/least-privilege-review.svg` | [Least privilege](../articles/least-privilege.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
-
-| `diagrams/linux-file-permissions-feature.svg` | [Linux file permissions](../articles/linux-file-permissions.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| `diagrams/email-authentication-alignment.svg` | [Email…228 tokens truncated…orporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/linux-file-permissions-acl.svg` | [Linux file permissions](../articles/linux-file-permissions.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | `diagrams/linux-file-permissions-diagnosis.svg` | [Linux file permissions](../articles/linux-file-permissions.md) | Original Wiki of Ohara Editorial diagram, 2026-12-03 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 
@@ -254,3 +253,6 @@ For external images, record author, title, source URL, license, modifications, a
 | diagrams/self-hosted-ai-feature.svg | [Article](../articles/self-hosted-ai.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/self-hosted-ai-capacity.svg | [Article](../articles/self-hosted-ai.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
 | diagrams/self-hosted-ai-decision.svg | [Article](../articles/self-hosted-ai.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/slsa-provenance-feature.svg | [Article](../articles/slsa-provenance.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/slsa-provenance-boundary.svg | [Article](../articles/slsa-provenance.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
+| diagrams/slsa-provenance-gates.svg | [Article](../articles/slsa-provenance.md) | Original Wiki of Ohara Editorial diagram, 2026-12-05 | Repository-authored; no third-party image incorporated; CC BY 4.0 | SVG XML parsed locally; independent visual review pending |
