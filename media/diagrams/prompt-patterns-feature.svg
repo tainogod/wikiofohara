@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Prompt contract</title>
+<desc id="desc">Make task and verification explicit. Task User and outcome, Context Relevant sources, Boundary Allowed actions, Check Observed result</desc>
+<rect width="1600" height="900" fill="#121b30"/>
+<text x="90" y="160" font-family="Arial,sans-serif" font-size="65" fill="#ffffff">Prompt contract</text>
+<text x="90" y="225" font-family="Arial,sans-serif" font-size="32" fill="#d5ddf3">Make task and verification explicit</text>
+<rect x="90" y="340" width="335" height="250" rx="22" fill="#3a426d" stroke="#c6a4f0" stroke-width="3"/>
+<text x="115" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Task</text>
+<text x="115" y="485" font-family="Arial,sans-serif" font-size="25" fill="#ebdef4">User and outcome</text>
+<path d="M 430 465 L 455 465" stroke="#c6a4f0" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="465" y="340" width="335" height="250" rx="22" fill="#3a426d" stroke="#c6a4f0" stroke-width="3"/>
+<text x="490" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Context</text>
+<text x="490" y="485" font-family="Arial,sans-serif" font-size="25" fill="#ebdef4">Relevant sources</text>
+<path d="M 805 465 L 830 465" stroke="#c6a4f0" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="840" y="340" width="335" height="250" rx="22" fill="#3a426d" stroke="#c6a4f0" stroke-width="3"/>
+<text x="865" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Boundary</text>
+<text x="865" y="485" font-family="Arial,sans-serif" font-size="25" fill="#ebdef4">Allowed actions</text>
+<path d="M 1180 465 L 1205 465" stroke="#c6a4f0" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1215" y="340" width="335" height="250" rx="22" fill="#3a426d" stroke="#c6a4f0" stroke-width="3"/>
+<text x="1240" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Check</text>
+<text x="1240" y="485" font-family="Arial,sans-serif" font-size="25" fill="#ebdef4">Observed result</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#c6a4f0"/></marker></defs>
+<text x="90" y="760" font-family="Arial,sans-serif" font-size="24" fill="#c3c6dc">Original editorial schematic • no model test result implied</text></svg>

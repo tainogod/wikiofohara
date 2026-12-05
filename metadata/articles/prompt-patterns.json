@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Prompt Patterns for Coding, Answers, and Agent Tools",
+  "meta_description": "Write testable prompts for coding changes, grounded answers, and agent tools while keeping source checks and tool authorization outside the model.",
+  "slug": "prompt-patterns",
+  "primary_keyword": "prompt patterns",
+  "secondary_keywords": [
+    "coding assistant prompt",
+    "grounded answer prompt",
+    "agent tool prompt",
+    "bug report prompt",
+    "prompt verification"
+  ],
+  "category": "AI practice",
+  "tags": [
+    "prompt engineering",
+    "coding assistants",
+    "agents",
+    "grounding",
+    "tool use",
+    "verification",
+    "security"
+  ],
+  "excerpt": "Reusable prompts work best when they name a task, context, boundary, output, and check. This guide develops patterns for starting projects, fixing bugs, answering from sources, using agent tools, and resuming work. It explains why application permissions and observed tests remain necessary even when a prompt sounds precise.",
+  "social_copy": "A useful prompt names the task, context, action boundary, and test. A prompt is a request, not proof that code ran or a tool action was authorized.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/prompt-patterns-feature.svg",
+      "description": "prompt task contract"
+    },
+    {
+      "filename": "media/diagrams/prompt-patterns-bug.svg",
+      "description": "testable bug request"
+    },
+    {
+      "filename": "media/diagrams/prompt-patterns-tool.svg",
+      "description": "independent tool authorization"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of docs/prompt-patterns.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1792,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Anthropic prompting best practices, NIST AI 600-1, OWASP AI Agent Security and LLM Prompt Injection Prevention cheat sheets. Structure, relative links, SVG XML, metadata, and repository checks performed locally. No live model or agent prompt benchmark.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent prompt or visual review",
+    "No live assistant, agent, or model benchmark",
+    "No measured prompt efficacy or security rate"
+  ]
+}
