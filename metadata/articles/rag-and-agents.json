@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "RAG and Agents: Evidence, Trust, and Tool Control",
+  "meta_description": "Trace authorized retrieval, source-grounded answers, agent tool decisions, prompt-injection boundaries, and recovery after uncertain actions.",
+  "slug": "rag-and-agents",
+  "primary_keyword": "RAG and agents",
+  "secondary_keywords": [
+    "retrieval augmented generation",
+    "agent tool permissions",
+    "prompt injection",
+    "source grounding",
+    "agent recovery"
+  ],
+  "category": "AI Security",
+  "tags": [
+    "RAG",
+    "agents",
+    "prompt injection",
+    "retrieval",
+    "tool calling",
+    "authorization",
+    "AI security"
+  ],
+  "excerpt": "Retrieval provides candidate evidence, while an agent can propose and execute steps through tools. This article separates the two patterns, preserves source identity and permission checks, and analyzes a hypothetical issue-triage workflow with host-side authorization and recovery. No corpus, issue, agent, or tool call was tested.",
+  "social_copy": "RAG supplies evidence; agents add actions. Keep source text below the instruction boundary, check permissions in the host, and verify actual tool effects before retrying.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/rag-and-agents-feature.svg",
+      "description": "retrieval and action boundaries"
+    },
+    {
+      "filename": "media/diagrams/rag-and-agents-trust.svg",
+      "description": "lower-trust content and host policy"
+    },
+    {
+      "filename": "media/diagrams/rag-and-agents-triage.svg",
+      "description": "issue triage proposal and write gate"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Original publication Git commit 0c010a3c7110fe412edc75fdac800b73dd163606 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1684,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Lewis et al. RAG primary paper, Anthropic agent engineering guidance, and OWASP LLM01:2025 prompt-injection guidance. Article structure, local links, metadata JSON, SVG XML, and repository checks performed locally. No live corpus, retrieval, attack, issue, agent, or tool call tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI security or architecture review",
+    "No live retrieval, permission, injection, or action-recovery test",
+    "Visual content not independently reviewed"
+  ]
+}
