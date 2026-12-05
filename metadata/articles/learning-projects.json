@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "AI and Cybersecurity Learning Projects with Evidence",
+  "meta_description": "Build AI and cybersecurity portfolio projects with scoped outcomes, useful baselines, reproducible tests, constrained tools, and honest failure analysis.",
+  "slug": "learning-projects",
+  "primary_keyword": "AI learning projects",
+  "secondary_keywords": [
+    "cybersecurity portfolio projects",
+    "AI agent project",
+    "reproducible project evidence",
+    "model evaluation baseline",
+    "security lab project"
+  ],
+  "category": "careers and learning",
+  "tags": [
+    "AI",
+    "cybersecurity",
+    "learning",
+    "portfolio",
+    "agents",
+    "evaluation",
+    "GitHub"
+  ],
+  "excerpt": "A strong learning project shows decisions, tests, and limitations rather than a tool list. This guide builds a progression from a small service to defensive analysis, evaluated AI, and a constrained agent. It explains how to record baselines, failures, source rights, and reproducible repository evidence without claiming unperformed tests.",
+  "social_copy": "A portfolio project should show a runnable path, useful baseline, failure analysis, and honest limits. Start small, then add AI or agent tools only with clear boundaries.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/learning-projects-feature.svg",
+      "description": "project evidence workflow"
+    },
+    {
+      "filename": "media/diagrams/learning-projects-progression.svg",
+      "description": "four-stage project progression"
+    },
+    {
+      "filename": "media/diagrams/learning-projects-evidence.svg",
+      "description": "artifact to claim map"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of careers/learning-projects.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1770,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Git Project commit documentation, GitHub README documentation, NIST AI RMF 1.0, and OWASP prompt-injection cheat sheet. Structure, relative links, SVG XML, metadata, and repository checks performed locally. No example project, portfolio review, or hiring evaluation performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent project or visual review",
+    "No example project implemented or tested",
+    "No measured portfolio or hiring outcome"
+  ]
+}
