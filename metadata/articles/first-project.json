@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Build a First AI Assisted Project and Verify It",
+  "meta_description": "Build a small Python task tracker with an AI coding assistant while checking the brief, SQLite contract, persistence, error behavior, tests, and Git changes.",
+  "slug": "first-project",
+  "primary_keyword": "first AI coding project",
+  "secondary_keywords": [
+    "Python task tracker",
+    "AI assisted development",
+    "SQLite persistence test",
+    "coding assistant verification",
+    "Git project review"
+  ],
+  "category": "vibe coding and practice",
+  "tags": [
+    "AI coding",
+    "Python",
+    "SQLite",
+    "Git",
+    "testing",
+    "beginner project",
+    "verification"
+  ],
+  "excerpt": "A first AI assisted coding project should have behavior you can test without trusting the assistant\u2019s summary. This guide scopes a local task tracker, defines a SQLite contract, builds one slice at a time, and checks persistence and failures. The isolated schema example was tested; a complete application was not built.",
+  "social_copy": "Build a small task tracker with a clear brief, SQLite contract, one working slice, and actual tests. Treat an assistant\u2019s \u201cdone\u201d as a claim until the program runs.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/first-project-feature.svg",
+      "description": "first project workflow"
+    },
+    {
+      "filename": "media/diagrams/first-project-data.svg",
+      "description": "task data contract"
+    },
+    {
+      "filename": "media/diagrams/first-project-verification.svg",
+      "description": "plan and observed result separation"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of docs/first-project.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1747,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Python sqlite3 and unittest documentation, SQLite CREATE TABLE documentation, and Git Project commit documentation. Ran isolated Python 3.12.16/SQLite 3.53.1 schema and parameter-binding example: quoted Unicode text persisted after connection reopen; whitespace-only text raised sqlite3.IntegrityError. No complete task tracker or assistant workflow tested. Structure, relative links, SVG XML, metadata, and repository checks performed locally.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent code or visual review",
+    "No complete task tracker or assistant workflow built/tested",
+    "No cross-platform verification"
+  ]
+}
