@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Security Foundations: Assets, Boundaries, Controls, Evidence",
+  "meta_description": "Understand security assets, threats, trust boundaries, authorization, layered controls, and evidence using a concrete file-sharing example.",
+  "slug": "security-foundations",
+  "primary_keyword": "security foundations",
+  "secondary_keywords": [
+    "confidentiality integrity availability",
+    "trust boundaries",
+    "authorization",
+    "defense in depth",
+    "security controls"
+  ],
+  "category": "security foundations",
+  "tags": [
+    "security",
+    "risk",
+    "trust boundaries",
+    "authorization",
+    "controls",
+    "recovery"
+  ],
+  "excerpt": "Security begins with assets and the harm that matters to their users. This guide distinguishes threats from weaknesses, follows a file-sharing authorization path, and connects layered controls, detection, recovery, and tested evidence to accountable owners.",
+  "social_copy": "Start with the asset and a real user task. Find every path across a trust boundary, place an access check there, and test the control and recovery route.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/security-foundations-feature.svg",
+      "description": "asset and control layers"
+    },
+    {
+      "filename": "media/diagrams/security-foundations-boundary.svg",
+      "description": "file-share access decision"
+    },
+    {
+      "filename": "media/diagrams/security-foundations-evidence.svg",
+      "description": "control review chain"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of security/foundations.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1580,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST CSF 2.0, NIST SP 800-53 Rev. 5, and NIST SP 800-207 primary publications. Article structure, relative links, SVG XML, metadata, and repository checks performed locally. No application, network, access policy, or backup tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent application security or visual review",
+    "No live authorization, alert, or backup test",
+    "No measured security-control outcome"
+  ]
+}
