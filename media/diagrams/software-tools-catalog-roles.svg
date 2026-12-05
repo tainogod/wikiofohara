@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Different jobs, related evidence">
+<title>Different jobs, related evidence</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Different jobs, related evidence</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Git tracks snapshots; Python runs code</text>
+<rect x="90" y="225" width="660" height="390" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="280" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Git</text>
+<text x="118" y="327" font-family="Arial,sans-serif" font-size="23" fill="#183047">repository state</text>
+<text x="118" y="364" font-family="Arial,sans-serif" font-size="23" fill="#183047">staged diff</text>
+<text x="118" y="401" font-family="Arial,sans-serif" font-size="23" fill="#183047">commit identifier</text>
+<rect x="850" y="225" width="660" height="390" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="878" y="280" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">CPython</text>
+<text x="878" y="327" font-family="Arial,sans-serif" font-size="23" fill="#183047">interpreter path</text>
+<text x="878" y="364" font-family="Arial,sans-serif" font-size="23" fill="#183047">project environment</text>
+<text x="878" y="401" font-family="Arial,sans-serif" font-size="23" fill="#183047">test result</text>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Neither role alone establishes correctness or security.</text>
+</svg>
