@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "IT Foundations: Service Paths, Identity, and Evidence",
+  "meta_description": "Trace an IT service from user request to stored data, then use ownership, identity, logs, backups, and user-level checks to diagnose faults safely.",
+  "slug": "it-foundations",
+  "primary_keyword": "IT foundations",
+  "secondary_keywords": [
+    "IT service architecture",
+    "request tracing",
+    "IT troubleshooting",
+    "service inventory",
+    "operational evidence"
+  ],
+  "category": "IT foundations",
+  "tags": [
+    "IT",
+    "service architecture",
+    "operations",
+    "identity",
+    "troubleshooting",
+    "recovery"
+  ],
+  "excerpt": "An IT service joins client devices, transport, applications, identities, and persistent data. This guide follows a user request across those layers and explains how owners, inventory, logs, backups, and bounded diagnostic tests turn an outage report into verifiable evidence.",
+  "social_copy": "Follow a real user task through devices, network, application, identity, and data. Diagnose one boundary at a time, preserve evidence, and verify the task after a change.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/it-foundations-feature.svg",
+      "description": "service component map"
+    },
+    {
+      "filename": "media/diagrams/it-foundations-request.svg",
+      "description": "request observation points"
+    },
+    {
+      "filename": "media/diagrams/it-foundations-diagnosis.svg",
+      "description": "evidence-preserving diagnostic sequence"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of it/foundations.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1650,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked RFC 9110, NIST SP 800-53 Rev. 5, and NIST SP 800-61 Rev. 3 primary sources. Article structure, relative links, SVG XML, metadata, and repository checks performed locally. No production service, restore, or diagnostic command tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical or operational review",
+    "No live service trace, inventory, restore, or outage test",
+    "Visual content not independently reviewed"
+  ]
+}
