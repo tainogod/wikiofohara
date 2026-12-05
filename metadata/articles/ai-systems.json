@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "AI System Infrastructure: Models, Data, and Tools",
+  "meta_description": "Trace an AI request from identity and retrieval through model serving and tool policy, then plan capacity, releases, diagnosis, and operational evidence.",
+  "slug": "ai-systems",
+  "primary_keyword": "AI system infrastructure",
+  "secondary_keywords": [
+    "AI serving architecture",
+    "model inference capacity",
+    "AI request tracing",
+    "retrieval authorization",
+    "agent tool policy"
+  ],
+  "category": "AI infrastructure",
+  "tags": [
+    "AI infrastructure",
+    "model serving",
+    "retrieval",
+    "agents",
+    "capacity",
+    "security",
+    "observability"
+  ],
+  "excerpt": "An AI service is a chain of identity, context, model, tool, and operational decisions. This guide shows how to map those boundaries, evaluate capacity, protect retrieval and tool authority, release versioned components, and diagnose faults without assuming that a model change fixes an application failure.",
+  "social_copy": "Trace the entire AI request path: identity, context, model, tool policy, and evidence. Capacity and security failures often sit outside the model.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ai-systems-feature.svg",
+      "description": "four-stage AI request path"
+    },
+    {
+      "filename": "media/diagrams/ai-systems-capacity.svg",
+      "description": "resident and variable capacity dimensions"
+    },
+    {
+      "filename": "media/diagrams/ai-systems-diagnosis.svg",
+      "description": "failure boundary diagnosis"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of infrastructure/ai-systems.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1875,
+  "reading_time_minutes": 9,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI 600-1, NVIDIA Triton batching and metrics documentation, and OWASP 2026 LLM risk index. Article structure, relative links, SVG XML, metadata, and repository checks performed locally. No live serving, tenant isolation, tool authorization, or performance test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI architecture or visual review",
+    "No live capacity, isolation, tool, or rollback test",
+    "No measured performance or cost result"
+  ]
+}

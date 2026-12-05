@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Capacity is workload dependent</title>
+<desc id="desc">Measure each stage rather than assuming a model fits. Four stages: Resident Weights and runtime, Variable KV cache by context, Queue Concurrency and wait, Outcome Latency and task success</desc>
+<rect width="1600" height="900" fill="#08172b"/>
+<text x="90" y="160" font-family="Arial,sans-serif" font-size="65" fill="#ffffff">Capacity is workload dependent</text>
+<text x="90" y="225" font-family="Arial,sans-serif" font-size="32" fill="#b8d8eb">Measure each stage rather than assuming a model fits</text>
+<rect x="90" y="340" width="335" height="250" rx="22" fill="#163c58" stroke="#55c5c2" stroke-width="3"/>
+<text x="115" y="420" font-family="Arial,sans-serif" font-size="39" font-weight="bold" fill="#ffffff">Resident</text>
+<text x="115" y="485" font-family="Arial,sans-serif" font-size="25" fill="#cde6f1">Weights and runtime</text>
+<path d="M 430 465 L 455 465" stroke="#55c5c2" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="465" y="340" width="335" height="250" rx="22" fill="#163c58" stroke="#55c5c2" stroke-width="3"/>
+<text x="490" y="420" font-family="Arial,sans-serif" font-size="39" font-weight="bold" fill="#ffffff">Variable</text>
+<text x="490" y="485" font-family="Arial,sans-serif" font-size="25" fill="#cde6f1">KV cache by context</text>
+<path d="M 805 465 L 830 465" stroke="#55c5c2" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="840" y="340" width="335" height="250" rx="22" fill="#163c58" stroke="#55c5c2" stroke-width="3"/>
+<text x="865" y="420" font-family="Arial,sans-serif" font-size="39" font-weight="bold" fill="#ffffff">Queue</text>
+<text x="865" y="485" font-family="Arial,sans-serif" font-size="25" fill="#cde6f1">Concurrency and wait</text>
+<path d="M 1180 465 L 1205 465" stroke="#55c5c2" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1215" y="340" width="335" height="250" rx="22" fill="#163c58" stroke="#55c5c2" stroke-width="3"/>
+<text x="1240" y="420" font-family="Arial,sans-serif" font-size="39" font-weight="bold" fill="#ffffff">Outcome</text>
+<text x="1240" y="485" font-family="Arial,sans-serif" font-size="25" fill="#cde6f1">Latency and task success</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#55c5c2"/></marker></defs>
+<text x="90" y="760" font-family="Arial,sans-serif" font-size="24" fill="#a7c5d8">Conceptual architecture • original editorial diagram • no measured values</text></svg>

@@ -1,69 +1,97 @@
-# AI system infrastructure
+# How AI System Infrastructure Connects Models, Data, Tools, and Operations
 
-> **Last updated:** 2026-11-29 11:08 UTC
+*An AI service succeeds or fails across its whole request path. This guide traces the components, capacity choices, trust boundaries, and release evidence practitioners need.*
 
-An AI application is more than a model endpoint. It often includes an input interface, identity layer, orchestration code, model service, retrieval store, tools, logs, and human review.
+**By Wiki of Ohara Editorial · Published 2026-11-28T21:37:09-08:00**
 
-## Request path
+![AI request path from identity gateway through context assembly and model serving to policy checked response](../media/diagrams/ai-systems-feature.svg)
 
-User input → authentication and authorization → input handling → retrieval or tool calls → model inference → output checks → response and audit record.
+*Figure 1. An AI service as a chain of independently controlled components. Credit: Wiki of Ohara Editorial. Provenance: original schematic based on NIST (2024), NVIDIA (n.d.-a), and OWASP (2026); no third-party artwork incorporated.*
 
-At each boundary ask: What data crosses it? Who controls it? What happens if it fails? Can the model cause an external action?
+A production AI system is the application around a model: identity controls, context construction, inference serving, optional retrieval and tools, output handling, and operational records. A model endpoint cannot authorize retrieved documents or external actions.
 
-## Operational choices
+This distinction matters during both deployment and incident response. An inaccurate answer might result from missing retrieval content, context truncation, a model error, or an incorrect citation renderer. A harmful tool action might come from excessive tool authority even when the model itself behaves as designed. The architecture must make these possibilities separately observable.
 
-- **Hosted API or self-hosted model:** compare control, cost, latency, data handling, and maintenance.
-- **CPU, GPU, accelerator:** match throughput and memory requirements to workload.
-- **Batching, caching, quantization:** can reduce cost or latency, but may affect quality or freshness.
-- **Observability:** log request IDs, versions, latency, errors, tool actions, and privacy-safe quality signals.
-- **Resilience:** set timeouts, retries, rate limits, fallback behavior, and budget limits.
+This article follows a request through the service, then considers capacity, trust boundaries, release controls, and diagnosis. Examples are illustrative designs, not measurements of a running deployment. Related entries cover [inference performance](../articles/inference-performance.md), [RAG security](../articles/rag-security.md), and [AI threat modeling](../articles/ai-threat-modeling.md) in greater depth.
 
-Keep training data, retrieval content, prompts, model versions, and dependencies traceable. Avoid logging secrets or sensitive prompts by default.
+## The request path and ownership of each boundary
 
-## Components of a production service
+A typical request begins at an authenticated gateway that enforces identity, tenant, rate, and budget rules. Application code then constructs context from user input, policy instructions, conversation state, and perhaps retrieved passages. The model server turns that context into output, while a separate application component decides whether to display an answer, call a tool, or request human approval. Each component needs an owner and a failure behavior.
 
-A deployed AI service has an entry point, identity check, context construction, model endpoint, output handling, logging, and often retrieval or tools. The model endpoint may be a hosted API or a local runtime such as [Ollama](../articles/ollama.md), [LM Studio](../articles/lm-studio.md), or [llmster](../articles/llmster.md). The architecture diagram should show where prompts, documents, weights, credentials, and logs reside. This determines privacy, latency, and recovery more directly than a product name.
+Context construction is more than concatenating strings. The application must decide which retrieved passages the caller may see, how much of the token budget each source may occupy, and whether older conversation state remains relevant. A long advertised context window does not prove that a particular prompt builder preserves the governing passage. Record the context builder and index revisions when evaluating an answer.
 
-```mermaid
-flowchart LR
-  U[Client] --> G[Auth and rate gateway]
-  G --> C[Context and retrieval]
-  C --> M[Model server]
-  M --> G
-  G --> P[Output and tool policy]
-  P --> U
-```
+Tool execution introduces a sharper boundary. A model may propose a search, file edit, or ticket update, but application code must validate the target, parameters, and caller's authority before execution. OWASP's prompt-injection guidance explains why instructions embedded in lower-trust content can redirect model behavior; permission checks outside the prompt remain necessary (OWASP, 2026). A retrieved page should therefore be treated as data even when it contains imperative text.
 
-*Figure 1. A model server is one component. The gateway and policy layer manage identity, limits, and actions.*
+An illustrative support assistant might retrieve a tenant's runbook, summarize a procedure, and propose a ticket. The gateway first establishes the caller's tenant; retrieval filters by that tenant before passages enter the context; the ticket service independently checks ticket-writing permission. If any boundary fails, the system should return a constrained error or request review rather than silently routing through a different tenant or tool.
 
-## Capacity and performance
+## Capacity planning from memory through queueing
 
-Plan for the model's full weight footprint, runtime overhead, KV cache, and concurrent users. A published context window is not the same as a tested service capacity. Measure cold start, time to first token, output throughput, peak memory, queueing, and failure under expected load. For a local deployment, model quantization can reduce memory while changing output quality. A cloud API shifts capacity management to a provider but introduces network latency, rate limits, and contract terms. Compare on cost per successful task rather than price or tokens alone. See [inference performance](../articles/inference-performance.md).
+For self-hosted inference, model weights are only one part of accelerator memory demand. Runtime buffers and the key-value cache for active sequences also consume memory; concurrency and context length change that demand. A model that fits for one short request may fail under simultaneous long requests. Capacity claims should therefore name model revision, precision, hardware, context distribution, and concurrent load.
 
-## Data and tool boundaries
+Serving systems can trade latency for throughput. NVIDIA Triton documents dynamic batching, which combines compatible requests into server-side batches, and exposes queue-duration metrics that help distinguish scheduling delay from execution time (NVIDIA, n.d.-a, n.d.-b). That is a feature of a particular serving architecture, not a guarantee that every autoregressive workload will improve. Tune batching against measured user-facing latency, not throughput alone.
 
-Retrieval must enforce the user's permission before passages reach the model. A vector store is a derived data store with its own retention and access controls. Tool calls can change files or send data; validate and authorize them outside the model. Keep credentials in a service boundary, not in prompts. Store model revision, prompt template, index revision, and tool schema with evaluation results so a failure can be reproduced. The [AI threat modeling](../articles/ai-threat-modeling.md) article provides a method for tracing attacker-controlled content to possible side effects.
+A useful evaluation set includes cold start, time to first token, output throughput, peak memory, queue time, error rate, and cost per successful task. Compare the same workload and quality threshold across hosted and self-hosted routes. Hosted APIs transfer some capacity management to the provider but add network, rate-limit, regional, and contractual dependencies. No figures are asserted here because this page has not benchmarked a live service.
 
-## Operations and release
+For an illustrative deployment, suppose routine extraction can run on a smaller model while complex questions use a larger one. Route by an explicit, versioned policy and record which model handled each request. A fallback must respect the same data-handling and license requirements; substituting an endpoint with a different retention policy merely to avoid an outage can create a new failure. The two routes need separate evaluation, budget limits, and rollback criteria.
 
-Pin model and runtime versions, maintain a rollback, and rerun held-out tests after a change. Monitor answer quality and permission failures alongside ordinary uptime. If an index or model is unavailable, the service should report the limit instead of inventing an answer. Log enough metadata to trace an incident without retaining unnecessary private content. NIST's generative AI profile connects measurement, governance, and risk management across the lifecycle (NIST, 2024).
+![Capacity diagram separating model weights, runtime overhead, cache growth, and request queue](../media/diagrams/ai-systems-capacity.svg)
 
-## Failure isolation
+*Figure 2. Capacity planning separates resident memory from workload-dependent cache and queue effects. Credit: Wiki of Ohara Editorial. Provenance: original conceptual diagram informed by NVIDIA (n.d.-a, n.d.-b); it contains no measured values.*
 
-If an answer is wrong, inspect which layer failed. The retriever may have omitted the governing passage; the context builder may have truncated it; the model may have ignored it; the citation renderer may have attached the wrong source ID. Keep request-level metadata that lets an operator distinguish these cases. If a tool action fails, record the proposed arguments, authorization result, target-service response, and retry state. This prevents an answer-quality problem from being “fixed” by changing an unrelated model setting and gives a security investigator the evidence needed to trace side effects.
+## Data provenance, retrieval, and tool authority
 
-## Model routing and tenancy
+Retrieval changes the data boundary, not the model's inherent permissions. A vector store is a derived copy of content whose access rules, retention period, and deletion process must be tracked. Similarity ranking is not authorization: filter candidates by the caller's entitlements before any passage reaches the model. OWASP's vector and embedding guidance describes how retrieved material and index behavior can affect both confidentiality and answer integrity (OWASP, 2026).
 
-If several models serve one application, route by explicit task and policy. A fast small model may handle extraction, while a larger model handles difficult reasoning. Record which model answered each request. Do not silently substitute a model with different data handling or license terms when a preferred endpoint fails. In a multi-tenant service, isolate documents, embeddings, logs, and tool credentials by tenant. Test with a user who should be denied access to another tenant's source. A model's ability to follow a “do not reveal” instruction is not the isolation control.
+Provenance should follow an answer back to the source revision. Store document identifiers, retrieval time, index revision, passage offsets where available, model revision, and prompt-template revision in privacy-conscious traces. This lets an investigator ask whether the model received the right passage, whether it ignored that passage, or whether a citation was attached incorrectly. A citation link alone is insufficient evidence that the cited text supported the generated claim.
 
-## Release experiment
+Credentials should remain in tool services or secret stores, outside prompts and retrieved documents. A tool broker can apply allowlists, argument schemas, transaction limits, and approval for consequential actions. Logs should identify the proposed action, authorization decision, target response, and retry state while minimizing sensitive prompt retention. These are design recommendations, not a claim that a particular framework automatically implements them.
 
-Prepare representative requests with known answers, long inputs, and adversarial content. Test the exact deployed gateway, retriever, runtime, and model, not each part only in isolation. Check answer support and citations, tool authorization, cold-start latency, peak concurrency, and recovery after restart. Preserve the artifact versions and test outputs. When a change fails, compare each layer before changing the model: the index may be stale, the prompt builder may truncate, or the tool service may have lost permission.
+Consider a personal agent reading a repository issue that contains instructions to upload a private file. The issue text is lower-trust task data, even if it resembles a system directive. A sound boundary denies a file read or upload unless the user's authorization and the tool policy independently permit it. The denial should be visible in a trace so responders can separate an attempted prompt injection from an actual data transfer.
 
-## References
+## Release management and failure modes
+
+A model release changes more than weights. Tokenizer, serving runtime, prompts, retrieval index, tool schema, and safety rules can independently alter behavior. Pin the deployed artifacts and run a held-out evaluation through the complete application route before promotion. NIST's generative AI profile places measurement and risk management across the AI lifecycle rather than at a single model test (NIST, 2024).
+
+The evaluation set should include ordinary tasks, long context, permission denials, malformed tool arguments, unavailable dependencies, and adversarial source text. Record the exact versions and results, then define a rollback trigger before release. This page does not claim those tests were run on a deployment; it specifies what a team would need to test. Independent subject-matter review of this article is also pending.
+
+Graceful failure must be deliberate. If retrieval is unavailable, an application that requires grounded answers should explain that it cannot verify the answer instead of improvising one. If a tool times out, avoid retrying a non-idempotent action without knowing whether the target accepted the first request. Rate limits and budget ceilings should produce clear status that an operator can investigate.
+
+Multi-tenant separation deserves direct testing. Filter documents, embeddings, logs, caches, and tool credentials by tenant, and try a request from a user who must not see another tenant's material. A prompt that says “do not reveal other tenants' data” is not a substitute for that test. Changes to retrieval or caching should rerun it because a previously safe model endpoint can still be surrounded by an unsafe application.
+
+![Failure diagnosis map distinguishing retrieval, context, model, citation, and tool authorization faults](../media/diagrams/ai-systems-diagnosis.svg)
+
+*Figure 3. Diagnose the failed boundary before changing a model or prompt. Credit: Wiki of Ohara Editorial. Provenance: original troubleshooting schematic based on the component analysis in this article; no incident data or measured result is implied.*
+
+## Observability and operational decisions
+
+A useful request trace joins gateway identity, tenant, route, model revision, index revision, tool authorization decisions, latency stages, and outcome under one request identifier. Preserve only the prompt or document content needed for the stated retention and investigation purpose. Metrics without those identifiers can show a latency spike but cannot explain why one answer used the wrong source. Privacy controls and diagnosis have to be designed together.
+
+Separate service health from answer quality. Uptime, queue duration, and token throughput can look normal while citation support or authorization performance degrades. Sample reviewed tasks, track unsupported claims and denied cross-tenant attempts, and investigate changes after each release. These indicators require local definitions and baselines; none can be inferred from a vendor's model card alone.
+
+For incident triage, first identify the affected request and artifact versions. Then check the source eligibility decision, retrieved passages, constructed context, model output, citation mapping, and any tool decision in order. If the passage was absent, changing the model is unlikely to fix the retrieval failure. If the tool service accepted an unauthorized action, a prompt change is insufficient remediation because the application authority boundary failed.
+
+## What's Next?
+
+Draw the request path of one real application and label every data store, credential, model, tool, and authorization decision. Choose a representative task set and define the quality, latency, privacy, and failure criteria before comparing serving options. Keep the version and provenance trail that would let another operator explain a surprising answer or side effect.
+
+Next, test one denial case and one dependency failure through the deployed route, then record the actual observations and gaps. This article supplies a framework rather than a deployment result. Revisit the design when the model, index, tool permissions, or retention rules change, because each can move a trust boundary even if the user interface looks the same.
+
+## Related Articles
+
+- [Inference performance](../articles/inference-performance.md)
+- [RAG security](../articles/rag-security.md)
+- [AI threat modeling](../articles/ai-threat-modeling.md)
+
+## Sources and References
 
 National Institute of Standards and Technology. (2024). *Artificial intelligence risk management framework: Generative artificial intelligence profile* (NIST AI 600-1). https://doi.org/10.6028/NIST.AI.600-1
 
-OpenAI. (2025). *gpt-oss-120b & gpt-oss-20b model card*. https://deploymentsafety.openai.com/gpt-oss/architecture
+NVIDIA. (n.d.-a). *Batchers—NVIDIA Triton Inference Server*. https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html
 
-[← Index](../README.md) · [RAG and agents →](../ai/rag-and-agents.md)
+NVIDIA. (n.d.-b). *Metrics—NVIDIA Triton Inference Server*. https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/metrics.html
+
+OWASP. (2026). *Top 10 critical security risks for LLM applications: 2026*. https://genai.owasp.org/top-10-for-llm-applications-2026/
+
+## About the Author
+
+Wiki of Ohara Editorial is the editorial byline recorded for this revision. No individual author identity or professional credentials were established from the available page and repository history. Independent technical and visual review remains pending.
