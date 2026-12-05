@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="A reward score is not a release gate">
+<title>A reward score is not a release gate</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">A reward score is not a release gate</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Evaluate the deployed assistant on distinct outcomes</text>
+<rect x="90" y="230" width="330" height="330" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Preference</text>
+<text x="118" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">held-out human</text>
+<text x="118" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">comparisons</text>
+<rect x="455" y="230" width="330" height="330" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="483" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Factual support</text>
+<text x="483" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">evidence checks</text>
+<text x="483" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">uncertainty</text>
+<rect x="820" y="230" width="330" height="330" rx="22" fill="#f8dada" stroke="#183047" stroke-width="2"/>
+<text x="848" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Boundaries</text>
+<text x="848" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">tool permissions</text>
+<text x="848" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">untrusted input</text>
+<rect x="1185" y="230" width="330" height="330" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="1213" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Task result</text>
+<text x="1213" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">workflow success</text>
+<text x="1213" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">failure cases</text>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">This is an evaluation framework, not measured performance.</text>
+</svg>

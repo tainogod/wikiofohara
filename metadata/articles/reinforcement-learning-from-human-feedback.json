@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "RLHF: Preference Training and Its Limits",
+  "meta_description": "Follow the RLHF pipeline from demonstrations to reward-guided policy updates, and learn why preference gains still require factual and security checks.",
+  "slug": "reinforcement-learning-from-human-feedback",
+  "primary_keyword": "reinforcement learning from human feedback",
+  "secondary_keywords": [
+    "RLHF pipeline",
+    "reward model",
+    "human preference data",
+    "policy optimization",
+    "PPO training"
+  ],
+  "category": "AI training",
+  "tags": [
+    "RLHF",
+    "post-training",
+    "preference data",
+    "reward model",
+    "PPO",
+    "evaluation",
+    "AI safety"
+  ],
+  "excerpt": "Reinforcement learning from human feedback can steer an assistant through demonstrations, labeled response comparisons, a learned reward, and constrained policy updates. This article explains the representative InstructGPT pipeline, its measurement limits, and the distinction from direct preference optimization. It also outlines deployment checks that a preference win rate cannot replace.",
+  "social_copy": "RLHF steers model behavior through human comparisons and a learned reward. A higher preference score still needs factual, security, and task checks in the deployed application.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/reinforcement-learning-from-human-feedback-feature.svg",
+      "description": "three-stage InstructGPT-style post-training path"
+    },
+    {
+      "filename": "media/diagrams/reinforcement-learning-from-human-feedback-preferences.svg",
+      "description": "human comparison and learned reward proxy"
+    },
+    {
+      "filename": "media/diagrams/reinforcement-learning-from-human-feedback-evaluation.svg",
+      "description": "distinct measures for application release"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1788,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked primary NeurIPS abstract pages and InstructGPT paper for the three-stage training sequence, PPO and reference constraint, and bounded preference result. Checked Stiennon et al. 2020 NeurIPS abstract for summarization comparison design and Rafailov et al. 2023 NeurIPS abstract for DPO distinction. Article structure, internal links, JSON, SVG XML, and repository checks performed locally. No model trained or benchmark reproduced.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent machine-learning technical review",
+    "No training run, preference study, or deployment evaluation reproduced",
+    "Visual content not independently reviewed"
+  ]
+}
