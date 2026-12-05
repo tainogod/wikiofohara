@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Retrieval Access Control for RAG Systems",
+  "meta_description": "Keep restricted source documents out of AI retrieval and answers by binding chunks to permissions, enforcing caller identity, and testing revocation and caches.",
+  "slug": "retrieval-access-control",
+  "primary_keyword": "retrieval access control",
+  "secondary_keywords": [
+    "RAG authorization",
+    "document level access control",
+    "security trimming",
+    "retrieval permissions",
+    "tenant isolation"
+  ],
+  "category": "AI security",
+  "tags": [
+    "RAG",
+    "authorization",
+    "retrieval",
+    "access control",
+    "security trimming",
+    "tenant isolation",
+    "AI security"
+  ],
+  "excerpt": "Retrieval access control keeps restricted source documents and derived chunks out of an AI system\u2019s context and answers. This article traces permissions through ingestion, query filtering, citations, and caches. It also offers a hypothetical test plan for denied, revoked, and cross-tenant access, while clearly separating design guidance from live verification.",
+  "social_copy": "A model cannot undo a private passage already retrieved into its context. Bind each chunk to source permissions, filter by verified caller identity, and test every derivative output.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/retrieval-access-control-feature.svg",
+      "description": "caller identity and permission gate before model context"
+    },
+    {
+      "filename": "media/diagrams/retrieval-access-control-chunks.svg",
+      "description": "source ACL and chunk identity through query-time filter"
+    },
+    {
+      "filename": "media/diagrams/retrieval-access-control-decisions.svg",
+      "description": "permit and deny outcomes for fresh, revoked, unknown, and cross-tenant permissions"
+    }
+  ],
+  "publication_iso": "2026-12-02T00:06:53-08:00",
+  "publication_evidence": "Original publication Git commit 4cb67d64497227cd2a86cd9a7addd20eaa22e5df author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1669,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked current Microsoft Learn document-level access control and security-trimming guidance, including query-time identity, permission ingestion trust, and API/version-specific native support. Article structure, internal links, JSON, SVG XML, and repository checks performed locally. No Azure tenant, search index, revocation test, or agent was operated.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent search-security technical review",
+    "No live authorization, revocation, cache, or cross-tenant test",
+    "Visual content not independently reviewed"
+  ]
+}

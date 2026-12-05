@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Authorize before model context">
+<title>Authorize before model context</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Authorize before model context</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Relevance and access are separate decisions</text>
+<rect x="90" y="230" width="340" height="330" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Caller</text>
+<text x="118" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">trusted identity</text>
+<text x="118" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">group context</text>
+<rect x="510" y="230" width="340" height="330" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="538" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Retrieval gate</text>
+<text x="538" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">source permissions</text>
+<text x="538" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">tenant boundary</text>
+<rect x="930" y="230" width="340" height="330" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="958" y="285" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Model context</text>
+<text x="958" y="332" font-family="Arial,sans-serif" font-size="23" fill="#183047">allowed chunks</text>
+<text x="958" y="369" font-family="Arial,sans-serif" font-size="23" fill="#183047">authorized citations</text>
+<path d="M430 400 L500 400" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M850 400 L920 400" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Conceptual retrieval path; no live search or access result is shown.</text>
+</svg>

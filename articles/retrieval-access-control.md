@@ -1,65 +1,85 @@
-# Retrieval access control
+# Retrieval Access Control Keeps Restricted Documents Out of AI Answers
 
-> **Last updated:** 2026-12-02 08:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Enforcing document permissions when retrieval supplies context to an AI system · **Sources checked:** 2026-12-02 · **Technical review:** pending
+*Bind every retrieved chunk to source permissions and the caller's identity, then test revocation, caching, citations, and cross-tenant boundaries.*
 
-**Retrieval access control** ensures that a search or retrieval-augmented generation (RAG) system returns only material the current caller is allowed to use. The central challenge is that an index contains copies, chunks, embeddings, and metadata derived from documents whose permissions may change independently. A chatbot that answers from a restricted document has disclosed its contents even if it never shows the document itself. This article focuses on authorization before content enters the model's context, rather than prompt filtering or model-level refusal as a substitute for access control (Microsoft, n.d.-a).
+**By Wiki of Ohara Editorial · Published 2026-12-02T00:06:53-08:00**
 
-## Background and terminology
+![Retrieval pipeline shows caller identity and indexed document permissions meeting at authorization before model context](../media/diagrams/retrieval-access-control-feature.svg)
 
-RAG retrieves relevant passages and gives them to a model as grounding context. Relevance and authorization are separate predicates. A document can be highly relevant to a question and still be forbidden for that user. **Security trimming** filters search results according to identity or group membership. **Document-level access control** uses permission metadata or a source system's access decision to restrict individual documents at query time. A service-level credential that can read an entire index must not be treated as the user's own permission (Microsoft, n.d.-a, n.d.-b).
+*Figure 1. Authorization belongs before a passage enters model context. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of Microsoft (n.d.-a), checked 2026-12-05; no system was operated for this figure.*
 
-The authorization unit must be explicit. A source repository may assign permissions to a folder, file, record, or row. An index might split one document into many chunks. Every chunk needs a stable link to the source and the effective permission policy. If a chunk loses that identity, the retrieval layer may return it under a broader default. Search snippets, citations, summaries, caches, and logs are also outputs that can carry restricted content. The model's response is only the last place a disclosure can appear.
+Retrieval access control prevents a search or retrieval-augmented generation (RAG) system from giving a caller content they may not read. The relevant unit is the document, record, or chunk that the application can retrieve, not only the final chat answer. A model can disclose a restricted passage by summarizing it without naming or linking the source. Microsoft calls permission-aware result filtering document-level access control in its Azure AI Search guidance (Microsoft, n.d.-a).
 
-## Mechanism
+The problem becomes harder when an index stores copies of material from several source systems. Documents change, groups change, and an indexed chunk can outlive the permission metadata captured when it was created. A service credential may be able to search everything even while the human caller can read only a small subset. Relevance ranking and authorization must therefore be treated as separate decisions.
 
-At ingestion, capture a source identifier, tenant, permission metadata, document version, and the time the permissions were read. Map each indexed chunk to that source. At query time, establish the caller's identity using the application's trusted authentication context. Apply an authorization predicate before candidate passages reach the model. Where a search platform supports native query-time ACL evaluation, pass a delegated identity or supported permission context. Otherwise, build and test an explicit filter, recognizing that string-based security trimming can be error-prone and harder to maintain (Microsoft, n.d.-a, n.d.-c).
+This article explains the source-to-chunk permission chain, query-time enforcement, and the ways sensitive text can escape through derivative outputs. It includes a hypothetical test plan and distinguishes product-specific mechanisms from general architecture. The cited documentation was checked, but no Azure tenant, search index, agent, or access-control test was run for this revision.
 
-```mermaid
-flowchart TD
-  A["Caller identity"] --> B["Authorize query"]
-  C["Indexed chunks and ACLs"] --> B
-  B --> D["Allowed passages"]
-  D --> E["Model context"]
-```
+## Preserve the Permission Boundary From Source to Chunk
 
-*Figure 1. Original editorial diagram of a permission-aware retrieval boundary. Alt text: caller identity and indexed chunks with ACL metadata feed an authorization step; only allowed passages enter model context. Provenance: created for this article from Microsoft's document-level access-control guidance; no external image is reused.*
+A source might grant access at a site, folder, file, row, or object level. An ingestion pipeline often splits one source item into several indexed chunks, and each chunk needs an authoritative source identity plus the applicable access rule. A chunk without that binding cannot safely inherit a generic “public” default. The same principle applies to extracted tables, OCR text, and other derived content.
 
-An authorization check must account for group membership, explicit denials, sharing links, tenant boundaries, and policy changes where the source system uses them. The exact semantics differ by source and product. A copied ACL field is only as accurate as its synchronization. If a user loses access at the source, a stale index can preserve access until a refresh. Sensitive systems may require live source checks or a short revocation window. Designers should document that window rather than implying immediate revocation without evidence.
+Store enough provenance to determine which source version and permission snapshot produced each indexed record. This can include a stable source ID, tenant or collection ID, version, and the time permissions were read. The fields are evidence for reconciliation, not permission by themselves. Microsoft specifically warns that a document key used for updates is not an authorization boundary and that lower-trust content must not be allowed to define authoritative permission metadata (Microsoft, n.d.-a).
 
-Fail closed when the permission state is missing or cannot be evaluated. An absent ACL is not proof that a document is public. Keep public content deliberately marked, and distinguish it from unknown permissions. A query that omits identity should not silently return all private content. Microsoft documentation notes a retrieval path where omitting a delegated identity can result in unfiltered results, illustrating why the application must enforce its own caller contract and test the behavior of the particular service version (Microsoft, n.d.-d).
+Source authorization semantics differ. Group membership, explicit denial, inherited permissions, external sharing, and tenant membership may all affect the result. A simple list of allowed names can lose that meaning if it is copied without a translation rule. Document the supported subset and fail closed for content whose effective rule cannot be established. A missing ACL is an unknown state, not evidence that the content is public.
 
-## Applications and worked example
+## Enforce Caller Identity at Query Time
 
-Imagine a **hypothetical** internal assistant that indexes engineering runbooks and personnel files. An engineer asks how to rotate a service certificate. The relevant runbook is available to the engineering group; a personnel document containing the same certificate term is not. The retriever should resolve the engineer's identity, apply the document permissions, and pass only the authorized runbook chunks to the model. A citation should point to the authorized source. A model instruction saying “do not reveal HR documents” cannot repair a retriever that already inserted HR text into the prompt.
+Authenticate the caller through the application's trusted session or token, then pass the appropriate delegated identity or verified group claims into retrieval. Do not accept an identity string supplied inside the natural-language question as an authorization claim. The retrieval layer should restrict candidate passages before they reach the model. A prompt that tells the model to ignore private documents cannot undo exposure after a private passage is already in its context.
 
-For a controlled test, create three labeled documents: one public, one allowed to a test group, and one denied. Query as an allowed user, a denied user, and a user whose group membership was revoked. Inspect retrieved IDs, snippets, model context, final answer, cache entries, and logs. The expected result is that the denied document is absent from every output path for the denied user. This is a test design, not an executed result for this article. Repeat after changing source permissions to measure how long the index and cache take to reflect revocation.
+Azure AI Search documents both application-managed security filters and native permission evaluation for supported sources and API versions (Microsoft, n.d.-a; Microsoft, n.d.-b). A string filter compares identities recorded in the index with a caller identity supplied by the application. Native evaluation can use supported permission metadata and delegated identity. The exact supported sources and maturity vary, so the implementation must follow documentation for the deployed API and connector rather than assume one mechanism applies everywhere.
 
-An administrator should also test cross-tenant boundaries, not only within-tenant group rules. A shared vector index can be safe only if tenant isolation is applied to every query and every derivative path. Embedding similarity does not itself enforce tenancy. If the application supports agent tools that can run follow-up searches, those tools must use the same caller context or a narrowly delegated identity; a broad service credential can undo the initial filter.
+Make the caller contract explicit: an unauthenticated or missing identity should not silently become an unrestricted search. Test every retrieval route, including follow-up agent tools, batch searches, and fallback queries. If a broad service credential performs the search, the application still needs a reliable per-caller authorization decision. The [least privilege article](least-privilege.md) explains how to narrow that service credential's own authority.
 
-## Failure modes, tradeoffs, and open questions
+![Ingestion to query diagram shows source ACL and version attached to each chunk, followed by caller-aware filtering](../media/diagrams/retrieval-access-control-chunks.svg)
 
-Permission-aware retrieval adds latency, metadata volume, and operational complexity. Pre-filtering can reduce the candidate set before ranking; post-filtering may return fewer results than requested and can leak information through counts or timing if poorly designed. The proper choice depends on the search service's semantics and the organization's threat model. A source system may also have dynamic policies that are difficult to encode in static index fields. In that case, a live authorization check may be necessary even if an index filter is used for efficiency.
+*Figure 2. Chunk provenance and caller identity meet at the retrieval boundary. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original architecture synthesis based on Microsoft (n.d.-a, n.d.-b); field names are illustrative.*
 
-Prompts and output filters are useful secondary controls, but they should not be the primary authorization boundary. Once a secret passage reaches the model, it may influence the answer, be repeated in a citation, or enter a trace. Likewise, a citation to an unauthorized source can leak its title or existence. Treat retrieval results as sensitive data; bind them to the requester's identity and avoid sharing caches across permission contexts without a sound key and expiry policy (Microsoft, n.d.-a, n.d.-b).
+## Trace Authorization Through Every Derived Output
 
-## Related articles
+The final answer is only one possible output. A search result title, snippet, citation, document count, cached context, trace, or error message can reveal restricted information. The application should preserve the caller's permission context across each derivative path. A citation to a blocked source can disclose its existence even if the answer does not quote its content.
 
-- [RAG security](rag-security.md)
-- [Context provenance in AI systems](context-provenance.md)
-- [Least privilege](least-privilege.md)
+Consider a hypothetical internal assistant with engineering runbooks and personnel records in one index. An engineer asks about rotating a service certificate. The engineering runbook is authorized; a personnel record containing the same term is not. The retriever should resolve the engineer's identity, select only authorized runbook chunks, and provide a citation that the engineer may open. The model's wording is a downstream check, not the primary gate.
 
-## References
+For a controlled evaluation, seed a public document, a group-restricted document, and a denied document with distinct markers. Query as an allowed account, a denied account, and an account whose group access was revoked. Inspect retrieved IDs, snippets, prompt context, answers, citations, cache entries, and logs. A denied marker appearing anywhere signals a boundary failure. This is a proposed test design, not an executed result for the article.
 
-Microsoft. (n.d.-a). *Document-level access control in Azure AI Search*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview
+## Account for Revocation, Tenancy, and Stale Copies
 
-Microsoft. (n.d.-b). *Best practices for security in Azure AI Search*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/search/search-security-best-practices
+An index can continue to hold a copy after permission changes at the source. Measure the time from source revocation to search and cache denial, and state the maximum acceptable window. A synchronization job succeeding does not prove that all chunks and derivative caches were updated. For sensitive content, the architecture may require request-time checks against the source or a shorter cache lifetime.
 
-Microsoft. (n.d.-c). *Security filters for trimming results in Azure AI Search*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search
+Tenant isolation needs its own invariant. A shared vector index must apply the tenant boundary to every query, not merely to a user-facing search box. Similarity search can find relevant text across tenants unless the retrieval design restricts the candidate set. Verify that alternate tools, reranking, citations, and caches maintain the same boundary. Do not let a lower-trust document supply or overwrite the tenant field used to enforce it.
 
-Microsoft. (n.d.-d). *Query a knowledge base via API or MCP*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-retrieve
+Filtering can also alter search behavior. A pre-filter narrows eligible candidates before ranking, while a later filter may leave too few results and can create side channels through counts or timing if the implementation is careless. Product semantics matter, and not every service implements these stages identically. Record the actual query plan, cache key, permission source, and failure mode rather than presenting “security trimming” as a single universal switch.
 
-## Editorial and verification record
+![Decision view separates fresh permission metadata, revoked access, unknown ACL, and tenant mismatch outcomes](../media/diagrams/retrieval-access-control-decisions.svg)
 
-Microsoft's primary product documentation was checked on 2026-12-02. The article describes a general design pattern and explicitly flags product-specific permission behavior and revocation delay. No search index or tenant was configured for this article; the worked example and test plan are hypothetical. The figure is original. Independent technical review is pending.
+*Figure 3. Deny unknown or mismatched permissions and test revocation freshness. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original decision sketch informed by Microsoft (n.d.-a); it is not a product configuration or measured latency chart.*
+
+## Verify the Boundary as an Application Property
+
+Write test cases for each distinct authorization rule, source connector, and output path. Include direct user searches, agent-initiated follow-ups, cross-tenant queries, source deletion, group removal, and temporary indexing failure. Check both what the retrieval service returned and what the model received. A clean final answer alone can conceal a private passage in the prompt or trace.
+
+Keep the evidence tied to a specific deployment: source snapshot, index version, API version, query filters, identity claims, cache settings, and observed revocation delay. Where native permission evaluation is used, verify the supported source and rule semantics in the current service documentation. Microsoft's document-level guidance distinguishes generally available paths from preview features and limits for individual connectors (Microsoft, n.d.-a). A feature list is not proof that a particular organization's permission model is fully represented.
+
+Pair authorization tests with [RAG security](rag-security.md) and [context provenance](context-provenance.md) reviews. A permission filter can keep a caller away from restricted documents while an authorized but malicious document still contains prompt injection. Conversely, a provenance label can show where text came from without granting the caller access to it. These controls address different questions and should be evaluated separately.
+
+## What's Next?
+
+Map each indexed chunk to its source and effective permission rule, then make query-time authorization a required step for every retrieval path. Name the supported source rules, identity mechanism, revocation window, and treatment of missing metadata. An answer is authorized only if the underlying context and every derivative output were authorized for that caller.
+
+Build the small marker-based test corpus described above and run it across allowed, denied, revoked, and cross-tenant identities in the actual deployment. Record the retrieved IDs and leakage paths, then repeat after connector, model, and cache changes. This article's examples and diagrams were source-checked and structurally validated; no live system test or independent technical review was performed here.
+
+## Related Articles
+
+- [RAG security](rag-security.md) — retrieval threats beyond document authorization.
+- [Context provenance](context-provenance.md) — tracing the origin of model context.
+- [Least privilege](least-privilege.md) — limiting service and tool authority.
+
+## Sources and References
+
+Microsoft. (n.d.-a). *Document-level access control in Foundry IQ (Azure AI Search).* Microsoft Learn. https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview
+
+Microsoft. (n.d.-b). *Security filters for trimming results in Azure AI Search.* Microsoft Learn. https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from the cited primary product documentation. No individual author, credential, or independent reviewer is asserted. Independent technical review remains pending.
