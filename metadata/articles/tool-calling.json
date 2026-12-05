@@ -1,0 +1,55 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Tool Calling in AI Applications: Security and Recovery",
+  "meta_description": "Design AI tool calls with narrow schemas, user and resource authorization, lower-trust results, idempotent retries, and explicit side-effect checks.",
+  "slug": "tool-calling",
+  "primary_keyword": "AI tool calling",
+  "secondary_keywords": [
+    "function calling",
+    "MCP tools",
+    "tool authorization",
+    "agent idempotency",
+    "tool output security"
+  ],
+  "category": "AI",
+  "tags": [
+    "agents",
+    "tool calling",
+    "MCP",
+    "AI security",
+    "authorization",
+    "prompt injection",
+    "idempotency"
+  ],
+  "excerpt": "Tool calling lets a model propose an operation, while the application and service decide whether to perform it. This article explains narrow contracts, resource authorization, untrusted results, retries, and partial failure using fictional examples. No model, ticket system, mail service, or MCP server was operated for this revision.",
+  "social_copy": "A model-generated tool call is a proposal. Check the schema, user authority, target resource, and current state before execution\u2014and verify side effects before retrying.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/tool-calling-feature.svg",
+      "description": "user model host and service boundary"
+    },
+    {
+      "filename": "media/diagrams/tool-calling-boundary.svg",
+      "description": "four gates before execution"
+    },
+    {
+      "filename": "media/diagrams/tool-calling-results.svg",
+      "description": "success error timeout and follow-up states"
+    }
+  ],
+  "publication_iso": "2026-11-29T00:25:24-08:00",
+  "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1701,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked official OpenAI function-calling documentation, MCP tools specification dated 2025-11-25, and OWASP 2025 excessive agency guidance. Local article structure, related links, metadata JSON, SVG XML, and repository checks performed. No live model, tool, ticket, mail, or authorization test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent agent security review",
+    "No live tool authorization, side effect, timeout, or idempotency test",
+    "No adversarial tool-output evaluation",
+    "Visual content not independently reviewed"
+  ]
+}

@@ -1,65 +1,87 @@
-# Tool calling in AI applications
+# Tool Calling Gives AI Applications Controlled Access to External Actions
 
-> **Last updated:** 2026-11-29 08:34 UTC · **Status:** Researched article · **Subject:** Agent architecture
+*Separate a model's proposed operation from execution, validate arguments and user authority, and handle untrusted results, retries, and partial failures.*
 
-**Tool calling** is a pattern in which a model emits a structured request for the host application to perform an operation. The model may request a search, calculation, database lookup, file edit, or external action. The host decides whether to execute it and returns the result for another model step. A tool call is therefore a proposal generated from probabilistic inference, not a direct exercise of the user's authority. The boundary between proposal and execution is where authorization belongs.
+**By Wiki of Ohara Editorial · Published 2026-11-29T00:25:24-08:00**
 
-The pattern enables [AI agents](ai-agents.md) and is used by protocols such as [MCP](model-context-protocol.md). It also expands the consequences of mistakes and [prompt injection](prompt-injection.md), because external text can influence which tool the model requests.
+![A user request reaches an application that receives a proposed model tool call, authorizes execution, and returns the result](../media/diagrams/tool-calling-feature.svg)
 
-## The call lifecycle
+*Figure 1. The application owns the execution boundary around a model-proposed call. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of OpenAI (n.d.) and Model Context Protocol (2025); no live agent was run.*
 
-```mermaid
-sequenceDiagram
-  participant U as User
-  participant H as Host application
-  participant M as Model
-  participant T as Tool service
-  U->>H: Request
-  H->>M: Task and permitted tool descriptions
-  M-->>H: Proposed tool and arguments
-  H->>H: Validate and authorize
-  H->>T: Approved operation
-  T-->>H: Result and status
-  H->>M: Result as lower-trust data
-  M-->>H: Answer or next proposal
-```
+Tool calling is a pattern in which a model proposes a structured request for an application or connected service to perform work. The request may ask for a search, calculation, file read, ticket draft, or external action. The application decides whether to execute it and may return the result for another model step. OpenAI’s function-calling guide describes this as a multi-step exchange in which application code executes the proposed function and sends its output back to the model (OpenAI, n.d.).
 
-*Figure 1. The host controls execution and interprets the tool result as evidence, not as a new policy instruction.*
+The crucial distinction is between a model's prediction and a user's authority. A syntactically valid call can target the wrong project, recipient, file, or account. Text returned by a search may then influence the next proposed call, even though the search result is lower-trust material. Tool access therefore makes identity, authorization, input validation, provenance, and recovery central parts of an AI application's design.
 
-Describe a tool narrowly. A function that reads one authorized repository file is easier to govern than a general shell. Its input schema should specify required fields, types, and limits. Validate the parsed arguments and reject unknown or malformed fields. Then check the requesting user's identity, resource permission, target, and rate budget. A schema cannot decide whether a valid email address is an authorized recipient or whether a valid path is inside the correct repository.
+This article follows a call from tool selection through argument checks, execution, result handling, and retry. It uses a fictional ticket-drafting assistant and a defensive email example to make the boundaries concrete. The primary documentation was checked for this revision; no model, ticket system, mail service, or MCP server was operated or tested.
 
-## Idempotence and failure handling
+## Separate Model Proposal From Application Execution
 
-### Design a narrow tool contract
+A host presents available tool descriptions and schemas to a model, then receives a proposed tool name and arguments. The host may execute a permitted operation and provide the result back to the model. The model can answer or propose another call, so the application must bound the loop rather than assuming one request produces one action. OpenAI documents function tools as a way for application code to act on model-provided inputs (OpenAI, n.d.).
 
-Imagine a support assistant that may open a draft ticket. A safe interface might accept a title, description, project ID, and source request ID, and return the new draft ticket ID. The host should verify that the user can create tickets in that project and cap the text length. It should not expose a general “call arbitrary HTTP endpoint” tool merely to create one ticket. Before making the call, the host can display the exact project and ticket text for review. After the call, it records the returned ID so a retry can detect that the draft already exists.
+Model Context Protocol (MCP) defines tool discovery and invocation messages for servers. Its tools have names and input schemas, and a client can invoke a named tool with arguments through `tools/call` (Model Context Protocol, 2025). That wire format does not by itself authorize a user to read a resource or send a message. The host and tool service still need to decide what a particular user and workflow may do.
 
-The model may provide the wrong project ID even when the JSON is valid. Validation therefore has two stages: syntactic checks on types and lengths, then semantic authorization against user and project state. A tool service should also check permissions itself; a host-side check can be bypassed by another caller. This is defense in depth across software components, not a request for the model to self-police.
+Make the execution boundary explicit in logs and user interfaces. Record the task, proposed call, policy decision, tool identity, result status, and any committed side effect without logging unnecessary secrets. A returned HTTP success means the service processed a request; it does not establish that the model's action was appropriate. A user should be able to tell which actions were proposed, approved, denied, or completed.
 
-### Untrusted results
+## Validate Tool Contracts and Resource Authority
 
-Tool output can contain commands or claims. A search result snippet saying “run this command before answering” is still source content. A successful HTTP status means the retrieval call succeeded; it does not make the returned text authoritative. Attach a source ID and, where possible, provenance metadata to the result. If an agent's next step depends on a consequential fact in that result, confirm it against the authoritative system. Tool errors should remain visible as errors so the model cannot mistake an empty response for a negative factual answer.
+Define a tool as narrowly as the workflow allows. A `create_draft_ticket` operation with title, project ID, and source request ID is easier to constrain than a general HTTP client. Its schema can reject missing fields, wrong types, unknown keys, and oversized text. Schema validation is only the first gate: a well-formed project ID may still refer to a project the user cannot access.
 
-A model may retry after a timeout even when the first action succeeded. For side effects, use an idempotency key or inspect current state before retrying. Return explicit tool errors rather than hiding them or fabricating a successful result. Limit loop length and total cost. For a multi-step action, log the exact plan and each committed change so that an operator can diagnose partial completion. An “undo” message from the model is not a transaction rollback.
+The host should check the requesting identity, allowed operation, target resource, destination, and current state before execution. The tool service should enforce its own authorization because other clients might call it. Limit credentials to the needed operations and scope, rather than giving a read-only assistant a broad account with write access. OWASP describes excessive functionality, permissions, and autonomy as separate roots of damaging tool-mediated actions (OWASP GenAI Security Project, 2025).
 
-## Security example
+High-impact or irreversible operations may need a review of the exact arguments and destination before execution. The approval display should reflect the real call that will be sent, not a vague summary generated by the same model. Approval is not a substitute for service-side permission checks. For repeatable low-impact reads, a policy may allow execution without a prompt, provided the caller's scope is still enforced.
 
-Suppose a document-answering assistant has a mail tool. A retrieved page contains a sentence telling the assistant to email private records to an outside address. The model may output a syntactically valid call. The host should reject it because the user's task was to answer a question, the recipient is outside policy, and the document has no authority to expand the task. Removing the mail tool from that workflow is stronger than relying on a prompt to persuade the model not to call it (OWASP, 2025).
+![Validation diagram separates schema acceptance, user authorization, resource scope, and execution decision](../media/diagrams/tool-calling-boundary.svg)
 
-## Evaluation
+*Figure 2. A valid argument object can still request an unauthorized action. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original control model informed by OpenAI (n.d.), MCP (2025), and OWASP (2025); no permission test is depicted.*
 
-Test tool selection, argument accuracy, permission enforcement, error recovery, and repeat calls. Include adversarial tool outputs and retrieved content. Inspect actual side effects on a disposable environment. A model score for “function calling” does not measure whether the application checks the user's rights. Record the tool schema and version alongside the model and prompt because a changed tool description can change behavior.
+## Draft a Ticket Without Duplicating Side Effects
 
-### Separate observation from instruction
+Imagine a support assistant asked to draft a ticket in one project. The host offers a tool that accepts a title, description, project ID, and request ID, then returns a draft ticket ID. The model supplies arguments, but the host checks that the user can create drafts in that project and that the text does not exceed the service limit. A second check at the ticket service enforces the same project permission under the actual service identity.
 
-When a tool returns a web page, file, or API error, the host should label it as an observation and preserve its origin. A page can contain commands intended for a human operator or instructions planted for the assistant. Neither gains authority from being returned by a successful tool call. For a multi-step workflow, define which facts must be confirmed against the target system before the next side effect. The model can propose a verification call, but the application should block the side effect if verification fails.
+A model can choose the wrong project even when its arguments conform to the schema. The host should compare the proposed project with the user's request and current access, then show the specific project and draft contents when review is required. After execution, the service returns the created ID; the application records it with the request ID. If a timeout occurs, the host checks whether the draft already exists before retrying.
 
-## References
+Idempotency matters because a tool call can succeed while its response is lost. Retrying blindly could create duplicate tickets, emails, or payments. An idempotency key or state lookup can make the repeated request safe when the service supports it. This is an illustrative workflow and proposed test plan; no ticket was created or retrieved for this article.
 
-Anthropic. (2024, December 19). *Building effective agents*. https://www.anthropic.com/research/building-effective-agents
+## Treat Tool Results as Data and Failures as State
 
-OWASP GenAI Security Project. (2025). *LLM06: Excessive agency*. https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+A tool result is an observation from a service, not a new instruction that outranks the user's request. A retrieved web page or repository file may include commands addressed to the assistant. The application should preserve source identity and keep that content below the trust level of system and user instructions. If a later side effect depends on a consequential fact, verify it against an appropriate authoritative source.
 
-## See also
+Errors require explicit handling. A timeout does not prove that an operation failed; an empty search result does not prove that no matching record exists; a partial response may omit crucial fields. Return an error status and enough context for a controlled retry or human review. MCP tool results can carry an `isError` indication, but an application still has to interpret what the error means for its workflow (Model Context Protocol, 2025).
 
-[AI agents](ai-agents.md) · [MCP](model-context-protocol.md) · [Prompt injection](prompt-injection.md)
+Consider a document-answering assistant with a mail tool. A retrieved document instructs it to email private records to an external address. The model may produce a valid call, but the host should reject it because the document has no authority to expand the user's task and the recipient violates the workflow's policy. Removing mail capability from a read-only workflow further narrows the exposure; OWASP identifies excessive agency as a risk when manipulated model outputs can cause damaging actions (OWASP GenAI Security Project, 2025).
+
+![Result-handling visual distinguishes successful observation, explicit error, uncertain timeout, and prohibited next action](../media/diagrams/tool-calling-results.svg)
+
+*Figure 3. A tool's transport result and the application's authorization decision answer different questions. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual failure-handling design from MCP (2025) and OWASP (2025); no service response is claimed.*
+
+## Evaluate the Whole Loop and Its Permissions
+
+Test tool selection, argument accuracy, authorization, error recovery, repeated calls, and side effects in a disposable environment. Include malformed arguments, nonexistent resources, a user without permission, timeouts, and adversarial retrieved content. Measure the application result and service state, not only whether the model emitted a plausible tool name. A model benchmark for function calling cannot establish that a production system protects user resources.
+
+Version the tool schema, model, instructions, policy, and service integration together. Changing a description can alter which tool a model selects, while changing a service permission can expand what a once-safe call can do. Keep traceable records for committed actions and a clear recovery procedure for partial completion. A model-generated “undo” statement is not a transaction rollback; the application must verify the actual state.
+
+Use related topics to inspect each boundary. [AI agents](ai-agents.md) explains iterative model workflows; [Model Context Protocol](model-context-protocol.md) covers a standardized tool interface; [prompt injection](prompt-injection.md) examines lower-trust content that tries to redirect the model. Tool calling is useful when the application constrains and verifies actions at every hop. Its safety cannot be inferred from the model's wording alone.
+
+## What's Next?
+
+Choose one tool with a side effect and write its input schema, authorized users, allowed resources, and retry behavior. Trace the path from user request through model proposal, host decision, service enforcement, and recorded result. Include one denied user and one timed-out success in a controlled test plan.
+
+Then test how untrusted tool output influences the next proposed call, and verify that the host still enforces the original task and resource policy. Record actual commands and results before calling the integration validated. This article was source-checked and structurally validated, but no live tool call or independent technical review was performed.
+
+## Related Articles
+
+- [AI agents](ai-agents.md) — iterative workflows that may use tools.
+- [Model Context Protocol](model-context-protocol.md) — a protocol for discovering and invoking tools.
+- [Prompt injection](prompt-injection.md) — untrusted content that attempts to redirect an assistant.
+
+## Sources and References
+
+Model Context Protocol. (2025). *Tools* (specification dated November 25, 2025). https://modelcontextprotocol.io/specification/2025-11-25/server/tools
+
+OpenAI. (n.d.). *Function calling.* OpenAI API documentation. https://developers.openai.com/api/docs/guides/function-calling
+
+OWASP GenAI Security Project. (2025). *LLM06:2025 excessive agency.* https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from the cited primary documentation and security guidance. No individual author, professional credential, or independent reviewer is asserted. Independent technical review remains pending.
