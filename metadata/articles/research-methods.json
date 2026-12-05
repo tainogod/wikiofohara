@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Research Methods for AI and Cybersecurity Claims",
+  "meta_description": "Frame testable AI and security questions, choose fair baselines, preserve replication evidence, distinguish inference, and report uncertainty honestly.",
+  "slug": "research-methods",
+  "primary_keyword": "AI research methods",
+  "secondary_keywords": [
+    "AI benchmark evaluation",
+    "cybersecurity evidence",
+    "replication package",
+    "controlled model comparison",
+    "research uncertainty"
+  ],
+  "category": "AI and security foundations",
+  "tags": [
+    "research",
+    "AI evaluation",
+    "benchmarks",
+    "cybersecurity",
+    "reproducibility",
+    "evidence",
+    "uncertainty"
+  ],
+  "excerpt": "Technical claims need more than a headline result. This guide shows how to frame a falsifiable question, compare against a useful baseline, preserve versions and raw outcomes, distinguish observation from inference, and report negative results and limitations. Its examples are proposed study designs, not experiments performed for the article.",
+  "social_copy": "Before accepting an AI benchmark or security claim, ask what was measured, against which baseline, under which versions, and with what uncertainty.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/research-methods-feature.svg",
+      "description": "claim to evidence workflow"
+    },
+    {
+      "filename": "media/diagrams/research-methods-comparison.svg",
+      "description": "controlled comparison conditions"
+    },
+    {
+      "filename": "media/diagrams/research-methods-evidence.svg",
+      "description": "observation and inference levels"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of science/research-methods.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1773,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI RMF 1.0, NIST AITE announcement, and MLCommons MLPerf Inference primary pages. Structure, relative links, SVG XML, metadata, and repository checks performed locally. No benchmark, incident reconstruction, or independent replication.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent research-methods or visual review",
+    "No benchmark or incident reconstruction performed",
+    "No empirical study result"
+  ]
+}

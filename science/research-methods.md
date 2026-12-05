@@ -1,58 +1,97 @@
-# Research methods
+# Research Methods for Testing AI and Cybersecurity Claims Carefully
 
-> **Last updated:** 2026-11-29 11:08 UTC
+*Technical claims need questions, controls, reproducible evidence, and honest limits. This guide shows how to evaluate studies, benchmarks, and incident reports before using them.*
 
-A useful technical claim needs a clear question, evidence, and a way for someone else to check it.
+**By Wiki of Ohara Editorial · Published 2026-11-28T21:37:09-08:00**
 
-## Read a study
+![Research workflow from scoped question through comparison, evidence, uncertainty, and reporting](../media/diagrams/research-methods-feature.svg)
 
-1. Identify the question and measured outcome.
-2. Inspect the sample, data source, and exclusion rules.
-3. Find the baseline and comparison method.
-4. Check whether test data was held out and whether experiments were repeated.
-5. Read limitations and look for independent replication.
-6. Separate the authors' measured result from your intended use.
+*Figure 1. A technical claim becomes useful when its question and evidence can be inspected. Credit: Wiki of Ohara Editorial. Provenance: original workflow diagram informed by NIST (2023) and MLCommons (n.d.); no third-party artwork incorporated.*
 
-**Correlation** does not by itself establish causation. An **ablation** removes one component to estimate its contribution. A **confidence interval** describes uncertainty under stated assumptions; it is not a guarantee about every future result.
+Research methods turn an appealing claim into a question another practitioner can check. A model announcement, benchmark result, or security report may contain genuine observations yet leave out details needed for a different workload. The task is to separate what the source measured from what a reader hopes it implies.
 
-For AI benchmarks, check contamination, prompt selection, scoring method, cost, and whether tasks resemble production. For security reports, distinguish observed incidents from hypothetical attack paths.
+For AI, uncertainty may come from sampled tasks, prompt choices, model revisions, scoring rules, and stochastic outputs. For cybersecurity, uncertainty may come from incomplete telemetry, delayed discovery, or an untested proposed attack path. The same discipline applies: define the population, method, evidence, and limits before deciding what follows.
 
-**Practice:** Take one model claim and write the exact evidence that would change your mind.
+This guide explains question design, comparisons, reproducibility, evidence review, and reporting. Its examples are illustrative research plans, not experiments performed for this article. NIST's AI Risk Management Framework treats testing, evaluation, verification, and validation as documented processes linked to the deployment context (NIST, 2023).
 
-## Frame a falsifiable question
+## Frame the question before choosing a metric
 
-A research claim should identify a population, intervention or method, comparator, outcome, and conditions. “Model A is better” is too vague. “On this held-out set of 200 repository issues, Model A solved more tasks than Model B under the same tools and budget” can be tested. State how tasks were selected and what counted as solved. Predefine the main outcome where possible, especially when many metrics could be chosen after results are seen.
+“Model A is better” is not a research question until the task, population, comparator, and outcome are named. A testable version might ask whether one agent resolves more of a defined set of repository issues than another under identical tools, time, and budget. Record how issues were sampled and what counts as resolved. Otherwise a high score may reflect an easier task mix or a generous judge.
 
-## Baselines and controls
+Choose a primary outcome before seeing results when possible. For a security detector, that outcome might be confirmed incident detection at an acceptable analyst review load, not raw alert count. For a retrieval system, it might be supported answers on authorized documents, not vector similarity alone. Secondary measures should cover important costs and harms such as latency, denial failures, and unsupported citations.
 
-Compare against a useful baseline, not a deliberately weak one. For retrieval, a keyword search baseline may reveal whether a dense index adds value. For an agent, a fixed workflow may complete the same task with fewer failures. Hold constant prompts, tool permissions, time budgets, and data access when the goal is to compare models. If one condition differs, report it and explain what the comparison can still establish.
+Define the unit of analysis. A model may answer several questions from one document; treating correlated questions as independent can make uncertainty appear smaller than it is. An incident report may contain many events from one intrusion, but those events are not independent attacks. State whether the unit is a request, user, document, incident, or deployment.
 
-## Reproducibility and uncertainty
+The question should also say what evidence would change the conclusion. If a new model is claimed to improve an agent, a held-out set of tasks, fixed tool permissions, and reviewed outcomes could challenge that claim. Without a falsifying condition, the evaluation can become a demonstration chosen to look impressive. This is especially risky when the authors also selected the prompts and examples.
 
-Record code revision, data snapshot, model ID and revision, preprocessing, prompt, sampling settings, hardware, and scoring rubric. Preserve raw outcomes where licensing and privacy permit. Report denominators and variation across repeated runs. A p-value or confidence interval cannot repair a biased sample or a contaminated test set. Inspect individual failures and subgroup effects; an aggregate gain can hide a serious regression for a small group.
+## Build comparisons that isolate the change of interest
 
-## Source review and ethics
+A baseline should be useful. For retrieval, compare a dense index with a reasonable keyword search; for an agent, compare autonomous steps with a fixed workflow or human-assisted route. A deliberately weak baseline answers little about whether the proposed system is worth the extra complexity. Describe why the comparator fits the decision at hand.
 
-Prefer primary papers, standards, official model cards, and direct incident records for technical claims. A vendor benchmark is a primary source for what that vendor reported, but it is not independent validation of a procurement decision. Respect licenses and data rights, avoid copying source prose, and separate fact from inference. For experiments with user data, document access, consent or other lawful basis, retention, and how results may affect people. An operational evaluation should be repeatable without unnecessarily exposing private records (NIST, 2023).
+Hold inputs, permissions, budget, and scoring constant when comparing models. If one model receives more context or a different tool, the result reflects a system comparison rather than model quality alone. That can still be useful, but label it accurately. An ablation removes one component to estimate its contribution under the tested conditions; it does not prove that the component will help in every setting.
 
-## Reporting a negative result
+Separate training, development, and final evaluation cases. Repeatedly tuning on a public benchmark can leak information about its tasks into the development process even without copying the exact answers into training. NIST has described blind, sequestered evaluation as one way to reduce train/test contamination in its AI technology evaluation work (NIST, 2026). A private held-out set still needs sampling and label checks.
 
-If a new model does not outperform the baseline, report the result with the same care as a positive one. State whether the test had enough examples to detect a useful difference, whether the model received the intended inputs, and whether the scoring code was checked. A null result can show that a simpler system is adequate for this workload. Avoid changing the primary metric after viewing results to make an experiment appear successful. Preserve the test configuration and error analysis so another team can learn from the attempt without repeating it.
+An illustrative experiment could compare two document-answering systems on the same 200 authorized questions. Predefine supported-answer rate, reviewer rubric, maximum latency, and source eligibility; retain each system's output and model revision. Then inspect paired disagreements rather than relying only on an average. The number 200 is a proposed design choice, not an achieved sample or power calculation.
 
-## Replication package
+![Comparison design showing common tasks, fixed permissions, two candidate systems, and a shared scoring rubric](../media/diagrams/research-methods-comparison.svg)
 
-A useful technical article should identify the question, source evidence, method, results, and limits. If the claim depends on software, publish or preserve the code revision and exact run command. If a dataset is private, describe the sampling frame and access rules without disclosing records. A table should state units and denominators. A diagram should identify which relationships are observed and which are inferred. This makes the work inspectable by another practitioner even when they cannot repeat every experiment.
+*Figure 2. A controlled comparison keeps task and scoring conditions visible. Credit: Wiki of Ohara Editorial. Provenance: original illustrative design; no benchmark was run or result measured for this article.*
 
-In an incident analysis, preserve a timeline and distinguish direct evidence, witness report, and analyst inference. If a source later corrects a claim, update the article with the date and reason. An After Action Report should explain how a control failed and what changed afterward. Avoid using a dramatic narrative to fill gaps in the record. Uncertainty is useful information when the available logs do not establish a precise sequence.
+## Preserve a replication package and uncertainty record
 
-## Source independence
+A replication package identifies code revision, data snapshot, model ID, prompt, preprocessing, runtime settings, tool permissions, hardware, and scoring rubric. Preserve raw outcomes where licenses and privacy permit. If data cannot be shared, describe the sampling frame and access controls so another reviewer can understand the evidence. NIST's Measure function calls for documenting test sets, metrics, and tools used in evaluation (NIST, 2023).
 
-Several articles repeating the same vendor announcement do not constitute independent confirmation. Prefer direct documentation for a product's stated behavior and an independent evaluation for real-world performance when available. Check publication and event dates; a later article may summarize an older event. For a benchmark, inspect the model revision and test conditions. For a security bulletin, use the vendor or coordinating authority's advisory and verify the affected versions before naming a fix.
+Report denominators and variation, not just a rounded percentage. A result from a small or skewed sample may change substantially when cases are added. Confidence intervals describe uncertainty under stated assumptions; they do not correct biased labels or an unrepresentative population. Repeated runs help characterize stochastic systems, while paired comparisons show which cases changed.
 
-## References
+Benchmark rules are part of the evidence. MLCommons publishes workload and submission rules for its inference benchmarks, so a result should be read with its scenario, hardware, software stack, accuracy conditions, and version (MLCommons, n.d.). A published benchmark can establish performance under those rules, not automatically cost or task success for a different application. Read the rule set before borrowing the headline number.
 
-National Institute of Standards and Technology. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)*. https://doi.org/10.6028/NIST.AI.100-1
+Keep a change log for evaluation artifacts. If a scoring script is corrected, recalculate affected results and retain the prior version with an explanation. If a model provider changes a hosted endpoint under the same public name, record the exact version or observed change window. Reproducibility is a property of a documented process and artifacts, not of a chart alone.
 
-National Institute of Standards and Technology. (2024). *Artificial intelligence risk management framework: Generative artificial intelligence profile* (NIST AI 600-1). https://doi.org/10.6028/NIST.AI.600-1
+## Distinguish primary evidence, inference, and independence
 
-[← Index](../README.md) · [Notable milestones →](../reference/milestones.md)
+A vendor model card is primary evidence for what the vendor reports about its own model. It is not independent validation that the model will perform similarly on the reader's tasks. A security advisory may establish affected versions and a fix, while a researcher demonstration may establish a possible exploit path without proving a live compromise. Label each claim by its source and evidentiary strength.
+
+Incident analysis needs a timeline with observed events separated from analyst interpretation. Logs can show that an account accessed a service; they may not establish who controlled the account or why a later action occurred. Record missing telemetry and conflicting accounts rather than filling narrative gaps. A corrected source should trigger a dated correction to the article's dependent claim.
+
+Source independence also matters. Several articles repeating one announcement do not provide several independent observations. Seek original papers, standards, code, datasets, advisories, and direct incident reports; then check whether later summaries introduce new evidence. When a claim is consequential, compare its exact wording to the primary source before paraphrasing it.
+
+Ethics and data rights constrain replication. A team evaluating personal-agent behavior should minimize sensitive prompts, respect access terms, and avoid exposing private records in a public artifact. Evaluation design should document whose data was used, who could inspect outputs, and what retention applies. NIST's risk framework connects measurement with governance and the context of use (NIST, 2023).
+
+![Evidence ladder distinguishing direct observations, reported claims, analyst inference, and unknowns](../media/diagrams/research-methods-evidence.svg)
+
+*Figure 3. Report observed evidence and inference at different levels. Credit: Wiki of Ohara Editorial. Provenance: original editorial schematic; it does not grade a particular study or incident.*
+
+## Report negative results and operational limits
+
+A negative result deserves the same traceability as a positive one. If a new model does not outperform a simpler baseline, show the task set, denominator, rubric, and uncertainty. Verify that it received the intended inputs before concluding it lacks capability. The result may indicate that the added system complexity has no demonstrated benefit for this workload.
+
+Do not switch the primary metric after seeing results to rescue a claim. Exploratory analysis can reveal useful patterns, but label it exploratory and test it on new cases before treating it as confirmation. Report all material configurations tried so a reader can judge selection effects. Avoid interpreting a p-value as proof that the system will work in production.
+
+Translate results into an explicit decision. A measured gain may be too small to justify cost, privacy exposure, or a new failure mode. Conversely, a modest average gain may matter if it improves a high-impact group without harming others. State the deployment conditions and monitoring trigger that would cause the decision to be revisited.
+
+The limitations section should say what was not tested. An AI benchmark may omit multilingual use, long context, or adversarial inputs; an incident report may lack endpoint logs; a performance test may use different hardware from production. These gaps narrow the conclusion rather than making the work worthless. Honest limits help the next investigator design a better test.
+
+## What's Next?
+
+Select one model or security claim that matters to a real decision. Write its exact question, population, comparator, outcome, and falsifying evidence before examining the headline result. Then check the primary source for versions, sample selection, scoring, and limitations.
+
+Build a small replication record for any local test: artifacts, commands, raw outcomes, failures, and uncertainty. This article checked cited guidance and internal structure but ran no benchmark or incident reconstruction. Independent technical review remains pending, so use it as a method to plan verification rather than evidence of a measured system result.
+
+## Related Articles
+
+- [Model evaluation practice](../articles/model-evaluation-practice.md)
+- [Model evaluation data leakage](../articles/model-evaluation-data-leakage.md)
+- [Math and statistics](math-and-statistics.md)
+
+## Sources and References
+
+MLCommons. (n.d.). *MLPerf Inference*. https://mlcommons.org/working-groups/benchmarks/inference/
+
+National Institute of Standards and Technology. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)* (NIST AI 100-1). https://doi.org/10.6028/NIST.AI.100-1
+
+National Institute of Standards and Technology. (2026). *Announcing NIST's Artificial Intelligence Technology Evaluation (AITE)*. https://www.nist.gov/news-events/news/2026/07/announcing-nists-artificial-intelligence-technology-evaluation-aite
+
+## About the Author
+
+Wiki of Ohara Editorial is the editorial byline recorded for this revision. No individual author identity or professional credentials were established from the available page and repository history. Independent technical and visual review remains pending.
