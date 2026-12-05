@@ -1,65 +1,91 @@
-# Windows access control lists
+# Windows Access Control Lists Govern Object Rights Through Ordered Security Entries
 
-> **Last updated:** 2026-12-03 08:00 UTC
->
-> **Article status:** Researched draft · **Scope:** Discretionary access checks for Windows securable objects using security descriptors and DACLs · **Sources checked:** 2026-12-03 · **Technical review:** pending
+*Understand security descriptors, tokens, inheritance, and effective access before changing permissions on Windows files, services, registry keys, and other securable objects.*
 
-**Windows access control lists (ACLs)** are ordered sets of access control entries (ACEs) attached to securable objects through a security descriptor. A discretionary ACL (DACL) determines which users or groups may perform requested operations on an object, subject to the object's type and the caller's access token. Files, registry keys, services, processes, and other objects can use this model. This article focuses on discretionary access decisions; audit ACLs, integrity levels, privileges, and application-level policy add other layers (Microsoft, n.d.-a).
+**By Wiki of Ohara Editorial · Published 2026-12-03T00:06:21-08:00**
 
-## Background and terminology
+![An access request combines a token, requested rights, and a security descriptor before Windows returns an access result](../media/diagrams/windows-access-control-lists-feature.svg)
 
-A security descriptor identifies an owner and may contain a DACL and a system ACL (SACL). An ACE names a trustee through a security identifier (SID) and specifies allowed or denied access rights. A process or thread presents an access token containing its user SID, group SIDs, and other security attributes. The requested operation is translated into an access mask appropriate to the object type. A displayed account name is a convenience; the SID and token membership are what the access check uses (Microsoft, n.d.-a, n.d.-b).
+*Figure 1. A DACL is evaluated against a particular token and requested access mask, not a displayed account name alone. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual synthesis of Microsoft (n.d.-a, n.d.-b); no Windows access check was run.*
 
-The difference between a **null DACL** and an **empty DACL** is critical. With no DACL present, ordinary discretionary access is broadly allowed. With a present DACL containing no ACEs, no discretionary rights are granted through entries. Confusing those states can turn a restrictive intent into an open object. A SACL has a different purpose: it can specify audit rules and is not the main allow-or-deny list (Microsoft, n.d.-a, n.d.-b).
+A Windows access control list (ACL) is an ordered collection of access control entries (ACEs) inside an object's security descriptor. A discretionary ACL (DACL) expresses which trustees may obtain particular rights to that object. The result depends on the caller's access token, the rights requested, and the object type, so a permissions label by itself cannot establish effective access.
 
-## Mechanism
+Files, directories, registry keys, services, processes, and other Windows objects use related security-descriptor concepts, but their meaningful rights differ. A file's ability to read data is distinct from a service's ability to change configuration. Auditing through a system ACL (SACL), mandatory integrity controls, privileges, and application policy may also affect an operation.
 
-When a caller requests an object handle, Windows checks applicable ACEs in the DACL against the caller's token and the requested access mask. ACE order matters because a denied entry encountered for a requested right can block access before a later allow entry would grant it. Canonical order generally places explicit deny ACEs before explicit allow ACEs and inherited entries after explicit entries, but analysts should inspect the actual ACL rather than assume a file or application always stored it canonically. Microsoft describes the access-check sequence and the role of each ACE (Microsoft, n.d.-b).
+The most dangerous conceptual mistake is treating a null DACL as an empty one. Microsoft documents that a null or absent DACL grants broad access under the discretionary check, whereas a present DACL with no ACEs grants no rights through that list (Microsoft, n.d.-c). The diagrams here describe the decision path but do not depict a tested Windows installation.
 
-```mermaid
-flowchart TD
-  A["Caller access token"] --> B["Requested object and rights"]
-  B --> C["Evaluate DACL ACEs"]
-  C --> D["Granted or denied mask"]
-  D --> E["Handle or failure"]
-```
+## Identify the Descriptor, Trustee, and Requested Rights
 
-*Figure 1. Original editorial diagram of a Windows discretionary access check. Alt text: Windows compares a caller's token and requested rights with the object's DACL ACEs, then grants a handle or denies the request. Provenance: created from Microsoft access-control documentation; privileges and mandatory controls are omitted.*
+A security descriptor records an owner and can contain a DACL and a SACL. Each DACL ACE identifies a trustee by security identifier (SID), says whether rights are allowed or denied, and stores an access mask. Names shown by an administration tool are translations of SIDs; a rename does not change the underlying identifier. The descriptor must be read from the object being examined, because a parent's intended policy need not match the child's stored entries (Microsoft, n.d.-a).
 
-Rights are object-specific. A file's read-data right is not identical to the right to change its DACL or take ownership. Generic rights such as `GENERIC_READ` are mapped to object-specific rights before evaluation. A user may be able to read a file but not modify its permissions, or modify its permissions without being able to read its contents, depending on ownership and privileges. Administrative status alone is not a complete explanation of an access result because token elevation, privileges, and inherited ACEs can differ (Microsoft, n.d.-b).
+The caller brings an access token. It represents the user, enabled groups, and other security attributes relevant to that request. An administrator opening a console with a different token can observe a different result from a service process or a non-elevated session, even when the visible account appears similar. Diagnosing a denial therefore requires the actual token context, not merely the account named on the object.
 
-Inheritance lets a container, such as a directory, pass ACEs to child objects under defined flags. It helps maintain policy across a tree, but a child can have explicit ACEs that change the effective result. Moving or copying an object can also affect inherited permissions according to the destination and operation. Therefore, a permissions review should examine the target's actual security descriptor after the operation, not just the parent directory's intended ACL.
+The requested access mask matters as much as identity. A caller can request read data, append data, delete, change permissions, or another object-specific right, and each request may produce a different answer. Generic rights such as `GENERIC_READ` are mapped into rights suitable for the object type. Testing a successful read does not prove that the same token can change a DACL, replace a file, or reconfigure a service (Microsoft, n.d.-b).
 
-## Applications and worked example
+## Follow ACE Order Without Assuming the List Is Canonical
 
-Consider a **hypothetical** Windows service that writes logs under `C:\ProgramData\ExampleApp\Logs`. The service account needs to create and append log files. Operators need read access, while ordinary users should not edit or remove logs. The administrator can design a DACL that grants the service account the required rights and operators read rights, while limiting broad write grants. After applying it, they should test as the service account and an ordinary user, then inspect effective access and audit events. No ACL was changed for this article.
+Windows evaluates applicable ACEs against the remaining requested rights. Microsoft explains that an applicable deny ACE can deny a requested right and that allow ACEs can grant rights as evaluation proceeds (Microsoft, n.d.-b). The evaluation is more specific than the simple slogan “deny always wins”: order, applicability, requested mask, and previously granted rights all matter.
 
-Suppose an explicit deny ACE for a group blocks deletion, while the service account belongs to that group through nested membership. An allow ACE later in the DACL may not overcome the deny for that right. The correct diagnosis is to inspect the token's SIDs, the ACE order, and the precise requested access mask. Blindly adding another allow ACE can leave the denial in place or grant excess permissions elsewhere. A least-privilege repair adjusts the policy deliberately and retests the specific operation.
+The preferred DACL order places explicit deny entries before explicit allow entries, followed by inherited entries under Microsoft's ordering rules (Microsoft, n.d.-d). Programmatically assembled or migrated descriptors may not be in the preferred order. An analyst should read the stored ACL rather than mentally reordering it or relying only on a summary in a graphical interface.
 
-Service and registry object ACLs need the same care. A user who can change a service's executable path or start parameters may gain more power than the label “write configuration” suggests. A file ACL protecting the executable is only one part of service security. Review the service object, executable path, registry configuration, and account rights together. The related Windows service security article addresses those operational consequences in more detail.
+Ownership and privileges complicate a purely ACE-based explanation. They may make security-descriptor operations possible even when a simple file-data permission review suggests otherwise. A SACL, by contrast, specifies audit behavior and does not serve as the ordinary DACL allow list. Record these mechanisms separately so an incident report does not attribute an administrative recovery action or audit event to a DACL entry alone (Microsoft, n.d.-a).
 
-## Failure modes, tradeoffs, and open questions
+![The ordered DACL distinguishes explicit deny and allow entries from inherited entries while checking a particular access mask](../media/diagrams/windows-access-control-lists-order.svg)
 
-ACL complexity can hide effective access. Multiple groups, explicit and inherited ACEs, generic-right mapping, and privileges can interact. A GUI may display a simplified permission such as “Modify” that maps to several underlying rights. For a consequential object, record the SDDL or another precise representation, the token used for testing, and the access operation. Do not claim that a user “cannot access” an object after testing only one of several possible rights (Microsoft, n.d.-a, n.d.-b).
+*Figure 2. Entry order is part of a DACL's meaning; this is a conceptual sequence, not a universal permissions recipe. Credit: Wiki of Ohara Editorial, original diagram. Provenance: Microsoft (n.d.-b, n.d.-d); no ACE ordering experiment was performed.*
 
-Overuse of deny ACEs can make administration brittle. A narrower allow policy and carefully scoped groups are often easier to reason about, although explicit denials have valid uses. A broad `Everyone` or `Authenticated Users` grant may expose an object far beyond the intended team. Conversely, removing inherited entries without understanding service dependencies can break updates or recovery. Test changes in a controlled environment and retain a rollback path.
+## Trace Inheritance Across a File or Object Tree
 
-Finally, a DACL is not a complete data-protection boundary. A privileged process may bypass ordinary checks, an application may copy data elsewhere, and a network share can impose additional access rules. An investigation should look at both NTFS and share permissions where applicable, plus the process token and application behavior. Independent review is needed for security-sensitive ACL designs because small differences in rights or inheritance can change the outcome substantially.
+Inheritance lets a container pass eligible ACEs to child objects according to inheritance flags. It helps keep a directory tree manageable, but it does not mean all descendants have identical permissions. A child may carry explicit entries, protected inheritance settings, or inherited entries from a different ancestry after an administrative operation. Microsoft documents inheritance rules for ACEs and their placement in a child's DACL (Microsoft, n.d.-e).
 
-## Related articles
+Imagine a hypothetical log directory under `C:\ProgramData\ExampleApp\Logs`. The service account needs to create and append records, operators need to read them, and ordinary users should not alter them. A design might assign narrow rights at the parent and allow selected entries to inherit, but the result must be inspected on a newly created log as well as the directory.
 
-- [Windows service security](windows-service-security.md)
-- [Linux file permissions](linux-file-permissions.md)
-- [Least privilege](least-privilege.md)
+A copy, move, restore, or installer update can change the descriptor that users actually encounter. The exact behavior depends on the operation, destination, and tool, so it should be tested in that environment rather than inferred from a generic slogan about inheritance. Capture the descriptor before and after a change, then check the specific child objects that matter. A parent ACL screenshot alone is not evidence that every existing child has the intended rights.
 
-## References
+## Diagnose Effective Access and Security Consequences
 
-Microsoft. (n.d.-a). *Access control lists*. Microsoft Learn. https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists
+Suppose a service cannot remove an old log. A group in its token may match an explicit deny ACE for delete while a later allow entry appears to grant broad modification. Adding another allow entry without identifying the requested mask and actual token may fail to repair the operation or create an unrelated overgrant. Inspect the service process's token context, the target file and parent directory descriptors, and the requested right before proposing a change.
 
-Microsoft. (n.d.-b). *How AccessCheck works*. Microsoft Learn. https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object
+File rights are only one piece of service security. A principal that can change a service object or its executable path can affect what runs, even if an executable file appears protected. The service object, executable, configuration registry entries, and account rights should be reviewed together. The [Windows service security](windows-service-security.md) article discusses that wider path; this page explains the DACL component rather than treating every configuration permission as equivalent.
 
-Microsoft. (n.d.-c). *DACLs and ACEs*. Microsoft Learn. https://learn.microsoft.com/en-us/windows/win32/secauthz/dacls-and-aces
+Null DACLs present the clearest failure mode: Microsoft warns that they permit all types of access in the discretionary layer, whereas an empty DACL denies access through ACEs (Microsoft, n.d.-c). Broad grants to a common group may similarly reach more users than intended. A restrictive change can also break software or recovery workflows if required service identities were missed. Use a staged change, precise rollback record, and operation-specific checks rather than assuming that fewer displayed checkmarks always means a safer system.
 
-## Editorial and verification record
+![A permission review compares the target descriptor and caller token, tests the operation, and records the resulting evidence](../media/diagrams/windows-access-control-lists-review.svg)
 
-Microsoft's access-control references were checked on 2026-12-03. The figure and log-directory example are original. No Windows access token, DACL, or service was inspected or modified. Effective access and inheritance must be tested on the target object and operating-system version. Independent technical review is pending.
+*Figure 3. Effective-access review ties the observed result to an object, token, right, and descriptor revision. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original review workflow informed by Microsoft (n.d.-a, n.d.-b, n.d.-e); no effective-access test was performed.*
+
+## Verify a Permission Change Against the Intended Operation
+
+Begin with a named object and operation. Record the object's security descriptor, owner, DACL presence, ACE order, inheritance state, and the exact right the caller needs. Record the token used to test, including the relevant group identities and whether the process is elevated. A statement such as “operators can read logs” should be tied to a test of that operation on the actual object class, not inferred from a broad role label.
+
+Apply a candidate change in a controlled environment with a rollback path. Test a principal that should succeed and one that should fail, then inspect the resulting descriptor and relevant audit records. Repeat on newly created children if inheritance is part of the policy. These steps describe what an operator should verify; this article did not execute them, and no claimed result should be transferred to a different deployment.
+
+Document the limits of the finding. Share permissions, application authorization, privileges, data copies, and mandatory controls can change the practical outcome beyond the DACL. A security conclusion should name the object, token, operation, Windows configuration, and time observed. Independent review is especially valuable for rights that alter configuration, ownership, or code execution paths, because a small difference in masks can have large consequences.
+
+## What's Next?
+
+Select one consequential object and draw its actual access path: caller token, object descriptor, requested mask, and operation result. Check whether the DACL is present, how ACEs are ordered, and which entries are inherited. Use a low-risk test environment to compare intended and observed access for two principals before changing production policy.
+
+Then inspect the object after a child creation or configuration update and record any drift. The article's Microsoft documentation and internal links were checked, but no Windows token, descriptor, service, or access check was executed for this revision.
+
+## Related Articles
+
+- [Windows service security](windows-service-security.md) — service objects and configuration paths.
+- [Linux file permissions](linux-file-permissions.md) — a contrasting file-rights model.
+- [Least privilege](least-privilege.md) — scoping permissions to necessary operations.
+
+## Sources and References
+
+Microsoft. (n.d.-a). *Access control lists.* Microsoft Learn. https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists
+
+Microsoft. (n.d.-b). *How AccessCheck works.* Microsoft Learn. https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object
+
+Microsoft. (n.d.-c). *Creating a DACL.* Microsoft Learn. https://learn.microsoft.com/en-us/windows/win32/secbp/creating-a-dacl
+
+Microsoft. (n.d.-d). *Order of ACEs in a DACL.* Microsoft Learn. https://learn.microsoft.com/en-us/windows/win32/secauthz/order-of-aces-in-a-dacl
+
+Microsoft. (n.d.-e). *ACE inheritance rules.* Microsoft Learn. https://learn.microsoft.com/en-us/windows/win32/secauthz/ace-inheritance-rules
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from Microsoft's primary documentation. No individual author, credential, or independent reviewer is asserted. Independent technical review remains pending.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Windows DACL access decision">
+<title>Windows DACL access decision</title>
+<rect width="1600" height="900" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L12 5 L0 10 Z" fill="#496477"/></marker></defs>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#183047">Windows DACL access decision</text>
+<text x="92" y="145" font-family="Arial,sans-serif" font-size="26" fill="#496477">Token, object descriptor, and requested mask define the check</text>
+<rect x="90" y="245" width="390" height="330" rx="22" fill="#cde9f5" stroke="#183047" stroke-width="2"/>
+<text x="118" y="300" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Caller token</text>
+<text x="118" y="347" font-family="Arial,sans-serif" font-size="23" fill="#183047">user and group SIDs</text>
+<text x="118" y="384" font-family="Arial,sans-serif" font-size="23" fill="#183047">current process context</text>
+<rect x="605" y="245" width="390" height="330" rx="22" fill="#ffecbf" stroke="#183047" stroke-width="2"/>
+<text x="633" y="300" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Object descriptor</text>
+<text x="633" y="347" font-family="Arial,sans-serif" font-size="23" fill="#183047">owner and DACL</text>
+<text x="633" y="384" font-family="Arial,sans-serif" font-size="23" fill="#183047">ordered ACEs</text>
+<rect x="1120" y="245" width="390" height="330" rx="22" fill="#d6efe0" stroke="#183047" stroke-width="2"/>
+<text x="1148" y="300" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#183047">Requested rights</text>
+<text x="1148" y="347" font-family="Arial,sans-serif" font-size="23" fill="#183047">object access mask</text>
+<text x="1148" y="384" font-family="Arial,sans-serif" font-size="23" fill="#183047">grant or denial</text>
+<path d="M480 410 L600 410" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<path d="M995 410 L1115 410" stroke="#496477" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<text x="92" y="845" font-family="Arial,sans-serif" font-size="21" fill="#496477">Conceptual diagram; no Windows access check was run.</text>
+</svg>

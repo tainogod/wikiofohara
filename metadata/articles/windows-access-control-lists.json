@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Windows ACLs: DACL Order and Effective Access",
+  "meta_description": "Understand Windows DACLs, security descriptors, access tokens, ACE order, inheritance, and how to verify effective rights on securable objects.",
+  "slug": "windows-access-control-lists",
+  "primary_keyword": "Windows access control lists",
+  "secondary_keywords": [
+    "DACL",
+    "ACE order",
+    "security descriptor",
+    "access token",
+    "effective access"
+  ],
+  "category": "Cybersecurity",
+  "tags": [
+    "Windows",
+    "ACL",
+    "DACL",
+    "access control",
+    "least privilege",
+    "security descriptor"
+  ],
+  "excerpt": "Windows DACL decisions depend on the target object, the caller token, the requested rights, and the stored order of access entries. This article explains null versus empty DACLs, inheritance, service-security consequences, and an operation-specific verification method. No live Windows permissions were tested.",
+  "social_copy": "A Windows permission label is not an effective-access result. Check the exact object, token, requested mask, and DACL order, then test the intended operation.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/windows-access-control-lists-feature.svg",
+      "description": "DACL access decision"
+    },
+    {
+      "filename": "media/diagrams/windows-access-control-lists-order.svg",
+      "description": "ordered ACE processing"
+    },
+    {
+      "filename": "media/diagrams/windows-access-control-lists-review.svg",
+      "description": "effective-access review evidence"
+    }
+  ],
+  "publication_iso": "2026-12-03T00:06:21-08:00",
+  "publication_evidence": "Original publication Git commit d6946fd16fe573a4d9c2dc028462103ebdbef6aa author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1745,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Microsoft Learn primary documentation for ACLs, AccessCheck, null and empty DACLs, ACE order, and inheritance. Article structure, local links, metadata JSON, SVG XML, and repository checks performed locally. No Windows permission test executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent Windows security review",
+    "No live token, descriptor, or access check",
+    "Visual content not independently reviewed"
+  ]
+}
