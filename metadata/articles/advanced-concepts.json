@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Advanced AI: Retrieval, Adaptation, Evaluation, Agents",
+  "meta_description": "Compare retrieval, adaptation, quantization, multimodal processing, and agent workflows by the problem each solves and the evidence each requires.",
+  "slug": "advanced-concepts",
+  "primary_keyword": "advanced AI techniques",
+  "secondary_keywords": [
+    "retrieval augmented generation",
+    "low rank adaptation",
+    "quantization",
+    "multimodal evaluation",
+    "agentic AI"
+  ],
+  "category": "AI",
+  "tags": [
+    "RAG",
+    "LoRA",
+    "quantization",
+    "evaluation",
+    "multimodal",
+    "agents",
+    "AI security"
+  ],
+  "excerpt": "Advanced AI methods solve different problems. This article diagnoses missing evidence, behavior errors, deployment constraints, modality failures, and agent permission risks before selecting a technique. It ties each change to a fixed baseline and task-specific evaluation. No model training, benchmark, or agent tool run was performed for this revision.",
+  "social_copy": "Choose an AI technique by the observed failure. Retrieval, adaptation, compression, multimodal input, and agent tools change different parts of the system and need separate tests.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/advanced-concepts-feature.svg",
+      "description": "AI intervention categories"
+    },
+    {
+      "filename": "media/diagrams/advanced-concepts-choice.svg",
+      "description": "diagnostic choice of retrieval prompting adaptation"
+    },
+    {
+      "filename": "media/diagrams/advanced-concepts-evidence.svg",
+      "description": "input provenance and evaluation chain"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Original publication Git commit 0c010a3c7110fe412edc75fdac800b73dd163606 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1797,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Lewis et al. RAG, Hu et al. LoRA, Dettmers et al. QLoRA primary papers, NIST AI 600-1, and Anthropic agent engineering guidance. Article structure, internal links, metadata JSON, SVG XML, and repository checks performed locally. No model adaptation, quantization, evaluation, or tool workflow executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent AI technical review",
+    "No model or agent experiment or benchmark",
+    "Visual content not independently reviewed"
+  ]
+}
