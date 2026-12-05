@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Networking: DNS, Routing, TCP, TLS, and HTTP Diagnosis",
+  "meta_description": "Trace a web request from DNS through routing, TCP, TLS, and HTTP, then diagnose partial failures with bounded evidence and user-level verification.",
+  "slug": "it-networking",
+  "primary_keyword": "network troubleshooting foundations",
+  "secondary_keywords": [
+    "DNS diagnosis",
+    "TCP connection",
+    "TLS validation",
+    "HTTP troubleshooting",
+    "network request path"
+  ],
+  "category": "networking",
+  "tags": [
+    "networking",
+    "DNS",
+    "TCP",
+    "TLS",
+    "HTTP",
+    "troubleshooting"
+  ],
+  "excerpt": "A network request crosses name resolution, routing, transport, TLS, and application processing. This guide explains what each layer can prove, how to compare affected clients and server evidence, and why partial failures and unsafe retries need more than an open-port check.",
+  "social_copy": "DNS, TCP, TLS, and HTTP answer different diagnostic questions. Trace the real user request, record each boundary, and verify the task after a repair.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/it-networking-feature.svg",
+      "description": "layered request path"
+    },
+    {
+      "filename": "media/diagrams/it-networking-ladder.svg",
+      "description": "diagnostic evidence ladder"
+    },
+    {
+      "filename": "media/diagrams/it-networking-partial-failure.svg",
+      "description": "intermittent failure observation points"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of it/networking.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1661,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked RFC 1034, RFC 9293, RFC 8446, RFC 9110, and NIST SP 800-207 primary sources. Article structure, relative links, SVG XML, metadata, and repository checks performed locally. No live DNS, capture, TLS, or endpoint test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent protocol or network review",
+    "No live DNS query, packet capture, TLS validation, or endpoint test",
+    "Visual content not independently reviewed"
+  ]
+}

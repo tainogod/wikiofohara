@@ -1,56 +1,91 @@
-# Networking
+# Networking Moves Application Requests Across Names, Routes, and Transport Boundaries
 
-> **Last updated:** 2026-11-29 11:08 UTC
+*Trace a service connection from DNS to HTTP, distinguish what each successful check proves, and investigate failures without guessing at the cause.*
 
-A network moves data between endpoints. Troubleshooting begins by locating where a request stops.
+**By Wiki of Ohara Editorial · Published 2026-11-28T21:37:09-08:00**
 
-| Term | Meaning |
-| --- | --- |
-| IP address | Address used to route packets to a network interface |
-| DNS | System that translates names into records such as IP addresses |
-| Port | Number identifying a service on a host |
-| TCP / UDP | Transport protocols with different delivery guarantees |
-| TLS | Protocol used to authenticate and encrypt many connections |
-| HTTP | Request and response protocol used by web apps and APIs |
+![A client request crosses name resolution, IP routing, transport, TLS, and an application endpoint](../media/diagrams/it-networking-feature.svg)
 
-## Diagnostic sequence
+*Figure 1. Each protocol layer answers a different diagnostic question. Credit: Wiki of Ohara Editorial, original diagram. Provenance: synthesis of RFCs 1034, 9293, 8446, and 9110; no packet trace was captured.*
 
-Check the client's connection, name resolution, destination and service port, TLS handshake, then application response. Compare an affected client with a working one. A failed ping does not prove a service is down; ICMP may be blocked. An open port does not prove the application works.
+A network moves data between endpoints through addressing, forwarding, and transport protocols. For an application user, that movement often begins with a name and ends with an HTTP response. The steps in between can fail independently. A useful diagnosis identifies the first failed boundary rather than calling every symptom a network outage.
 
-**Practice:** For a site you operate, record the DNS answer, HTTP status, certificate identity, and response time. Explain which layer each result tests.
+A domain name, IP address, port, and application identity answer different questions. DNS can map a name to an address; a route can deliver packets to a destination; a port can identify a service endpoint; TLS can authenticate and protect a connection; HTTP can describe an application response. Success at one step does not prove success at the next. This distinction prevents a working ping or open port from becoming false evidence that a user's task works.
 
-## Packet path and protocol layers
+This article follows a web request through the layered path, then shows how to compare clients, inspect partial failures, and verify a change. It describes an illustrative dashboard problem, not a recorded outage. The cited RFCs and NIST guidance were checked for protocol and access-control claims. No live DNS query, packet capture, TLS handshake, or endpoint test was performed for this revision.
 
-An application sends data through an operating-system socket. TCP provides a reliable ordered byte stream; it does not preserve application message boundaries. UDP sends datagrams and leaves reliability, ordering, and congestion behavior to the application or a higher protocol. IP routes packets between networks, while local link technologies carry frames across one segment. DNS supplies names and other records; it is not a general guarantee that an application behind an address is healthy. TLS authenticates a peer according to its certificate and protects the connection's contents when configured and validated correctly (Eddy, 2022; Mockapetris, 1987).
+## Resolve the Name and Identify the Destination
 
-At every layer, distinguish a successful handshake from a successful user task. A DNS answer can point to the wrong deployment. A TCP connection can open even when the application returns an error. A valid TLS certificate can protect a connection to a service that serves the wrong data. An HTTP 200 can contain a broken page. A useful health check exercises the path that matters to the user.
+A client normally begins with a service name such as `dashboard.example.org`. Its resolver asks DNS for relevant records, which may lead through cached answers and authoritative data. RFC 1034 defines the domain-name system's concepts and resolution model (Mockapetris, 1987). A returned address is information about where to connect; it is not proof that the address hosts the correct or healthy application.
 
-## Diagnose from the client outward
+Record the resolver used, returned addresses, and the time of the observation. Compare an affected client with a working client on a known network. Different answers may reflect caching, split-horizon DNS, a deployment transition, or an unintended configuration. A DNS time-to-live influences how long answers can be cached, but it does not guarantee every client switches to a new address at the same moment.
 
-Start with the exact URL, time, client network, and error. Resolve the hostname using the client's resolver and record the returned address and TTL. Compare with a working client. Test whether the destination address and port are reachable, then inspect the TLS certificate name and validity. Finally request a known application endpoint and record status, response headers, and body behavior. On Windows, `Resolve-DnsName`, `Test-NetConnection`, and `curl.exe` are distinct tools; on Linux or macOS, `dig`, `nc`, and `curl` can serve similar diagnostic roles when installed. Interpret each result at its layer and do not run tests against systems you are not authorized to assess.
+An address has meaning within a routing context. Private addresses can recur in separate networks, while network address translation may change the address a server observes. The destination IP is therefore evidence about the path, not a user or application identity. The [DNSSEC validation](../articles/dnssec-validation.md) article explains how signed DNS data can be validated; DNSSEC does not establish that a web service behind an answer is healthy.
 
-If only one client fails, investigate local DNS cache, proxy, firewall, VPN, clock, and certificate store. If all clients fail, inspect the service, load balancer, route, or upstream dependency. Packet captures can show retransmissions, resets, or missing replies at the capture point. A capture does not prove why another component behaved that way, so correlate it with server logs and configuration changes.
+## Follow Packets Through Transport and TLS
 
-## Reliability and security
+IP forwarding moves packets toward a destination prefix through one or more next hops. A firewall or other policy device may permit or reject traffic along the way. A traceroute can suggest part of a path, but a router that does not answer probes does not necessarily block the application flow. A test should target the actual service protocol and port where authorized.
 
-Networks fail partially. A request may reach the server while the response is lost, which complicates retries for state-changing operations. APIs should use idempotency keys or state checks where duplicate requests would be harmful. Segment networks and enforce access at resource boundaries; network location alone is not proof of user authority. NIST's zero-trust architecture describes authentication and authorization before access to a resource (Rose et al., 2020).
+TCP presents an ordered byte stream to applications, with connection state and retransmission behavior specified in RFC 9293 (Eddy, 2022). It does not preserve application message boundaries; a program must frame its own messages. UDP carries datagrams and does not provide TCP's reliability semantics, although an application protocol may build its own. An open TCP connection shows that transport setup succeeded at that moment, not that the application handled the user's request.
 
-## DNS and transport example
+When HTTPS is in use, TLS adds a protected channel and server authentication through certificate validation. The TLS 1.3 protocol is specified in RFC 8446 (Rescorla, 2018). Check the hostname against the certificate, the trust chain, and the negotiation result rather than relying on an icon alone. A valid certificate can still lead to the wrong backend or an application error, so continue the trace after the handshake.
 
-Suppose a client connects to the wrong instance after a deployment. DNS may return an old address because of caching or a stale record, while the TLS certificate still validates for the hostname. Capture the resolver used, answer and TTL, destination IP, server identity, and response headers. Compare them with the deployment record. If DNS is correct but the application is stale, inspect load-balancer routing or backend versions. This shows why one successful layer test does not establish the next layer. For signed DNS answers, see [DNSSEC validation](../articles/dnssec-validation.md); DNSSEC authenticates DNS data under its trust chain but does not establish that the web application is healthy.
+![A diagnostic ladder separates DNS answers, route reachability, transport setup, TLS identity, and HTTP behavior](../media/diagrams/it-networking-ladder.svg)
 
-## Addressing and routes
+*Figure 2. A passing lower-layer test narrows, but does not finish, the diagnosis. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial protocol mapping based on the cited RFCs; no observed latency or packet loss is shown.*
 
-An IP address identifies an interface within a routing context; it does not by itself identify a person or application. A private address can be reused in another network. A route chooses a next hop for a destination prefix, while a firewall policy decides whether traffic is permitted. Network address translation can change the address seen by a server. In a diagnosis, record both the client's intended destination and the address actually reached. Traceroute-style tools can suggest a path, but routers may suppress or rate-limit replies, so missing hops are not proof of a break.
+## Read the Application Response in Context
 
-For a service reached through a load balancer, test the hostname and each backend where authorized. A client may reach a healthy front end that routes to one unhealthy instance. Correlate access logs, backend health, and application version. If a request times out, distinguish connection setup, TLS negotiation, queueing, and application processing. This layered timing is more useful than a single “network slow” label.
+HTTP supplies methods, fields, status codes, and request-response semantics for many web services (Fielding et al., 2022). An HTTP status is useful evidence, but its meaning depends on the request and server. A `404` may indicate the wrong path or deployment, while a `500` reports an error generated by an HTTP server. Neither status alone identifies the faulty component behind a load balancer.
 
-## References
+Inspect enough of the response to confirm the user's actual task. A `200` response can contain an error message, stale data, or a broken page whose resources failed to load. A health endpoint may answer while the reporting database is unavailable. Compare a representative authenticated user transaction with a shallow liveness check and note which dependencies each one exercises.
+
+Use a request identifier or trace ID if the service provides one. Correlate the client timestamp and response with application, proxy, and database logs, allowing for clock offsets. Avoid assuming that a timeout occurred inside the network: connection setup, TLS negotiation, queueing, and application processing can all consume time. Measurements need boundaries and timestamps to support a cause.
+
+## Investigate Partial Failures and Unsafe Retries
+
+Begin with the exact URL, client network, time, account, and error. Test from the affected device and compare a known-working client. If only one fails, examine its resolver, proxy, VPN, firewall, clock, and certificate store. If many fail, look at shared components such as DNS, routes, load balancers, application instances, and dependencies.
+
+Network failures can be asymmetric or intermittent. A request may reach the server while its response is lost, leaving the client unsure whether a state-changing operation succeeded. Retrying a read is usually simpler than retrying a payment, account update, or job submission. Applications should design for idempotency or query state before repeating a consequential operation; transport reliability cannot settle business-level duplication by itself.
+
+A packet capture can show addresses, handshakes, retransmissions, resets, and missing replies at the point where it was taken. It cannot by itself prove what happened at an unseen server or why a policy device made a decision. Correlate a capture with interface counters, configuration, and service logs. Protect captured data because it may contain sensitive addresses, tokens, or application content.
+
+![An intermittent request is checked at the client, network edge, server, and dependency before a retry or repair](../media/diagrams/it-networking-partial-failure.svg)
+
+*Figure 3. The sequence separates evidence at each observation point. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial diagnosis model informed by RFC 9293 and RFC 9110; no real capture or outage is depicted.*
+
+## Verify Access and Recovery Beyond Reachability
+
+A reachable service is not necessarily an authorized service. Network segmentation can reduce exposure, but location on an internal subnet is not proof that a user should receive a resource. NIST SP 800-207 describes resource access decisions based on identity, policy, and context rather than implicit trust in network placement (Rose et al., 2020). Keep authorization at the application or resource boundary even when a firewall also restricts traffic.
+
+After a network or service change, verify the original user task from the affected client. Record the DNS answer, destination, TLS identity, HTTP response, and application outcome, then compare them with expected deployment state. Check a second path if the service has several backends or client regions. A configuration command that succeeds but leaves one backend stale is an incomplete repair.
+
+Maintain an owner for each dependency in the path and document how to escalate a failure. Include known address ranges, proxy behavior, certificate renewal, DNS changes, and load-balancer routing in the service record. Review the record after migrations, because old diagnostic assumptions can outlive the architecture. The diagrams here are explanatory, and no product, command, or network was independently tested.
+
+## What's Next?
+
+Pick one web service you operate and draw its real path from client name resolution to the data the user expects. Record the resolver, route, transport, TLS endpoint, application instance, and dependency owners. Perform an authorized normal transaction and keep the observations with timestamps so a future failure has a baseline.
+
+For a fault, change one hypothesis at a time and verify the user task after the repair. The cited protocol and NIST sources were checked, while the diagnostic sequence and diagrams were reviewed locally for consistency. A live capture, TLS validation, server trace, and independent network review remain outside this revision.
+
+## Related Articles
+
+- [IT foundations](foundations.md) — service ownership and cross-layer evidence.
+- [DNSSEC validation](../articles/dnssec-validation.md) — authenticated DNS data under a trust chain.
+- [TLS 1.3 handshake](../articles/tls-1-3-handshake.md) — protected connection establishment.
+
+## Sources and References
 
 Eddy, W. (Ed.). (2022). *Transmission Control Protocol (TCP)* (RFC 9293). RFC Editor. https://www.rfc-editor.org/rfc/rfc9293.html
 
+Fielding, R., Nottingham, M., & Reschke, J. (2022). *HTTP semantics* (RFC 9110). RFC Editor. https://www.rfc-editor.org/rfc/rfc9110.html
+
 Mockapetris, P. (1987). *Domain names: Concepts and facilities* (RFC 1034). RFC Editor. https://www.rfc-editor.org/rfc/rfc1034.html
 
-Rose, S., Borchert, O., Mitchell, S., & Connelly, S. (2020). *Zero trust architecture* (NIST SP 800-207). https://doi.org/10.6028/NIST.SP.800-207
+Rescorla, E. (2018). *The Transport Layer Security (TLS) protocol version 1.3* (RFC 8446). RFC Editor. https://www.rfc-editor.org/rfc/rfc8446.html
 
-[← Index](../README.md) · [Systems →](systems.md)
+Rose, S., Borchert, O., Mitchell, S., & Connelly, S. (2020). *Zero trust architecture* (NIST SP 800-207). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-207
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched revision from the cited primary standards and guidance. No individual author, credential, or independent reviewer is asserted. Independent network engineering review remains pending.
