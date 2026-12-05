@@ -1,0 +1,53 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Evaluating AI Systems for Task and Release Decisions",
+  "meta_description": "Design AI evaluations around a release decision, representative held-out cases, error categories, grounding and agent safety, and post-release monitoring.",
+  "slug": "ai-evaluation",
+  "primary_keyword": "AI system evaluation",
+  "secondary_keywords": [
+    "model evaluation",
+    "held-out test set",
+    "AI release gate",
+    "agent evaluation",
+    "citation grounding"
+  ],
+  "category": "AI",
+  "tags": [
+    "evaluation",
+    "benchmarks",
+    "agents",
+    "RAG",
+    "AI safety",
+    "monitoring"
+  ],
+  "excerpt": "AI evaluation starts with a defined decision and acceptance rule. This article designs representative and held-out cases, compares full configurations, traces grounding and agent actions, and establishes release and monitoring gates. The invoice scenario is hypothetical; no model, evaluator, or live workflow was tested for this revision.",
+  "social_copy": "A benchmark score answers a benchmark question. Test the actual AI task, preserve held-out cases, report error types and denominators, and include retrieval and tool boundaries.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ai-evaluation-feature.svg",
+      "description": "decision-to-release evaluation flow"
+    },
+    {
+      "filename": "media/diagrams/ai-evaluation-cases.svg",
+      "description": "development held-out and regression sets"
+    },
+    {
+      "filename": "media/diagrams/ai-evaluation-trace.svg",
+      "description": "source tool and output evidence"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Original publication Git commit 0c010a3c7110fe412edc75fdac800b73dd163606 author timestamp",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1663,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST AI RMF 1.0 and NIST generative AI profile primary publications for measurement, provenance, risk, and monitoring claims. Article structure, local links, metadata JSON, SVG XML, and repository checks performed locally. No live model, judge, agent, release gate, or monitoring evaluation executed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent evaluation design review",
+    "No observed model, judge, or agent results",
+    "Visual content not independently reviewed"
+  ]
+}

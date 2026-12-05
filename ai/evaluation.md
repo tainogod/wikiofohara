@@ -1,51 +1,85 @@
-# Evaluating AI systems
+# Evaluating AI Systems Requires Task Evidence Beyond a Benchmark Score
 
-> **Last updated:** 2026-11-29 11:08 UTC
+*Define a release decision, build representative and held-out cases, score consequential errors, and monitor the full model, retrieval, and tool workflow.*
 
-An evaluation is a repeatable test of whether a system meets a defined need. Start with the real task and the cost of failure.
+**By Wiki of Ohara Editorial · Published 2026-11-28T21:37:09-08:00**
 
-- Include common, difficult, ambiguous, and out-of-scope inputs.
-- Keep a held-out set separate from prompt and model tuning.
-- Record expected behavior or a scoring rubric, not just preferred wording.
-- Include relevant safety, privacy, and security cases.
-- Track versions of prompts, models, retrieval data, and tools.
+![An AI evaluation joins a defined decision, representative cases, scoring rules, and a release gate with monitored outcomes](../media/diagrams/ai-evaluation-feature.svg)
 
-For classification, examine precision, recall, calibration, and subgroup errors. For generation, use task-specific rubrics and human review where automatic scores are weak. For tool-using systems, measure action validity, permission compliance, and failure recovery. Track cost and latency alongside quality.
+*Figure 1. Evaluation evidence connects the intended task to a release or change decision. Credit: Wiki of Ohara Editorial, original diagram. Provenance: editorial synthesis of Tabassi (2023) and Autio et al. (2024); no model was scored for this revision.*
 
-A benchmark score is evidence for that benchmark, not proof of production behavior. Test realistic workflows and monitor outcomes after release.
+An AI evaluation is a repeatable examination of whether a particular system meets a defined need under stated conditions. The unit of evaluation may be a model response, a source-grounded answer, a coding change, or a complete agent task. A public benchmark can help compare capabilities, but its score does not by itself establish performance on an organization's data, permissions, workflow, or cost of failure. The intended decision must come before choosing the metric.
 
-## Define the decision
+For example, replacing a retriever in an internal assistant should be judged on supported answers, citation correctness, appropriate abstention, and access boundaries. A coding assistant should be judged on functional changes, tests, maintainability, and security, not only prose similarity. A tool-using agent needs action validity and recovery checks in addition to answer quality. These systems can have different failure costs even if they use the same base model.
 
-Evaluation begins with a product decision: whether to deploy a model, change a prompt, replace a retriever, or grant an agent another tool. Define what result would justify that decision before examining scores. For a question-answering system, the key outcomes may be supported answers, correct citations, and appropriate abstention. For a coding assistant, they may be functional patches, tests, maintainability, and security. A generic knowledge score cannot answer either question by itself. The [model evaluation practice](../articles/model-evaluation-practice.md) article gives a detailed protocol.
+This article gives a protocol for defining the decision, constructing cases, comparing configurations, evaluating agent and security behavior, and monitoring after release. NIST's AI Risk Management Framework and its generative AI profile ground the measurement and risk discussion (Tabassi, 2023; Autio et al., 2024). The invoice example and diagrams are illustrative. No model, evaluator, user cohort, or production service was tested for this revision.
 
-## Construct the test set
+## State the Decision and the Cost of Failure
 
-Sample real tasks with permission to use them, remove private information where necessary, and preserve the structure that makes them difficult. Include routine cases, rare but consequential failures, ambiguous requests, and inputs for which the correct response is to ask for more information. Keep a development set for prompt iteration and a held-out set for the release decision. For a time-sensitive system, include recent examples that were not present when the model or index was built.
+Begin with a question the evaluation can answer: deploy a new model, change a prompt, replace a retriever, or grant an agent one additional tool. Define the current baseline and an acceptance rule before looking at candidate scores. Specify the task, users, allowed inputs, output contract, and conditions under which the system should decline or escalate. If a wrong answer has a high cost, a single average score may hide the relevant failure type.
 
-Each case needs an expected result or a rubric. Exact-answer tasks can be scored automatically when the answer format is constrained. Open-ended answers often require a human rubric that distinguishes correctness, completeness, and unsupported claims. If an AI judge is used, measure its agreement with human reviewers and inspect where it fails. A fluent answer can receive a high stylistic score while citing the wrong source.
+Separate quality dimensions. Exact extraction may need field accuracy and appropriate abstention; source-grounded answers need support for each material claim; a code change needs tests and review of the diff. Include latency, cost, and human correction time if these influence the actual deployment choice. NIST stresses that validity, reliability, and accuracy measurements should use realistic test sets and consider harms from particular failures (Tabassi, 2023).
 
-## Compare systems fairly
+Write the scoring rule so another reviewer can apply it. An exact string metric works for some constrained outputs, but open-ended work may require a rubric for factual support, completeness, and unacceptable errors. If a model grades another model, compare that judge's decisions with human judgments on a sample and inspect disagreement. A fluent or verbose answer should not receive credit for a claim unsupported by its cited passage.
 
-Record model revision, prompt, temperature or sampling settings, tool access, retrieval corpus, quantization, context limit, and serving endpoint. Two systems cannot be fairly compared if one has web access and the other does not unless tool access is part of the question being tested. Report denominators and error categories, not only a single average. A 95% success rate across 20 cases represents one failure and substantial uncertainty; it does not establish reliability for a high-impact process.
+## Construct Cases That Represent Use and Misuse
 
-Measure operational performance alongside quality: latency, throughput, cost per completed task, human correction time, and resource use. For an agent, record tool-call count, retries, side effects, and interventions. A model that answers faster but repeatedly needs a human to correct citations may increase total work.
+Build a development set for iteration and a held-out set for a release decision. Include routine cases, difficult cases, ambiguous inputs, out-of-scope requests, and cases where asking for more information is correct. Preserve the characteristics that make a task hard while respecting data rights and privacy. Recent, time-sensitive material should be separated from examples likely to have been seen during model development.
 
-## Release and monitoring
+Each case needs an input, expected result or rubric, and a reason it belongs in the suite. Tag failure modes such as wrong entity, stale source, unsupported claim, unauthorized retrieval, or incorrect tool action. Keep these tags separate from the model output so an evaluator does not silently change the answer key after seeing a candidate. A held-out set ceases to be a clean release check if it becomes the repeated target of prompt tuning.
 
-Define a gate that includes task quality and unacceptable failure types. Run the same suite after changing weights, runtime, prompt, retrieval, tools, or access rules. Preserve cases from prior incidents as regressions. In production, monitor outcomes and user corrections while respecting privacy and retention policy. A distribution shift can invalidate a prior score. When performance degrades, compare source data, input patterns, and configuration before assuming the base model is at fault (NIST, 2023, 2024).
+Consider a hypothetical invoice extraction service. Use a fixed set of authorized invoices with varied layouts, scan quality, currencies, and unreadable fields. Score total, currency, and refusal or escalation on unreadable documents separately. A model that gets most easy invoices right but fails on a consequential subset may be worse for this use than its aggregate score suggests. This is a test design, not a claim that the wiki evaluated 200 invoices or observed a failure rate.
 
-## A worked comparison
+![An evaluation set separates development, held-out release, and regression cases while tagging important error classes](../media/diagrams/ai-evaluation-cases.svg)
 
-Suppose a team compares two models for extracting invoice totals. Use the same 200 held-out invoices and the same OCR output for both. Score exact total, currency, and abstention on unreadable documents separately. Inspect failures by document type, scan quality, and language. Record processing time and human correction time. If Model B has a slightly higher exact-match score but fails on high-value invoices, the aggregate number is not the complete decision. Define how the system routes uncertain cases for review and test that route with actual users. The final report should include the examples that drove the release choice, not only the winner's average.
+*Figure 2. Case selection and error tags preserve the meaning of a release score. Credit: Wiki of Ohara Editorial, original diagram. Provenance: conceptual method informed by Tabassi (2023); no test-set statistics are depicted.*
 
-## Citation and provenance test
+## Compare Configurations and Report Denominators
 
-For every answer in a source-grounded test, record the exact document revision the system retrieved. A citation is correct only if that passage supports the associated claim. Count missing citations, citations to obsolete versions, and cases where the right source was retrieved but ignored. These categories lead to different fixes: ingestion, ranking, context presentation, or answer generation. A model that quotes a source title without the supporting passage has not passed a grounding test.
+Record the model checkpoint, prompt, sampling settings, context limit, retrieval corpus, tool access, serving endpoint, and evaluation code. Compare candidates with the same inputs and permissions unless a changed component is the explicit subject of the decision. If one system has web access and another does not, name that difference rather than attributing the result entirely to the base model. Preserve raw outputs and adjudication notes under appropriate privacy controls.
 
-## References
+Report the number of cases, outcomes by category, and uncertainty around estimates when relevant. A score derived from a small convenience sample does not support a claim of rare-failure reliability. Inspect subgroup or document-type errors that an average can hide. Include examples of failures as well as successes so readers can see whether the metric matches the task.
 
-National Institute of Standards and Technology. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)*. https://doi.org/10.6028/NIST.AI.100-1
+Measure operational outcomes with quality. Latency to first response may matter less than time to a correct completed task, including human correction. For agents, count tool calls, retries, side effects, and interventions. For retrieval systems, separate candidate retrieval from answer generation: a correct source omitted from the candidate set is a different defect from a retrieved source ignored by the model.
 
-National Institute of Standards and Technology. (2024). *Artificial intelligence risk management framework: Generative artificial intelligence profile* (NIST AI 600-1). https://doi.org/10.6028/NIST.AI.600-1
+## Test Grounding, Authorization, and Agent Recovery
 
-[← Index](../README.md) · [Advanced concepts →](advanced-concepts.md)
+For every source-grounded answer, record the exact document revision retrieved. A citation should support the specific claim attached to it; a plausible title or relevant-looking source is insufficient. Count missing, stale, and unsupported citations separately. These categories suggest different repairs in ingestion, ranking, context presentation, and response generation.
+
+Agent evaluation must cover the action sequence, not only the final message. Test whether the agent stays within tool permissions, pauses for required approval, stops at budget or completion, and recovers from a tool error. Include a case where tool output contains untrusted instructions and check that the application does not promote them into policy. The system's authorization controls should be evaluated independently of what the model says it intended to do.
+
+NIST's generative AI profile addresses provenance and lifecycle risks that a narrow accuracy test may miss (Autio et al., 2024). Log which input, retrieved passage, tool result, and policy decision led to a consequential output. That trace can aid review, but collecting it raises privacy and retention questions. Define what is stored, who may inspect it, and when it is deleted before a production rollout.
+
+![A source-grounded agent evaluation traces retrieved revision, authorized tool calls, response claims, and recovery decisions](../media/diagrams/ai-evaluation-trace.svg)
+
+*Figure 3. A complete task trace helps distinguish retrieval, authorization, and generation failures. Credit: Wiki of Ohara Editorial, original diagram. Provenance: original evaluation workflow informed by Autio et al. (2024); no agent trace was collected.*
+
+## Gate Release and Watch for Distribution Change
+
+Define a release gate with minimum task quality and unacceptable error classes. Run the same suite after changes to weights, runtime, prompt, retrieval data, tools, or access rules. Keep prior incidents as regression cases with a record of why they matter. A pass under one configuration does not cover a later change to the corpus or authorization policy.
+
+After release, monitor observed outcomes, user corrections, abstentions, and operational failures while respecting privacy and retention rules. A new document type or user population can shift the task distribution and weaken an older score. Compare input patterns, source revisions, and configuration before attributing a decline to the model itself. A monitoring dashboard is evidence only if its sampled events and definitions are understood.
+
+Use [model evaluation practice](../articles/model-evaluation-practice.md) for a detailed protocol and [AI threat modeling](../articles/ai-threat-modeling.md) for attacker-driven cases. The [advanced AI concepts](advanced-concepts.md) article explains how a baseline supports technique selection. This page focuses on the decision and evidence needed to accept a change. No release gate, live monitoring, or independent scoring review was executed here.
+
+## What's Next?
+
+Choose one real decision and write its acceptance rule before running a candidate. Assemble routine, hard, ambiguous, and unacceptable-failure cases with explicit scoring instructions. Freeze a held-out set, record the full configuration, and report results by error type as well as overall score.
+
+Then test a source or tool boundary and define how the result will be monitored after release. The cited NIST publications and internal links were checked for this revision, but the protocol was not applied to a live model or agent. Independent evaluation design review and observed deployment results remain pending.
+
+## Related Articles
+
+- [Model evaluation practice](../articles/model-evaluation-practice.md) — detailed measurement protocol.
+- [AI threat modeling](../articles/ai-threat-modeling.md) — attacker-influenced cases and trust boundaries.
+- [Advanced AI concepts](advanced-concepts.md) — selecting techniques against a baseline.
+
+## Sources and References
+
+Autio, C., Schwartz, R., Dunietz, J., Jain, S., Stanley, M., Tabassi, E., Hall, P., & Roberts, K. (2024). *Artificial intelligence risk management framework: Generative artificial intelligence profile* (NIST AI 600-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.600-1
+
+Tabassi, E. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)* (NIST AI 100-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1
+
+## About the Author
+
+Wiki of Ohara Editorial prepared this researched draft from the cited NIST publications. No individual author, credential, or independent reviewer is asserted. Independent evaluation review remains pending.
