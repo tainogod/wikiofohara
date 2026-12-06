@@ -2,7 +2,7 @@
 
 *ICMPv6 messages let hosts find routers and resolve nearby addresses, while cache state and unauthenticated links create operational and security limits.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T00:27:15-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T00:29:45-08:00**
 
 ![IPv6 host uses router solicitation and advertisement for on-link information, then neighbor solicitation and advertisement for a local peer](../media/diagrams/ipv6-neighbor-discovery-feature.svg)
 

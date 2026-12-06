@@ -45,8 +45,8 @@
       "provenance": "editorial interpretation of RFC 4861 security considerations; no attack was reproduced."
     }
   ],
-  "publication_iso": "2026-12-06T00:27:15-08:00",
-  "publication_evidence": "Editorial timestamp assigned before publication; verify Git commit time before counting.",
+  "publication_iso": "2026-12-06T00:29:45-08:00",
+  "publication_evidence": "Git publication commit b26321f65253075381c7a700410ed56719dcc866 author timestamp in America/Los_Angeles",
   "word_count": 1588,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-06",

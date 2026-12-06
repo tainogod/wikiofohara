@@ -2,7 +2,7 @@
 
 *Namespaces change what a process can see, control groups govern resource use, and capabilities and system calls define additional security boundaries.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T00:27:15-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T00:29:45-08:00**
 
 ![A process sits inside namespace views, cgroup limits, capability scope, and a shared Linux kernel](../media/diagrams/linux-process-isolation-feature.svg)
 
