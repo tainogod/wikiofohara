@@ -1,0 +1,65 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Input Validation at Trust Boundaries",
+  "meta_description": "Define input contracts for type, size, and meaning, then test parsing and normalization while keeping authorization, SQL binding, and output encoding separate.",
+  "slug": "input-validation",
+  "primary_keyword": "input validation",
+  "secondary_keywords": [
+    "trust boundary",
+    "schema validation",
+    "allowlist validation",
+    "normalization",
+    "validation tests"
+  ],
+  "category": "web security",
+  "tags": [
+    "input validation",
+    "security",
+    "parsing",
+    "normalization",
+    "authorization",
+    "web",
+    "testing"
+  ],
+  "excerpt": "Input validation enforces an accepted data contract at a trust boundary. This article explains how to define types, ranges, and relationships, then parse and normalize consistently. It separates validation from SQL parameter binding, browser output encoding, and authorization, and proposes practical boundary tests without reporting application results.",
+  "social_copy": "A valid value can still be unauthorized or unsafe at its output sink. Trace type, meaning, identity, and final use as separate checks.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/input-validation-feature.svg",
+      "description": "input-validation-feature",
+      "alt": "Untrusted input crosses parsing, semantic validation, authorization, and safe-use gates before a side effect",
+      "caption": "Validation is one gate in a broader trust-boundary decision",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of the OWASP Input Validation Cheat Sheet; no application test is depicted."
+    },
+    {
+      "filename": "media/diagrams/input-validation-contract.svg",
+      "description": "input-validation-contract",
+      "alt": "Validation matrix separates type, size, allowed value, relationship, and authorization checks",
+      "caption": "A useful input contract has several independent properties",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "original decision matrix based on OWASP Foundation (n.d.); values are illustrative."
+    },
+    {
+      "filename": "media/diagrams/input-validation-tests.svg",
+      "description": "input-validation-tests",
+      "alt": "Boundary test grid shows ordinary, limit, malformed, canonicalization, and permission cases",
+      "caption": "Test cases should distinguish malformed values from unauthorized actions",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial test design from OWASP guidance; tests are proposed, not executed."
+    }
+  ],
+  "publication_iso": "2026-12-06T00:15:11-08:00",
+  "publication_evidence": "Editorial publication timestamp assigned for this new article; verify main commit before counting.",
+  "word_count": 1601,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata fields, SVG XML and 16:9 featured viewBox, and repository checks passed locally. No live system, model, capture, or benchmark test was performed unless specifically described in article.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No real application tested",
+    "No independent visual review"
+  ]
+}

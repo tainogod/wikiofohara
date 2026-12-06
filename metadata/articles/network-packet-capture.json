@@ -1,0 +1,65 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Network Packet Capture: Visibility and Evidence",
+  "meta_description": "Plan defensible packet capture by documenting sensor placement, filters, timestamps, packet loss, file integrity, and sensitive-data handling before analysis.",
+  "slug": "network-packet-capture",
+  "primary_keyword": "network packet capture",
+  "secondary_keywords": [
+    "packet capture evidence",
+    "capture filter",
+    "packet timestamp",
+    "packet loss",
+    "sensor placement"
+  ],
+  "category": "networking",
+  "tags": [
+    "networking",
+    "packet capture",
+    "forensics",
+    "Wireshark",
+    "timestamps",
+    "sensors",
+    "privacy"
+  ],
+  "excerpt": "Packet capture records only traffic visible to a selected observation point. This entry explains interface choice, capture and display filters, timestamp uncertainty, packet loss, and evidence handling. It proposes a sensor preflight and corroboration steps without claiming that any network was captured or that a missing packet proves network absence.",
+  "social_copy": "A packet missing from a file might never have reached the sensor, been filtered, or been dropped. Record vantage, filter, clock, and sensor health first.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/network-packet-capture-feature.svg",
+      "description": "network-packet-capture-feature",
+      "alt": "Traffic reaches an observation point, passes a capture filter and buffer, and is written with timestamps into a protected file",
+      "caption": "Captured packets are a subset of traffic at a chosen observation point",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "synthesized from the Wireshark User's Guide; arrows are conceptual, not a measured packet path."
+    },
+    {
+      "filename": "media/diagrams/network-packet-capture-scope.svg",
+      "description": "network-packet-capture-scope",
+      "alt": "Capture scope table distinguishes observation point, capture filter, display filter, and file retention",
+      "caption": "Four capture choices constrain different parts of the evidence",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "conceptual matrix based on Wireshark (n.d.-a, n.d.-b); no real interface configuration is shown."
+    },
+    {
+      "filename": "media/diagrams/network-packet-capture-evidence.svg",
+      "description": "network-packet-capture-evidence",
+      "alt": "Evidence checklist separates observed packets, sensor health, clock quality, and corroborating logs",
+      "caption": "A capture supports a claim only within documented sensor limits",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial checklist grounded in Wireshark documentation; no packet loss or clock accuracy was measured."
+    }
+  ],
+  "publication_iso": "2026-12-06T00:15:11-08:00",
+  "publication_evidence": "Editorial publication timestamp assigned for this new article; verify main commit before counting.",
+  "word_count": 1616,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata fields, SVG XML and 16:9 featured viewBox, and repository checks passed locally. No live system, model, capture, or benchmark test was performed unless specifically described in article.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live sensor test",
+    "No independent visual review"
+  ]
+}

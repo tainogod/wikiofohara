@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-12-03 08:05 UTC
+> **Last updated:** 2026-12-06 00:15 PST
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -35,12 +35,14 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Qwen3](../articles/qwen3-model-family.md) — model profile
 - [Gemma 3](../articles/gemma-3-model-family.md) — model profile
 - [Phi-4](../articles/phi-4-model-family.md) — model profile
+- [Llama 4 Scout and Maverick](../articles/llama-4-model-family.md) — model profile
 - [Transformer architecture](../articles/transformer-architecture.md) — article
 - [Low-rank adaptation](../articles/low-rank-adaptation.md) — article
 - [Model quantization](../articles/model-quantization.md) — article
 - [Reinforcement learning from human feedback](../articles/reinforcement-learning-from-human-feedback.md) — article
 - [Retrieval-augmented generation](../articles/retrieval-augmented-generation.md) — article
 - [RAG citation grounding](../articles/rag-citation-grounding.md) — researched article
+- [Retrieval reranking](../articles/retrieval-reranking.md) — researched article
 
 - [AI foundations](../ai/foundations.md) — subject article
 - [Machine learning](../ai/machine-learning.md) — subject article
@@ -79,6 +81,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [DNSSEC validation](../articles/dnssec-validation.md) — article
 - [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) — researched article
 - [NTP and secure time](../articles/ntp-and-secure-time.md) — researched article
+- [Network packet capture](../articles/network-packet-capture.md) — researched article
+- [Cloud IAM policy evaluation](../articles/cloud-iam-policy-evaluation.md) — researched article
 - [TLS 1.3 handshake](../articles/tls-1-3-handshake.md) — researched article
 - [Container image provenance](../articles/container-image-provenance.md) — researched article
 - [SLSA provenance](../articles/slsa-provenance.md) — researched article
@@ -97,6 +101,9 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 ## Security engineering
 
 - [Password hashing](../articles/password-hashing.md) — researched article
+- [Input validation](../articles/input-validation.md) — researched article
+- [Git commit signing](../articles/git-commit-signing.md) — researched article
+- [Vulnerability management lifecycle](../articles/vulnerability-management-lifecycle.md) — researched article
 - [Software bill of materials](../articles/software-bill-of-materials.md) — researched article
 - [Incident evidence preservation](../articles/incident-evidence-preservation.md) — researched article
 - [Cryptographic key rotation](../articles/key-rotation.md) — researched article

@@ -1,0 +1,65 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Git Commit Signing: Proof and Limits",
+  "meta_description": "Learn what a Git commit signature verifies, how GitHub evaluates GPG, SSH, and S/MIME signatures, and why review and build provenance remain necessary.",
+  "slug": "git-commit-signing",
+  "primary_keyword": "Git commit signing",
+  "secondary_keywords": [
+    "signed commits",
+    "SSH signing",
+    "GPG signing",
+    "commit verification",
+    "repository provenance"
+  ],
+  "category": "development",
+  "tags": [
+    "Git",
+    "commit signing",
+    "provenance",
+    "GitHub",
+    "SSH",
+    "GPG",
+    "review"
+  ],
+  "excerpt": "A Git commit signature binds a key to a specific commit object. This article separates cryptographic validity from key ownership, contributor authority, code review, and build provenance. It explains signing methods, merge behavior, rotation, and verification evidence without claiming that a live key or commit was tested.",
+  "social_copy": "A verified commit badge says a signature checked for one object. It does not prove the code was reviewed or that a release contains the same bytes.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/git-commit-signing-feature.svg",
+      "description": "git-commit-signing-feature",
+      "alt": "A signer creates a commit and signature, a verifier checks bytes and key, then policy decides whether the result is trusted",
+      "caption": "Cryptographic verification and organizational trust are different decisions",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "synthesized from Git and GitHub documentation; no private key or real signature is represented."
+    },
+    {
+      "filename": "media/diagrams/git-commit-signing-trust.svg",
+      "description": "git-commit-signing-trust",
+      "alt": "Trust table separates signature validity, key ownership, contributor authority, and code review",
+      "caption": "A valid signature answers only one part of a release-trust question",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial interpretation of GitHub's verification documentation; statuses are illustrative."
+    },
+    {
+      "filename": "media/diagrams/git-commit-signing-release.svg",
+      "description": "git-commit-signing-release",
+      "alt": "Verification workflow follows branch head, signed commit, review, build, and artifact digest",
+      "caption": "Provenance must connect the signed commit to the delivered artifact",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of Git and GitHub documentation; the workflow is proposed, not tested here."
+    }
+  ],
+  "publication_iso": "2026-12-06T00:15:11-08:00",
+  "publication_evidence": "Editorial publication timestamp assigned for this new article; verify main commit before counting.",
+  "word_count": 1665,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata fields, SVG XML and 16:9 featured viewBox, and repository checks passed locally. No live system, model, capture, or benchmark test was performed unless specifically described in article.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No real signing workflow tested",
+    "No independent visual review"
+  ]
+}

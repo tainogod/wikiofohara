@@ -1,0 +1,65 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Llama 4 Scout and Maverick: Architecture and Limits",
+  "meta_description": "Compare Llama 4 Scout and Maverick specifications, expert routing, multimodal inputs, deployment limits, licensing, and practical evaluation checks.",
+  "slug": "llama-4-model-family",
+  "primary_keyword": "Llama 4 model family",
+  "secondary_keywords": [
+    "Llama 4 Scout",
+    "Llama 4 Maverick",
+    "mixture of experts",
+    "multimodal models",
+    "Llama 4 deployment"
+  ],
+  "category": "AI models",
+  "tags": [
+    "Llama 4",
+    "Scout",
+    "Maverick",
+    "models",
+    "multimodal",
+    "mixture of experts",
+    "evaluation"
+  ],
+  "excerpt": "Meta released Llama 4 Scout and Maverick as distinct multimodal mixture-of-experts models. This entry separates active from total parameters, compares documented branches, and explains why context claims and publisher benchmarks need task-specific validation. It proposes artifact, runtime, quality, and authorization checks without claiming a local benchmark.",
+  "social_copy": "Scout and Maverick both activate about 17B parameters, but their total weights and expert counts differ. Read the model cards before sizing a deployment.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/llama-4-family-feature.svg",
+      "description": "feature",
+      "alt": "Two Llama 4 branches diverge from a shared multimodal mixture-of-experts design into different expert and context budgets",
+      "caption": "Scout and Maverick share a family design but have different resource and context envelopes",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "synthesized from Meta's Llama 4 announcement and official model cards; proportions are schematic, not measured memory use."
+    },
+    {
+      "filename": "media/diagrams/llama-4-family-variants.svg",
+      "description": "variants",
+      "alt": "Comparison matrix shows Scout and Maverick active weights, total weights, expert counts, and the distinction between context claim and tested task",
+      "caption": "Published specifications have different meanings for inference planning",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Meta (2025) and the official Scout and Maverick cards; the figure does not claim measured throughput."
+    },
+    {
+      "filename": "media/diagrams/llama-4-family-gates.svg",
+      "description": "gates",
+      "alt": "Deployment gate separates artifact provenance, runtime capacity, task quality, and independent action authorization",
+      "caption": "Four independent gates govern a Llama 4 deployment decision",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of Meta's model documentation and the wiki's agent security controls; no gate is reported as passed."
+    }
+  ],
+  "publication_iso": "2026-12-06T00:15:11-08:00",
+  "publication_evidence": "Editorial publication timestamp assigned for this new article; verify main commit before counting.",
+  "word_count": 1713,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata fields, SVG XML and 16:9 featured viewBox, and repository checks passed locally. No live system, model, capture, or benchmark test was performed unless specifically described in article.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No local inference or performance measurement",
+    "No independent visual review"
+  ]
+}
