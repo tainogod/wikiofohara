@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Conversational development</title>
+<desc id="desc">Keep a human decision after each result. Intent Small user outcome, Proposal Assistant changes, Observe Run and inspect, Decide Accept or revise</desc>
+<rect width="1600" height="900" fill="#18242b"/>
+<text x="90" y="160" font-family="Arial,sans-serif" font-size="65" fill="#ffffff">Conversational development</text>
+<text x="90" y="225" font-family="Arial,sans-serif" font-size="32" fill="#d5e9e9">Keep a human decision after each result</text>
+<rect x="90" y="340" width="335" height="250" rx="22" fill="#315561" stroke="#8bd8d8" stroke-width="3"/>
+<text x="115" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Intent</text>
+<text x="115" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e5f1f1">Small user outcome</text>
+<path d="M 430 465 L 455 465" stroke="#8bd8d8" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="465" y="340" width="335" height="250" rx="22" fill="#315561" stroke="#8bd8d8" stroke-width="3"/>
+<text x="490" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Proposal</text>
+<text x="490" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e5f1f1">Assistant changes</text>
+<path d="M 805 465 L 830 465" stroke="#8bd8d8" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="840" y="340" width="335" height="250" rx="22" fill="#315561" stroke="#8bd8d8" stroke-width="3"/>
+<text x="865" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Observe</text>
+<text x="865" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e5f1f1">Run and inspect</text>
+<path d="M 1180 465 L 1205 465" stroke="#8bd8d8" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1215" y="340" width="335" height="250" rx="22" fill="#315561" stroke="#8bd8d8" stroke-width="3"/>
+<text x="1240" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Decide</text>
+<text x="1240" y="485" font-family="Arial,sans-serif" font-size="25" fill="#e5f1f1">Accept or revise</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#8bd8d8"/></marker></defs>
+<text x="90" y="760" font-family="Arial,sans-serif" font-size="24" fill="#c1d7d7">Original editorial schematic • no development result measured</text></svg>

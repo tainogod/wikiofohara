@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "What Vibe Coding Means for AI Assisted Development",
+  "meta_description": "Understand conversational software development, coding client permissions, common AI-generated code failures, evidence, and the path from prototype to release.",
+  "slug": "what-is-vibe-coding",
+  "primary_keyword": "vibe coding",
+  "secondary_keywords": [
+    "AI assisted software development",
+    "coding agent permissions",
+    "AI code review",
+    "conversational programming",
+    "vibe coding security"
+  ],
+  "category": "vibe coding and practice",
+  "tags": [
+    "vibe coding",
+    "AI coding",
+    "agents",
+    "security",
+    "testing",
+    "Git",
+    "software development"
+  ],
+  "excerpt": "Vibe coding uses conversation to steer software creation, but the assistant\u2019s proposal is not proof of working software. This guide explains the method, the difference between model and client capabilities, common failure modes, a reviewable working loop, and the checks needed before sharing a prototype. It asserts no measured productivity gain.",
+  "social_copy": "Vibe coding can make iteration fast. Keep each change small, inspect the diff, run the user path, and check the coding client\u2019s actual permissions before release.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/vibe-coding-feature.svg",
+      "description": "conversational development loop"
+    },
+    {
+      "filename": "media/diagrams/vibe-coding-boundaries.svg",
+      "description": "coding client capability boundaries"
+    },
+    {
+      "filename": "media/diagrams/vibe-coding-evidence.svg",
+      "description": "project evidence map"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of docs/what-is-vibe-coding.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1796,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked OWASP Secure Coding with AI guidance, Git Project commit documentation, GitHub responsible-use documentation, and NIST AI 600-1. Structure, relative links, SVG XML, metadata, and repository checks performed locally. No live coding assistant or productivity/security experiment.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent development or visual review",
+    "No live coding assistant experiment",
+    "No measured productivity, quality, or security effect"
+  ]
+}
