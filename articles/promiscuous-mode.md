@@ -2,7 +2,7 @@
 
 *A capture interface can accept more frames delivered to its port, but switched topology, radio mode, drivers, and offload still constrain visibility.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T12:16:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T12:17:09-08:00**
 
 ![A switch forwards host traffic to the intended port while a promiscuous capture interface sees only frames delivered to its own port](../media/diagrams/promiscuous-mode-feature.svg)
 

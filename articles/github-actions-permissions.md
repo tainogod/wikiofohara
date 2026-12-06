@@ -2,7 +2,7 @@
 
 *Workflow token access depends on repository settings, event context, and YAML declarations; each job should receive only the rights its actual operations require.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T12:16:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T12:17:09-08:00**
 
 ![A GitHub Actions workflow divides read-only validation from a narrowly scoped publishing job, with a boundary for untrusted pull requests](../media/diagrams/github-actions-permissions-feature.svg)
 

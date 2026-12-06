@@ -2,7 +2,7 @@
 
 *The 24 billion parameter family spans text and vision releases; versioned cards, artifact provenance, and measured workload behavior determine deployment fit.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T12:16:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T12:17:09-08:00**
 
 ![A timeline connects Mistral Small 3.0, 3.1, and 3.2 while distinguishing text capability, vision, and context length](../media/diagrams/mistral-small-3-feature.svg)
 

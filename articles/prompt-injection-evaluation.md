@@ -2,7 +2,7 @@
 
 *A useful test measures whether untrusted content changes an application's authorized behavior, while preserving benign task performance and recording uncertainty.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T12:16:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T12:17:09-08:00**
 
 ![A test harness places adversarial content in a lower-trust source and checks model response, tool proposals, and host authorization](../media/diagrams/prompt-injection-evaluation-feature.svg)
 

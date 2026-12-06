@@ -2,7 +2,7 @@
 
 *IPv4 ARP and IPv6 Neighbor Discovery bind network addresses to link-layer neighbors; false bindings can redirect or disrupt traffic on a local link.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T12:16:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T12:17:09-08:00**
 
 ![An endpoint accepts a false local address binding and sends traffic toward the wrong link-layer device](../media/diagrams/arp-neighbor-poisoning-feature.svg)
 

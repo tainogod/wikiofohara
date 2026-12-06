@@ -2,7 +2,7 @@
 
 *Provider and customer duties move with the service model, but data classification, identity decisions, and application configuration still require named owners.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T12:16:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T12:17:09-08:00**
 
 ![A layered cloud stack assigns provider and customer responsibilities differently for virtual machines, managed platforms, and software services](../media/diagrams/cloud-shared-responsibility-feature.svg)
 

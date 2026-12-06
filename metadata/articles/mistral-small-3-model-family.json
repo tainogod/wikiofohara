@@ -50,8 +50,8 @@
       "provenance": "editorial synthesis of Mistral model documentation and the wiki's model evaluation and agent permission articles; gates are proposed checks, not completed tests."
     }
   ],
-  "publication_iso": "2026-12-06T12:16:00-08:00",
-  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "publication_iso": "2026-12-06T12:17:09-08:00",
+  "publication_evidence": "First publication commit 79ffe7a394cd1015d0511816f8e0dd68e7a12c51 author timestamp in America/Los_Angeles",
   "word_count": 1794,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-06",
@@ -63,7 +63,7 @@
     "https://docs.mistral.ai/models/model-cards/mistral-small-3-2-25-06",
     "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
   ],
-  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata, SVG XML and 16:9 featured viewBox, and repository checks to be run before publication. No live system or benchmark test was performed.",
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata fields, SVG XML and 16:9 featured viewBox, and full repository check passed locally. No live system, model, or benchmark test was performed.",
   "independent_review": "pending",
   "article_status": "researched draft",
   "remaining_gaps": [

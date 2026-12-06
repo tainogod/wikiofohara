@@ -2,7 +2,7 @@
 
 *The browser carries a short-lived code, while the client exchanges it for tokens; PKCE and exact redirects protect the handoff.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T12:16:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T12:17:09-08:00**
 
 ![A browser moves from client to authorization server and back with a code, while the client exchanges it on a separate token channel](../media/diagrams/oauth-code-flow-feature.svg)
 
