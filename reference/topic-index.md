@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-12-06 00:19 PST
+> **Last updated:** 2026-12-06 00:28 PST
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -82,6 +82,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) — researched article
 - [NTP and secure time](../articles/ntp-and-secure-time.md) — researched article
 - [Network packet capture](../articles/network-packet-capture.md) — researched article
+- [IPv6 neighbor discovery](../articles/ipv6-neighbor-discovery.md) — researched article
+- [Linux process isolation](../articles/linux-process-isolation.md) — researched article
 - [Cloud IAM policy evaluation](../articles/cloud-iam-policy-evaluation.md) — researched article
 - [TLS 1.3 handshake](../articles/tls-1-3-handshake.md) — researched article
 - [Container image provenance](../articles/container-image-provenance.md) — researched article

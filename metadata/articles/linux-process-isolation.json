@@ -1,0 +1,61 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Linux Process Isolation: Namespaces and Cgroups",
+  "meta_description": "Distinguish Linux namespace views, cgroup resource limits, user and capability scope, shared-kernel risks, and practical verification for workloads.",
+  "slug": "linux-process-isolation",
+  "primary_keyword": "Linux process isolation",
+  "secondary_keywords": [
+    "Linux namespaces",
+    "cgroups v2",
+    "user namespace",
+    "container isolation",
+    "Linux capabilities"
+  ],
+  "category": "systems",
+  "tags": [
+    "Linux",
+    "namespaces",
+    "cgroups",
+    "containers",
+    "capabilities",
+    "security"
+  ],
+  "excerpt": "Linux process isolation combines mechanisms with different jobs. Namespaces change what a process sees; cgroups govern resource use; capabilities and other policies restrict authority. This article explains how these controls compose, where host mounts and privileges undermine them, and how to verify a workload without claiming a live container test.",
+  "social_copy": "A private PID view is not a memory limit, and a cgroup is not a filesystem boundary. Inspect the controls that actually govern a workload.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/linux-process-isolation-feature.svg",
+      "alt": "A process sits inside namespace views, cgroup limits, capability scope, and a shared Linux kernel",
+      "caption": "Isolation controls address different questions while processes share a kernel",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "synthesized from Linux manual pages and kernel cgroup v2 documentation; not a tested container configuration."
+    },
+    {
+      "filename": "media/diagrams/linux-process-isolation-controls.svg",
+      "alt": "Comparison matrix pairs namespace examples with the views they isolate and cgroup controllers with the resources they govern",
+      "caption": "Visibility and resource consumption are separate control planes",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Linux namespaces(7) and kernel cgroup v2 documentation; examples are conceptual."
+    },
+    {
+      "filename": "media/diagrams/linux-process-isolation-review.svg",
+      "alt": "Boundary review asks what a workload sees, consumes, can call, and can reach on the host",
+      "caption": "A four-part review exposes gaps hidden by the word container",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial checklist based on Linux and Docker primary documentation; no workload was assessed."
+    }
+  ],
+  "publication_iso": "2026-12-06T00:27:15-08:00",
+  "publication_evidence": "Editorial timestamp assigned before publication; verify Git commit time before counting.",
+  "word_count": 1645,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "technical_check": "Primary RFC/Linux documentation inspected 2026-12-06; article structure, internal links, metadata, SVG XML and 16:9 featured viewBox, and repository checks passed locally. No live network or container test was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system test",
+    "No independent visual review"
+  ]
+}

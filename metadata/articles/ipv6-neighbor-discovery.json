@@ -1,0 +1,61 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "IPv6 Neighbor Discovery: Routers and Neighbors",
+  "meta_description": "Learn how IPv6 hosts discover routers, resolve local neighbors, track reachability, detect duplicate addresses, and check suspicious local-link messages.",
+  "slug": "ipv6-neighbor-discovery",
+  "primary_keyword": "IPv6 neighbor discovery",
+  "secondary_keywords": [
+    "router advertisement",
+    "neighbor solicitation",
+    "neighbor cache",
+    "duplicate address detection",
+    "IPv6 ICMPv6"
+  ],
+  "category": "networking",
+  "tags": [
+    "IPv6",
+    "networking",
+    "neighbor discovery",
+    "router advertisement",
+    "ICMPv6",
+    "security"
+  ],
+  "excerpt": "IPv6 Neighbor Discovery connects hosts to routers and local peers through ICMPv6 messages. This article separates router discovery, address resolution, reachability, and Duplicate Address Detection, then explains cache states and security limits. It proposes a capture-based troubleshooting path without reporting a live network test.",
+  "social_copy": "Router Advertisements and Neighbor Advertisements answer different questions. Check the host route and neighbor cache alongside the packets.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ipv6-neighbor-discovery-feature.svg",
+      "alt": "IPv6 host uses router solicitation and advertisement for on-link information, then neighbor solicitation and advertisement for a local peer",
+      "caption": "Router discovery and neighbor resolution are related but distinct exchanges",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "original schematic based on RFC 4861; addresses and participants are illustrative."
+    },
+    {
+      "filename": "media/diagrams/ipv6-neighbor-discovery-messages.svg",
+      "alt": "Message matrix separates router solicitation, router advertisement, neighbor solicitation, and neighbor advertisement",
+      "caption": "Four core messages answer different local-link questions",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "condensed from RFC 4861; optional fields and timing rules are omitted."
+    },
+    {
+      "filename": "media/diagrams/ipv6-neighbor-discovery-triage.svg",
+      "alt": "Defensive triage checks router source, prefix, neighbor-cache change, and independent host state",
+      "caption": "A proposed triage path separates suspicious messages from confirmed host impact",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial interpretation of RFC 4861 security considerations; no attack was reproduced."
+    }
+  ],
+  "publication_iso": "2026-12-06T00:27:15-08:00",
+  "publication_evidence": "Editorial timestamp assigned before publication; verify Git commit time before counting.",
+  "word_count": 1588,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "technical_check": "Primary RFC/Linux documentation inspected 2026-12-06; article structure, internal links, metadata, SVG XML and 16:9 featured viewBox, and repository checks passed locally. No live network or container test was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system test",
+    "No independent visual review"
+  ]
+}
