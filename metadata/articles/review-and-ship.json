@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Review and Ship AI Assisted Software with Evidence",
+  "meta_description": "Inspect AI-assisted code changes, run functional and security checks, verify the deployed artifact, and report actual release evidence and gaps.",
+  "slug": "review-and-ship",
+  "primary_keyword": "AI assisted code review",
+  "secondary_keywords": [
+    "software release evidence",
+    "AI code security review",
+    "deployment verification",
+    "Git diff review",
+    "release rollback"
+  ],
+  "category": "vibe coding and practice",
+  "tags": [
+    "AI coding",
+    "review",
+    "testing",
+    "security",
+    "release",
+    "Git",
+    "deployment"
+  ],
+  "excerpt": "A passing build is not a complete release review. This guide follows an AI-assisted change from repository diff through user behavior, failure tests, dependency and permission checks, deployed artifact verification, and honest communication. Its task-tracker example is illustrative; no production release was performed for this article.",
+  "social_copy": "Review the actual diff, test the user path and failure cases, inspect data and tool boundaries, then verify the exact artifact users receive. Record what remains untested.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/review-ship-feature.svg",
+      "description": "release evidence chain"
+    },
+    {
+      "filename": "media/diagrams/review-ship-tests.svg",
+      "description": "test to claim matrix"
+    },
+    {
+      "filename": "media/diagrams/review-ship-release.svg",
+      "description": "deployed artifact boundary"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of docs/review-and-ship.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1746,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked NIST SP 800-218 final, OWASP Secure Coding with AI cheat sheet, Git diff documentation, and GitHub pull-request review documentation. Structure, relative links, SVG XML, metadata, and repository checks performed locally. No full application, human code review, or deployment test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent code or visual review",
+    "No actual application or release test",
+    "No observed production behavior"
+  ]
+}
