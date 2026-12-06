@@ -1,0 +1,74 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Mistral Small 3: Versions, Vision, and Context",
+  "meta_description": "Compare Mistral Small 3.0, 3.1, and 3.2 specifications, model artifacts, vision support, context limits, and practical deployment evaluation checks.",
+  "slug": "mistral-small-3-model-family",
+  "primary_keyword": "mistral small 3 model family",
+  "secondary_keywords": [
+    "3.0: text, 32K",
+    "3.1: vision, 128K",
+    "3.2: updated vision",
+    "Artifact revision",
+    "3.0: text"
+  ],
+  "category": "AI models",
+  "tags": [
+    "mistral small 3 model family",
+    "3.0: text, 32K",
+    "3.1: vision, 128K",
+    "3.2: updated vision",
+    "Artifact revision",
+    "3.0: text",
+    "3.1: multimodal",
+    "3.2: multimodal"
+  ],
+  "excerpt": "Mistral Small 3 names a family of 24-billion-parameter dense language models, not one immutable checkpoint. Mistral released 3.0 in January 2025, 3.1 in March, and 3.2 in June, with distinct API identifiers and downloadable artifacts (Mistral AI, 2025a, 2025b, 2025c). This entry covers those branches and the practical consequences of choosing among them.",
+  "social_copy": "Mistral Small 3 Branches Change Vision and Context Without Changing Model Size. The 24 billion parameter family spans text and vision releases; versioned cards, artifact provenance, and measured workload behavior determine deployment fit.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/mistral-small-3-feature.svg",
+      "description": "feature",
+      "alt": "A timeline connects Mistral Small 3.0, 3.1, and 3.2 while distinguishing text capability, vision, and context length",
+      "caption": "The published branches add capabilities while retaining a 24B family identity",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Mistral release notes and model documentation; dates and limits are publisher statements, not measurements."
+    },
+    {
+      "filename": "media/diagrams/mistral-small-3-variants.svg",
+      "description": "mechanism",
+      "alt": "A comparison matrix separates the 3.0 text release from 3.1 and 3.2 multimodal releases and their stated context windows",
+      "caption": "The release label changes the supported input path and stated context envelope",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Mistral's 2025 release notes and model documentation; matrix does not compare benchmark scores."
+    },
+    {
+      "filename": "media/diagrams/mistral-small-3-gates.svg",
+      "description": "decision",
+      "alt": "Four deployment gates show artifact identity, input support, workload evaluation, and action authorization as separate decisions",
+      "caption": "A family label passes none of the deployment gates by itself",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of Mistral model documentation and the wiki's model evaluation and agent permission articles; gates are proposed checks, not completed tests."
+    }
+  ],
+  "publication_iso": "2026-12-06T12:16:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1794,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "sources_checked_urls": [
+    "https://docs.mistral.ai/resources/release-notes/2025-01-30-mistral-small-3-release",
+    "https://docs.mistral.ai/resources/release-notes/2025-03-17-mistral-small-3-1-release",
+    "https://docs.mistral.ai/resources/release-notes/2025-06-20-mistral-small-3-2-release",
+    "https://docs.mistral.ai/resources/release-notes/2025-06-23-mistral-small-3-2-api-available",
+    "https://docs.mistral.ai/models/model-cards/mistral-small-3-2-25-06",
+    "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata, SVG XML and 16:9 featured viewBox, and repository checks to be run before publication. No live system or benchmark test was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or performance test",
+    "No independent visual review"
+  ]
+}

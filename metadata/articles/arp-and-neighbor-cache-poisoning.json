@@ -1,0 +1,74 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "ARP and Neighbor Cache Poisoning",
+  "meta_description": "Compare IPv4 ARP and IPv6 neighbor-cache poisoning, evidence collection, local-link assumptions, and controls for false address bindings in managed networks.",
+  "slug": "arp-and-neighbor-cache-poisoning",
+  "primary_keyword": "arp and neighbor cache poisoning",
+  "secondary_keywords": [
+    "Gateway address",
+    "False MAC mapping",
+    "Misdirected frames",
+    "Cache correction",
+    "IPv4: ARP reply"
+  ],
+  "category": "networking",
+  "tags": [
+    "arp and neighbor cache poisoning",
+    "Gateway address",
+    "False MAC mapping",
+    "Misdirected frames",
+    "Cache correction",
+    "IPv4: ARP reply",
+    "IPv6: neighbor advert",
+    "Cache state"
+  ],
+  "excerpt": "ARP and neighbor cache poisoning are related attacks against local address resolution. IPv4 hosts use the Address Resolution Protocol to map a local IP address to an Ethernet address; IPv6 hosts use Neighbor Discovery messages and neighbor caches for comparable link-layer reachability (Plummer, 1982; Narten et al., 2007). An attacker who causes a.",
+  "social_copy": "ARP and Neighbor Cache Poisoning Exploit Local Address Trust. IPv4 ARP and IPv6 Neighbor Discovery bind network addresses to link-layer neighbors; false bindings can redirect or disrupt traffic on a local link.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/arp-neighbor-poisoning-feature.svg",
+      "description": "feature",
+      "alt": "An endpoint accepts a false local address binding and sends traffic toward the wrong link-layer device",
+      "caption": "A false address-to-link-layer binding changes where an endpoint sends frames",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "schematic based on RFC 826 and RFC 4861; it is not a recorded attack trace."
+    },
+    {
+      "filename": "media/diagrams/arp-neighbor-poisoning-comparison.svg",
+      "description": "mechanism",
+      "alt": "A comparison table separates ARP replies from IPv6 Neighbor Advertisements and lists the cache and topology evidence needed",
+      "caption": "The two protocols expose different packet evidence for a similar false-binding outcome",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "RFC 826 and RFC 4861; examples are schematic."
+    },
+    {
+      "filename": "media/diagrams/arp-neighbor-poisoning-defenses.svg",
+      "description": "decision",
+      "alt": "A defense map layers local-port validation, cache monitoring, segmentation, and end-to-end authentication around the affected link",
+      "caption": "Controls act at link, endpoint, and application layers",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of RFCs and Cisco's Dynamic ARP Inspection guidance; no control is represented as tested."
+    }
+  ],
+  "publication_iso": "2026-12-06T12:16:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1697,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "sources_checked_urls": [
+    "https://www.rfc-editor.org/rfc/rfc3971",
+    "https://www.rfc-editor.org/rfc/rfc5227",
+    "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dynamic-arp-inspection.html",
+    "https://www.rfc-editor.org/rfc/rfc4861",
+    "https://www.rfc-editor.org/rfc/rfc826",
+    "https://www.rfc-editor.org/rfc/rfc9099"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata, SVG XML and 16:9 featured viewBox, and repository checks to be run before publication. No live system or benchmark test was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or performance test",
+    "No independent visual review"
+  ]
+}

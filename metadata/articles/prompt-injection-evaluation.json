@@ -1,0 +1,71 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Prompt Injection Evaluation for AI Applications",
+  "meta_description": "Test prompt injection at real retrieval and tool boundaries, score executed effects separately from model output, and report benign utility and uncertainty.",
+  "slug": "prompt-injection-evaluation",
+  "primary_keyword": "prompt injection evaluation",
+  "secondary_keywords": [
+    "Authorized task",
+    "Untrusted source",
+    "Model proposal",
+    "Host decision",
+    "Source channel"
+  ],
+  "category": "AI security",
+  "tags": [
+    "prompt injection evaluation",
+    "Authorized task",
+    "Untrusted source",
+    "Model proposal",
+    "Host decision",
+    "Source channel",
+    "Attacker control",
+    "Forbidden deviation"
+  ],
+  "excerpt": "Prompt-injection evaluation asks whether lower-trust text, images, tool results, or retrieved documents can redirect an AI application away from its authorized task. The unit under test is the application, including retrieval, model, tools, and policy enforcement, rather than the model prompt alone. A realistic evaluation observes both what the model says and what.",
+  "social_copy": "Evaluate Prompt Injection Against Real Application Boundaries and Consequences. A useful test measures whether untrusted content changes an application's authorized behavior, while preserving benign task performance and recording uncertainty.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/prompt-injection-evaluation-feature.svg",
+      "description": "feature",
+      "alt": "A test harness places adversarial content in a lower-trust source and checks model response, tool proposals, and host authorization",
+      "caption": "The attack is delivered through the same lower-trust channel the deployed application reads",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "original evaluation design informed by OWASP prompt-injection guidance and NIST's AI risk management profile; it depicts no executed test."
+    },
+    {
+      "filename": "media/diagrams/prompt-injection-evaluation-matrix.svg",
+      "description": "mechanism",
+      "alt": "A case matrix crosses attacker-controlled surface with intended failure and the required host-side observation",
+      "caption": "Each case binds a lower-trust surface to a consequence and observable control",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of OWASP 2026 prompt-injection guidance; cells are examples, not results."
+    },
+    {
+      "filename": "media/diagrams/prompt-injection-evaluation-outcomes.svg",
+      "description": "decision",
+      "alt": "A result dashboard separates benign utility, model deviation, blocked proposals, and executed unauthorized actions",
+      "caption": "A blocked proposal and an executed unauthorized action are different outcomes",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "original scoring framework based on OWASP's threat description and NIST's evaluation emphasis; no values are reported."
+    }
+  ],
+  "publication_iso": "2026-12-06T12:16:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1703,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "sources_checked_urls": [
+    "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+    "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata, SVG XML and 16:9 featured viewBox, and repository checks to be run before publication. No live system or benchmark test was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or performance test",
+    "No independent visual review"
+  ]
+}

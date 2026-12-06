@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-12-06 00:29 PST
+> **Last updated:** 2026-12-06 12:16 PST
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -36,6 +36,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Gemma 3](../articles/gemma-3-model-family.md) — model profile
 - [Phi-4](../articles/phi-4-model-family.md) — model profile
 - [Llama 4 Scout and Maverick](../articles/llama-4-model-family.md) — model profile
+- [Mistral Small 3](../articles/mistral-small-3-model-family.md) — model profile
 - [Transformer architecture](../articles/transformer-architecture.md) — article
 - [Low-rank adaptation](../articles/low-rank-adaptation.md) — article
 - [Model quantization](../articles/model-quantization.md) — article
@@ -62,6 +63,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [AI security](../security/ai-security.md) — topic hub
 - [Prompt injection](../articles/prompt-injection.md) — researched article
 - [Indirect prompt injection defenses](../articles/indirect-prompt-injection-defenses.md) — researched article
+- [Prompt injection evaluation](../articles/prompt-injection-evaluation.md) — researched article
 - [AI deployment checklist](../security/ai-deployment-checklist.md) — checklist
 - [Threat modeling](../security/threat-modeling.md) — subject article
 
@@ -82,6 +84,9 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [DHCPv4 lease lifecycle](../articles/dhcp-lease-lifecycle.md) — researched article
 - [NTP and secure time](../articles/ntp-and-secure-time.md) — researched article
 - [Network packet capture](../articles/network-packet-capture.md) — researched article
+- [Promiscuous mode](../articles/promiscuous-mode.md) — researched article
+- [ARP and neighbor cache poisoning](../articles/arp-and-neighbor-cache-poisoning.md) — researched article
+- [Cloud shared responsibility](../articles/cloud-shared-responsibility.md) — researched article
 - [IPv6 neighbor discovery](../articles/ipv6-neighbor-discovery.md) — researched article
 - [Linux process isolation](../articles/linux-process-isolation.md) — researched article
 - [Cloud IAM policy evaluation](../articles/cloud-iam-policy-evaluation.md) — researched article
@@ -105,6 +110,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Password hashing](../articles/password-hashing.md) — researched article
 - [Input validation](../articles/input-validation.md) — researched article
 - [Git commit signing](../articles/git-commit-signing.md) — researched article
+- [GitHub Actions permissions](../articles/github-actions-permissions.md) — researched article
+- [OAuth 2.0 authorization code flow](../articles/oauth-2-0-authorization-code-flow.md) — researched article
 - [Vulnerability management lifecycle](../articles/vulnerability-management-lifecycle.md) — researched article
 - [Software bill of materials](../articles/software-bill-of-materials.md) — researched article
 - [Incident evidence preservation](../articles/incident-evidence-preservation.md) — researched article

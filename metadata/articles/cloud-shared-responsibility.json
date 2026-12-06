@@ -1,0 +1,71 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Cloud Shared Responsibility by Service",
+  "meta_description": "Map provider and customer security duties for virtual machines, managed services, and AI applications, then verify each control against service evidence.",
+  "slug": "cloud-shared-responsibility",
+  "primary_keyword": "cloud shared responsibility",
+  "secondary_keywords": [
+    "Virtual machine",
+    "Managed platform",
+    "Software service",
+    "Customer data",
+    "Provider operation"
+  ],
+  "category": "cloud",
+  "tags": [
+    "cloud shared responsibility",
+    "Virtual machine",
+    "Managed platform",
+    "Software service",
+    "Customer data",
+    "Provider operation",
+    "Customer setting",
+    "Shared action"
+  ],
+  "excerpt": "Cloud shared responsibility describes how a provider and its customer divide security and operational duties for a particular service. The provider operates underlying facilities and platform components; the customer remains responsible for decisions such as data use, access grants, and many configurations. The exact boundary changes between a virtual machine, a managed database,.",
+  "social_copy": "Map Cloud Shared Responsibility to Specific Services and Controls. Provider and customer duties move with the service model, but data classification, identity decisions, and application configuration still require named owners.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/cloud-shared-responsibility-feature.svg",
+      "description": "feature",
+      "alt": "A layered cloud stack assigns provider and customer responsibilities differently for virtual machines, managed platforms, and software services",
+      "caption": "Service choice changes which party operates each layer",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "schematic synthesis of AWS, Microsoft, and Google Cloud shared-responsibility guidance; it is not a contract matrix for a specific service."
+    },
+    {
+      "filename": "media/diagrams/cloud-shared-responsibility-matrix.svg",
+      "description": "mechanism",
+      "alt": "A matrix shows provider operation, customer configuration, and genuinely shared work for a virtual machine, managed database, and AI service",
+      "caption": "A control may shift ownership as the service changes",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of AWS, Microsoft, and Google Cloud guidance; assignments are illustrative and require service-specific verification."
+    },
+    {
+      "filename": "media/diagrams/cloud-shared-responsibility-review.svg",
+      "description": "decision",
+      "alt": "A four-stage review loop connects service inventory, control owner, evidence artifact, and change-triggered reassessment",
+      "caption": "A responsibility assignment is useful only when linked to evidence and change review",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "original workflow based on provider guidance; it reports no tenant assessment."
+    }
+  ],
+  "publication_iso": "2026-12-06T12:16:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1621,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "sources_checked_urls": [
+    "https://docs.aws.amazon.com/wellarchitected/latest/framework/shared-responsibility.html",
+    "https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate",
+    "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility/"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata, SVG XML and 16:9 featured viewBox, and repository checks to be run before publication. No live system or benchmark test was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or performance test",
+    "No independent visual review"
+  ]
+}

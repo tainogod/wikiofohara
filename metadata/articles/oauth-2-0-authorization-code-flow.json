@@ -1,0 +1,71 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "OAuth Authorization Code Flow and PKCE",
+  "meta_description": "Follow the OAuth code flow through browser redirect, PKCE verification, token exchange, and resource access, with practical checks for security failures.",
+  "slug": "oauth-2-0-authorization-code-flow",
+  "primary_keyword": "oauth 2 0 authorization code flow",
+  "secondary_keywords": [
+    "Browser request",
+    "Authorization server",
+    "Code callback",
+    "Token endpoint",
+    "Fresh verifier"
+  ],
+  "category": "identity",
+  "tags": [
+    "oauth 2 0 authorization code flow",
+    "Browser request",
+    "Authorization server",
+    "Code callback",
+    "Token endpoint",
+    "Fresh verifier",
+    "S256 challenge",
+    "Returned code"
+  ],
+  "excerpt": "The OAuth 2.0 authorization code flow lets a client obtain delegated access after a resource owner interacts with an authorization server. The browser transports the authorization request and returns a short-lived code to the client's registered redirect endpoint. The client then exchanges that code at the token endpoint for an access token, and.",
+  "social_copy": "Follow the OAuth Authorization Code Flow Across Browser and Token Boundaries. The browser carries a short-lived code, while the client exchanges it for tokens; PKCE and exact redirects protect the handoff.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/oauth-code-flow-feature.svg",
+      "description": "feature",
+      "alt": "A browser moves from client to authorization server and back with a code, while the client exchanges it on a separate token channel",
+      "caption": "Authorization and token exchange are separate legs of the flow",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "schematic based on RFC 6749, RFC 7636, and RFC 9700; no live authorization server was tested."
+    },
+    {
+      "filename": "media/diagrams/oauth-code-flow-pkce.svg",
+      "description": "mechanism",
+      "alt": "A paired-request diagram shows the PKCE challenge sent before authorization and verifier presented only at token exchange",
+      "caption": "PKCE binds the browser-visible code to the initiating client instance",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "RFC 7636 and RFC 9700; the diagram omits optional parameters and is not an implementation trace."
+    },
+    {
+      "filename": "media/diagrams/oauth-code-flow-failures.svg",
+      "description": "decision",
+      "alt": "A failure map separates redirect mismatch, session binding failure, code theft, and overbroad token use",
+      "caption": "Different controls protect different points of the flow",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of RFC 6749, RFC 7636, and RFC 9700; no incident is claimed."
+    }
+  ],
+  "publication_iso": "2026-12-06T12:16:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1691,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-06",
+  "sources_checked_urls": [
+    "https://www.rfc-editor.org/rfc/rfc6749",
+    "https://www.rfc-editor.org/rfc/rfc9700",
+    "https://www.rfc-editor.org/rfc/rfc7636"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-06; article structure, internal links, metadata, SVG XML and 16:9 featured viewBox, and repository checks to be run before publication. No live system or benchmark test was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or performance test",
+    "No independent visual review"
+  ]
+}
