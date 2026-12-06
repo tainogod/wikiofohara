@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Reliable working loop</title>
+<desc id="desc">End each slice with an observed result. Scope One user outcome, Inspect Current repository, Change Coherent patch, Verify Run and checkpoint</desc>
+<rect width="1600" height="900" fill="#12211c"/>
+<text x="90" y="160" font-family="Arial,sans-serif" font-size="65" fill="#ffffff">Reliable working loop</text>
+<text x="90" y="225" font-family="Arial,sans-serif" font-size="32" fill="#d7e5dc">End each slice with an observed result</text>
+<rect x="90" y="340" width="335" height="250" rx="22" fill="#305741" stroke="#a8d58e" stroke-width="3"/>
+<text x="115" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Scope</text>
+<text x="115" y="485" font-family="Arial,sans-serif" font-size="25" fill="#ecf2e3">One user outcome</text>
+<path d="M 430 465 L 455 465" stroke="#a8d58e" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="465" y="340" width="335" height="250" rx="22" fill="#305741" stroke="#a8d58e" stroke-width="3"/>
+<text x="490" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Inspect</text>
+<text x="490" y="485" font-family="Arial,sans-serif" font-size="25" fill="#ecf2e3">Current repository</text>
+<path d="M 805 465 L 830 465" stroke="#a8d58e" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="840" y="340" width="335" height="250" rx="22" fill="#305741" stroke="#a8d58e" stroke-width="3"/>
+<text x="865" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Change</text>
+<text x="865" y="485" font-family="Arial,sans-serif" font-size="25" fill="#ecf2e3">Coherent patch</text>
+<path d="M 1180 465 L 1205 465" stroke="#a8d58e" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1215" y="340" width="335" height="250" rx="22" fill="#305741" stroke="#a8d58e" stroke-width="3"/>
+<text x="1240" y="420" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#ffffff">Verify</text>
+<text x="1240" y="485" font-family="Arial,sans-serif" font-size="25" fill="#ecf2e3">Run and checkpoint</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#a8d58e"/></marker></defs>
+<text x="90" y="760" font-family="Arial,sans-serif" font-size="24" fill="#c7d8c3">Original editorial schematic • no live defect reproduced</text></svg>

@@ -1,0 +1,54 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "A Reliable Working Loop for AI Assisted Coding",
+  "meta_description": "Use a small cycle of scope, repository inspection, coherent changes, observed tests, failure diagnosis, and checkpoints when coding with AI.",
+  "slug": "working-loop",
+  "primary_keyword": "AI coding working loop",
+  "secondary_keywords": [
+    "AI assisted development process",
+    "coding agent verification",
+    "software change checkpoint",
+    "bug diagnosis workflow",
+    "Git diff review"
+  ],
+  "category": "vibe coding and practice",
+  "tags": [
+    "AI coding",
+    "workflow",
+    "testing",
+    "Git",
+    "debugging",
+    "verification",
+    "agents"
+  ],
+  "excerpt": "An AI coding assistant can propose changes faster than a maintainer can verify them. This guide sets a repeatable loop: define one outcome, inspect the current repository, make a coherent change, run the user path, review the diff, and preserve a known-good checkpoint. It treats failed checks as evidence for focused diagnosis.",
+  "social_copy": "Define one outcome, inspect current files, change one coherent slice, run the user path, review the diff, and record the result before the next request.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/working-loop-feature.svg",
+      "description": "development working loop"
+    },
+    {
+      "filename": "media/diagrams/working-loop-slice.svg",
+      "description": "one verified slice"
+    },
+    {
+      "filename": "media/diagrams/working-loop-failure.svg",
+      "description": "failure diagnosis sequence"
+    }
+  ],
+  "publication_iso": "2026-11-28T21:37:09-08:00",
+  "publication_evidence": "Earliest Git addition of docs/working-loop.md: commit 0c010a3c7110fe412edc75fdac800b73dd163606, author timestamp 2026-11-28T21:37:09-08:00. Original publication timestamp inferred from initial repository addition; no separate publication log entry established.",
+  "revision_date_pacific": "2026-12-05",
+  "word_count": 1754,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-05",
+  "technical_check": "Checked Git status/diff and commit documentation, Python unittest documentation, and OWASP Secure Coding with AI guidance. Structure, relative links, SVG XML, metadata, and repository checks performed locally. No live coding-agent task-tracker defect or application test.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent workflow or visual review",
+    "No live task-tracker defect reproduced or fixed",
+    "No deployed application verification"
+  ]
+}
