@@ -4,19 +4,61 @@
   "meta_description": "Classify AI hazards, vulnerabilities, demonstrations, attack attempts, system behavior, and confirmed incidents without overstating evidence or impact.",
   "slug": "ai-incident-taxonomy",
   "primary_keyword": "AI incident taxonomy",
-  "secondary_keywords": ["AI incidents", "AI hazards", "adversarial machine learning", "incident evidence", "AI attack classification"],
+  "secondary_keywords": [
+    "AI incidents",
+    "AI hazards",
+    "adversarial machine learning",
+    "incident evidence",
+    "AI attack classification"
+  ],
   "category": "AI security",
-  "tags": ["AI incidents", "incident response", "taxonomy", "evidence", "MITRE ATLAS", "NIST", "OECD"],
+  "tags": [
+    "AI incidents",
+    "incident response",
+    "taxonomy",
+    "evidence",
+    "MITRE ATLAS",
+    "NIST",
+    "OECD"
+  ],
   "excerpt": "AI incident reporting becomes unreliable when hazards, vulnerabilities, demonstrations, attempts, behavior, and harm share one label. This article provides an evidence-centered taxonomy, claim chain, hypothetical classification example, reconciliation method, and impact discipline for after-action reports while preserving uncertainty and preventing duplicate incident pages.",
   "social_copy": "A vulnerability is not automatically an attack, and a demonstration is not a production incident. Classify AI events by the evidence each claim actually has.",
   "publication_iso": "2026-12-02T12:06:30-08:00",
   "publication_evidence": "Git commit 5e6f9c6f7a88475bfc4e725d3cdcf28d23a547e7 author date",
   "revision_date_pacific": "2026-12-03",
-  "word_count": 1600,
+  "word_count": 1596,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-03",
   "technical_check": "Repository structure, relative links, metadata, and SVG XML checked locally; no incident investigation performed",
   "independent_review": "pending",
   "article_status": "researched draft",
-  "remaining_gaps": ["No independent technical review", "No real incident classified or investigated", "Taxonomy labels are not universally standardized"]
+  "remaining_gaps": [
+    "No independent technical review",
+    "No real incident classified or investigated",
+    "Taxonomy labels are not universally standardized"
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ai-incident-taxonomy-feature.svg",
+      "alt": "An evidence ladder separates a possible hazard, disclosed vulnerability, controlled demonstration, attempted attack, observed system behavior, and confirmed impact.",
+      "caption": "AI security labels require progressively different evidence and should not be treated as interchangeable severity levels",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original diagram based on OECD (n.d.), NIST (2025), and MITRE (n.d.); no real incident record is depicted"
+    },
+    {
+      "filename": "media/diagrams/ai-incident-evidence-chain.svg",
+      "alt": "A four-layer evidence model links exposure, observed activity, system behavior, and confirmed impact to separate supporting sources.",
+      "caption": "A source may support one layer without proving the next",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original evidence-chain diagram synthesized from OECD (n.d.), NIST (2025), and the project’s incident-reporting requirements"
+    },
+    {
+      "filename": "media/diagrams/ai-incident-reconciliation.svg",
+      "alt": "A reconciliation diagram groups aliases, event dates, affected systems, and stable identifiers into one incident record while preserving evidence updates.",
+      "caption": "Reconciliation prevents renamed disclosures and later updates from becoming duplicate incidents",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original editorial workflow diagram; the identifiers are generic examples rather than real cases"
+    }
+  ]
 }

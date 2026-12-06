@@ -39,7 +39,7 @@
   "publication_iso": "2026-11-30T00:10:36-08:00",
   "publication_evidence": "Original publication Git commit 825e445fc0c45a92b46c1f10c2b100194fa5cec8 author timestamp",
   "revision_date_pacific": "2026-12-04",
-  "word_count": 1698,
+  "word_count": 1703,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-04",
   "technical_check": "Checked NIST SP 800-86 publication and author record, SWGDE 22-F-003-2.0 remote collection guidance, and Volatility 3 Windows tutorial at 2.29.0. Article structure, links, metadata, repository checks, and SVG XML checked locally. No host memory acquisition or parser run.",
@@ -50,5 +50,6 @@
     "No live memory collection, hash, or Volatility parser test",
     "No case-specific legal or privacy review",
     "Visual content not independently reviewed"
-  ]
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references"
 }

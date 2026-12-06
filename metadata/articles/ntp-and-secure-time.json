@@ -40,7 +40,7 @@
   "publication_iso": "2026-12-01T12:07:27-08:00",
   "publication_evidence": "Original publication Git commit 0fe641e81d5d3280fea4d49497ea14e9ece38351 author timestamp",
   "revision_date_pacific": "2026-12-04",
-  "word_count": 1776,
+  "word_count": 1786,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-04",
   "technical_check": "Checked RFC 5905 timestamp equations and selection concepts, RFC 8633 source diversity and monitoring guidance, and RFC 8915 NTS-KE, authenticated packets, certificate bootstrapping, and delay limitations. Fictional timeline normalized in Python: 10:05 five minutes fast = 10:00; 10:00:30 thirty seconds slow = 10:01. Article structure, links, metadata, repository checks, and SVG XML checked locally. No NTP daemon, NTS server, packet trace, or certificate test.",
@@ -51,5 +51,6 @@
     "No live NTP/NTS association, failure, certificate, or offset test",
     "No historical clock data from an actual incident",
     "Visual content not independently reviewed"
-  ]
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references"
 }

@@ -39,7 +39,7 @@
   "publication_iso": "2026-11-30T12:04:36-08:00",
   "publication_evidence": "Original publication Git commit 860f3ed497b00cbea0fe04b9630c7b46f0b87839 author timestamp",
   "revision_date_pacific": "2026-12-04",
-  "word_count": 1631,
+  "word_count": 1638,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-04",
   "technical_check": "Checked Hugging Face downloading files, pickle scanning, Safetensors guidance, and SLSA provenance v1.2. Article structure, links, metadata, repository checks, and SVG XML checked locally. No model download, hash, signature, loader, or behavioral test.",
@@ -50,5 +50,6 @@
     "No real artifact hash, signature, loader, or evaluation test",
     "No publisher-specific attestation verification",
     "Visual content not independently reviewed"
-  ]
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references"
 }

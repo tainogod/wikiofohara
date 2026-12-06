@@ -40,7 +40,7 @@
   "publication_iso": "2026-11-29T00:25:24-08:00",
   "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
   "revision_date_pacific": "2026-12-04",
-  "word_count": 1800,
+  "word_count": 1802,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-04",
   "technical_check": "Checked GPTQ primary paper and 2023 conference venue, Hugging Face Transformers quantization concepts, torchao QAT documentation, and llama.cpp GGUF quantization guide. Recomputed hypothetical 20B weight capacity in Python: 37.25 GiB at 16 bits, 9.31 GiB at 4 bits before overhead. Article structure, links, metadata, repository checks, and SVG XML checked locally. No model conversion or hardware benchmark.",
@@ -51,5 +51,6 @@
     "No actual conversion, model load, quality test, or throughput measurement",
     "Runtime memory and cache needs of a specific checkpoint unknown",
     "Visual content not independently reviewed"
-  ]
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references"
 }

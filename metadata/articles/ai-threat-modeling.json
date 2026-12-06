@@ -4,19 +4,60 @@
   "meta_description": "Map AI data flows, attacker-controlled inputs, identities, retrieval, tools, policy enforcement, side effects, controls, and executable security tests.",
   "slug": "ai-threat-modeling",
   "primary_keyword": "AI threat modeling",
-  "secondary_keywords": ["generative AI security", "AI attack paths", "AI trust boundaries", "agent threat model", "AI security testing"],
+  "secondary_keywords": [
+    "generative AI security",
+    "AI attack paths",
+    "AI trust boundaries",
+    "agent threat model",
+    "AI security testing"
+  ],
   "category": "AI security",
-  "tags": ["threat modeling", "AI security", "prompt injection", "agents", "RAG", "risk management"],
+  "tags": [
+    "threat modeling",
+    "AI security",
+    "prompt injection",
+    "agents",
+    "RAG",
+    "risk management"
+  ],
   "excerpt": "AI threat modeling must follow attacker-controlled content through retrieval, model decisions, credentials, tools, and observable effects. This article explains system scoping, asset and identity mapping, attack-path construction, a repository-agent scenario, risk prioritization, executable tests, change triggers, and the evidence needed to distinguish designed controls from verified behavior.",
   "social_copy": "Threat model the full AI application: data sources, identities, retrieval, model decisions, tools, policy, people, and side effects. Then connect every major path to a test.",
   "publication_iso": "2026-11-29T00:35:54-08:00",
   "publication_evidence": "Git commit 54cf6c5e3f0371480de2e935e3c228497d09010d author date",
   "revision_date_pacific": "2026-12-03",
-  "word_count": 1660,
+  "word_count": 1654,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-03",
   "technical_check": "Repository structure, relative links, metadata, and SVG XML checked locally; no attack simulation executed",
   "independent_review": "pending",
   "article_status": "researched draft",
-  "remaining_gaps": ["No independent technical review", "No live attack simulation", "No production architecture assessed"]
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live attack simulation",
+    "No production architecture assessed"
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ai-threat-model-feature.svg",
+      "alt": "An AI application data-flow diagram shows users, external content, retrieval, a model, policy enforcement, tools, data stores, and human review across trust boundaries.",
+      "caption": "AI threat modeling follows data and authority through the complete application rather than treating the model as the whole system",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original diagram based on NIST (2024) and OWASP GenAI Security Project (2026a, 2026b); no deployed architecture is depicted"
+    },
+    {
+      "filename": "media/diagrams/ai-threat-path.svg",
+      "alt": "A threat path links attacker-controlled content to retrieval, model influence, a proposed privileged action, policy enforcement, and possible impact, with controls at each transition.",
+      "caption": "A complete attack path exposes several independent control points",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original path diagram synthesized from NIST (2024) and OWASP GenAI Security Project (2026a, 2026b); it illustrates a hypothetical sequence"
+    },
+    {
+      "filename": "media/diagrams/ai-threat-register.svg",
+      "alt": "A risk-to-test register maps assets, attack paths, enforcing components, expected denials, evidence, owners, and retest triggers.",
+      "caption": "A maintainable threat model connects each path to an owner, control, and repeatable test",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original register diagram based on the workflow described in this article; no test result is represented"
+    }
+  ]
 }

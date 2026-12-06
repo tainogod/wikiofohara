@@ -39,7 +39,7 @@
   "publication_iso": "2026-12-02T00:06:53-08:00",
   "publication_evidence": "Original publication Git commit 4cb67d64497227cd2a86cd9a7addd20eaa22e5df author timestamp",
   "revision_date_pacific": "2026-12-04",
-  "word_count": 1690,
+  "word_count": 1697,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-04",
   "technical_check": "Checked MCP tools specifications 2025-11-25 and 2026-07-28 and current TypeScript SDK schema-library guide. Python jsonschema 4.26.0 Draft 2020-12 example: valid case accepted; wrong type, over-limit, extra-key cases rejected. Article structure, links, metadata, SVG XML and repository checks locally. No MCP SDK, server, network or backend test.",
@@ -50,5 +50,6 @@
     "No live MCP SDK or server validation test",
     "No authorization or downstream API test",
     "Visual content not independently reviewed"
-  ]
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references"
 }

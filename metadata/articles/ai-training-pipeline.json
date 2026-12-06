@@ -4,19 +4,60 @@
   "meta_description": "Follow language-model data governance, preprocessing, optimization, post-training, evaluation, artifact lineage, release checks, monitoring, and rollback.",
   "slug": "ai-training-pipeline",
   "primary_keyword": "language model training pipeline",
-  "secondary_keywords": ["AI training data", "model post-training", "model checkpoints", "model evaluation", "training data provenance"],
+  "secondary_keywords": [
+    "AI training data",
+    "model post-training",
+    "model checkpoints",
+    "model evaluation",
+    "training data provenance"
+  ],
   "category": "Artificial intelligence",
-  "tags": ["model training", "data provenance", "fine-tuning", "evaluation", "checkpoints", "model release"],
+  "tags": [
+    "model training",
+    "data provenance",
+    "fine-tuning",
+    "evaluation",
+    "checkpoints",
+    "model release"
+  ],
   "excerpt": "A defensible language-model training pipeline connects governed data to reproducible transformations, optimization, post-training, evaluation, serving artifacts, monitoring, and rollback. This article explains experiment lineage, checkpoint evidence, adaptation-versus-retrieval decisions, leakage-resistant evaluation, poisoning risks, removal requests, and why training loss alone cannot support a release decision.",
   "social_copy": "A model file is only one output of training. Defensible releases connect data rights, transformations, code, configuration, checkpoints, evaluation, serving behavior, and rollback.",
   "publication_iso": "2026-11-29T00:35:54-08:00",
   "publication_evidence": "Git commit 54cf6c5e3f0371480de2e935e3c228497d09010d author date",
   "revision_date_pacific": "2026-12-03",
-  "word_count": 1593,
+  "word_count": 1587,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-03",
   "technical_check": "Repository structure, relative links, metadata, and SVG XML checked locally; no model trained or evaluated",
   "independent_review": "pending",
   "article_status": "researched draft",
-  "remaining_gaps": ["No independent technical review", "No training or evaluation run executed", "Vendor-undisclosed training details remain unknown"]
+  "remaining_gaps": [
+    "No independent technical review",
+    "No training or evaluation run executed",
+    "Vendor-undisclosed training details remain unknown"
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references",
+  "visuals": [
+    {
+      "filename": "media/diagrams/ai-training-feature.svg",
+      "alt": "A language-model training lifecycle connects governed source data, preprocessing, tokenization, optimization, checkpoints, post-training, evaluation, release artifacts, and monitoring.",
+      "caption": "A model checkpoint is one output of a larger governed and reproducible pipeline",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original diagram based on NIST (2024), OpenAI (2025), and OWASP GenAI Security Project (2026); no proprietary training process is depicted"
+    },
+    {
+      "filename": "media/diagrams/ai-training-lineage.svg",
+      "alt": "An experiment lineage diagram links source snapshot, transformation code, tokenizer, configuration, training run, checkpoint digest, and evaluation outputs.",
+      "caption": "Reproducibility depends on connected lineage across data, code, configuration, artifacts, and evaluation",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original lineage diagram informed by NIST (2024) and the disclosed artifact reporting in OpenAI (2025)"
+    },
+    {
+      "filename": "media/diagrams/ai-training-release.svg",
+      "alt": "A release gate compares the candidate artifact with a base model and retrieval baseline across capability, regression, safety, provenance, deployment, and rollback checks.",
+      "caption": "Release evidence covers the serving artifact and its operational context, not only training metrics",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original release-gate diagram based on the lifecycle controls described in NIST (2024); no benchmark values are asserted"
+    }
+  ]
 }

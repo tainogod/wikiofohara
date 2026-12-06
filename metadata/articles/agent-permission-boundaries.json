@@ -4,19 +4,60 @@
   "meta_description": "Learn how independent authorization, narrow delegation, constrained execution, and denial testing keep AI agent tool calls within permitted resources.",
   "slug": "agent-permission-boundaries",
   "primary_keyword": "agent permission boundaries",
-  "secondary_keywords": ["AI agent authorization", "tool permissions", "least privilege", "constrained execution", "agent security"],
+  "secondary_keywords": [
+    "AI agent authorization",
+    "tool permissions",
+    "least privilege",
+    "constrained execution",
+    "agent security"
+  ],
   "category": "AI security",
-  "tags": ["agents", "authorization", "least privilege", "tool calling", "zero trust", "security"],
+  "tags": [
+    "agents",
+    "authorization",
+    "least privilege",
+    "tool calling",
+    "zero trust",
+    "security"
+  ],
   "excerpt": "An AI agent can propose a tool call, but independent policy must decide whether the principal and delegated run may perform it. This article explains canonical resources, last-moment authorization, constrained execution, composition risk, audit evidence, and denial testing across repositories, messaging systems, and other protected services.",
   "social_copy": "A model can propose an action; it cannot grant itself permission. Build the authorization decision outside the prompt and verify denial before the API call.",
   "publication_iso": "2026-11-29T12:09:42-08:00",
   "publication_evidence": "Git commit de04d22a6fd9db53475e4bb3c1f303193c9f6818 author date",
   "revision_date_pacific": "2026-12-03",
-  "word_count": 1668,
+  "word_count": 1656,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-03",
   "technical_check": "Repository structure, relative links, and SVG XML checked locally; proposed authorization tests were not executed",
   "independent_review": "pending",
   "article_status": "researched draft",
-  "remaining_gaps": ["No independent technical review", "No deployed policy service tested", "No measured control effectiveness"]
+  "remaining_gaps": [
+    "No independent technical review",
+    "No deployed policy service tested",
+    "No measured control effectiveness"
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references",
+  "visuals": [
+    {
+      "filename": "media/diagrams/agent-permission-feature.svg",
+      "alt": "A model proposal crosses validation, authorization, approval, and constrained execution before reaching a protected resource.",
+      "caption": "A permission boundary separates a model proposal from a real side effect",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original diagram based on OWASP Foundation (n.d.) and NIST (2020); no product interface or measured result is reproduced"
+    },
+    {
+      "filename": "media/diagrams/agent-permission-decision.svg",
+      "alt": "A decision record combines principal, agent run, tool, operation, canonical resource, conditions, approval, and outcome.",
+      "caption": "Authorization combines identity, delegated scope, resource, operation, conditions, and approval state",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original policy-decision diagram informed by OWASP Foundation (n.d.) and NIST (2020); field names are implementation-neutral"
+    },
+    {
+      "filename": "media/diagrams/agent-permission-tests.svg",
+      "alt": "A verification matrix compares permitted, forbidden, ambiguous, changed, and composite tool calls with expected enforcement results.",
+      "caption": "Permission-boundary tests examine both individual calls and composed workflows",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original verification diagram derived from the cited controls; the outcomes are required expectations, not reported test measurements"
+    }
+  ]
 }

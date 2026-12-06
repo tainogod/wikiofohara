@@ -40,7 +40,7 @@
   "publication_iso": "2026-11-29T00:25:24-08:00",
   "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
   "revision_date_pacific": "2026-12-04",
-  "word_count": 1775,
+  "word_count": 1785,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-04",
   "technical_check": "Checked current official Ollama quickstart, CLI, API introduction and chat endpoint, Modelfile reference, local FAQ, cloud page, MIT license, releases, security policy, and advisory feed. Verified ollama --version flag against upstream CLI source. Article structure, links, metadata, repository checks, and SVG XML checked locally. No Ollama binary, model, listener, API call, or cloud account tested.",
@@ -52,5 +52,6 @@
     "No target hardware performance or memory measurement",
     "Model-specific license and version not selected",
     "Visual content not independently reviewed"
-  ]
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references"
 }

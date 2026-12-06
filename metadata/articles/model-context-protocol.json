@@ -40,7 +40,7 @@
   "publication_iso": "2026-11-29T00:25:24-08:00",
   "publication_evidence": "Original publication Git commit fdf6f06f4a9098d2edfb166f269e7f098604340e author timestamp",
   "revision_date_pacific": "2026-12-04",
-  "word_count": 1643,
+  "word_count": 1650,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-04",
   "technical_check": "Checked MCP 2026-07-28 specification, architecture, tools, resources, prompts, transports, and authorization pages. Article structure, links, metadata, repository checks, and SVG XML checked locally. No live host, server, model, transport, or authorization test.",
@@ -51,5 +51,6 @@
     "No live integration or transport test",
     "No actual host authorization or retry behavior checked",
     "Visual content not independently reviewed"
-  ]
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references"
 }

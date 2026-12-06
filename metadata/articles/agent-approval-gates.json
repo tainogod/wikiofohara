@@ -4,9 +4,22 @@
   "meta_description": "Learn how agent approval gates bind a human decision to an exact operation, resist replay and payload changes, and support defensible verification.",
   "slug": "agent-approval-gates",
   "primary_keyword": "agent approval gates",
-  "secondary_keywords": ["human in the loop", "AI agent security", "action approval", "tool authorization", "approval binding"],
+  "secondary_keywords": [
+    "human in the loop",
+    "AI agent security",
+    "action approval",
+    "tool authorization",
+    "approval binding"
+  ],
   "category": "AI security",
-  "tags": ["agents", "approvals", "authorization", "tool calling", "security", "audit"],
+  "tags": [
+    "agents",
+    "approvals",
+    "authorization",
+    "tool calling",
+    "security",
+    "audit"
+  ],
   "excerpt": "Agent approval gates protect consequential workflows when the displayed proposal and executed operation stay connected. This article explains immutable proposals, payload comparison, expiration, replay prevention, approval fatigue, trusted review surfaces, and verification at the side-effect boundary. It distinguishes human approval from underlying resource authorization.",
   "social_copy": "An approval button is useful only when it binds a person’s decision to the exact action that executes. Here is how to design and verify that boundary.",
   "publication_iso": "2026-12-01T00:07:49-08:00",
@@ -18,5 +31,32 @@
   "technical_check": "SVG XML and repository links checked locally; proposed approval tests were not executed",
   "independent_review": "pending",
   "article_status": "researched draft",
-  "remaining_gaps": ["No independent technical review", "No deployed approval service tested", "No measured control effectiveness"]
+  "remaining_gaps": [
+    "No independent technical review",
+    "No deployed approval service tested",
+    "No measured control effectiveness"
+  ],
+  "visuals": [
+    {
+      "filename": "media/diagrams/agent-approval-feature.svg",
+      "alt": "An agent proposal passes through policy review, a human decision, payload comparison, and constrained execution.",
+      "caption": "An approval gate controls a specific proposed action before execution",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original diagram based on OWASP Foundation (n.d.) and OpenAI (n.d.); no product interface is reproduced"
+    },
+    {
+      "filename": "media/diagrams/agent-approval-record.svg",
+      "alt": "A proposal record contains tool, resource, payload digest, requester, policy version, expiry, and a single-use decision.",
+      "caption": "Material proposal fields bind a human decision to later execution",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original data-flow diagram synthesized from OWASP Foundation (n.d.) and OpenAI (n.d.); field names are illustrative"
+    },
+    {
+      "filename": "media/diagrams/agent-approval-tests.svg",
+      "alt": "A verification matrix covers altered payload, expired approval, replay, denial, unauthorized resource, and concurrent state change.",
+      "caption": "A defensive test matrix checks that approval fails safely when material conditions change",
+      "credit": "Wiki of Ohara Editorial",
+      "provenance": "original verification diagram derived from the cited guidance; tests are proposed, not executed results"
+    }
+  ]
 }

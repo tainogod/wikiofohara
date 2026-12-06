@@ -39,7 +39,7 @@
   "publication_iso": "2026-11-29T05:36:16-08:00",
   "publication_evidence": "Original publication Git commit e6ab9711e58ab460459f00d5feaf7ade4f59b23a author timestamp",
   "revision_date_pacific": "2026-12-04",
-  "word_count": 1733,
+  "word_count": 1741,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-04",
   "technical_check": "Checked MCP 2026-07-28 authorization and security documentation, RFC 8707, RFC 9728; verified RFC authors and dates. Article structure, links, repository checks, metadata, and SVG XML checked locally. No OAuth flow, token verifier, SDK, or endpoint tested.",
@@ -49,5 +49,6 @@
     "No independent MCP security review",
     "No live OAuth or SDK behavior tested",
     "No visual content review"
-  ]
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references"
 }

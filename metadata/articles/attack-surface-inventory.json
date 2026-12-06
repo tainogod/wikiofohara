@@ -1,1 +1,62 @@
-{"format_version":"attached-standard-2026-12-03","seo_title":"Build a Defensible Attack Surface Inventory","meta_description":"Learn how to reconcile asset records and discovery evidence, model exposure and ownership, control drift, validate coverage, and support response.","slug":"attack-surface-inventory","primary_keyword":"attack surface inventory","secondary_keywords":["cyber asset inventory","external attack surface","asset discovery","exposure management","asset ownership"],"category":"Cybersecurity operations","tags":["attack surface","asset management","asset discovery","exposure management","vulnerability management","incident response"],"excerpt":"An attack surface inventory becomes operationally useful when it preserves discovery evidence, reconciles stable identities, records ownership and exposure paths, and controls lifecycle drift. This article explains a defensible model for authoritative sources, authorized discovery, conflict handling, prioritization, validation, retirement history, and downstream security workflows.","social_copy":"A scanner result is not an attack surface inventory. Build a defensible record by preserving evidence, reconciling identity, assigning ownership, modeling exposure, and controlling lifecycle drift.","publication_iso":"2026-12-01T12:07:27-08:00","publication_evidence":"Git commit 0fe641e81d5d3280fea4d49497ea14e9ece38351 author date","revision_date_pacific":"2026-12-03","word_count":1618,"reading_time_minutes":8,"sources_checked":"2026-12-03","technical_check":"Repository structure, relative links, metadata, and SVG XML checked locally; no discovery scan, temporary asset test, or organizational reconciliation performed","independent_review":"pending","article_status":"researched draft","remaining_gaps":["No independent technical review","No live asset discovery or reconciliation run","Discovery authorization and safety vary by environment"]}
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Build a Defensible Attack Surface Inventory",
+  "meta_description": "Learn how to reconcile asset records and discovery evidence, model exposure and ownership, control drift, validate coverage, and support response.",
+  "slug": "attack-surface-inventory",
+  "primary_keyword": "attack surface inventory",
+  "secondary_keywords": [
+    "cyber asset inventory",
+    "external attack surface",
+    "asset discovery",
+    "exposure management",
+    "asset ownership"
+  ],
+  "category": "Cybersecurity operations",
+  "tags": [
+    "attack surface",
+    "asset management",
+    "asset discovery",
+    "exposure management",
+    "vulnerability management",
+    "incident response"
+  ],
+  "excerpt": "An attack surface inventory becomes operationally useful when it preserves discovery evidence, reconciles stable identities, records ownership and exposure paths, and controls lifecycle drift. This article explains a defensible model for authoritative sources, authorized discovery, conflict handling, prioritization, validation, retirement history, and downstream security workflows.",
+  "social_copy": "A scanner result is not an attack surface inventory. Build a defensible record by preserving evidence, reconciling identity, assigning ownership, modeling exposure, and controlling lifecycle drift.",
+  "publication_iso": "2026-12-01T12:07:27-08:00",
+  "publication_evidence": "Git commit 0fe641e81d5d3280fea4d49497ea14e9ece38351 author date",
+  "revision_date_pacific": "2026-12-03",
+  "word_count": 1618,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-03",
+  "technical_check": "Repository structure, relative links, metadata, and SVG XML checked locally; no discovery scan, temporary asset test, or organizational reconciliation performed",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live asset discovery or reconciliation run",
+    "Discovery authorization and safety vary by environment"
+  ],
+  "visuals": [
+    {
+      "filename": "media/diagrams/attack-surface-inventory-feature.svg",
+      "alt": "A layered inventory connecting authoritative records, discovery evidence, ownership, exposure, and security decisions",
+      "caption": "An attack surface inventory turns evidence from systems of record and authorized discovery into owned, prioritized security decisions",
+      "credit": "Wiki of Ohara Editorial, CC BY 4.0",
+      "provenance": "original 1600 × 900 SVG based on NIST CSF 2.0 Asset Management outcomes and CISA asset-inventory guidance"
+    },
+    {
+      "filename": "media/diagrams/attack-surface-reconciliation.svg",
+      "alt": "A reconciliation pipeline preserving source observations before assigning a canonical asset identity",
+      "caption": "Reconciliation preserves raw evidence, matches observations with stable identifiers, and routes conflicts for review before creating a canonical asset record",
+      "credit": "Wiki of Ohara Editorial, CC BY 4.0",
+      "provenance": "original 1600 × 900 SVG derived from the workflow described in this article"
+    },
+    {
+      "filename": "media/diagrams/attack-surface-lifecycle.svg",
+      "alt": "A lifecycle loop showing how creation, change, validation, retirement, and retained evidence prevent inventory drift",
+      "caption": "Event-driven updates and periodic reconciliation keep current records useful while preserving retired-asset evidence for investigation",
+      "credit": "Wiki of Ohara Editorial, CC BY 4.0",
+      "provenance": "original 1600 × 900 SVG informed by NIST lifecycle outcomes and CISA's inventory-maintenance process"
+    }
+  ]
+}

@@ -39,7 +39,7 @@
   "publication_iso": "2026-12-01T00:07:49-08:00",
   "publication_evidence": "Original publication Git commit a6a4474bd6c625796fcbd6d714075a8ed2f18868 author timestamp",
   "revision_date_pacific": "2026-12-04",
-  "word_count": 1661,
+  "word_count": 1668,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-04",
   "technical_check": "Checked MCP 2026-07-28 architecture, tools, authorization, and security guidance. Article structure, links, repository checks, metadata, and SVG XML checked locally. No MCP server, model, OAuth flow, backend, or approval test run.",
@@ -49,5 +49,6 @@
     "No independent MCP security review",
     "No live local server, remote token, prompt-injection, or backend test",
     "Visual content not independently reviewed"
-  ]
+  ],
+  "word_count_method": "Unicode word token regex over full Markdown source, including headings, captions, links, and references"
 }
