@@ -2,7 +2,7 @@
 
 *A defensible capture plan identifies the observation point, interface, filters, timestamps, loss, and sensitive payload handling before anyone interprets packets.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T00:15:11-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T00:19:55-08:00**
 
 ![Traffic reaches an observation point, passes a capture filter and buffer, and is written with timestamps into a protected file](../media/diagrams/network-packet-capture-feature.svg)
 

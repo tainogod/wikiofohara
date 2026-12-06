@@ -2,7 +2,7 @@
 
 *Validate meaning, length, and type before processing untrusted values, while keeping authorization, output encoding, and parameter binding as separate defenses.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T00:15:11-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T00:19:55-08:00**
 
 ![Untrusted input crosses parsing, semantic validation, authorization, and safe-use gates before a side effect](../media/diagrams/input-validation-feature.svg)
 

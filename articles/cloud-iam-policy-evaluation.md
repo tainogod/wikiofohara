@@ -2,7 +2,7 @@
 
 *AWS provides a concrete evaluation model for identity, resource, boundary, and organization policies; other clouds require their own documented decision logic.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T00:15:11-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T00:19:55-08:00**
 
 ![A cloud request enters identity and resource grants, intersects applicable limits, and can be stopped by explicit deny](../media/diagrams/cloud-iam-policy-evaluation-feature.svg)
 

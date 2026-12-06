@@ -2,7 +2,7 @@
 
 *Meta's Llama 4 releases differ in expert count, total weights, context claims, and serving cost; a family label alone cannot establish deployment fit.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T00:15:11-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T00:19:55-08:00**
 
 ![Two Llama 4 branches diverge from a shared multimodal mixture-of-experts design into different expert and context budgets](../media/diagrams/llama-4-family-feature.svg)
 

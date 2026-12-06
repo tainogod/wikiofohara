@@ -2,7 +2,7 @@
 
 *A second-stage ranker can promote useful passages for retrieval-augmented generation, but it cannot recover documents missing from the candidate set.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T00:15:11-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T00:19:55-08:00**
 
 ![First-stage search retrieves candidates, a reranker reorders them, and a permission check guards the final evidence set](../media/diagrams/retrieval-reranking-feature.svg)
 

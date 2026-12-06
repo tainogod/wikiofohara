@@ -49,8 +49,8 @@
       "provenance": "editorial synthesis of the cited retrieval research and Microsoft documentation; no experiment was run for this article."
     }
   ],
-  "publication_iso": "2026-12-06T00:15:11-08:00",
-  "publication_evidence": "Editorial publication timestamp assigned for this new article; verify main commit before counting.",
+  "publication_iso": "2026-12-06T00:19:55-08:00",
+  "publication_evidence": "Git publication commit 535ee092cf02487a44c251fcd882b87729a7cd37 author timestamp in America/Los_Angeles",
   "word_count": 1518,
   "reading_time_minutes": 7,
   "sources_checked": "2026-12-06",

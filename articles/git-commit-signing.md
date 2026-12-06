@@ -2,7 +2,7 @@
 
 *A valid signature strengthens provenance only when key ownership, repository policy, review, and the final merged commit are checked together.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-06T00:15:11-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-06T00:19:55-08:00**
 
 ![A signer creates a commit and signature, a verifier checks bytes and key, then policy decides whether the result is trusted](../media/diagrams/git-commit-signing-feature.svg)
 
