@@ -2,7 +2,7 @@
 
 *A workflow can exchange a signed job identity for short lived cloud credentials when the provider checks exact repository, branch, audience, and environment claims.*
 
-**By Wiki of Ohara Editorial · Published Publication timestamp pending main verification**
+**By Wiki of Ohara Editorial · Published 2026-12-07T12:17:21-08:00**
 
 ![GitHub job requests an OIDC token that the cloud provider checks against a trust policy before issuing a narrow role](../media/diagrams/github-oidc-workload-identity-feature.svg)
 

@@ -48,8 +48,8 @@
       "provenance": "Editorial synthesis of NIST response guidance; no recovery test was run"
     }
   ],
-  "publication_iso": "pending main commit",
-  "publication_evidence": "pending first-publication commit author timestamp",
+  "publication_iso": "2026-12-07T12:17:21-08:00",
+  "publication_evidence": "First publication commit 6ef73573aa91807f5f3dec85ea7cdef935749149 author timestamp in America/Los_Angeles",
   "word_count": 1557,
   "reading_time_minutes": 7,
   "sources_checked": "2026-12-07",

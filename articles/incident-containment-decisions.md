@@ -2,7 +2,7 @@
 
 *Isolation, credential disablement, network blocking, and staged recovery require a documented decision that balances active harm, investigative needs, and operational dependencies.*
 
-**By Wiki of Ohara Editorial · Published Publication timestamp pending main verification**
+**By Wiki of Ohara Editorial · Published 2026-12-07T12:17:21-08:00**
 
 ![Containment choice begins with observed harm and compares a control option evidence cost and approval authority](../media/diagrams/incident-containment-decisions-feature.svg)
 

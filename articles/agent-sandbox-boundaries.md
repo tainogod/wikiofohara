@@ -2,7 +2,7 @@
 
 *An execution sandbox limits what an AI agent can affect, but tool authorization, credential scope, audit evidence, and escape testing remain separate controls.*
 
-**By Wiki of Ohara Editorial · Published Publication timestamp pending main verification**
+**By Wiki of Ohara Editorial · Published 2026-12-07T12:17:21-08:00**
 
 ![User authority informs agent choice while a tool broker and execution sandbox separately enforce action and environment boundaries](../media/diagrams/agent-sandbox-boundaries-feature.svg)
 

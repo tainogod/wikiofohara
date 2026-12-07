@@ -2,7 +2,7 @@
 
 *The base and instruction branches share a large sparse architecture, while context limits, hardware demands, licensing, and independent evaluation shape practical deployment.*
 
-**By Wiki of Ohara Editorial · Published Publication timestamp pending main verification**
+**By Wiki of Ohara Editorial · Published 2026-12-07T12:17:21-08:00**
 
 ![Text and image input pass through a vision encoder or language path before a router selects experts](../media/diagrams/mistral-large-3-model-family-feature.svg)
 

@@ -2,7 +2,7 @@
 
 *A repeatable identity and resource matrix reveals access decisions that successful login, hidden buttons, and ordinary happy path tests cannot establish.*
 
-**By Wiki of Ohara Editorial · Published Publication timestamp pending main verification**
+**By Wiki of Ohara Editorial · Published 2026-12-07T12:17:21-08:00**
 
 ![Authorization decision crosses identity operation object and expected policy result](../media/diagrams/api-authorization-testing-feature.svg)
 

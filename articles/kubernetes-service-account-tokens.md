@@ -2,7 +2,7 @@
 
 *Projected workload credentials reduce persistent token exposure, but RBAC, mount choices, identity validation, and cluster configuration still determine effective authority.*
 
-**By Wiki of Ohara Editorial · Published Publication timestamp pending main verification**
+**By Wiki of Ohara Editorial · Published 2026-12-07T12:17:21-08:00**
 
 ![ServiceAccount token flows through TokenRequest to a kubelet projected mount and API verifier](../media/diagrams/kubernetes-service-account-tokens-feature.svg)
 

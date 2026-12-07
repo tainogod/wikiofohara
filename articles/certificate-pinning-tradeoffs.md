@@ -2,7 +2,7 @@
 
 *Pinning may protect a narrowly defined client connection, yet backup keys, ordinary certificate validation, recovery, and rollout evidence decide whether it helps.*
 
-**By Wiki of Ohara Editorial · Published Publication timestamp pending main verification**
+**By Wiki of Ohara Editorial · Published 2026-12-07T12:17:21-08:00**
 
 ![Server certificate chain must pass platform trust and additional pin match before the client connects](../media/diagrams/certificate-pinning-tradeoffs-feature.svg)
 
