@@ -1,0 +1,71 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Security Alert Triage and Escalation",
+  "meta_description": "Assess alerts using raw events, asset context, corroborating evidence, and documented escalation thresholds before declaring an incident or closing a case.",
+  "slug": "security-alert-triage",
+  "primary_keyword": "security alert triage",
+  "secondary_keywords": [
+    "SOC triage",
+    "alert evidence",
+    "incident escalation",
+    "detection quality",
+    "security operations"
+  ],
+  "category": "cybersecurity",
+  "tags": [
+    "security alert triage",
+    "Raw event",
+    "Asset context",
+    "Corroboration",
+    "Escalation",
+    "SOC triage",
+    "alert evidence",
+    "incident escalation"
+  ],
+  "excerpt": "Security alert triage is the disciplined assessment of a detector signal before an organization treats it as an incident or closes it as benign. A rule may report a suspicious process, authentication anomaly, or network connection, but a detector hit does not prove malicious activity. The analyst checks whether the record is valid,.",
+  "social_copy": "Triage Security Alerts with Evidence, Scope, and Explicit Escalation Rules. A detector hit begins an investigation; analysts establish asset context, corroborate activity, and record the threshold that turns suspicion into response.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/security-alert-triage-feature.svg",
+      "description": "feature",
+      "alt": "A security alert enters a triage sequence that checks data quality, asset context, corroboration, and escalation threshold",
+      "caption": "An alert becomes a response decision through evidence checks",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial workflow informed by NIST SP 800-61 Rev. 3 and CISA's incident-response playbook; no operational alert is depicted."
+    },
+    {
+      "filename": "media/diagrams/security-alert-triage-matrix.svg",
+      "description": "mechanism",
+      "alt": "A triage matrix maps asset impact and evidence confidence to monitoring, targeted investigation, or urgent response",
+      "caption": "Priority depends on both potential impact and support for the hypothesis",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "original decision aid based on NIST incident-response guidance; cells are examples, not measured thresholds."
+    },
+    {
+      "filename": "media/diagrams/security-alert-triage-record.svg",
+      "description": "decision",
+      "alt": "A case record separates raw evidence, analyst inference, unknowns, decision owner, and next review time",
+      "caption": "A reusable triage record makes uncertainty visible",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of NIST and CISA guidance; no case data is real."
+    }
+  ],
+  "publication_iso": "2026-12-07T00:08:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1578,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-07",
+  "sources_checked_urls": [
+    "https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Incident_Vulnerability_Response_Playbooks_508C.pdf",
+    "https://csrc.nist.gov/pubs/sp/800/92/final",
+    "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-07; article structure, links, metadata, SVG XML and repository checks to be run before publication. No live system or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or model benchmark",
+    "No independent visual review"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Hugging Face Transformers: Loading and Trust",
+  "meta_description": "Use Transformers with pinned library and model revisions, reviewed custom code, separate model licenses, and reproducible task tests across supported runtimes.",
+  "slug": "hugging-face-transformers",
+  "primary_keyword": "hugging face transformers",
+  "secondary_keywords": [
+    "Transformers library",
+    "model loading",
+    "pipeline",
+    "trust_remote_code",
+    "model revision"
+  ],
+  "category": "AI tools",
+  "tags": [
+    "hugging face transformers",
+    "Library version",
+    "Model revision",
+    "Tokenizer",
+    "Task pipeline",
+    "Transformers library",
+    "model loading",
+    "pipeline"
+  ],
+  "excerpt": "Hugging Face Transformers is an open-source library for defining and using pretrained models across text, vision, audio, and multimodal tasks. It offers task pipelines, auto classes, tokenizers or processors, and a common `from_pretrained()` pattern for loading model components (Hugging Face, n.d.-a). The library is not itself a model, a hosted inference service, or.",
+  "social_copy": "Use Hugging Face Transformers with Pinned Models and Explicit Trust Decisions. The library unifies model loading and inference, but package version, checkpoint revision, model code, license, and runtime still determine safety and reproducibility.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/hugging-face-transformers-feature.svg",
+      "description": "feature",
+      "alt": "An application loads a pinned model repository through Transformers, tokenizer or processor, backend runtime, and task pipeline",
+      "caption": "The library coordinates model components but does not replace artifact or runtime review",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "schematic based on Hugging Face's Transformers philosophy and quickstart; no model was loaded for this article."
+    },
+    {
+      "filename": "media/diagrams/hugging-face-transformers-manifest.svg",
+      "description": "mechanism",
+      "alt": "A reproducibility manifest binds library version, backend, model revision, tokenizer, task input, and observed output",
+      "caption": "A model result depends on more than the library name",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of Transformers loading and installation documentation; no measured output is depicted."
+    },
+    {
+      "filename": "media/diagrams/hugging-face-transformers-trust.svg",
+      "description": "decision",
+      "alt": "A trust review separates library license, model license, repository code, weight provenance, and runtime permissions",
+      "caption": "Five separate decisions precede an approved deployment",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "official license, model-loading, and security documentation; no artifact is represented as approved."
+    }
+  ],
+  "publication_iso": "2026-12-07T00:08:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1721,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-07",
+  "sources_checked_urls": [
+    "https://huggingface.co/docs/transformers/philosophy",
+    "https://github.com/huggingface/transformers/blob/main/LICENSE",
+    "https://huggingface.co/docs/transformers/en/models",
+    "https://github.com/huggingface/transformers/releases",
+    "https://huggingface.co/docs/transformers/installation",
+    "https://huggingface.co/docs/transformers/model_doc/auto",
+    "https://github.com/huggingface/transformers/blob/main/SECURITY.md",
+    "https://github.com/huggingface/transformers/security/advisories"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-07; article structure, links, metadata, SVG XML and repository checks to be run before publication. No live system or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or model benchmark",
+    "No independent visual review"
+  ]
+}

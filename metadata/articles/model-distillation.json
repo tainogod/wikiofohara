@@ -1,0 +1,71 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Model Distillation: Teacher and Student Methods",
+  "meta_description": "Compare soft targets, generated sequences, and representation matching while measuring student quality, rare failures, security behavior, and serving cost.",
+  "slug": "model-distillation",
+  "primary_keyword": "model distillation",
+  "secondary_keywords": [
+    "knowledge distillation",
+    "teacher model",
+    "student model",
+    "soft targets",
+    "sequence distillation"
+  ],
+  "category": "AI training",
+  "tags": [
+    "model distillation",
+    "Teacher model",
+    "Soft targets",
+    "Student training",
+    "Evaluation",
+    "knowledge distillation",
+    "teacher model",
+    "student model"
+  ],
+  "excerpt": "Model distillation trains a student model to reproduce useful behavior from a teacher model, often while using fewer parameters or less inference compute. The teacher supplies probabilities, generated responses, internal representations, or another training signal; the student learns from those signals and sometimes from the original labels. Hinton, Vinyals, and Dean formalized a.",
+  "social_copy": "Model Distillation Transfers Teacher Behavior into a Smaller Student Model. Soft targets and generated examples can reduce serving cost, but a student's quality, calibration, and inherited failures require independent evaluation.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/model-distillation-feature.svg",
+      "description": "feature",
+      "alt": "A large teacher produces probability targets or sample outputs that train a smaller student for deployment",
+      "caption": "Distillation transfers selected teacher behavior to a student",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "schematic of Hinton, Vinyals, and Dean's distillation method and later sequence-level variants; no model was trained."
+    },
+    {
+      "filename": "media/diagrams/model-distillation-methods.svg",
+      "description": "mechanism",
+      "alt": "A method comparison separates soft probability targets, generated sequence targets, and hidden-state matching with their required access",
+      "caption": "Different teacher signals transfer different information and require different access",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Hinton et al. (2015), Kim and Rush (2016), and Sanh et al. (2019); no comparative score is measured here."
+    },
+    {
+      "filename": "media/diagrams/model-distillation-evaluation.svg",
+      "description": "decision",
+      "alt": "An evaluation gate compares teacher and student on quality, rare cases, security behavior, latency, and license evidence",
+      "caption": "A smaller model is acceptable only under the application's measured criteria",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of distillation research and model-evaluation practice; no gate is reported as passed."
+    }
+  ],
+  "publication_iso": "2026-12-07T00:08:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1656,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-07",
+  "sources_checked_urls": [
+    "https://arxiv.org/abs/1503.02531",
+    "https://arxiv.org/abs/1606.07947",
+    "https://arxiv.org/abs/1910.01108"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-07; article structure, links, metadata, SVG XML and repository checks to be run before publication. No live system or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or model benchmark",
+    "No independent visual review"
+  ]
+}

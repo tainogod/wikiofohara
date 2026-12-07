@@ -1,0 +1,72 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Software Attestation Verification",
+  "meta_description": "Check a software artifact against its attested digest, signer, builder, workflow, and release policy before deployment; record negative tests and exceptions.",
+  "slug": "software-attestation-verification",
+  "primary_keyword": "software attestation verification",
+  "secondary_keywords": [
+    "artifact attestation",
+    "SLSA provenance",
+    "build identity",
+    "digest verification",
+    "software supply chain"
+  ],
+  "category": "development",
+  "tags": [
+    "software attestation verification",
+    "Artifact bytes",
+    "Signed statement",
+    "Identity policy",
+    "Release decision",
+    "artifact attestation",
+    "SLSA provenance",
+    "build identity"
+  ],
+  "excerpt": "A software artifact attestation is a signed statement about an artifact and a process associated with it, such as a build. Verification asks whether the statement is authentic, refers to the exact bytes being installed, and satisfies a consumer's policy. A signature by a known system does not prove the source was safe.",
+  "social_copy": "Verify Software Attestations Against Artifact Identity and Deployment Policy. A valid signature is only the start; consumers must match the artifact digest, trusted builder, workflow identity, and intended release path.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/software-attestation-verification-feature.svg",
+      "description": "feature",
+      "alt": "A downloaded artifact and its attestation enter a verifier that checks digest, signer, build identity, and release policy",
+      "caption": "Verification combines cryptographic and policy checks before deployment",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "original workflow based on GitHub artifact attestation and SLSA provenance guidance; no artifact was verified here."
+    },
+    {
+      "filename": "media/diagrams/software-attestation-verification-matrix.svg",
+      "description": "mechanism",
+      "alt": "A verification matrix distinguishes signature validity, subject digest match, trusted workflow, and approved release ref",
+      "caption": "Each check answers a different question about the artifact",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "GitHub verification guidance and SLSA provenance concepts; the matrix contains no measured results."
+    },
+    {
+      "filename": "media/diagrams/software-attestation-verification-decisions.svg",
+      "description": "decision",
+      "alt": "A decision map separates acceptance, manual exception, and rejection when digest, signer, or release policy differ",
+      "caption": "An exception is an explicit decision, not a silent bypass",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of GitHub and SLSA guidance; no production policy is represented."
+    }
+  ],
+  "publication_iso": "2026-12-07T00:08:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1643,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-07",
+  "sources_checked_urls": [
+    "https://docs.github.com/en/actions/concepts/security/artifact-attestations",
+    "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
+    "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/verify-attestations-offline",
+    "https://slsa.dev/spec/v1.2/provenance"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-07; article structure, links, metadata, SVG XML and repository checks to be run before publication. No live system or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or model benchmark",
+    "No independent visual review"
+  ]
+}

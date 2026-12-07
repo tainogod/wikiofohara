@@ -1,0 +1,71 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "OAuth Refresh Token Rotation",
+  "meta_description": "Trace OAuth refresh-token renewal, replay detection, revocation, and client concurrency so long-lived access remains explainable and bounded.",
+  "slug": "oauth-refresh-token-rotation",
+  "primary_keyword": "oauth refresh token rotation",
+  "secondary_keywords": [
+    "OAuth refresh token",
+    "token replay",
+    "token revocation",
+    "public client",
+    "access token"
+  ],
+  "category": "identity",
+  "tags": [
+    "oauth refresh token rotation",
+    "Refresh R1",
+    "Issue R2",
+    "Invalidate R1",
+    "Reuse signal",
+    "OAuth refresh token",
+    "token replay",
+    "token revocation"
+  ],
+  "excerpt": "An OAuth refresh token lets a client ask an authorization server for a new access token without sending the resource owner through the browser authorization flow again. Its lifetime can make it a more valuable target than a short-lived access token. Refresh-token rotation replaces the presented refresh token with a new one at.",
+  "social_copy": "Rotate OAuth Refresh Tokens to Detect Replay and Limit Persistent Access. A refresh token can outlive an access token; rotation links each renewal to one token generation and exposes suspicious reuse.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/oauth-refresh-rotation-feature.svg",
+      "description": "feature",
+      "alt": "A token family advances from one refresh token to the next while reuse of an old generation triggers a replay decision",
+      "caption": "Rotation replaces a token during renewal and treats old-token reuse as suspicious",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "schematic of RFC 9700 refresh-token guidance; it does not represent a tested provider."
+    },
+    {
+      "filename": "media/diagrams/oauth-refresh-rotation-sequence.svg",
+      "description": "mechanism",
+      "alt": "A sequence diagram shows the client exchanging R1 for R2 and a later R1 presentation entering a reuse branch",
+      "caption": "A previous generation should not renew access after replacement",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "RFC 6749 and RFC 9700; timeout and concurrency handling are implementation concerns."
+    },
+    {
+      "filename": "media/diagrams/oauth-refresh-rotation-decisions.svg",
+      "description": "decision",
+      "alt": "A decision map separates ordinary expiry, explicit revocation, concurrent retry, and suspected replay with different next actions",
+      "caption": "Similar renewal errors can have different causes and responses",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of RFC 7009 and RFC 9700; no incident or provider behavior is claimed."
+    }
+  ],
+  "publication_iso": "2026-12-07T00:08:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1644,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-07",
+  "sources_checked_urls": [
+    "https://www.rfc-editor.org/rfc/rfc6749",
+    "https://www.rfc-editor.org/rfc/rfc9700",
+    "https://www.rfc-editor.org/rfc/rfc7009"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-07; article structure, links, metadata, SVG XML and repository checks to be run before publication. No live system or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or model benchmark",
+    "No independent visual review"
+  ]
+}

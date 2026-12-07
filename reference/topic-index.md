@@ -1,6 +1,6 @@
 # Topic index
 
-> **Last updated:** 2026-12-06 12:17 PST
+> **Last updated:** 2026-12-07 00:08 PST
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
@@ -23,6 +23,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Personal agent data boundaries](../articles/personal-agent-data-boundaries.md) — researched article
 - [Personal agent local permissions](../articles/personal-agent-local-permissions.md) — researched article
 - [Training a language model](../articles/ai-training-pipeline.md) — article
+- [Model distillation](../articles/model-distillation.md) — researched article
 - [Synthetic data for model training](../articles/synthetic-training-data.md) — researched article
 - [Training data poisoning](../articles/training-data-poisoning.md) — researched article
 - [Model evaluation](../articles/model-evaluation-practice.md) — article
@@ -37,6 +38,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Phi-4](../articles/phi-4-model-family.md) — model profile
 - [Llama 4 Scout and Maverick](../articles/llama-4-model-family.md) — model profile
 - [Mistral Small 3](../articles/mistral-small-3-model-family.md) — model profile
+- [Hugging Face Transformers](../articles/hugging-face-transformers.md) — AI tool profile
 - [Transformer architecture](../articles/transformer-architecture.md) — article
 - [Low-rank adaptation](../articles/low-rank-adaptation.md) — article
 - [Model quantization](../articles/model-quantization.md) — article
@@ -55,6 +57,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 ## AI security
 
 - [AI threat modeling](../articles/ai-threat-modeling.md) — article
+- [AI application secret boundaries](../articles/ai-application-secret-boundaries.md) — researched article
 - [Agent permission boundaries](../articles/agent-permission-boundaries.md) — researched article
 - [RAG security](../articles/rag-security.md) — article
 - [Retrieval access control](../articles/retrieval-access-control.md) — researched article
@@ -87,6 +90,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Promiscuous mode](../articles/promiscuous-mode.md) — researched article
 - [ARP and neighbor cache poisoning](../articles/arp-and-neighbor-cache-poisoning.md) — researched article
 - [Cloud shared responsibility](../articles/cloud-shared-responsibility.md) — researched article
+- [Kubernetes network policies](../articles/kubernetes-network-policies.md) — researched article
 - [IPv6 neighbor discovery](../articles/ipv6-neighbor-discovery.md) — researched article
 - [Linux process isolation](../articles/linux-process-isolation.md) — researched article
 - [Cloud IAM policy evaluation](../articles/cloud-iam-policy-evaluation.md) — researched article
@@ -112,6 +116,9 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Git commit signing](../articles/git-commit-signing.md) — researched article
 - [GitHub Actions permissions](../articles/github-actions-permissions.md) — researched article
 - [OAuth 2.0 authorization code flow](../articles/oauth-2-0-authorization-code-flow.md) — researched article
+- [OAuth refresh token rotation](../articles/oauth-refresh-token-rotation.md) — researched article
+- [Security alert triage](../articles/security-alert-triage.md) — researched article
+- [Software attestation verification](../articles/software-attestation-verification.md) — researched article
 - [Vulnerability management lifecycle](../articles/vulnerability-management-lifecycle.md) — researched article
 - [Software bill of materials](../articles/software-bill-of-materials.md) — researched article
 - [Incident evidence preservation](../articles/incident-evidence-preservation.md) — researched article

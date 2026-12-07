@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Kubernetes Network Policies and CNI Enforcement",
+  "meta_description": "Use Kubernetes selectors and ingress and egress rules to limit pod traffic, then verify actual enforcement with allowed and denied tests on the deployed CNI.",
+  "slug": "kubernetes-network-policies",
+  "primary_keyword": "kubernetes network policies",
+  "secondary_keywords": [
+    "NetworkPolicy",
+    "pod isolation",
+    "CNI plugin",
+    "namespace selector",
+    "default deny"
+  ],
+  "category": "cloud",
+  "tags": [
+    "kubernetes network policies",
+    "Pod selector",
+    "Ingress allows",
+    "Egress allows",
+    "CNI enforcement",
+    "NetworkPolicy",
+    "pod isolation",
+    "CNI plugin"
+  ],
+  "excerpt": "Kubernetes NetworkPolicy is an API object for specifying which network connections selected pods may make or receive. A policy uses pod and namespace selectors, IP blocks, ports, and ingress or egress rules to express allowed traffic. Enforcement requires a compatible networking implementation; creating an object alone does not prove packets are blocked (Kubernetes,.",
+  "social_copy": "Apply Kubernetes Network Policies with Explicit Selectors and CNI Verification. Policy objects describe allowed pod traffic, but enforcement depends on the network plugin and on matching both source and destination rules.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/kubernetes-network-policies-feature.svg",
+      "description": "feature",
+      "alt": "A namespace contains selected application pods, while ingress and egress rules allow only named peer and DNS paths",
+      "caption": "A policy selects pods and allows specified traffic directions",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "schematic based on Kubernetes NetworkPolicy documentation; it is not a deployed cluster configuration."
+    },
+    {
+      "filename": "media/diagrams/kubernetes-network-policies-selectors.svg",
+      "description": "mechanism",
+      "alt": "A selector matrix shows pod, namespace, and IP peers separately, then connects the selected source egress to destination ingress",
+      "caption": "Both sides of an isolated pod connection contribute to the result",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Kubernetes NetworkPolicy semantics; selectors and ports are illustrative."
+    },
+    {
+      "filename": "media/diagrams/kubernetes-network-policies-verification.svg",
+      "description": "decision",
+      "alt": "A verification gate checks API acceptance, CNI support, selected peers, allowed traffic, and denied traffic before declaring isolation",
+      "caption": "An accepted object is not an enforcement result",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "editorial synthesis of Kubernetes NetworkPolicy documentation; no cluster test is reported."
+    }
+  ],
+  "publication_iso": "2026-12-07T00:08:00-08:00",
+  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "word_count": 1576,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-07",
+  "sources_checked_urls": [
+    "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-07; article structure, links, metadata, SVG XML and repository checks to be run before publication. No live system or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "No independent technical review",
+    "No live system or model benchmark",
+    "No independent visual review"
+  ]
+}
