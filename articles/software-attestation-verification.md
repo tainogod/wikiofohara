@@ -2,7 +2,7 @@
 
 *A valid signature is only the start; consumers must match the artifact digest, trusted builder, workflow identity, and intended release path.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-07T00:08:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-07T00:12:37-08:00**
 
 ![A downloaded artifact and its attestation enter a verifier that checks digest, signer, build identity, and release policy](../media/diagrams/software-attestation-verification-feature.svg)
 

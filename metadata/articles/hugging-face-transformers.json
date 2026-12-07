@@ -50,8 +50,8 @@
       "provenance": "official license, model-loading, and security documentation; no artifact is represented as approved."
     }
   ],
-  "publication_iso": "2026-12-07T00:08:00-08:00",
-  "publication_evidence": "Pending first publication commit; reconcile to verified Git author timestamp after publication",
+  "publication_iso": "2026-12-07T00:12:37-08:00",
+  "publication_evidence": "First publication commit f0424137d302fdb7dfa9bc09cca7a1e5849e5e92 author timestamp in America/Los_Angeles",
   "word_count": 1721,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-07",
@@ -65,7 +65,7 @@
     "https://github.com/huggingface/transformers/blob/main/SECURITY.md",
     "https://github.com/huggingface/transformers/security/advisories"
   ],
-  "technical_check": "Primary sources inspected 2026-12-07; article structure, links, metadata, SVG XML and repository checks to be run before publication. No live system or model benchmark was performed.",
+  "technical_check": "Primary sources inspected 2026-12-07; article structure, internal links, metadata fields, SVG XML and 16:9 featured viewBox, and full repository check passed locally. No live system or model benchmark was performed.",
   "independent_review": "pending",
   "article_status": "researched draft",
   "remaining_gaps": [

@@ -2,7 +2,7 @@
 
 *Policy objects describe allowed pod traffic, but enforcement depends on the network plugin and on matching both source and destination rules.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-07T00:08:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-07T00:12:37-08:00**
 
 ![A namespace contains selected application pods, while ingress and egress rules allow only named peer and DNS paths](../media/diagrams/kubernetes-network-policies-feature.svg)
 

@@ -2,7 +2,7 @@
 
 *A refresh token can outlive an access token; rotation links each renewal to one token generation and exposes suspicious reuse.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-07T00:08:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-07T00:12:37-08:00**
 
 ![A token family advances from one refresh token to the next while reuse of an old generation triggers a replay decision](../media/diagrams/oauth-refresh-rotation-feature.svg)
 

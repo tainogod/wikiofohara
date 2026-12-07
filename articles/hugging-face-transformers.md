@@ -2,7 +2,7 @@
 
 *The library unifies model loading and inference, but package version, checkpoint revision, model code, license, and runtime still determine safety and reproducibility.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-07T00:08:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-07T00:12:37-08:00**
 
 ![An application loads a pinned model repository through Transformers, tokenizer or processor, backend runtime, and task pipeline](../media/diagrams/hugging-face-transformers-feature.svg)
 

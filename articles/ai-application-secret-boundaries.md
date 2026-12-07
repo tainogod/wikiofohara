@@ -2,7 +2,7 @@
 
 *A broker can authorize a narrow operation without revealing its credential to the model; logs and policy must prove what was actually allowed.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-07T00:08:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-07T00:12:37-08:00**
 
 ![An AI agent proposes an action while an application broker checks policy and holds the credential outside model context](../media/diagrams/ai-application-secrets-feature.svg)
 

@@ -2,7 +2,7 @@
 
 *A detector hit begins an investigation; analysts establish asset context, corroborate activity, and record the threshold that turns suspicion into response.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-07T00:08:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-07T00:12:37-08:00**
 
 ![A security alert enters a triage sequence that checks data quality, asset context, corroboration, and escalation threshold](../media/diagrams/security-alert-triage-feature.svg)
 

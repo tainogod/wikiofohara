@@ -2,7 +2,7 @@
 
 *Soft targets and generated examples can reduce serving cost, but a student's quality, calibration, and inherited failures require independent evaluation.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-07T00:08:00-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-07T00:12:37-08:00**
 
 ![A large teacher produces probability targets or sample outputs that train a smaller student for deployment](../media/diagrams/model-distillation-feature.svg)
 
