@@ -161,6 +161,20 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Defensive operations](../security/defensive-operations.md) — subject article
 - [Threat modeling](../security/threat-modeling.md) — subject article
 
+- [Use GitHub OIDC Claims to Grant Narrow Cloud Workload Access](../articles/github-oidc-workload-identity.md) — researched article
+
+- [Test API Authorization Across Objects, Functions, and Tenant Boundaries](../articles/api-authorization-testing.md) — researched article
+
+- [Mistral Large 3 Combines Sparse Experts With Multimodal Open Weights](../articles/mistral-large-3-model-family.md) — researched article
+
+- [Sandbox Agent Tool Execution Across Files, Networks, Processes, and Secrets](../articles/agent-sandbox-boundaries.md) — researched article
+
+- [Bound Kubernetes Service Account Tokens to Pods, Audiences, and Time](../articles/kubernetes-service-account-tokens.md) — researched article
+
+- [Certificate Pinning Narrows Server Trust but Complicates Key Rotation](../articles/certificate-pinning-tradeoffs.md) — researched article
+
+- [Choose Incident Containment Actions Without Losing Evidence or Business Control](../articles/incident-containment-decisions.md) — researched article
+
 ## Science and people
 
 - [Math and statistics](../science/math-and-statistics.md) — subject article

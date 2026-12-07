@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Certificate Pinning Security and Rotation Tradeoffs",
+  "meta_description": "Evaluate certificate and public key pinning against normal TLS validation, backup keys, key rotation, outages, and mobile application recovery.",
+  "slug": "certificate-pinning-tradeoffs",
+  "primary_keyword": "certificate pinning",
+  "secondary_keywords": [
+    "TLS pinning",
+    "public key pinning",
+    "backup pin",
+    "certificate rotation",
+    "mobile app trust"
+  ],
+  "category": "security engineering",
+  "tags": [
+    "TLS",
+    "certificate pinning",
+    "mobile security",
+    "PKI",
+    "key rotation",
+    "trust"
+  ],
+  "excerpt": "Certificate pinning makes an application accept only a designated certificate or public key identity for a server, in addition to its ordinary TLS trust checks. It can narrow the set of credentials that will satisfy a connection, but it also couples an app release to the server\u2019s key lifecycle. Apple",
+  "social_copy": "Certificate Pinning Narrows Server Trust but Complicates Key Rotation. Pinning may protect a narrowly defined client connection, yet backup keys, ordinary certificate validation, recovery, and rollout evidence decide whether it helps.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/certificate-pinning-tradeoffs-feature.svg",
+      "description": "feature",
+      "alt": "Server certificate chain must pass platform trust and additional pin match before the client connects",
+      "caption": "Pinning narrows an otherwise valid TLS connection",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Apple and Android platform guidance; no live handshake captured"
+    },
+    {
+      "filename": "media/diagrams/certificate-pinning-tradeoffs-mechanism.svg",
+      "description": "mechanism",
+      "alt": "Rotation sequence ships a backup pin before the server changes key and later retires the old pin",
+      "caption": "Client adoption must precede a server key change",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Editorial rotation plan grounded in Android backup pin guidance"
+    },
+    {
+      "filename": "media/diagrams/certificate-pinning-tradeoffs-decision.svg",
+      "description": "decision",
+      "alt": "Pinning decision compares threat model key control client update reach and a tested recovery plan",
+      "caption": "The operational ability to rotate is part of the security decision",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original editorial decision framework; no app or certificate was tested"
+    }
+  ],
+  "publication_iso": "pending main commit",
+  "publication_evidence": "pending first-publication commit author timestamp",
+  "word_count": 1596,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-07",
+  "sources_checked_urls": [
+    "https://developer.android.com/privacy-and-security/security-config",
+    "https://developer.android.com/privacy-and-security/security-ssl",
+    "https://developer.apple.com/news/?id=g9ejcf8y",
+    "https://developer.apple.com/documentation/Foundation/performing-manual-server-trust-authentication"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-07; article structure, internal links, metadata fields, 3 SVG XML diagrams with 16:9 viewBox, and full repository checker passed locally (157 article and tool pages; 0 structural errors). No live cloud account, cluster, mobile app, agent sandbox, or model inference was tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system or model test",
+    "Independent visual review pending"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Mistral Large 3 Model Family and Deployment",
+  "meta_description": "Trace Mistral Large 3 history, base and instruct branches, 675B total and 41B active parameters, multimodal serving, hardware needs, and evaluation limits.",
+  "slug": "mistral-large-3-model-family",
+  "primary_keyword": "Mistral Large 3",
+  "secondary_keywords": [
+    "Mistral Large 3 Instruct",
+    "mixture of experts",
+    "Mistral 3",
+    "multimodal model",
+    "open weights"
+  ],
+  "category": "AI models",
+  "tags": [
+    "Mistral",
+    "model family",
+    "MoE",
+    "vision",
+    "inference",
+    "open weights"
+  ],
+  "excerpt": "Mistral Large 3 is an open weight, multimodal mixture of experts model announced with the Mistral 3 generation on December 2, 2025. Mistral describes 675 billion total parameters and 41 billion active parameters per token, with base and instruction tuned branches under Apache 2.0 (Mistral AI, 2025a). Those figures describe",
+  "social_copy": "Mistral Large 3 Combines Sparse Experts With Multimodal Open Weights. The base and instruction branches share a large sparse architecture, while context limits, hardware demands, licensing, and independent evaluation shape practical deployment.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/mistral-large-3-model-family-feature.svg",
+      "description": "feature",
+      "alt": "Text and image input pass through a vision encoder or language path before a router selects experts",
+      "caption": "Sparse activation does not remove the need to store the expert weights",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Schematic from Mistral 2025 announcement and Instruct 2512 model card; no weights were executed"
+    },
+    {
+      "filename": "media/diagrams/mistral-large-3-model-family-mechanism.svg",
+      "description": "mechanism",
+      "alt": "Mistral Large 3 base branches to the instruction checkpoint and separately documented derivative forks",
+      "caption": "Artifact lineage distinguishes official branches from later adaptations",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Mistral release announcement and model card; derivative branch is illustrative"
+    },
+    {
+      "filename": "media/diagrams/mistral-large-3-model-family-decision.svg",
+      "description": "decision",
+      "alt": "Deployment decision requires an exact artifact serving stack task evaluation and security review",
+      "caption": "A model specification is an input to, rather than the result of, deployment evaluation",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original editorial evaluation design; no benchmark or live deployment was performed"
+    }
+  ],
+  "publication_iso": "pending main commit",
+  "publication_evidence": "pending first-publication commit author timestamp",
+  "word_count": 1627,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-07",
+  "sources_checked_urls": [
+    "https://mistral.ai/news/mistral-3/",
+    "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+    "https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release",
+    "https://docs.mistral.ai/inference/conversations/vision"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-07; article structure, internal links, metadata fields, 3 SVG XML diagrams with 16:9 viewBox, and full repository checker passed locally (157 article and tool pages; 0 structural errors). No live cloud account, cluster, mobile app, agent sandbox, or model inference was tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system or model test",
+    "Independent visual review pending"
+  ]
+}
