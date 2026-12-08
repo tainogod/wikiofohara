@@ -1,0 +1,67 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "TCP Connection Lifecycle and State Transitions",
+  "meta_description": "Trace TCP SYN negotiation, established data transfer, FIN half-close, reset, and TIME-WAIT with packet evidence and troubleshooting limits from RFC 9293.",
+  "slug": "tcp-connection-lifecycle",
+  "primary_keyword": "TCP connection lifecycle",
+  "secondary_keywords": [
+    "TCP handshake",
+    "TCP states",
+    "TIME-WAIT",
+    "FIN close",
+    "TCP reset"
+  ],
+  "category": "networking",
+  "tags": [
+    "TCP",
+    "networking",
+    "handshake",
+    "connection states",
+    "troubleshooting",
+    "packet analysis"
+  ],
+  "excerpt": "A TCP connection is a stateful byte-stream relationship between two endpoints identified by addresses and ports. It begins with synchronization, carries acknowledged data, and ends through a graceful close or an abort. The state machine matters because a packet capture showing a SYN, FIN, or RST does not by itself",
+  "social_copy": "Follow TCP Connection States from Handshake Through Graceful Close. Sequence numbers, acknowledgments, half-closes, resets, and TIME-WAIT explain what a socket trace can and cannot prove about application behavior.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/tcp-connection-lifecycle-feature.svg",
+      "description": "feature",
+      "alt": "TCP connection proceeds through SYN SYN-ACK established data transfer and graceful or abortive close",
+      "caption": "A successful handshake does not prove application success",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "RFC 9293 state machine abstraction; no packet capture"
+    },
+    {
+      "filename": "media/diagrams/tcp-connection-lifecycle-mechanism.svg",
+      "description": "mechanism",
+      "alt": "First FIN creates a half-close before the other endpoint sends its FIN and active closer enters TIME-WAIT",
+      "caption": "A FIN closes one sending direction before the connection is fully done",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "RFC 9293 close behavior; conceptual sequence"
+    },
+    {
+      "filename": "media/diagrams/tcp-connection-lifecycle-decision.svg",
+      "description": "decision",
+      "alt": "Troubleshooting correlates capture point sequence numbers endpoint socket state and application logs",
+      "caption": "Packets and application logs answer different questions",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original diagnostic workflow based on RFC 9293; no traffic measured"
+    }
+  ],
+  "publication_iso": "pending main commit",
+  "publication_evidence": "pending first-publication commit author timestamp",
+  "word_count": 1416,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-08",
+  "sources_checked_urls": [
+    "https://www.rfc-editor.org/rfc/rfc9293"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-08. Local structural, link, metadata, SVG, and repository checks pending. No live deployment or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system or model test",
+    "Independent visual review pending"
+  ]
+}

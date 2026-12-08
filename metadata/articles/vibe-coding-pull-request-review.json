@@ -1,0 +1,69 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Security Review of AI Generated Pull Requests",
+  "meta_description": "Review AI-generated pull requests through diff ownership, dependency inspection, focused tests, and protected merge rules without trusting assistant claims.",
+  "slug": "vibe-coding-pull-request-review",
+  "primary_keyword": "AI generated pull request review",
+  "secondary_keywords": [
+    "vibe coding review",
+    "AI code review",
+    "dependency review",
+    "pull request security",
+    "generated code"
+  ],
+  "category": "development security",
+  "tags": [
+    "vibe coding",
+    "AI coding",
+    "pull requests",
+    "security review",
+    "dependencies",
+    "GitHub"
+  ],
+  "excerpt": "Vibe coding uses an AI assistant to generate or change code from a natural-language task. The resulting pull request is still a software change with a human owner, a diff, dependencies, tests, and a potential route into production. The assistant\u2019s summary may help a reviewer navigate it, but it is",
+  "social_copy": "Review AI Generated Pull Requests for Security and Reproducible Evidence. A generated diff needs human ownership, dependency inspection, focused tests, and a clear merge decision even when an assistant reports success.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/vibe-coding-pull-request-review-feature.svg",
+      "description": "feature",
+      "alt": "AI generated pull request passes from task contract to code diff test evidence and human review",
+      "caption": "A generated summary does not replace inspection of the actual change",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Editorial synthesis of GitHub pull request review documentation"
+    },
+    {
+      "filename": "media/diagrams/vibe-coding-pull-request-review-mechanism.svg",
+      "description": "mechanism",
+      "alt": "Security review prioritizes authentication code dependencies CI permissions and secret handling",
+      "caption": "Small configuration changes may carry large authority changes",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original editorial review map based on GitHub dependency and scanning guidance"
+    },
+    {
+      "filename": "media/diagrams/vibe-coding-pull-request-review-decision.svg",
+      "description": "decision",
+      "alt": "Merge decision binds exact commit required checks negative tests and final approval",
+      "caption": "Approval should apply to the code that is actually merged",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "GitHub pull request review guidance and original test design; no PR reviewed"
+    }
+  ],
+  "publication_iso": "pending main commit",
+  "publication_evidence": "pending first-publication commit author timestamp",
+  "word_count": 1523,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-08",
+  "sources_checked_urls": [
+    "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request",
+    "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-dependency-changes-in-a-pull-request",
+    "https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triage-alerts-in-pull-requests"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-08. Local structural, link, metadata, SVG, and repository checks pending. No live deployment or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system or model test",
+    "Independent visual review pending"
+  ]
+}

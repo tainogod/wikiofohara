@@ -175,6 +175,20 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 - [Choose Incident Containment Actions Without Losing Evidence or Business Control](../articles/incident-containment-decisions.md) — researched article
 
+- [Bound AI Inference API Consumption by Identity, Tokens, and Cost](../articles/ai-inference-api-abuse-controls.md) — researched article
+
+- [Review AI Generated Pull Requests for Security and Reproducible Evidence](../articles/vibe-coding-pull-request-review.md) — researched article
+
+- [Keep Coordinated Drone Operations Inside Explicit Safety and Authority Boundaries](../articles/drone-swarm-safety-boundaries.md) — researched article
+
+- [Trace DNS Resolution from Recursive Cache to Authoritative Answer](../articles/dns-resolution.md) — researched article
+
+- [Follow TCP Connection States from Handshake Through Graceful Close](../articles/tcp-connection-lifecycle.md) — researched article
+
+- [How Mixture of Experts Routing Changes Model Capacity and Inference](../articles/mixture-of-experts-routing.md) — researched article
+
+- [Isolate AI Agent Memory Across Tasks, Users, and Trust Boundaries](../articles/agent-memory-isolation.md) — researched article
+
 ## Science and people
 
 - [Math and statistics](../science/math-and-statistics.md) — subject article

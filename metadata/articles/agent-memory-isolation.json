@@ -1,0 +1,69 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "AI Agent Memory Isolation and Poisoning Controls",
+  "meta_description": "Learn how to isolate agent memory by user and task, preserve provenance, limit retention, test authorization, and defend against memory poisoning.",
+  "slug": "agent-memory-isolation",
+  "primary_keyword": "AI agent memory isolation",
+  "secondary_keywords": [
+    "agent memory poisoning",
+    "memory provenance",
+    "tenant isolation",
+    "memory retention",
+    "agent context security"
+  ],
+  "category": "AI agents",
+  "tags": [
+    "AI agents",
+    "memory",
+    "security",
+    "isolation",
+    "context",
+    "poisoning"
+  ],
+  "excerpt": "An AI agent may keep information beyond a single model call so it can resume work, personalize a workflow, or retrieve earlier evidence. Memory can be a conversation summary, a vector entry, a database row, a file, or a tool-managed record. The security question is not whether the model \u201cremembers\u201d",
+  "social_copy": "Isolate AI Agent Memory Across Tasks, Users, and Trust Boundaries. Durable recall can improve continuity, but provenance, authorization, retention, and deletion determine whether remembered content becomes a security liability.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/agent-memory-isolation-feature.svg",
+      "description": "feature",
+      "alt": "Agent memory moves from a source through candidate extraction and policy validation into scoped storage",
+      "caption": "A model proposal becomes durable memory only after application validation",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original defensive architecture informed by OWASP ASI06"
+    },
+    {
+      "filename": "media/diagrams/agent-memory-isolation-mechanism.svg",
+      "description": "mechanism",
+      "alt": "Retrieval authenticates identity filters allowed memory scopes ranks eligible records and returns cited excerpts",
+      "caption": "Filtering after exposing records to the model is too late",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original access-control workflow based on OWASP guidance"
+    },
+    {
+      "filename": "media/diagrams/agent-memory-isolation-decision.svg",
+      "description": "decision",
+      "alt": "Memory correction locates a record traces derived copies removes or fixes them and retests retrieval",
+      "caption": "Deletion is complete only when known derived records stop reappearing",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original lifecycle design; no production deletion test"
+    }
+  ],
+  "publication_iso": "pending main commit",
+  "publication_evidence": "pending first-publication commit author timestamp",
+  "word_count": 1542,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-08",
+  "sources_checked_urls": [
+    "https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/",
+    "https://genai.owasp.org/llm2026/llm05-2026-data-and-model-poisoning/",
+    "https://arxiv.org/abs/2407.12784"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-08. Local structural, link, metadata, SVG, and repository checks pending. No live deployment or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system or model test",
+    "Independent visual review pending"
+  ]
+}

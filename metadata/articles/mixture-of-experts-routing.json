@@ -1,0 +1,69 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "seo_title": "Mixture of Experts Routing: Capacity and Inference",
+  "meta_description": "Examine sparse mixture of experts routing, token capacity, load balancing, communication cost, and inference tradeoffs using GShard and Switch research.",
+  "slug": "mixture-of-experts-routing",
+  "primary_keyword": "mixture of experts routing",
+  "secondary_keywords": [
+    "sparse mixture of experts",
+    "top-k routing",
+    "expert choice routing",
+    "expert capacity",
+    "MoE inference"
+  ],
+  "category": "AI techniques",
+  "tags": [
+    "AI",
+    "MoE",
+    "routing",
+    "training",
+    "inference",
+    "model architecture"
+  ],
+  "excerpt": "A mixture of experts, or MoE, replaces some dense transformer sublayers with multiple expert networks and a router that assigns tokens to them. The appeal is conditional computation: a model can contain more parameters than it activates for one token. That statement is architectural, not a guarantee that a deployed",
+  "social_copy": "How Mixture of Experts Routing Changes Model Capacity and Inference. Sparse expert selection expands parameter capacity while making token assignment, load balance, communication, and deployment behavior central engineering concerns.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/mixture-of-experts-routing-feature.svg",
+      "description": "feature",
+      "alt": "A token passes through router scores to chosen expert computation and a merged layer output",
+      "caption": "Conditional activation changes work per token without erasing stored expert weights",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual synthesis of GShard and Switch Transformer"
+    },
+    {
+      "filename": "media/diagrams/mixture-of-experts-routing-mechanism.svg",
+      "description": "mechanism",
+      "alt": "Top one top two and expert choice assign tokens differently while capacity bounds expert batches",
+      "caption": "Expert capacity and overflow policy shape training and serving behavior",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual comparison based on Fedus et al. and Zhou et al."
+    },
+    {
+      "filename": "media/diagrams/mixture-of-experts-routing-decision.svg",
+      "description": "decision",
+      "alt": "MoE evaluation connects representative workload quality tail latency and expert load observations",
+      "caption": "Total parameter count alone cannot establish deployment value",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original evaluation workflow informed by cited primary papers"
+    }
+  ],
+  "publication_iso": "pending main commit",
+  "publication_evidence": "pending first-publication commit author timestamp",
+  "word_count": 1638,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-08",
+  "sources_checked_urls": [
+    "https://arxiv.org/abs/2006.16668",
+    "https://jmlr.org/papers/v23/21-0998.html",
+    "https://arxiv.org/abs/2202.09368"
+  ],
+  "technical_check": "Primary sources inspected 2026-12-08. Local structural, link, metadata, SVG, and repository checks pending. No live deployment or model benchmark was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system or model test",
+    "Independent visual review pending"
+  ]
+}
