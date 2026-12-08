@@ -48,8 +48,8 @@
       "provenance": "Original evaluation workflow informed by cited primary papers"
     }
   ],
-  "publication_iso": "pending main commit",
-  "publication_evidence": "pending first-publication commit author timestamp",
+  "publication_iso": "2026-12-08T00:16:42-08:00",
+  "publication_evidence": "First publication commit 1bb7e296cb7650400300fa6900c4397393fd8631",
   "word_count": 1638,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-08",
@@ -58,9 +58,9 @@
     "https://jmlr.org/papers/v23/21-0998.html",
     "https://arxiv.org/abs/2202.09368"
   ],
-  "technical_check": "Primary sources inspected 2026-12-08. Local structural, link, metadata, SVG, and repository checks pending. No live deployment or model benchmark was performed.",
+  "technical_check": "Primary sources checked 2026-12-08. Automated local structure, links, metadata, SVG parsing, and repository checks passed; seven paths verified on main at first publication commit. No live deployment, flight, traffic trace, or model benchmark was performed.",
   "independent_review": "pending",
-  "article_status": "researched draft",
+  "article_status": "published; main verified; independent review pending",
   "remaining_gaps": [
     "Independent technical review pending",
     "No live system or model test",

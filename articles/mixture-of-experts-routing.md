@@ -2,7 +2,7 @@
 
 *Sparse expert selection expands parameter capacity while making token assignment, load balance, communication, and deployment behavior central engineering concerns.*
 
-**By Wiki of Ohara Editorial · Published pending main verification**
+**By Wiki of Ohara Editorial · Published December 8, 2026, 12:16 a.m. PST**
 
 ![A token passes through router scores to chosen expert computation and a merged layer output](../media/diagrams/mixture-of-experts-routing-feature.svg)
 

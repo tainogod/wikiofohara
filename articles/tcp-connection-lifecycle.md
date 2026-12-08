@@ -2,7 +2,7 @@
 
 *Sequence numbers, acknowledgments, half-closes, resets, and TIME-WAIT explain what a socket trace can and cannot prove about application behavior.*
 
-**By Wiki of Ohara Editorial · Published pending main verification**
+**By Wiki of Ohara Editorial · Published December 8, 2026, 12:16 a.m. PST**
 
 ![TCP connection proceeds through SYN SYN-ACK established data transfer and graceful or abortive close](../media/diagrams/tcp-connection-lifecycle-feature.svg)
 

@@ -2,7 +2,7 @@
 
 *Multiple uncrewed aircraft need approved airspace, per-aircraft lost-link behavior, separation, operator oversight, and evidence before autonomous coordination is trusted.*
 
-**By Wiki of Ohara Editorial · Published pending main verification**
+**By Wiki of Ohara Editorial · Published December 8, 2026, 12:16 a.m. PST**
 
 ![Pilot authority governs a mission plan while each aircraft enforces limits and a safe state](../media/diagrams/drone-swarm-safety-boundaries-feature.svg)
 

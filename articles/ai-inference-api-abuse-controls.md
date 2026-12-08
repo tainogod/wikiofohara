@@ -2,7 +2,7 @@
 
 *A model endpoint needs request admission, output limits, concurrency controls, and observable budgets so one client cannot exhaust shared capacity or spending.*
 
-**By Wiki of Ohara Editorial · Published pending main verification**
+**By Wiki of Ohara Editorial · Published December 8, 2026, 12:16 a.m. PST**
 
 ![Authenticated inference request is measured and budgeted before model execution](../media/diagrams/ai-inference-api-abuse-controls-feature.svg)
 

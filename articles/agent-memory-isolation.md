@@ -2,7 +2,7 @@
 
 *Durable recall can improve continuity, but provenance, authorization, retention, and deletion determine whether remembered content becomes a security liability.*
 
-**By Wiki of Ohara Editorial · Published pending main verification**
+**By Wiki of Ohara Editorial · Published December 8, 2026, 12:16 a.m. PST**
 
 ![Agent memory moves from a source through candidate extraction and policy validation into scoped storage](../media/diagrams/agent-memory-isolation-feature.svg)
 

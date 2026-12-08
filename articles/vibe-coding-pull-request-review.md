@@ -2,7 +2,7 @@
 
 *A generated diff needs human ownership, dependency inspection, focused tests, and a clear merge decision even when an assistant reports success.*
 
-**By Wiki of Ohara Editorial · Published pending main verification**
+**By Wiki of Ohara Editorial · Published December 8, 2026, 12:16 a.m. PST**
 
 ![AI generated pull request passes from task contract to code diff test evidence and human review](../media/diagrams/vibe-coding-pull-request-review-feature.svg)
 

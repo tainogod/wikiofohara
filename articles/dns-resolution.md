@@ -2,7 +2,7 @@
 
 *A resolver follows referrals, caches records and failures, and returns answers whose trust and freshness depend on delegation and validation.*
 
-**By Wiki of Ohara Editorial · Published pending main verification**
+**By Wiki of Ohara Editorial · Published December 8, 2026, 12:16 a.m. PST**
 
 ![Stub client asks recursive resolver which follows parent referrals to an authoritative DNS answer](../media/diagrams/dns-resolution-feature.svg)
 
