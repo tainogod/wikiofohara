@@ -2,7 +2,7 @@
 
 *Lexical and vector retrieval find different evidence; rank fusion, access filters, and measured relevance determine whether their combination helps users.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-11T12:07:09-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-11T12:07:40-08:00**
 
 ![A query branches into keyword and vector retrieval and joins at rank fusion](../media/diagrams/hybrid-search-feature.svg)
 

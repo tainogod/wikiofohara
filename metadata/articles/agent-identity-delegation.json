@@ -51,8 +51,8 @@
       "provenance": "Original proposed validation matrix grounded in OAuth standards; no test environment was run"
     }
   ],
-  "publication_iso": "2026-12-11T12:07:09-08:00",
-  "publication_evidence": "Batch 2026-12-11-1200; main commit to be reconciled after ref update",
+  "publication_iso": "2026-12-11T12:07:40-08:00",
+  "publication_evidence": "First publication commit c275b1dababd7595cdedb2194c464e10e9e9f49d; article path verified on main",
   "word_count": 1681,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-11",
@@ -64,7 +64,7 @@
   ],
   "technical_check": "RFC author/title/date lines and MCP revision/authorization requirements checked against originals on 2026-12-11. SVG XML parsing and Markdown structure checked locally. No identity provider, token exchange, or agent tool was executed; independent review pending.",
   "independent_review": "pending",
-  "article_status": "researched draft; publication pending",
+  "article_status": "published; main verified; researched draft; independent review pending",
   "remaining_gaps": [
     "Independent technical review pending",
     "No live implementation test",

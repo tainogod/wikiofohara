@@ -2,7 +2,7 @@
 
 *An agent needs a distinct execution identity, bounded user delegation, resource-specific tokens, and audit evidence for every consequential tool call.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-11T12:07:09-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-11T12:07:40-08:00**
 
 ![A user authorizes an agent service which obtains a scoped token for one resource](../media/diagrams/agent-identity-delegation-feature.svg)
 

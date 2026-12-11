@@ -51,8 +51,8 @@
       "provenance": "Original proposed test matrix informed by vendor retrieval documentation; no benchmark was run"
     }
   ],
-  "publication_iso": "2026-12-11T12:07:09-08:00",
-  "publication_evidence": "Batch 2026-12-11-1200; main commit to be reconciled after ref update",
+  "publication_iso": "2026-12-11T12:07:40-08:00",
+  "publication_evidence": "First publication commit c275b1dababd7595cdedb2194c464e10e9e9f49d; article path verified on main",
   "word_count": 1696,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-11",
@@ -65,7 +65,7 @@
   ],
   "technical_check": "Primary sources opened and checked 2026-12-11. RRF example checked arithmetically for equal list weights and positive k. SVG XML parsing and Markdown structure checked locally. No hosted search service, corpus benchmark, or independent review was performed.",
   "independent_review": "pending",
-  "article_status": "researched draft; publication pending",
+  "article_status": "published; main verified; researched draft; independent review pending",
   "remaining_gaps": [
     "Independent technical review pending",
     "No live implementation test",
