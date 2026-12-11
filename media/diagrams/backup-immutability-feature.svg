@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Protect a recovery version">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#86a9f0"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Protect a recovery version</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">Retention controls preserve a specific stored copy during a defined interval</text>
+<rect x="90" y="310" width="340" height="170" rx="22" fill="#1b2b3e" stroke="#86a9f0" stroke-width="3"/>
+<text x="114" y="363" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Production data</text>
+<text x="114" y="405" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">May change or corrupt</text>
+<rect x="530" y="310" width="430" height="170" rx="22" fill="#1b2b3e" stroke="#86a9f0" stroke-width="3"/>
+<text x="554" y="363" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Versioned backup</text>
+<text x="554" y="405" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Capture point + catalog</text>
+<rect x="1080" y="310" width="430" height="170" rx="22" fill="#1b2b3e" stroke="#86a9f0" stroke-width="3"/>
+<text x="1104" y="363" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Retention lock</text>
+<text x="1104" y="405" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Protect a stored version</text>
+<line x1="430" y1="395" x2="530" y2="395" stroke="#86a9f0" stroke-width="5"/>
+<circle cx="530" cy="395" r="8" fill="#86a9f0"/>
+<text x="480" y="380" fill="#e3ecf3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">capture</text>
+<line x1="960" y1="395" x2="1080" y2="395" stroke="#86a9f0" stroke-width="5"/>
+<circle cx="1080" cy="395" r="8" fill="#86a9f0"/>
+<text x="1020" y="380" fill="#e3ecf3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">enforce</text>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">Restoration also depends on clean data, available keys, and a tested recovery process.</text>
+</svg>

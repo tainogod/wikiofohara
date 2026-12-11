@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Prove the recovery path">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#86a9f0"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Prove the recovery path</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">Inspect the protected version and restore it under incident assumptions</text>
+<rect x="90" y="280" width="320" height="180" rx="22" fill="#1b2b3e" stroke="#86a9f0" stroke-width="3"/>
+<text x="114" y="333" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Retention state</text>
+<text x="114" y="375" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Version + expiry</text>
+<rect x="455" y="280" width="320" height="180" rx="22" fill="#1b2b3e" stroke="#86a9f0" stroke-width="3"/>
+<text x="479" y="333" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Delete test</text>
+<text x="479" y="375" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Expected denial</text>
+<rect x="820" y="280" width="320" height="180" rx="22" fill="#1b2b3e" stroke="#86a9f0" stroke-width="3"/>
+<text x="844" y="333" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Key access</text>
+<text x="844" y="375" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Recovery identity</text>
+<rect x="1185" y="280" width="320" height="180" rx="22" fill="#1b2b3e" stroke="#86a9f0" stroke-width="3"/>
+<text x="1209" y="333" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Restore test</text>
+<text x="1209" y="375" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Usable service</text>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">A storage lock alone does not demonstrate application recovery.</text>
+</svg>

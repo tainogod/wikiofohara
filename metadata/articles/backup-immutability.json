@@ -1,0 +1,73 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-backup-immutability",
+  "batch_id": "2026-12-11-1200",
+  "seo_title": "Immutable Backup Retention and Recovery Boundaries",
+  "meta_description": "Understand how immutable backup versions resist deletion, where retention policies fail, and why working keys and tested restoration remain essential.",
+  "slug": "backup-immutability",
+  "primary_keyword": "backup immutability",
+  "secondary_keywords": [
+    "immutable backups",
+    "object lock",
+    "backup retention",
+    "ransomware recovery",
+    "restore testing"
+  ],
+  "category": "resilience",
+  "tags": [
+    "backups",
+    "resilience",
+    "ransomware",
+    "retention",
+    "object storage",
+    "recovery"
+  ],
+  "excerpt": "An immutable backup is a recovery copy whose protected version cannot be changed or deleted during an enforced retention interval The term describes a storage property not a guarantee that the copy contains clean data or can be restored Providers implement write-once read-many controls through version-level or container-level retention and",
+  "social_copy": "Immutable Backups Protect Recovery Copies Only Within Their Defined Boundaries. Retention locks can resist deletion and overwrites, but recovery still depends on clean data, working keys, separate authority, and tested restoration.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/backup-immutability-feature.svg",
+      "description": "feature",
+      "alt": "Production data flows into versioned backup copies protected by a retention policy",
+      "caption": "A retention policy protects stored backup versions during a defined interval",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual design informed by AWS Object Lock and Azure immutable blob documentation; no backup platform was deployed"
+    },
+    {
+      "filename": "media/diagrams/backup-immutability-boundary.svg",
+      "description": "boundary",
+      "alt": "Governance and compliance retention differ in override authority while both protect a stored version",
+      "caption": "Retention strength depends on who can change policy and what version is protected",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Comparison based on AWS and Azure provider documentation; platform terms are not interchangeable"
+    },
+    {
+      "filename": "media/diagrams/backup-immutability-tests.svg",
+      "description": "tests",
+      "alt": "A validation grid tracks retention evidence, delete denial, key access, and restored service",
+      "caption": "A backup is ready only when the protected version can support a verified restoration",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original proposed test sequence informed by CISA and NIST recovery guidance; no test was run"
+    }
+  ],
+  "publication_iso": "2026-12-11T12:12:46-08:00",
+  "publication_evidence": "Batch 2026-12-11-1200; main verification to be recorded in annual publication log",
+  "word_count": 1750,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-11",
+  "sources_checked_urls": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html",
+    "https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf",
+    "https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview",
+    "https://doi.org/10.6028/NIST.SP.800-34r1"
+  ],
+  "technical_check": "Primary AWS, Azure, CISA, and NIST source pages checked 2026-12-11, including the 2023 date within the CISA PDF. Local structure, links, metadata, and SVG XML checked. No cloud account or backup restore was tested.",
+  "independent_review": "pending",
+  "article_status": "researched draft; publication pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live backup or restore test",
+    "Independent visual review pending"
+  ]
+}
