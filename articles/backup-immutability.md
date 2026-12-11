@@ -2,7 +2,7 @@
 
 *Retention locks can resist deletion and overwrites, but recovery still depends on clean data, working keys, separate authority, and tested restoration.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-11T12:12:46-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-11T12:13:10-08:00**
 
 ![Production data flows into versioned backup copies protected by a retention policy](../media/diagrams/backup-immutability-feature.svg)
 

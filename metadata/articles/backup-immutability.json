@@ -50,8 +50,8 @@
       "provenance": "Original proposed test sequence informed by CISA and NIST recovery guidance; no test was run"
     }
   ],
-  "publication_iso": "2026-12-11T12:12:46-08:00",
-  "publication_evidence": "Batch 2026-12-11-1200; main verification to be recorded in annual publication log",
+  "publication_iso": "2026-12-11T12:13:10-08:00",
+  "publication_evidence": "First publication commit 16734f8075edf48af4f725a1b6b7246871a0e1c7; article path verified on main",
   "word_count": 1750,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-11",
@@ -64,7 +64,7 @@
   ],
   "technical_check": "Primary AWS, Azure, CISA, and NIST source pages checked 2026-12-11, including the 2023 date within the CISA PDF. Local structure, links, metadata, and SVG XML checked. No cloud account or backup restore was tested.",
   "independent_review": "pending",
-  "article_status": "researched draft; publication pending",
+  "article_status": "published; main verified; researched draft; independent review pending",
   "remaining_gaps": [
     "Independent technical review pending",
     "No live backup or restore test",
