@@ -1,0 +1,74 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-hybrid-search",
+  "batch_id": "2026-12-11-1200",
+  "seo_title": "Hybrid Search for Reliable Lexical and Vector Retrieval",
+  "meta_description": "Learn how lexical and vector retrieval combine with reciprocal rank fusion, access filters, and relevance tests in a reviewable hybrid search pipeline.",
+  "slug": "hybrid-search",
+  "primary_keyword": "hybrid search",
+  "secondary_keywords": [
+    "lexical retrieval",
+    "vector retrieval",
+    "reciprocal rank fusion",
+    "RRF",
+    "retrieval evaluation"
+  ],
+  "category": "AI retrieval",
+  "tags": [
+    "AI",
+    "retrieval",
+    "search",
+    "RAG",
+    "vector search",
+    "BM25",
+    "evaluation"
+  ],
+  "excerpt": "Hybrid search runs more than one retrieval method for the same information need and combines their results In a common design a lexical index scores documents by terms while a vector index finds nearby representations of meaning The methods can recover different relevant documents so a fused list may be",
+  "social_copy": "Hybrid Search Combines Exact Terms and Semantic Matches for Better Retrieval. Lexical and vector retrieval find different evidence; rank fusion, access filters, and measured relevance determine whether their combination helps users.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/hybrid-search-feature.svg",
+      "description": "feature",
+      "alt": "A query branches into keyword and vector retrieval and joins at rank fusion",
+      "caption": "Two retrieval paths contribute candidates to one ranked result list",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual architecture based on Microsoft Azure AI Search and OpenSearch documentation; no production index is depicted"
+    },
+    {
+      "filename": "media/diagrams/hybrid-search-fusion.svg",
+      "description": "fusion",
+      "alt": "Ranks from two candidate lists contribute reciprocal values to a fused order",
+      "caption": "Rank fusion rewards evidence appearing across lists without comparing BM25 and vector score magnitudes",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Formula from Cormack et al. (2009), interpreted with invented ranks; arithmetic checked separately"
+    },
+    {
+      "filename": "media/diagrams/hybrid-search-evaluation.svg",
+      "description": "evaluation",
+      "alt": "A decision matrix compares exact-match, paraphrase, access, and no-answer cases",
+      "caption": "Evaluation includes retrieval quality and authorization, not just a visually plausible ranked list",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original proposed test matrix informed by vendor retrieval documentation; no benchmark was run"
+    }
+  ],
+  "publication_iso": "2026-12-11T12:07:09-08:00",
+  "publication_evidence": "Batch 2026-12-11-1200; main commit to be reconciled after ref update",
+  "word_count": 1696,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-11",
+  "sources_checked_urls": [
+    "https://doi.org/10.1145/1571941.1572114",
+    "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking",
+    "https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query",
+    "https://learn.microsoft.com/en-us/azure/search/semantic-ranking",
+    "https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/rrf/"
+  ],
+  "technical_check": "Primary sources opened and checked 2026-12-11. RRF example checked arithmetically for equal list weights and positive k. SVG XML parsing and Markdown structure checked locally. No hosted search service, corpus benchmark, or independent review was performed.",
+  "independent_review": "pending",
+  "article_status": "researched draft; publication pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live implementation test",
+    "Independent visual review pending"
+  ]
+}

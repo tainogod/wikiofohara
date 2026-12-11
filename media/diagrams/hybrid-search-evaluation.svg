@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Evaluate the retrieval boundary">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#5ed1b2"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Evaluate the retrieval boundary</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">A useful test set includes quality, access, and missing answers</text>
+<rect x="90" y="280" width="320" height="170" rx="22" fill="#1b2b3e" stroke="#5ed1b2" stroke-width="3"/>
+<text x="114" y="333" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Exact ID</text>
+<text x="114" y="375" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Preserve code match</text>
+<rect x="455" y="280" width="320" height="170" rx="22" fill="#1b2b3e" stroke="#5ed1b2" stroke-width="3"/>
+<text x="479" y="333" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Paraphrase</text>
+<text x="479" y="375" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Recover same idea</text>
+<rect x="820" y="280" width="320" height="170" rx="22" fill="#1b2b3e" stroke="#5ed1b2" stroke-width="3"/>
+<text x="844" y="333" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Access filter</text>
+<text x="844" y="375" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Exclude other tenant</text>
+<rect x="1185" y="280" width="320" height="170" rx="22" fill="#1b2b3e" stroke="#5ed1b2" stroke-width="3"/>
+<text x="1209" y="333" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">No answer</text>
+<text x="1209" y="375" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Avoid false citation</text>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">Compare lexical, vector, and hybrid results on the same corpus and judgments.</text>
+</svg>

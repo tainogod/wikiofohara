@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Trace an agent action">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#eda86a"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Trace an agent action</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">Identify the subject, actor, authorization server, and resource</text>
+<rect x="80" y="310" width="320" height="170" rx="22" fill="#1b2b3e" stroke="#eda86a" stroke-width="3"/>
+<text x="104" y="363" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">User or workload</text>
+<text x="104" y="405" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Subject authority</text>
+<rect x="470" y="310" width="320" height="170" rx="22" fill="#1b2b3e" stroke="#eda86a" stroke-width="3"/>
+<text x="494" y="363" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Agent run</text>
+<text x="494" y="405" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Executing actor</text>
+<rect x="860" y="310" width="320" height="170" rx="22" fill="#1b2b3e" stroke="#eda86a" stroke-width="3"/>
+<text x="884" y="363" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Token issuer</text>
+<text x="884" y="405" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Bounded grant</text>
+<rect x="1250" y="310" width="270" height="170" rx="22" fill="#1b2b3e" stroke="#eda86a" stroke-width="3"/>
+<text x="1274" y="363" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Tool API</text>
+<text x="1274" y="405" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Resource policy</text>
+<line x1="400" y1="395" x2="470" y2="395" stroke="#eda86a" stroke-width="5"/>
+<circle cx="470" cy="395" r="8" fill="#eda86a"/>
+<text x="435" y="380" fill="#e3ecf3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">request</text>
+<line x1="790" y1="395" x2="860" y2="395" stroke="#eda86a" stroke-width="5"/>
+<circle cx="860" cy="395" r="8" fill="#eda86a"/>
+<text x="825" y="380" fill="#e3ecf3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">exchange</text>
+<line x1="1180" y1="395" x2="1250" y2="395" stroke="#eda86a" stroke-width="5"/>
+<circle cx="1250" cy="395" r="8" fill="#eda86a"/>
+<text x="1215" y="380" fill="#e3ecf3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">token</text>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">The receiving API checks issuer, audience, scope, lifetime, and policy.</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Reciprocal rank fusion">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#5ed1b2"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Reciprocal rank fusion</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">Each source list contributes by rank, never by raw score</text>
+<rect x="90" y="270" width="380" height="180" rx="22" fill="#1b2b3e" stroke="#5ed1b2" stroke-width="3"/>
+<text x="114" y="323" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Lexical list</text>
+<text x="114" y="365" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">A:1   C:2   B:5</text>
+<rect x="610" y="270" width="380" height="180" rx="22" fill="#1b2b3e" stroke="#5ed1b2" stroke-width="3"/>
+<text x="634" y="323" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Vector list</text>
+<text x="634" y="365" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">B:1   C:2   A:5</text>
+<rect x="1130" y="270" width="380" height="180" rx="22" fill="#1b2b3e" stroke="#5ed1b2" stroke-width="3"/>
+<text x="1154" y="323" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Fused order</text>
+<text x="1154" y="365" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">C then A/B tie</text>
+<line x1="470" y1="360" x2="610" y2="360" stroke="#5ed1b2" stroke-width="5"/>
+<circle cx="610" cy="360" r="8" fill="#5ed1b2"/>
+<text x="540" y="345" fill="#e3ecf3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">same IDs</text>
+<line x1="990" y1="360" x2="1130" y2="360" stroke="#5ed1b2" stroke-width="5"/>
+<circle cx="1130" cy="360" r="8" fill="#5ed1b2"/>
+<text x="1060" y="345" fill="#e3ecf3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">sum ranks</text>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">Illustrative values: score(d) = sum of 1 / (k + rank) across lists where d appears.</text>
+</svg>

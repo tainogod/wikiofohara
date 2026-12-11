@@ -1,0 +1,73 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-agent-identity-delegation",
+  "batch_id": "2026-12-11-1200",
+  "seo_title": "Agent Identity and Delegated Authority for Tool Calls",
+  "meta_description": "Trace whose authority an AI agent uses at each tool call with actor and subject identities, resource-specific tokens, expiry, revocation, and audit records.",
+  "slug": "agent-identity-delegation",
+  "primary_keyword": "agent identity and delegation",
+  "secondary_keywords": [
+    "agent actor identity",
+    "OAuth token exchange",
+    "delegated authority",
+    "MCP authorization",
+    "resource audience"
+  ],
+  "category": "AI agents",
+  "tags": [
+    "AI agents",
+    "identity",
+    "authorization",
+    "OAuth",
+    "MCP",
+    "delegation",
+    "audit"
+  ],
+  "excerpt": "An AI agent may read a repository open a ticket or send a message through a tool Each action raises two identity questions which software instance made the call and on whose authority did it act A service account alone answers the first question poorly if many agents share it",
+  "social_copy": "Agent Identity and Delegation Make Automated Actions Traceable to Authority. An agent needs a distinct execution identity, bounded user delegation, resource-specific tokens, and audit evidence for every consequential tool call.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/agent-identity-delegation-feature.svg",
+      "description": "feature",
+      "alt": "A user authorizes an agent service which obtains a scoped token for one resource",
+      "caption": "A delegated action identifies the user, executing agent, and receiving resource separately",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual design based on RFC 8693 and RFC 8707; no identity deployment is depicted"
+    },
+    {
+      "filename": "media/diagrams/agent-identity-delegation-exchange.svg",
+      "description": "exchange",
+      "alt": "Subject token and actor evidence enter an authorization server that issues a resource-specific token",
+      "caption": "A fresh resource token preserves the authority chain instead of forwarding the first token",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Interpretation of RFC 8693 token exchange and RFC 8707 resource indicators; not a transcript of a live exchange"
+    },
+    {
+      "filename": "media/diagrams/agent-identity-delegation-tests.svg",
+      "description": "tests",
+      "alt": "A review matrix checks valid delegation wrong audience expired grant and revoked approval",
+      "caption": "Negative cases test authority and identity, not merely whether the agent can finish a task",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original proposed validation matrix grounded in OAuth standards; no test environment was run"
+    }
+  ],
+  "publication_iso": "2026-12-11T12:07:09-08:00",
+  "publication_evidence": "Batch 2026-12-11-1200; main commit to be reconciled after ref update",
+  "word_count": 1681,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-11",
+  "sources_checked_urls": [
+    "https://www.rfc-editor.org/rfc/rfc8693.html",
+    "https://www.rfc-editor.org/rfc/rfc8707.html",
+    "https://www.rfc-editor.org/rfc/rfc9449.html",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
+  ],
+  "technical_check": "RFC author/title/date lines and MCP revision/authorization requirements checked against originals on 2026-12-11. SVG XML parsing and Markdown structure checked locally. No identity provider, token exchange, or agent tool was executed; independent review pending.",
+  "independent_review": "pending",
+  "article_status": "researched draft; publication pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live implementation test",
+    "Independent visual review pending"
+  ]
+}

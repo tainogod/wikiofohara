@@ -6,6 +6,9 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 ## Artificial intelligence
 
+- [Hybrid search for retrieval](../articles/hybrid-search.md) — researched article
+- [Agent identity and delegation](../articles/agent-identity-delegation.md) — researched article
+
 - [AI agents](../articles/ai-agents.md) — article
 - [MCP](../articles/model-context-protocol.md) — article
 - [MCP authorization](../articles/mcp-authorization.md) — researched article

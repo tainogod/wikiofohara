@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Exchange across resources">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#eda86a"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Exchange across resources</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">A token intended for one API is not forwarded to another</text>
+<rect x="90" y="300" width="390" height="190" rx="22" fill="#1b2b3e" stroke="#eda86a" stroke-width="3"/>
+<text x="114" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Subject + actor</text>
+<text x="114" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Evidence of delegation</text>
+<rect x="610" y="300" width="390" height="190" rx="22" fill="#1b2b3e" stroke="#eda86a" stroke-width="3"/>
+<text x="634" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Authorization server</text>
+<text x="634" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Validate and narrow grant</text>
+<rect x="1130" y="300" width="390" height="190" rx="22" fill="#1b2b3e" stroke="#eda86a" stroke-width="3"/>
+<text x="1154" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Resource token</text>
+<text x="1154" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Audience + scope + expiry</text>
+<line x1="480" y1="395" x2="610" y2="395" stroke="#eda86a" stroke-width="5"/>
+<circle cx="610" cy="395" r="8" fill="#eda86a"/>
+<text x="545" y="380" fill="#e3ecf3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">present</text>
+<line x1="1000" y1="395" x2="1130" y2="395" stroke="#eda86a" stroke-width="5"/>
+<circle cx="1130" cy="395" r="8" fill="#eda86a"/>
+<text x="1065" y="380" fill="#e3ecf3" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">issue</text>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">Conceptual interpretation of RFC 8693 and RFC 8707; no live exchange shown.</text>
+</svg>
