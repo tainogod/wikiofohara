@@ -2,7 +2,7 @@
 
 *Append-only logs and signed promises support detection of unexpected certificates, while monitoring and response remain essential for practical protection.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-12T00:15:49-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-12T00:16:36-08:00**
 
 ![A certificate authority submits a certificate to a public log that monitors and auditors inspect](../media/diagrams/certificate-transparency-feature.svg)
 

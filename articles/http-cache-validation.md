@@ -2,7 +2,7 @@
 
 *Freshness rules, validators, conditional requests, and privacy controls determine when a browser or shared cache may safely reuse stored content.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-12T00:15:49-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-12T00:16:36-08:00**
 
 ![A cache checks freshness then conditionally asks an origin whether a stored response remains valid](../media/diagrams/http-cache-validation-feature.svg)
 

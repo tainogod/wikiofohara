@@ -2,7 +2,7 @@
 
 *A key management service protects data keys while applications encrypt bulk content, making access policy, key availability, and metadata critical.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-12T00:15:49-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-12T00:16:36-08:00**
 
 ![A KMS key wraps a data key while the data key encrypts application content](../media/diagrams/cloud-kms-envelope-encryption-feature.svg)
 

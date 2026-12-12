@@ -2,7 +2,7 @@
 
 *Reusing attention keys and values avoids repeated computation, while allocation, sharing, eviction, and isolation determine serving capacity and correctness.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-12T00:15:49-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-12T00:16:36-08:00**
 
 ![A decoder stores attention keys and values for earlier tokens while producing a new token](../media/diagrams/kv-cache-management-feature.svg)
 

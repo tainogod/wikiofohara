@@ -2,7 +2,7 @@
 
 *Unit-level filesystem, privilege, namespace, and system-call controls can narrow a service's reach when tested against its real operating needs.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-12T00:15:49-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-12T00:16:36-08:00**
 
 ![A service unit grants required state and network access while restricting other host resources](../media/diagrams/systemd-service-sandboxing-feature.svg)
 

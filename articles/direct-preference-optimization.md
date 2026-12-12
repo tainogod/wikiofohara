@@ -2,7 +2,7 @@
 
 *Preference pairs shape a policy relative to a reference model, but data quality, distribution shift, and evaluation determine whether alignment improves.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-12T00:15:49-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-12T00:16:36-08:00**
 
 ![A prompt and two ranked responses feed a policy update measured against a fixed reference model](../media/diagrams/direct-preference-optimization-feature.svg)
 

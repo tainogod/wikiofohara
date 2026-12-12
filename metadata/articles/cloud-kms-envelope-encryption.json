@@ -50,8 +50,8 @@
       "provenance": "Original proposed test matrix grounded in KMS documentation; no cloud test was performed"
     }
   ],
-  "publication_iso": "2026-12-12T00:15:49-08:00",
-  "publication_evidence": "Scheduled batch 2026-12-12-0000; first commit pending",
+  "publication_iso": "2026-12-12T00:16:36-08:00",
+  "publication_evidence": "First verified main commit ca679bf42f97a6ac3a11cb5b3854e0c4d4a974b7 at 2026-12-12T00:16:36-08:00; timestamp correction follows",
   "word_count": 1606,
   "reading_time_minutes": 8,
   "sources_checked": "2026-12-12",
@@ -62,7 +62,7 @@
   ],
   "technical_check": "Primary sources checked 2026-12-12. Local article structure, internal links, metadata, and SVG XML checked. No live implementation or benchmark was run.",
   "independent_review": "pending",
-  "article_status": "researched article; main verification pending",
+  "article_status": "published on main; independent technical review pending",
   "remaining_gaps": [
     "Independent technical review pending",
     "No live system test",

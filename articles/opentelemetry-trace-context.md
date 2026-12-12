@@ -2,7 +2,7 @@
 
 *Trace identifiers, propagation rules, sampling decisions, and trust boundaries determine whether spans form a useful and safe account of a request.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-12T00:15:49-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-12T00:16:36-08:00**
 
 ![A request carries trace context from a gateway through two services while each service creates a distinct span](../media/diagrams/opentelemetry-trace-context-feature.svg)
 
