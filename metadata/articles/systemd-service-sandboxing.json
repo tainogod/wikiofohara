@@ -1,0 +1,69 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-systemd-service-sandboxing",
+  "batch_id": "2026-12-12-0000",
+  "seo_title": "Systemd Service Sandboxing and Runtime Restriction Review",
+  "meta_description": "Map service access to systemd filesystem, privilege, and namespace controls, then verify functional behavior and document justified exceptions.",
+  "slug": "systemd-service-sandboxing",
+  "primary_keyword": "systemd service sandboxing",
+  "secondary_keywords": [
+    "ProtectSystem",
+    "PrivateTmp",
+    "NoNewPrivileges",
+    "DynamicUser",
+    "systemd-analyze security"
+  ],
+  "category": "systems",
+  "tags": [
+    "Linux",
+    "systemd",
+    "sandboxing",
+    "least privilege",
+    "service security"
+  ],
+  "excerpt": "A systemd service can run with more host access than its task requires Unit settings can make parts of the filesystem read-only isolate temporary storage restrict privileges and limit other resources These controls are applied by the service manager when it starts the process so they can reduce what a",
+  "social_copy": "Systemd Service Sandboxing Restricts Process Access Before a Compromise. Unit-level filesystem, privilege, namespace, and system-call controls can narrow a service's reach when tested against its real operating needs.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/systemd-service-sandboxing-feature.svg",
+      "description": "feature",
+      "alt": "A service unit grants required state and network access while restricting other host resources",
+      "caption": "A unit policy narrows a service's host access.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of systemd.exec documentation; no service configuration was measured"
+    },
+    {
+      "filename": "media/diagrams/systemd-service-sandboxing-flow.svg",
+      "description": "flow",
+      "alt": "A policy review maps the worker's read, write, temporary, and secret paths to explicit decisions",
+      "caption": "Service access is mapped before restrictions are enabled.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original illustrative review flow based on systemd.exec; not a tested unit file"
+    },
+    {
+      "filename": "media/diagrams/systemd-service-sandboxing-tests.svg",
+      "description": "tests",
+      "alt": "A staged hardening loop links policy changes to functional tests and recorded exceptions",
+      "caption": "Each restriction needs an operational test and an exception record.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed validation workflow based on the systemd manuals; no test outcome is claimed"
+    }
+  ],
+  "publication_iso": "2026-12-12T00:15:49-08:00",
+  "publication_evidence": "Scheduled batch 2026-12-12-0000; first commit pending",
+  "word_count": 1462,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-12",
+  "sources_checked_urls": [
+    "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html",
+    "https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html"
+  ],
+  "technical_check": "Primary sources checked 2026-12-12. Local article structure, internal links, metadata, and SVG XML checked. No live implementation or benchmark was run.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

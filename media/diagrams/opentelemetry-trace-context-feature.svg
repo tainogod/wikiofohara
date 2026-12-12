@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="One request, linked spans">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#70cbd4"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">One request, linked spans</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">Context crosses each service boundary</text>
+<rect x="90" y="300" width="450" height="190" rx="22" fill="#1b2b3e" stroke="#70cbd4" stroke-width="3"/>
+<text x="114" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Gateway</text>
+<text x="114" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Root span</text>
+<rect x="575" y="300" width="450" height="190" rx="22" fill="#1b2b3e" stroke="#70cbd4" stroke-width="3"/>
+<text x="599" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Service B</text>
+<text x="599" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Child span</text>
+<rect x="1060" y="300" width="450" height="190" rx="22" fill="#1b2b3e" stroke="#70cbd4" stroke-width="3"/>
+<text x="1084" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Service C</text>
+<text x="1084" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Child span</text>
+<line x1="540" y1="395" x2="575" y2="395" stroke="#70cbd4" stroke-width="5"/>
+<circle cx="575" cy="395" r="8" fill="#70cbd4"/>
+<line x1="1025" y1="395" x2="1060" y2="395" stroke="#70cbd4" stroke-width="5"/>
+<circle cx="1060" cy="395" r="8" fill="#70cbd4"/>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">A shared trace identifier connects distinct span identifiers.</text>
+</svg>

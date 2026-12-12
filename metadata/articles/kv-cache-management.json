@@ -1,0 +1,71 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-kv-cache-management",
+  "batch_id": "2026-12-12-0000",
+  "seo_title": "KV Cache Management for Language Model Serving",
+  "meta_description": "Learn how KV cache blocks, prefix sharing, scheduling, and eviction affect inference memory, concurrency, correctness, and tenant isolation.",
+  "slug": "kv-cache-management",
+  "primary_keyword": "KV cache management",
+  "secondary_keywords": [
+    "PagedAttention",
+    "prefix caching",
+    "inference memory",
+    "cache eviction",
+    "model serving"
+  ],
+  "category": "AI techniques",
+  "tags": [
+    "AI",
+    "inference",
+    "memory",
+    "attention",
+    "serving",
+    "performance"
+  ],
+  "excerpt": "In autoregressive transformer inference a key-value cache or KV cache stores attention keys and values for tokens already processed When the model generates the next token it can reuse those stored tensors rather than recompute the entire prefix The cache trades memory for lower repeated computation and its footprint grows",
+  "social_copy": "KV Cache Management Balances Long Contexts Against Inference Memory. Reusing attention keys and values avoids repeated computation, while allocation, sharing, eviction, and isolation determine serving capacity and correctness.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/kv-cache-management-feature.svg",
+      "description": "feature",
+      "alt": "A decoder stores attention keys and values for earlier tokens while producing a new token",
+      "caption": "A decoder reuses prior attention state as it generates new tokens.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of Kwon et al. (2023); no model trace is depicted"
+    },
+    {
+      "filename": "media/diagrams/kv-cache-management-blocks.svg",
+      "description": "blocks",
+      "alt": "Logical token positions map to physical cache blocks shared only when prefixes match",
+      "caption": "Block tables separate logical sequence order from physical allocation.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Simplified explanatory design based on the PagedAttention paper; not a memory dump from vLLM"
+    },
+    {
+      "filename": "media/diagrams/kv-cache-management-tests.svg",
+      "description": "tests",
+      "alt": "Capacity checks compare live blocks reusable prefixes preemption and tenant boundaries",
+      "caption": "A capacity test needs correctness and isolation checks as well as throughput.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original proposed test matrix informed by vLLM design documentation; no server test was performed"
+    }
+  ],
+  "publication_iso": "2026-12-12T00:15:49-08:00",
+  "publication_evidence": "Scheduled batch 2026-12-12-0000; first commit pending",
+  "word_count": 1547,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-12",
+  "sources_checked_urls": [
+    "https://arxiv.org/abs/2309.06180",
+    "https://docs.vllm.ai/en/stable/design/hybrid_kv_cache_manager/",
+    "https://vllm-project.github.io/2023/06/20/vllm.html"
+  ],
+  "technical_check": "Primary sources checked 2026-12-12. Local article structure, internal links, metadata, and SVG XML checked. No live implementation or benchmark was run.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Authorized decrypt path">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#efa365"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Authorized decrypt path</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">The application needs policy, metadata, and a working key</text>
+<rect x="90" y="300" width="450" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="114" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Envelope</text>
+<text x="114" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Ciphertext + DEK</text>
+<rect x="575" y="300" width="450" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="599" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">KMS unwrap</text>
+<text x="599" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Policy + context</text>
+<rect x="1060" y="300" width="450" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="1084" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Local decrypt</text>
+<text x="1084" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Authenticate content</text>
+<line x1="540" y1="395" x2="575" y2="395" stroke="#efa365" stroke-width="5"/>
+<circle cx="575" cy="395" r="8" fill="#efa365"/>
+<line x1="1025" y1="395" x2="1060" y2="395" stroke="#efa365" stroke-width="5"/>
+<circle cx="1060" cy="395" r="8" fill="#efa365"/>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">A KMS success alone does not prove complete object recovery.</text>
+</svg>

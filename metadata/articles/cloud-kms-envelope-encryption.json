@@ -1,0 +1,71 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-cloud-kms-envelope-encryption",
+  "batch_id": "2026-12-12-0000",
+  "seo_title": "Cloud KMS Envelope Encryption and Data Key Recovery",
+  "meta_description": "Trace envelope encryption from data-key generation through local encryption, KMS unwrap, key rotation, access policy, and practical recovery testing.",
+  "slug": "cloud-kms-envelope-encryption",
+  "primary_keyword": "envelope encryption",
+  "secondary_keywords": [
+    "cloud KMS",
+    "data encryption key",
+    "key wrapping",
+    "KMS rotation",
+    "encrypted data recovery"
+  ],
+  "category": "cloud",
+  "tags": [
+    "cloud",
+    "cryptography",
+    "KMS",
+    "encryption",
+    "keys",
+    "recovery"
+  ],
+  "excerpt": "Envelope encryption uses one key to encrypt data and another key to protect the first key In a cloud design an application obtains a data encryption key or DEK and uses it with an authenticated cipher for bulk content A key management service or KMS protects the DEK under a",
+  "social_copy": "Envelope Encryption Separates Bulk Data Keys from Cloud KMS Master Keys. A key management service protects data keys while applications encrypt bulk content, making access policy, key availability, and metadata critical.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/cloud-kms-envelope-encryption-feature.svg",
+      "description": "feature",
+      "alt": "A KMS key wraps a data key while the data key encrypts application content",
+      "caption": "The key management service protects a data key, and the application encrypts bulk data with that key.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of AWS KMS documentation; no cloud resource was created"
+    },
+    {
+      "filename": "media/diagrams/cloud-kms-envelope-encryption-decrypt.svg",
+      "description": "decrypt",
+      "alt": "The decrypt path requires a complete envelope, authorized KMS unwrap, and authenticated content decryption",
+      "caption": "Key access and application authorization are both required for a safe decrypt path.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original workflow based on AWS KMS data-key documentation; no live decrypt was run"
+    },
+    {
+      "filename": "media/diagrams/cloud-kms-envelope-encryption-tests.svg",
+      "description": "tests",
+      "alt": "A review matrix checks access scope, key continuity, envelope metadata, and recovery",
+      "caption": "A complete test covers confidentiality and recoverability.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original proposed test matrix grounded in KMS documentation; no cloud test was performed"
+    }
+  ],
+  "publication_iso": "2026-12-12T00:15:49-08:00",
+  "publication_evidence": "Scheduled batch 2026-12-12-0000; first commit pending",
+  "word_count": 1606,
+  "reading_time_minutes": 8,
+  "sources_checked": "2026-12-12",
+  "sources_checked_urls": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+  ],
+  "technical_check": "Primary sources checked 2026-12-12. Local article structure, internal links, metadata, and SVG XML checked. No live implementation or benchmark was run.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

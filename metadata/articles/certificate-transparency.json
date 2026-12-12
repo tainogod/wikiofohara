@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-certificate-transparency",
+  "batch_id": "2026-12-12-0000",
+  "seo_title": "Certificate Transparency Logs and Issuance Monitoring",
+  "meta_description": "Understand how CT logs, signed certificate timestamps, Merkle proofs, and domain monitoring can expose unexpected public TLS certificate issuance.",
+  "slug": "certificate-transparency",
+  "primary_keyword": "certificate transparency",
+  "secondary_keywords": [
+    "CT logs",
+    "signed certificate timestamp",
+    "Merkle inclusion proof",
+    "TLS issuance monitoring",
+    "precertificate"
+  ],
+  "category": "cryptography",
+  "tags": [
+    "PKI",
+    "TLS",
+    "certificates",
+    "transparency",
+    "monitoring",
+    "cryptography"
+  ],
+  "excerpt": "Certificate Transparency or CT is a system for publicly recording the existence of TLS server certificates as they are issued or observed Append-only logs make it possible for domain owners and independent monitors to notice certificates they did not expect The protocol also provides cryptographic evidence for auditing the logs",
+  "social_copy": "Certificate Transparency Makes Public TLS Issuance Visible to Domain Owners. Append-only logs and signed promises support detection of unexpected certificates, while monitoring and response remain essential for practical protection.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/certificate-transparency-feature.svg",
+      "description": "feature",
+      "alt": "A certificate authority submits a certificate to a public log that monitors and auditors inspect",
+      "caption": "Public logging makes certificate issuance observable beyond the issuing authority.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of RFC 9162; no live log was queried"
+    },
+    {
+      "filename": "media/diagrams/certificate-transparency-proofs.svg",
+      "description": "proofs",
+      "alt": "An SCT promise is followed by inclusion and consistency proofs against signed tree heads",
+      "caption": "A signed promise and a later inclusion proof answer different questions.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Simplified proof sequence based on RFC 9162; no proof was computed for this entry"
+    },
+    {
+      "filename": "media/diagrams/certificate-transparency-monitoring.svg",
+      "description": "monitoring",
+      "alt": "Monitoring checks log coverage, name matching, alert delivery, and human disposition",
+      "caption": "Detection requires a working monitor and an issuance inventory.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original proposed control sequence informed by RFC 9162 and CT project guidance; no monitor was run"
+    }
+  ],
+  "publication_iso": "2026-12-12T00:15:49-08:00",
+  "publication_evidence": "Scheduled batch 2026-12-12-0000; first commit pending",
+  "word_count": 1498,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-12",
+  "sources_checked_urls": [
+    "https://certificate.transparency.dev/howctworks/",
+    "https://www.rfc-editor.org/rfc/rfc9162.html"
+  ],
+  "technical_check": "Primary sources checked 2026-12-12. Local article structure, internal links, metadata, and SVG XML checked. No live implementation or benchmark was run.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

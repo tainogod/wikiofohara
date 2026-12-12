@@ -1,10 +1,13 @@
 # Topic index
 
-> **Last updated:** 2026-12-07 12:17 PST
+> **Last updated:** 2026-12-12 00:15 PST
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
 ## Artificial intelligence
+
+- [Direct preference optimization](../articles/direct-preference-optimization.md) — researched article
+- [KV cache management](../articles/kv-cache-management.md) — researched article
 
 - [Hybrid search for retrieval](../articles/hybrid-search.md) — researched article
 - [Agent identity and delegation](../articles/agent-identity-delegation.md) — researched article
@@ -80,6 +83,12 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [SQL injection prevention](../articles/sql-injection-prevention.md) — web security reference
 
 ## Information technology and infrastructure
+
+- [Cloud KMS envelope encryption](../articles/cloud-kms-envelope-encryption.md) — researched article
+- [HTTP cache validation](../articles/http-cache-validation.md) — researched article
+- [Certificate transparency](../articles/certificate-transparency.md) — researched article
+- [OpenTelemetry trace context](../articles/opentelemetry-trace-context.md) — researched article
+- [Systemd service sandboxing](../articles/systemd-service-sandboxing.md) — researched article
 
 - [Backup immutability](../articles/backup-immutability.md) — researched article
 

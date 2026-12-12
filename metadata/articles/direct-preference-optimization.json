@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-direct-preference-optimization",
+  "batch_id": "2026-12-12-0000",
+  "seo_title": "Direct Preference Optimization for Language Model Preferences",
+  "meta_description": "Understand how DPO learns from chosen and rejected responses, uses a reference model, and requires careful data quality and evaluation controls.",
+  "slug": "direct-preference-optimization",
+  "primary_keyword": "direct preference optimization",
+  "secondary_keywords": [
+    "DPO training",
+    "preference pairs",
+    "reference model",
+    "RLHF alternative",
+    "alignment evaluation"
+  ],
+  "category": "AI training",
+  "tags": [
+    "AI",
+    "training",
+    "DPO",
+    "preferences",
+    "alignment",
+    "evaluation"
+  ],
+  "excerpt": "Direct preference optimization or DPO fine-tunes a language model using examples in which one response is preferred over another for the same prompt It adjusts the trained policy to favor the chosen answer relative to a fixed reference policy The original method derives a classification-style objective from a preference model",
+  "social_copy": "Direct Preference Optimization Trains Language Models from Chosen and Rejected Answers. Preference pairs shape a policy relative to a reference model, but data quality, distribution shift, and evaluation determine whether alignment improves.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/direct-preference-optimization-feature.svg",
+      "description": "feature",
+      "alt": "A prompt and two ranked responses feed a policy update measured against a fixed reference model",
+      "caption": "DPO learns from a preferred and dispreferred response to the same prompt.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of Rafailov et al. (2023); no training run is depicted"
+    },
+    {
+      "filename": "media/diagrams/direct-preference-optimization-mechanism.svg",
+      "description": "mechanism",
+      "alt": "The policy margin is compared with a reference margin for chosen and rejected responses",
+      "caption": "The loss depends on a reference-relative margin, not a standalone quality score.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original explanatory diagram based on the DPO objective in Rafailov et al. (2023); no numeric training result is shown"
+    },
+    {
+      "filename": "media/diagrams/direct-preference-optimization-evaluation.svg",
+      "description": "evaluation",
+      "alt": "Evaluation compares preference agreement with factuality, generalization, and safety outcomes",
+      "caption": "Preference agreement is one outcome among several required checks.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed evaluation matrix informed by the DPO paper and TRL documentation; no benchmark was performed"
+    }
+  ],
+  "publication_iso": "2026-12-12T00:15:49-08:00",
+  "publication_evidence": "Scheduled batch 2026-12-12-0000; first commit pending",
+  "word_count": 1568,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-12",
+  "sources_checked_urls": [
+    "https://huggingface.co/docs/trl/dpo_trainer",
+    "https://arxiv.org/abs/2305.18290"
+  ],
+  "technical_check": "Primary sources checked 2026-12-12. Local article structure, internal links, metadata, and SVG XML checked. No live implementation or benchmark was run.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

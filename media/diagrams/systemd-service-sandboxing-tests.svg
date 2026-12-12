@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Stage and verify">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#efa365"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Stage and verify</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">Pair each change with functional evidence</text>
+<rect x="90" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="114" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Effective unit</text>
+<text x="114" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Read drop-ins</text>
+<rect x="453" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="477" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Assessment</text>
+<text x="477" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Exposure score</text>
+<rect x="816" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="840" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Staging</text>
+<text x="840" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Exercise workload</text>
+<rect x="1179" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="1203" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Evidence</text>
+<text x="1203" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Record results</text>
+<line x1="418" y1="395" x2="453" y2="395" stroke="#efa365" stroke-width="5"/>
+<circle cx="453" cy="395" r="8" fill="#efa365"/>
+<line x1="781" y1="395" x2="816" y2="395" stroke="#efa365" stroke-width="5"/>
+<circle cx="816" cy="395" r="8" fill="#efa365"/>
+<line x1="1144" y1="395" x2="1179" y2="395" stroke="#efa365" stroke-width="5"/>
+<circle cx="1179" cy="395" r="8" fill="#efa365"/>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">A lower score alone is not a functional or security test.</text>
+</svg>

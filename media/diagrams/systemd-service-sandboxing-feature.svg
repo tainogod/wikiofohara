@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Narrow service access">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#efa365"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Narrow service access</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">A unit policy limits the worker to required resources</text>
+<rect x="90" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="114" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Service</text>
+<text x="114" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Dedicated identity</text>
+<rect x="453" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="477" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">State path</text>
+<text x="477" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Necessary write</text>
+<rect x="816" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="840" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Host paths</text>
+<text x="840" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Read only</text>
+<rect x="1179" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#efa365" stroke-width="3"/>
+<text x="1203" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Network</text>
+<text x="1203" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Reviewed access</text>
+<line x1="418" y1="395" x2="453" y2="395" stroke="#efa365" stroke-width="5"/>
+<circle cx="453" cy="395" r="8" fill="#efa365"/>
+<line x1="781" y1="395" x2="816" y2="395" stroke="#efa365" stroke-width="5"/>
+<circle cx="816" cy="395" r="8" fill="#efa365"/>
+<line x1="1144" y1="395" x2="1179" y2="395" stroke="#efa365" stroke-width="5"/>
+<circle cx="1179" cy="395" r="8" fill="#efa365"/>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">Unit restrictions reduce reach but do not prove exploit resistance.</text>
+</svg>

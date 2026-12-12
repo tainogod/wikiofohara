@@ -1,0 +1,71 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-opentelemetry-trace-context",
+  "batch_id": "2026-12-12-0000",
+  "seo_title": "OpenTelemetry Trace Context and Distributed Request Propagation",
+  "meta_description": "Learn how traceparent, tracestate, baggage, sampling, and trust boundaries affect distributed trace continuity and privacy across services. safely.",
+  "slug": "opentelemetry-trace-context",
+  "primary_keyword": "trace context propagation",
+  "secondary_keywords": [
+    "OpenTelemetry",
+    "traceparent",
+    "tracestate",
+    "baggage privacy",
+    "distributed tracing"
+  ],
+  "category": "operations",
+  "tags": [
+    "operations",
+    "observability",
+    "tracing",
+    "OpenTelemetry",
+    "W3C",
+    "privacy"
+  ],
+  "excerpt": "A distributed trace groups the work performed by several processes for one logical operation OpenTelemetry represents each unit of work as a span while context propagation carries the information needed to connect spans across process boundaries Without propagation a gateway queue consumer and database client may each produce valid telemetry",
+  "social_copy": "OpenTelemetry Trace Context Connects Distributed Requests Across Service Boundaries. Trace identifiers, propagation rules, sampling decisions, and trust boundaries determine whether spans form a useful and safe account of a request.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/opentelemetry-trace-context-feature.svg",
+      "description": "feature",
+      "alt": "A request carries trace context from a gateway through two services while each service creates a distinct span",
+      "caption": "Services can link local spans by propagating a common trace identity.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of the W3C Trace Context recommendation and OpenTelemetry documentation; no production trace is shown"
+    },
+    {
+      "filename": "media/diagrams/opentelemetry-trace-context-flow.svg",
+      "description": "flow",
+      "alt": "A carrier supplies traceparent to an extractor and a child span injects updated context downstream",
+      "caption": "Extraction and injection occur at each service boundary.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original illustrative flow based on W3C Trace Context and OpenTelemetry context propagation; no traffic capture was used"
+    },
+    {
+      "filename": "media/diagrams/opentelemetry-trace-context-tests.svg",
+      "description": "tests",
+      "alt": "A review matrix separates missing propagation, sampling gaps, and privacy leakage across service boundaries",
+      "caption": "A trace review examines continuity and data handling together.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed diagnostic matrix derived from the cited specifications; no live trace was inspected"
+    }
+  ],
+  "publication_iso": "2026-12-12T00:15:49-08:00",
+  "publication_evidence": "Scheduled batch 2026-12-12-0000; first commit pending",
+  "word_count": 1468,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-12",
+  "sources_checked_urls": [
+    "https://opentelemetry.io/docs/concepts/context-propagation/",
+    "https://opentelemetry.io/docs/concepts/signals/baggage/",
+    "https://www.w3.org/TR/trace-context/"
+  ],
+  "technical_check": "Primary sources checked 2026-12-12. Local article structure, internal links, metadata, and SVG XML checked. No live implementation or benchmark was run.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

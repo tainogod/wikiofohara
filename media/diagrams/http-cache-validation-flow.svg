@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="ETag validation">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#6dc9a8"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">ETag validation</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">A conditional request distinguishes unchanged and changed content</text>
+<rect x="90" y="300" width="450" height="190" rx="22" fill="#1b2b3e" stroke="#6dc9a8" stroke-width="3"/>
+<text x="114" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Stored ETag</text>
+<text x="114" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Revision seven</text>
+<rect x="575" y="300" width="450" height="190" rx="22" fill="#1b2b3e" stroke="#6dc9a8" stroke-width="3"/>
+<text x="599" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">If-None-Match</text>
+<text x="599" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Ask origin</text>
+<rect x="1060" y="300" width="450" height="190" rx="22" fill="#1b2b3e" stroke="#6dc9a8" stroke-width="3"/>
+<text x="1084" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">304 or 200</text>
+<text x="1084" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Reuse or replace</text>
+<line x1="540" y1="395" x2="575" y2="395" stroke="#6dc9a8" stroke-width="5"/>
+<circle cx="575" cy="395" r="8" fill="#6dc9a8"/>
+<line x1="1025" y1="395" x2="1060" y2="395" stroke="#6dc9a8" stroke-width="5"/>
+<circle cx="1060" cy="395" r="8" fill="#6dc9a8"/>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">Illustrative exchange, not a captured request.</text>
+</svg>

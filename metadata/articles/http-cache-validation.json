@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-http-cache-validation",
+  "batch_id": "2026-12-12-0000",
+  "seo_title": "HTTP Cache Validation with ETags and Conditional Requests",
+  "meta_description": "Learn when an HTTP cache can reuse a response, how validators and 304 responses work, and how shared caches should protect sensitive private content.",
+  "slug": "http-cache-validation",
+  "primary_keyword": "HTTP cache validation",
+  "secondary_keywords": [
+    "ETag",
+    "conditional request",
+    "304 Not Modified",
+    "Cache-Control",
+    "Vary"
+  ],
+  "category": "web security",
+  "tags": [
+    "HTTP",
+    "web security",
+    "caching",
+    "ETag",
+    "privacy",
+    "performance"
+  ],
+  "excerpt": "An HTTP cache stores a response so a later request may avoid transferring the same representation again Reuse is governed by cache directives freshness request matching and validation not merely by whether a URL was seen before When a stored response is stale a cache may send a conditional request",
+  "social_copy": "HTTP Cache Validation Reuses Responses Without Assuming They Remain Current. Freshness rules, validators, conditional requests, and privacy controls determine when a browser or shared cache may safely reuse stored content.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/http-cache-validation-feature.svg",
+      "description": "feature",
+      "alt": "A cache checks freshness then conditionally asks an origin whether a stored response remains valid",
+      "caption": "A stale stored response can be revalidated before reuse.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of RFC 9111; no browser trace is depicted"
+    },
+    {
+      "filename": "media/diagrams/http-cache-validation-flow.svg",
+      "description": "flow",
+      "alt": "An ETag travels in If-None-Match and the origin chooses 304 or a new full response",
+      "caption": "Conditional validation distinguishes unchanged content from a replacement representation.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original illustrative flow based on RFC 9111 and RFC 9110; not an observed exchange"
+    },
+    {
+      "filename": "media/diagrams/http-cache-validation-tests.svg",
+      "description": "tests",
+      "alt": "A test grid compares public, private, varied, changed, and unauthorized response cases",
+      "caption": "Cache tests must cover representation selection and privacy as well as speed.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed validation matrix derived from RFC 9111 requirements; no proxy test was run"
+    }
+  ],
+  "publication_iso": "2026-12-12T00:15:49-08:00",
+  "publication_evidence": "Scheduled batch 2026-12-12-0000; first commit pending",
+  "word_count": 1505,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-12",
+  "sources_checked_urls": [
+    "https://www.rfc-editor.org/rfc/rfc9111.html",
+    "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "technical_check": "Primary sources checked 2026-12-12. Local article structure, internal links, metadata, and SVG XML checked. No live implementation or benchmark was run.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

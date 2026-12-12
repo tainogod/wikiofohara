@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Review trace boundaries">
+<rect width="1600" height="900" fill="#101928"/>
+<rect x="0" y="0" width="1600" height="14" fill="#70cbd4"/>
+<text x="90" y="105" fill="#f3f7fb" font-family="Arial,sans-serif" font-weight="700" font-size="45">Review trace boundaries</text>
+<text x="90" y="153" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="23">Check continuity, sampling, and sensitive fields</text>
+<rect x="90" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#70cbd4" stroke-width="3"/>
+<text x="114" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Context</text>
+<text x="114" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Parentage</text>
+<rect x="453" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#70cbd4" stroke-width="3"/>
+<text x="477" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Sampling</text>
+<text x="477" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Visible spans</text>
+<rect x="816" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#70cbd4" stroke-width="3"/>
+<text x="840" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Baggage</text>
+<text x="840" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Privacy</text>
+<rect x="1179" y="300" width="328" height="190" rx="22" fill="#1b2b3e" stroke="#70cbd4" stroke-width="3"/>
+<text x="1203" y="353" fill="#f4f8fb" font-family="Arial,sans-serif" font-size="30" font-weight="700">Edge</text>
+<text x="1203" y="395" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="20">Trust policy</text>
+<line x1="418" y1="395" x2="453" y2="395" stroke="#70cbd4" stroke-width="5"/>
+<circle cx="453" cy="395" r="8" fill="#70cbd4"/>
+<line x1="781" y1="395" x2="816" y2="395" stroke="#70cbd4" stroke-width="5"/>
+<circle cx="816" cy="395" r="8" fill="#70cbd4"/>
+<line x1="1144" y1="395" x2="1179" y2="395" stroke="#70cbd4" stroke-width="5"/>
+<circle cx="1179" cy="395" r="8" fill="#70cbd4"/>
+<text x="90" y="830" fill="#b8c8d7" font-family="Arial,sans-serif" font-size="21">A trace identifier is not an authentication credential.</text>
+</svg>
