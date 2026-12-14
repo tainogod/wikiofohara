@@ -1,10 +1,12 @@
 # Topic index
 
-> **Last updated:** 2026-12-12 00:15 PST
+> **Last updated:** 2026-12-14 00:47 PST
 
 This index groups subjects for discovery. A topic can appear in more than one category. Entries are cross-linked so a reader can move from a field overview to a technical mechanism, model profile, or tool guide.
 
 ## Artificial intelligence
+
+- [Retrieval query expansion](../articles/retrieval-query-expansion.md) — researched article
 
 - [Direct preference optimization](../articles/direct-preference-optimization.md) — researched article
 - [KV cache management](../articles/kv-cache-management.md) — researched article
@@ -62,6 +64,8 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 
 ## AI security
 
+- [MCP transport security](../articles/mcp-transport-security.md) — researched article
+
 - [AI threat modeling](../articles/ai-threat-modeling.md) — article
 - [AI application secret boundaries](../articles/ai-application-secret-boundaries.md) — researched article
 - [Agent permission boundaries](../articles/agent-permission-boundaries.md) — researched article
@@ -83,6 +87,12 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [SQL injection prevention](../articles/sql-injection-prevention.md) — web security reference
 
 ## Information technology and infrastructure
+
+- [Kubernetes etcd backup recovery](../articles/kubernetes-etcd-backup-recovery.md) — researched article
+- [HTTP request smuggling defenses](../articles/http-request-smuggling-defenses.md) — researched article
+- [OpenID Connect discovery](../articles/openid-connect-discovery.md) — researched article
+- [Secret rotation orchestration](../articles/secret-rotation-orchestration.md) — researched article
+- [PostgreSQL WAL recovery](../articles/postgresql-wal-recovery.md) — researched article
 
 - [Cloud KMS envelope encryption](../articles/cloud-kms-envelope-encryption.md) — researched article
 - [HTTP cache validation](../articles/http-cache-validation.md) — researched article

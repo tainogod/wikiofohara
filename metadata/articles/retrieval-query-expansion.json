@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-retrieval-query-expansion",
+  "batch_id": "2026-12-14-0000",
+  "seo_title": "Retrieval Query Expansion and Drift Control",
+  "meta_description": "Compare lexical, feedback, and generated query expansion; retain source provenance while measuring recall, drift, latency, and cost in production.",
+  "slug": "retrieval-query-expansion",
+  "primary_keyword": "retrieval query expansion",
+  "secondary_keywords": [
+    "query rewriting",
+    "pseudo-relevance feedback",
+    "HyDE",
+    "retrieval drift",
+    "RAG evaluation"
+  ],
+  "category": "AI retrieval",
+  "tags": [
+    "AI",
+    "retrieval",
+    "RAG",
+    "query expansion",
+    "HyDE",
+    "evaluation"
+  ],
+  "excerpt": "Query expansion changes or supplements a search query to find relevant material that uses different words A user may ask about a failed login while the documents describe authentication failure or invalid credentials A sparse retriever can miss those documents if terms do not overlap and a dense retriever can",
+  "social_copy": "Retrieval Query Expansion Broadens Search Without Losing the User Question. Added terms and generated pseudo-documents can recover missed evidence, but they can also move a search away from its original information need.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/retrieval-query-expansion-feature.svg",
+      "description": "Expand while retaining intent",
+      "alt": "An original question produces controlled variants that retrieve evidence before deduplication and ranking",
+      "caption": "Expansion adds retrieval paths while preserving the original question.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual synthesis of the cited retrieval research; no measured search result is shown"
+    },
+    {
+      "filename": "media/diagrams/retrieval-query-expansion-flow.svg",
+      "description": "Compare expansion routes",
+      "alt": "Original terms, feedback terms, and hypothetical text feed separate retrieval branches that merge after ranking",
+      "caption": "Expansion branches can be compared before results are merged.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original mechanism diagram based on Gao et al. and Zhang et al.; no model output is portrayed"
+    },
+    {
+      "filename": "media/diagrams/retrieval-query-expansion-tests.svg",
+      "description": "Measure the tradeoff",
+      "alt": "A comparison grid tracks baseline recall, added relevant passages, drift, and retrieval cost",
+      "caption": "Evaluation includes useful gains and new errors.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed test matrix informed by the cited papers; no benchmark was run"
+    }
+  ],
+  "publication_iso": "2026-12-14T00:47:27-08:00",
+  "publication_evidence": "First main commit pending",
+  "word_count": 1474,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-14",
+  "sources_checked_urls": [
+    "https://arxiv.org/abs/2212.10496",
+    "https://aclanthology.org/2024.findings-emnlp.103/"
+  ],
+  "technical_check": "Primary sources checked 2026-12-14. Local structure, internal links, metadata, and SVG XML checked. No deployed implementation was tested.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

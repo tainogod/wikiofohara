@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-mcp-transport-security",
+  "batch_id": "2026-12-14-0000",
+  "seo_title": "MCP Transport Security for Stdio and HTTP",
+  "meta_description": "Compare MCP stdio and Streamable HTTP trust boundaries, then test listener binding, Origin validation, authentication, and tool authority in practice.",
+  "slug": "mcp-transport-security",
+  "primary_keyword": "MCP transport security",
+  "secondary_keywords": [
+    "MCP stdio",
+    "Streamable HTTP",
+    "Origin validation",
+    "DNS rebinding",
+    "MCP authorization"
+  ],
+  "category": "AI security",
+  "tags": [
+    "MCP",
+    "AI security",
+    "transport",
+    "HTTP",
+    "authentication",
+    "tools"
+  ],
+  "excerpt": "The Model Context Protocol MCP defines messages between a client and a server but the transport determines how those messages move Its standard choices include a local subprocess connected through standard input and output and Streamable HTTP for an independently running server The same tool can therefore have very different",
+  "social_copy": "Securing MCP Transports Across Local Processes and Remote HTTP Boundaries. Transport choice changes who can reach an MCP server, how messages are authenticated, and which browser and network defenses must be tested.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/mcp-transport-security-feature.svg",
+      "description": "Two transport boundaries",
+      "alt": "A local client launches a stdio server while a remote client reaches an authenticated HTTP endpoint",
+      "caption": "Local and remote MCP transports expose different entry points.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual diagram based on the Model Context Protocol transport and authorization specifications; no deployed server is depicted"
+    },
+    {
+      "filename": "media/diagrams/mcp-transport-security-flow.svg",
+      "description": "HTTP decision path",
+      "alt": "A request crosses listener, origin validation, authentication, authorization, and tool execution boundaries",
+      "caption": "An HTTP request passes several distinct checks before tool execution.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original defensive model derived from the cited MCP specifications; no exploit or observed request is shown"
+    },
+    {
+      "filename": "media/diagrams/mcp-transport-security-tests.svg",
+      "description": "Validate both paths",
+      "alt": "A matrix compares local executable provenance and remote request rejection across the two transports",
+      "caption": "Transport checks differ but both need authority evidence.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed validation matrix based on MCP specifications; no implementation results are claimed"
+    }
+  ],
+  "publication_iso": "2026-12-14T00:47:27-08:00",
+  "publication_evidence": "First main commit pending",
+  "word_count": 1495,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-14",
+  "sources_checked_urls": [
+    "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+    "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization"
+  ],
+  "technical_check": "Primary sources checked 2026-12-14. Local structure, internal links, metadata, and SVG XML checked. No deployed implementation was tested.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

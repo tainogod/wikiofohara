@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-kubernetes-etcd-backup-recovery",
+  "batch_id": "2026-12-14-0000",
+  "seo_title": "Kubernetes etcd Backup and Recovery",
+  "meta_description": "Learn how to protect and restore Kubernetes etcd snapshots, handle revision changes, restart control-plane services, and verify workloads after recovery.",
+  "slug": "kubernetes-etcd-backup-recovery",
+  "primary_keyword": "Kubernetes etcd recovery",
+  "secondary_keywords": [
+    "etcd snapshot",
+    "control-plane recovery",
+    "revision bump",
+    "snapshot integrity",
+    "Kubernetes backup"
+  ],
+  "category": "cloud",
+  "tags": [
+    "Kubernetes",
+    "etcd",
+    "backup",
+    "recovery",
+    "cloud",
+    "control plane"
+  ],
+  "excerpt": "Kubernetes stores its API object state in etcd Losing an etcd quorum can prevent new changes even while some existing pods continue running A snapshot can preserve the keyspace needed to rebuild the control plane but it does not by itself recover every volume external service or application transaction Recovery",
+  "social_copy": "Recovering Kubernetes etcd State Requires More Than a Valid Snapshot. Control-plane recovery depends on protected snapshots, compatible restore procedures, revision handling, and checks that workloads and controllers agree afterward.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/kubernetes-etcd-backup-recovery-feature.svg",
+      "description": "Control-plane state recovery",
+      "alt": "A protected etcd snapshot feeds a new logical cluster before API servers and controllers resume",
+      "caption": "Snapshot restoration rebuilds control-plane state, then dependent components must be checked.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of Kubernetes and etcd recovery documentation; no cluster restore was performed"
+    },
+    {
+      "filename": "media/diagrams/kubernetes-etcd-backup-recovery-flow.svg",
+      "description": "Snapshot preparation",
+      "alt": "Snapshot provenance, hash verification, and matching member restores precede API server reconnection",
+      "caption": "Recovery preparation treats snapshot consistency and member identity as separate checks.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original defensive flow based on Kubernetes and etcd guides; no restoration output is shown"
+    },
+    {
+      "filename": "media/diagrams/kubernetes-etcd-backup-recovery-tests.svg",
+      "description": "Recovery acceptance",
+      "alt": "A recovery checklist checks API state, controllers, secrets, volumes, and application transactions",
+      "caption": "Recovery validation extends beyond the etcd process.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed validation matrix based on cited guides and recovery boundaries; no live check was run"
+    }
+  ],
+  "publication_iso": "2026-12-14T00:47:27-08:00",
+  "publication_evidence": "First main commit pending",
+  "word_count": 1446,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-14",
+  "sources_checked_urls": [
+    "https://etcd.io/docs/v3.5/op-guide/recovery/",
+    "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/"
+  ],
+  "technical_check": "Primary sources checked 2026-12-14. Local structure, internal links, metadata, and SVG XML checked. No deployed implementation was tested.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-http-request-smuggling-defenses",
+  "batch_id": "2026-12-14-0000",
+  "seo_title": "HTTP Request Smuggling Defenses",
+  "meta_description": "Review HTTP message framing across proxies and origins, reject ambiguous requests, and test parser agreement without reproducing an attack across stacks.",
+  "slug": "http-request-smuggling-defenses",
+  "primary_keyword": "HTTP request smuggling defenses",
+  "secondary_keywords": [
+    "HTTP message framing",
+    "proxy parser",
+    "RFC 9112",
+    "request boundary",
+    "HTTP desynchronization"
+  ],
+  "category": "web security",
+  "tags": [
+    "HTTP",
+    "web security",
+    "proxy",
+    "message framing",
+    "defense",
+    "testing"
+  ],
+  "excerpt": "HTTP request smuggling arises when two recipients interpret message boundaries differently A front-end proxy may decide where one request ends while a back-end server reaches a different conclusion about the same input A later request on a reused connection can then be processed in an unexpected context RFC 9112 identifies",
+  "social_copy": "Defending HTTP Request Boundaries When Proxies and Origins Parse Differently. Consistent message framing, rejection of ambiguity, and testing across every hop reduce the chance that one request becomes two interpretations.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/http-request-smuggling-defenses-feature.svg",
+      "description": "One request boundary",
+      "alt": "A front proxy and origin must agree on the boundary between successive HTTP requests",
+      "caption": "A shared request boundary is necessary across HTTP hops.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual defensive interpretation of RFC 9112; no exploit bytes or observed traffic are included"
+    },
+    {
+      "filename": "media/diagrams/http-request-smuggling-defenses-flow.svg",
+      "description": "Canonical forwarding",
+      "alt": "Client input passes an edge parser and a canonical forwarding step before the origin parser",
+      "caption": "Canonical forwarding should leave a single interpretation for the origin.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original high-level defensive flow based on RFC 9112; no attack sequence is illustrated"
+    },
+    {
+      "filename": "media/diagrams/http-request-smuggling-defenses-tests.svg",
+      "description": "Boundary test evidence",
+      "alt": "A test matrix compares edge and origin interpretation after normal requests, upgrades, and protocol conversion",
+      "caption": "Boundary testing compares interpretations at each recipient.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed defensive matrix informed by RFC 9112; no result is claimed"
+    }
+  ],
+  "publication_iso": "2026-12-14T00:47:27-08:00",
+  "publication_evidence": "First main commit pending",
+  "word_count": 1400,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-14",
+  "sources_checked_urls": [
+    "https://www.rfc-editor.org/rfc/rfc9112.html"
+  ],
+  "technical_check": "Primary sources checked 2026-12-14. Local structure, internal links, metadata, and SVG XML checked. No deployed implementation was tested.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

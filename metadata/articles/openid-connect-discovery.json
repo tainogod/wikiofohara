@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-openid-connect-discovery",
+  "batch_id": "2026-12-14-0000",
+  "seo_title": "OpenID Connect Discovery and Issuer Validation",
+  "meta_description": "Trace OIDC discovery from a configured issuer to provider metadata, JWK selection, ID-token validation, caching, and safe failure behavior in practice.",
+  "slug": "openid-connect-discovery",
+  "primary_keyword": "OpenID Connect discovery",
+  "secondary_keywords": [
+    "OIDC issuer",
+    "openid-configuration",
+    "jwks_uri",
+    "JWK rotation",
+    "ID token"
+  ],
+  "category": "identity",
+  "tags": [
+    "OIDC",
+    "identity",
+    "discovery",
+    "issuer",
+    "JWK",
+    "token validation"
+  ],
+  "excerpt": "OpenID Connect OIDC Discovery lets a relying party obtain an OpenID Provider's configuration from a predictable location The document identifies the issuer protocol endpoints and the URI of a JSON Web Key Set used to validate signatures Discovery reduces manual configuration but it introduces a trust step the relying party",
+  "social_copy": "OpenID Connect Discovery Connects Issuer Metadata to Token Validation. A relying party must bind the discovered issuer, endpoints, and signing keys to its configured trust decision before accepting identity claims.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/openid-connect-discovery-feature.svg",
+      "description": "From issuer to verified token",
+      "alt": "A relying party retrieves issuer metadata and a JWK set before validating a signed ID token",
+      "caption": "Discovery supplies configuration that still requires validation.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of OpenID Connect Discovery; no provider response is depicted"
+    },
+    {
+      "filename": "media/diagrams/openid-connect-discovery-flow.svg",
+      "description": "Issuer binding",
+      "alt": "The configured issuer is compared with metadata issuer and token issuer before key-based signature validation",
+      "caption": "Issuer equality binds discovery to later token validation.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original flow derived from OIDC Discovery and Core; no live token was examined"
+    },
+    {
+      "filename": "media/diagrams/openid-connect-discovery-tests.svg",
+      "description": "Discovery decisions",
+      "alt": "A review matrix separates valid metadata, issuer mismatch, key rotation, and endpoint outage",
+      "caption": "Discovery failure modes require different decisions.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed validation matrix based on OIDC specifications; no provider test was run"
+    }
+  ],
+  "publication_iso": "2026-12-14T00:47:27-08:00",
+  "publication_evidence": "First main commit pending",
+  "word_count": 1415,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-14",
+  "sources_checked_urls": [
+    "https://openid.net/specs/openid-connect-discovery-1_0.html",
+    "https://openid.net/specs/openid-connect-core-1_0.html"
+  ],
+  "technical_check": "Primary sources checked 2026-12-14. Local structure, internal links, metadata, and SVG XML checked. No deployed implementation was tested.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}

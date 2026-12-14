@@ -1,0 +1,70 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-postgresql-wal-recovery",
+  "batch_id": "2026-12-14-0000",
+  "seo_title": "PostgreSQL WAL Point-in-Time Recovery",
+  "meta_description": "Understand how a physical base backup and continuous WAL archive support point-in-time recovery, and what must be validated after replay in practice.",
+  "slug": "postgresql-wal-recovery",
+  "primary_keyword": "PostgreSQL WAL recovery",
+  "secondary_keywords": [
+    "point-in-time recovery",
+    "PITR",
+    "base backup",
+    "WAL archive",
+    "recovery target"
+  ],
+  "category": "data operations",
+  "tags": [
+    "PostgreSQL",
+    "WAL",
+    "backup",
+    "recovery",
+    "database",
+    "PITR"
+  ],
+  "excerpt": "PostgreSQL uses a write-ahead log or WAL to record changes before the corresponding data files are fully updated WAL supports crash recovery and archived WAL can be combined with a physical base backup to reconstruct database state later Point-in-time recovery PITR replays the sequence to a selected target such as",
+  "social_copy": "PostgreSQL WAL Recovery Replays Database Changes to a Chosen Point. A usable point-in-time restore needs a base backup, an unbroken WAL archive, a recovery target, and application-level validation.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/postgresql-wal-recovery-feature.svg",
+      "description": "Restore a selected timeline",
+      "alt": "A base backup and archived WAL segments feed recovery until a selected point in time",
+      "caption": "A base backup and WAL sequence form a recoverable timeline.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual interpretation of PostgreSQL 19 documentation; no database restore was run"
+    },
+    {
+      "filename": "media/diagrams/postgresql-wal-recovery-flow.svg",
+      "description": "Required recovery inputs",
+      "alt": "A backup, ordered WAL archive, and timeline history converge at the recovery target",
+      "caption": "Replay depends on an unbroken physical history.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Original mechanism diagram based on PostgreSQL 19 PITR documentation; no actual WAL files are represented"
+    },
+    {
+      "filename": "media/diagrams/postgresql-wal-recovery-tests.svg",
+      "description": "Recovery acceptance",
+      "alt": "A restore test checks archive continuity, target correctness, queries, and dependent application behavior",
+      "caption": "Recovery acceptance extends from files to transactions.",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed validation matrix informed by PostgreSQL documentation; no database test was run"
+    }
+  ],
+  "publication_iso": "2026-12-14T00:47:27-08:00",
+  "publication_evidence": "First main commit pending",
+  "word_count": 1426,
+  "reading_time_minutes": 7,
+  "sources_checked": "2026-12-14",
+  "sources_checked_urls": [
+    "https://www.postgresql.org/docs/19/continuous-archiving.html",
+    "https://www.postgresql.org/docs/19/runtime-config-wal.html"
+  ],
+  "technical_check": "Primary sources checked 2026-12-14. Local structure, internal links, metadata, and SVG XML checked. No deployed implementation was tested.",
+  "independent_review": "pending",
+  "article_status": "researched article; main verification pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live system test",
+    "Independent visual review pending"
+  ]
+}
