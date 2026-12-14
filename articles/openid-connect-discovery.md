@@ -2,7 +2,7 @@
 
 *A relying party must bind the discovered issuer, endpoints, and signing keys to its configured trust decision before accepting identity claims.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-14T00:47:27-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-14T00:48:36-08:00**
 
 ![A relying party retrieves issuer metadata and a JWK set before validating a signed ID token](../media/diagrams/openid-connect-discovery-feature.svg)
 

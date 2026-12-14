@@ -50,8 +50,8 @@
       "provenance": "Proposed defensive matrix informed by RFC 9112; no result is claimed"
     }
   ],
-  "publication_iso": "2026-12-14T00:47:27-08:00",
-  "publication_evidence": "First main commit pending",
+  "publication_iso": "2026-12-14T00:48:36-08:00",
+  "publication_evidence": "First verified main commit dec33ae4b0bc09d36d968fde5b40a0eb3abb589c at 2026-12-14T00:48:36-08:00; timestamp correction follows",
   "word_count": 1400,
   "reading_time_minutes": 7,
   "sources_checked": "2026-12-14",
@@ -60,7 +60,7 @@
   ],
   "technical_check": "Primary sources checked 2026-12-14. Local structure, internal links, metadata, and SVG XML checked. No deployed implementation was tested.",
   "independent_review": "pending",
-  "article_status": "researched article; main verification pending",
+  "article_status": "published on main; independent technical review pending",
   "remaining_gaps": [
     "Independent technical review pending",
     "No live system test",

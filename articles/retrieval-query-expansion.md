@@ -2,7 +2,7 @@
 
 *Added terms and generated pseudo-documents can recover missed evidence, but they can also move a search away from its original information need.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-14T00:47:27-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-14T00:48:36-08:00**
 
 ![An original question produces controlled variants that retrieve evidence before deduplication and ranking](../media/diagrams/retrieval-query-expansion-feature.svg)
 

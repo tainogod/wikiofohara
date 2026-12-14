@@ -2,7 +2,7 @@
 
 *Consistent message framing, rejection of ambiguity, and testing across every hop reduce the chance that one request becomes two interpretations.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-14T00:47:27-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-14T00:48:36-08:00**
 
 ![A front proxy and origin must agree on the boundary between successive HTTP requests](../media/diagrams/http-request-smuggling-defenses-feature.svg)
 

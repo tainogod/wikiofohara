@@ -2,7 +2,7 @@
 
 *Control-plane recovery depends on protected snapshots, compatible restore procedures, revision handling, and checks that workloads and controllers agree afterward.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-14T00:47:27-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-14T00:48:36-08:00**
 
 ![A protected etcd snapshot feeds a new logical cluster before API servers and controllers resume](../media/diagrams/kubernetes-etcd-backup-recovery-feature.svg)
 

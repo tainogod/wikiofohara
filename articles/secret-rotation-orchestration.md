@@ -2,7 +2,7 @@
 
 *A rotation succeeds only when the issuer, secret store, consumers, tests, and retirement of the old value reach a consistent state.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-14T00:47:27-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-14T00:48:36-08:00**
 
 ![A credential issuer, secret store, and two consumers transition from an old value to a new one](../media/diagrams/secret-rotation-orchestration-feature.svg)
 

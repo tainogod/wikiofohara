@@ -2,7 +2,7 @@
 
 *A usable point-in-time restore needs a base backup, an unbroken WAL archive, a recovery target, and application-level validation.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-14T00:47:27-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-14T00:48:36-08:00**
 
 ![A base backup and archived WAL segments feed recovery until a selected point in time](../media/diagrams/postgresql-wal-recovery-feature.svg)
 

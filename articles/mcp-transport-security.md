@@ -2,7 +2,7 @@
 
 *Transport choice changes who can reach an MCP server, how messages are authenticated, and which browser and network defenses must be tested.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-14T00:47:27-08:00**
+**By Wiki of Ohara Editorial · Published 2026-12-14T00:48:36-08:00**
 
 ![A local client launches a stdio server while a remote client reaches an authenticated HTTP endpoint](../media/diagrams/mcp-transport-security-feature.svg)
 
