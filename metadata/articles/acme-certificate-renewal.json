@@ -51,8 +51,8 @@
       "provenance": "Proposed operational decision model based on RFC 8555 status and Let's Encrypt integration guide"
     }
   ],
-  "publication_iso": "2026-12-16T09:26:00.862Z",
-  "publication_evidence": "Publication timestamp to be reconciled against first verified main commit.",
+  "publication_iso": "2026-12-16T01:26:46-08:00",
+  "publication_evidence": "First verified main commit 9b332699379d3bec1079e96f07404c660960ff75 at 2026-12-16T01:26:46-08:00",
   "word_count": 1854,
   "reading_time_minutes": 9,
   "sources_checked": "2026-12-16",
@@ -63,7 +63,7 @@
   ],
   "technical_check": "Primary sources checked including RFC 8555 sections 4, 6, 7 and 8, Let's Encrypt challenge types and renewal guidance; Markdown structure, three internal links, SVG XML/dimensions and Inkscape raster previews checked; no live issuance/deployment test.",
   "independent_review": "pending",
-  "article_status": "ready for release; independent technical review pending",
+  "article_status": "published on main; independent technical review pending",
   "remaining_gaps": [
     "Independent technical review pending",
     "No live issuance test"

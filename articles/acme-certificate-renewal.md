@@ -2,7 +2,7 @@
 
 *An automated renewal service must validate evidence of domain control, manage keys safely, and confirm that every endpoint actually serves the replacement certificate.*
 
-**By Wiki of Ohara Editorial · Published 2026-12-16T09:26:00.862Z**
+**By Wiki of Ohara Editorial · Published 2026-12-16T01:26:46-08:00**
 
 ![An ACME client communicates with its certificate authority and a separate domain validation endpoint before deploying a certificate](../media/diagrams/acme-certificate-renewal-feature.svg)
 
