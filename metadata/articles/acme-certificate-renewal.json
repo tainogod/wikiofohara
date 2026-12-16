@@ -1,0 +1,72 @@
+{
+  "format_version": "attached-standard-2026-12-03",
+  "topic_id": "WOO-acme-certificate-renewal",
+  "batch_id": "2026-12-16-0400",
+  "seo_title": "ACME Certificate Issuance and Renewal",
+  "meta_description": "Learn ACME domain validation, certificate orders, TLS deployment, renewal scheduling, retry handling, and endpoint verification before certificate expiry.",
+  "slug": "acme-certificate-renewal",
+  "primary_keyword": "ACME certificate renewal",
+  "secondary_keywords": [
+    "HTTP-01 challenge",
+    "DNS-01 challenge",
+    "TLS certificate deployment",
+    "ACME order status",
+    "certificate expiration"
+  ],
+  "category": "cryptography",
+  "tags": [
+    "ACME",
+    "TLS",
+    "PKI",
+    "certificate management",
+    "DNS",
+    "renewal",
+    "security operations"
+  ],
+  "excerpt": "ACME automates certificate issuance and renewal, but the certificate served by a frontend is the final evidence of successful deployment. This article traces account and certificate keys, HTTP and DNS challenges, finalization, operational recovery, and independent endpoint verification before a valid certificate expires.",
+  "social_copy": "ACME certificate renewal involves more than an issued order. Trace domain validation, keys, certificate deployment, retry handling and evidence from every TLS endpoint.",
+  "visuals": [
+    {
+      "filename": "media/diagrams/acme-certificate-renewal-feature.svg",
+      "description": "Certificate lifecycle; issuance and deployment are distinct",
+      "alt": "An ACME client communicates with its certificate authority and a separate domain validation endpoint before deploying a certificate",
+      "caption": "Certificate lifecycle; issuance and deployment are distinct",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Conceptual synthesis of RFC 8555, sections 4 and 7"
+    },
+    {
+      "filename": "media/diagrams/acme-certificate-renewal-challenges.svg",
+      "description": "Challenge paths depend on different infrastructure and privileges",
+      "alt": "HTTP-01 checks a public web endpoint while DNS-01 checks an authoritative TXT response",
+      "caption": "Challenge paths depend on different infrastructure and privileges",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "RFC 8555 section 8 and Let's Encrypt challenge guide; illustrative"
+    },
+    {
+      "filename": "media/diagrams/acme-certificate-renewal-recovery.svg",
+      "description": "Stage-specific recovery avoids repeated issuance",
+      "alt": "Renewal failure is handled according to whether validation, issuance, or deployment has failed",
+      "caption": "Stage-specific recovery avoids repeated issuance",
+      "credit": "Wiki of Ohara Editorial, original diagram",
+      "provenance": "Proposed operational decision model based on RFC 8555 status and Let's Encrypt integration guide"
+    }
+  ],
+  "publication_iso": "2026-12-16T09:26:00.862Z",
+  "publication_evidence": "Publication timestamp to be reconciled against first verified main commit.",
+  "word_count": 1854,
+  "reading_time_minutes": 9,
+  "sources_checked": "2026-12-16",
+  "sources_checked_urls": [
+    "https://www.rfc-editor.org/info/rfc8555/",
+    "https://letsencrypt.org/docs/challenge-types/",
+    "https://letsencrypt.org/docs/integration-guide/"
+  ],
+  "technical_check": "Primary sources checked including RFC 8555 sections 4, 6, 7 and 8, Let's Encrypt challenge types and renewal guidance; Markdown structure, three internal links, SVG XML/dimensions and Inkscape raster previews checked; no live issuance/deployment test.",
+  "independent_review": "pending",
+  "article_status": "ready for release; independent technical review pending",
+  "remaining_gaps": [
+    "Independent technical review pending",
+    "No live issuance test"
+  ],
+  "review_status": "Dedicated editorial and source review completed; independent technical review pending"
+}

@@ -122,6 +122,7 @@ This index groups subjects for discovery. A topic can appear in more than one ca
 - [Container image provenance](../articles/container-image-provenance.md) — researched article
 - [SLSA provenance](../articles/slsa-provenance.md) — researched article
 - [Public key infrastructure](../articles/public-key-infrastructure.md) — researched article
+- [ACME certificate issuance and renewal](../articles/acme-certificate-renewal.md) — researched article
 - [Infrastructure as code review](../articles/infrastructure-as-code-review.md) — researched article
 - [Backup restoration testing](../articles/backup-restoration-testing.md) — researched article
 - [Zero trust architecture](../articles/zero-trust-architecture.md) — researched article
